@@ -1,0 +1,14 @@
+import ArtistDetail from './index'
+import { ARTIST } from '../../mock/data'
+
+# An artist
+
+<div className="w-full">
+  <ArtistDetail profile={ARTIST} onShuffle={() => {}} currentId={ARTIST.topSongs[1].id} />
+</div>
+
+# Loading
+
+<div className="w-full">
+  <ArtistDetail profile={ARTIST} loading />
+</div>

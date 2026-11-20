@@ -1,0 +1,36 @@
+import MusicShell from './index'
+import MusicSidebar from '../music-sidebar'
+import PlayerBar from '../player-bar'
+import QueuePanel from '../queue-panel'
+import ShelfRow from '../shelf-row'
+import { PLAYER, PLAYLISTS, QUEUE, SHELVES } from '../../mock/data'
+
+# Window
+
+The sidebar, the screen, and the player bar across the bottom.
+
+<div className="h-[40rem] w-full overflow-hidden rounded-box border border-border">
+  <MusicShell
+    showControls
+    sidebar={<MusicSidebar playlists={PLAYLISTS} />}
+    player={<PlayerBar player={PLAYER} onQueueToggle={() => {}} />}
+  >
+    <ShelfRow shelf={SHELVES[1]} />
+    <ShelfRow shelf={SHELVES[3]} />
+  </MusicShell>
+</div>
+
+# With the queue
+
+`pane` opens the side pane beside the screen.
+
+<div className="h-[40rem] w-full overflow-hidden rounded-box border border-border">
+  <MusicShell
+    showControls
+    sidebar={<MusicSidebar playlists={PLAYLISTS} />}
+    player={<PlayerBar player={PLAYER} queueOpen onQueueToggle={() => {}} />}
+    pane={<QueuePanel queue={QUEUE} title={false} />}
+  >
+    <ShelfRow shelf={SHELVES[1]} />
+  </MusicShell>
+</div>

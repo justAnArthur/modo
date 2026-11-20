@@ -1,0 +1,21 @@
+import Transport from './index'
+
+# Playing
+
+Shuffle and repeat show when their handlers are given; repeat on reads pressed.
+
+<Transport playing shuffle={false} repeat="all" onShuffleChange={() => {}} onRepeatChange={() => {}} />
+
+# Paused, compact
+
+<Transport playing={false} size="compact" shuffle onShuffleChange={() => {}} repeat="one" onRepeatChange={() => {}} />
+
+# Just the three
+
+Without shuffle and repeat handlers, as a mini player uses it.
+
+<Transport playing size="compact" />
+
+# Nothing to play
+
+<Transport playing={false} disabled onShuffleChange={() => {}} onRepeatChange={() => {}} />

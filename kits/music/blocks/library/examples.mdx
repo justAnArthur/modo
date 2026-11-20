@@ -1,0 +1,28 @@
+import Library from './index'
+import { ALBUMS, ARTISTS, PLAYLISTS, TRACKS } from '../../mock/data'
+
+# Library
+
+Playlists, Songs, Albums and Artists.
+
+<div className="w-full">
+  <Library playlists={PLAYLISTS} songs={TRACKS} albums={ALBUMS} artists={ARTISTS} />
+</div>
+
+# Songs open
+
+<div className="w-full">
+  <Library defaultValue="songs" playlists={PLAYLISTS} songs={TRACKS} albums={ALBUMS} artists={ARTISTS} currentId={TRACKS[1].id} />
+</div>
+
+# Empty
+
+<div className="w-full">
+  <Library defaultValue="albums" playlists={[]} songs={[]} albums={[]} artists={[]} />
+</div>
+
+# Loading
+
+<div className="w-full">
+  <Library loading playlists={[]} songs={[]} albums={[]} artists={[]} />
+</div>

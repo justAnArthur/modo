@@ -1,0 +1,24 @@
+import MediaCard from './index'
+import FluidHover from '@justanarthur/modo-ui/primitives/systems/fluid-hover'
+import { ALBUMS, ARTISTS, PLAYLISTS, TRACKS } from '../../../mock/data'
+
+# Kinds
+
+An album, a playlist, an artist (round) and a song, in one strip sharing one highlight.
+
+<FluidHover axis="x" className="flex gap-1">
+  <MediaCard item={ALBUMS[0]} />
+  <MediaCard item={PLAYLISTS[1]} />
+  <MediaCard item={ARTISTS[1]} />
+  <MediaCard item={TRACKS[0]} />
+</FluidHover>
+
+# Loading
+
+`MediaCard.Skeleton`, square or round.
+
+<div className="flex gap-1">
+  <MediaCard.Skeleton />
+  <MediaCard.Skeleton />
+  <MediaCard.Skeleton circle />
+</div>

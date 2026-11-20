@@ -1,0 +1,22 @@
+import ShelfRow from './index'
+import { SHELVES } from '../../mock/data'
+
+# A shelf
+
+Cards scroll sideways and share one highlight; More opens the shelf.
+
+<div className="w-full">
+  <ShelfRow shelf={SHELVES[1]} onMore={() => {}} />
+</div>
+
+# With a strapline
+
+<div className="w-full">
+  <ShelfRow shelf={SHELVES[0]} />
+</div>
+
+# Loading
+
+<div className="w-full">
+  <ShelfRow shelf={{ title: '', items: [] }} loading />
+</div>

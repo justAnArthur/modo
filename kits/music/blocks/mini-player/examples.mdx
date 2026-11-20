@@ -1,0 +1,22 @@
+import MiniPlayer from './index'
+import { PLAYER } from '../../mock/data'
+
+# In its popover
+
+The menu-bar popover's content, here on a raised card.
+
+<div className="rounded-shell bg-surface-2 shadow-surface-3">
+  <MiniPlayer player={PLAYER} onOpenApp={() => {}} />
+</div>
+
+# Paused
+
+<div className="rounded-shell bg-surface-2 shadow-surface-3">
+  <MiniPlayer player={{ ...PLAYER, playing: false }} onOpenApp={() => {}} />
+</div>
+
+# Nothing playing
+
+<div className="rounded-shell bg-surface-2 shadow-surface-3">
+  <MiniPlayer player={{ ...PLAYER, track: null, playing: false, position: 0, duration: 0 }} />
+</div>
