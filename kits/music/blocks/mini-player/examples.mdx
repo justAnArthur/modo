@@ -1,12 +1,20 @@
 import MiniPlayer from './index'
 import { PLAYER } from '../../mock/data'
 
-# In its popover
+# In the menu bar
 
 The menu-bar popover's content, here on a raised card.
 
 <div className="rounded-shell bg-surface-2 shadow-surface-3">
   <MiniPlayer player={PLAYER} onOpenApp={() => {}} />
+</div>
+
+# Expanded from the title bar
+
+The card the title bar's pill grows into: the artwork across it, shuffle and repeat, and Now Playing.
+
+<div className="rounded-shell bg-surface-2 shadow-surface-3">
+  <MiniPlayer player={PLAYER} artwork="large" onShuffleChange={() => {}} onRepeatChange={() => {}} onOpenApp={() => {}} openLabel="Open Now Playing" />
 </div>
 
 # Paused

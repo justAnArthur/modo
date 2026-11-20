@@ -18,7 +18,7 @@ interface LibraryScreenProps {
  * The Library screen: the user's playlists, liked songs, saved albums and
  * followed artists in four tabs, in the app's window.
  *
- * Pressing a song plays it from there in the player bar.
+ * Pressing a song plays it from there in the title bar's player.
  *
  * @example {@include ./examples.mdx}
  */

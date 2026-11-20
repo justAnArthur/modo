@@ -1,6 +1,6 @@
 /*!
  * Docs-only: the just-music window the pages put their screens in, the
- * kit's MusicShell at a fixed window size, scaled down to the width it gets
+ * kit's MusicShell (the player in its title bar) at a fixed window size, scaled down to the width it gets
  * (CSS zoom, as the standards kit's AppWindow does), with a player that
  * plays, pauses, skips and seeks in memory.
  */
@@ -12,8 +12,8 @@ import { cn } from '@justanarthur/modo-ui/lib/utils'
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import MusicShell from '../blocks/music-shell'
 import MusicSidebar from '../blocks/music-sidebar'
-import PlayerBar from '../blocks/player-bar'
 import QueuePanel from '../blocks/queue-panel'
+import TitlebarPlayer from '../blocks/titlebar-player'
 import type { PlayerState, Queue, Track } from '../lib/types'
 import { PLAYER, PLAYLISTS, QUEUE } from './data'
 
@@ -115,28 +115,25 @@ export function AppWindow({
             />
           }
           player={
-            <PlayerBar
+            <TitlebarPlayer
               player={demo.player}
               {...demo.controls}
-              queueOpen={queueOpen}
-              onQueueToggle={() => setQueueOpen(open => !open)}
               onLyricsToggle={() => {}}
               onOpenNowPlaying={() => {}}
             />
           }
           pane={
-            queueOpen ? (
-              <QueuePanel
-                queue={demo.queue}
-                playing={demo.player.playing}
-                onReorder={demo.onReorder}
-                onPlayEntry={entry => demo.play(entry.track)}
-                onRemove={() => {}}
-                title={false}
-              />
-            ) : undefined
+            <QueuePanel
+              queue={demo.queue}
+              playing={demo.player.playing}
+              onReorder={demo.onReorder}
+              onPlayEntry={entry => demo.play(entry.track)}
+              onRemove={() => {}}
+              title={false}
+            />
           }
-          onPaneClose={() => setQueueOpen(false)}
+          paneOpen={queueOpen}
+          onPaneOpenChange={setQueueOpen}
         >
           {typeof children === 'function' ? children(demo) : children}
         </MusicShell>

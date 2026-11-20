@@ -1,7 +1,7 @@
 # @justanarthur/modo-ui-music
 
 The UI of just-music on [modo-ui](https://www.npmjs.com/package/@justanarthur/modo-ui): a desktop music app's
-window and player bar, Home's shelves, the library, search, album, playlist and artist pages, Now Playing, the
+window with the player in its title bar, Home's shelves, the library, search, album, playlist and artist pages, Now Playing, the
 queue and a menu-bar mini player. Presentational: every component takes its data and callbacks as props, in the
 model of `lib/types` (a provider such as YouTube Music maps its API to it), so it fits any host (the just-apps
 desktop app, a web mock-up).
@@ -35,13 +35,13 @@ On UnoCSS or Tailwind, scan the kits' `dist/` with modo-ui's preset instead (see
 ## Usage
 
 ```tsx
-import { MusicShell, MusicSidebar, PlayerBar, ShelfRow } from '@justanarthur/modo-ui-music'
+import { MusicShell, MusicSidebar, ShelfRow, TitlebarPlayer } from '@justanarthur/modo-ui-music'
 
 export function HomeScreen({ shelves, playlists, player, controls }) {
   return (
     <MusicShell
       sidebar={<MusicSidebar value="home" onValueChange={navigate} playlists={playlists} />}
-      player={<PlayerBar player={player} {...controls} />}
+      player={<TitlebarPlayer player={player} {...controls} />}
     >
       {shelves.map(shelf => (
         <ShelfRow key={shelf.title} shelf={shelf} onSelect={open} />
@@ -59,9 +59,9 @@ export function HomeScreen({ shelves, playlists, player, controls }) {
 | `Transport` | Shuffle, previous, play / pause, next, repeat (off → all → one). |
 | `VolumeControl` | Mute and the volume slider, 0 to 1. |
 | `TrackList` | Songs, one row each (artwork or number, title, artists, album, length), the current one with level bars; loading and empty states. |
-| `MusicShell` | The window: sidebar, the screen, a side pane (the queue) and the player bar across the bottom. |
+| `MusicShell` | The window: sidebar, the player in the title bar, the screen, and a side pane (the queue) behind the title bar's toggle. Nothing along the bottom edge, where the Dock rises. |
 | `MusicSidebar` | Home, Search, Library and the user's playlists. |
-| `PlayerBar` | What plays, the transport over the scrubber, lyrics, queue and volume, from a `PlayerState`. |
+| `TitlebarPlayer` | The player in the title bar: previous · play/pause · next, a now-playing pill with a progress line that grows into the full player card, lyrics and volume, from a `PlayerState`. |
 | `ShelfRow` | A Home shelf: a title and cards that scroll sideways. |
 | `Library` | Playlists, Songs, Albums and Artists in tabs. |
 | `SearchView` | The field, then the top result, songs, albums, artists and playlists. |
@@ -69,13 +69,13 @@ export function HomeScreen({ shelves, playlists, player, controls }) {
 | `ArtistDetail` | An artist's page: header, top songs, albums and singles. |
 | `NowPlayingView` | The artwork large, the scrubber and transport, the queue beside. |
 | `QueuePanel` | Now playing and up next, dragged (or keyed) to reorder. |
-| `MiniPlayer` | The menu-bar popover: artwork, title, scrubber and transport. |
+| `MiniPlayer` | A compact player card (artwork, title, scrubber, transport): the menu-bar popover and the title-bar pill's expanded card. |
 | `SignIn` | The signed-out screen with its one button. |
 | `formatDuration`, `artistNames`, `itemSubtitle`, … | The words and numbers the screens show (`@justanarthur/modo-ui-music/lib/format`). |
 | `Track`, `Album`, `Artist`, `Playlist`, `Shelf`, `PlayerState`, `Queue`, … | The model (`@justanarthur/modo-ui-music/lib/types`). |
 
 Each component and block is also a subpath: `@justanarthur/modo-ui-music/components/tracks/track-list`,
-`@justanarthur/modo-ui-music/blocks/player-bar`.
+`@justanarthur/modo-ui-music/blocks/titlebar-player`.
 
 ## License
 

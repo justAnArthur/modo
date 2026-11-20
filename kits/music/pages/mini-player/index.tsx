@@ -14,7 +14,7 @@ import { useDemoPlayer } from '../../mock/app-window'
 /**
  * The menu-bar mini player: a strip of the macOS menu bar with the app's
  * item, and its popover open under it, holding the MiniPlayer. It plays,
- * pauses, skips and seeks in memory, like the window's player bar.
+ * pauses, skips and seeks in memory, like the window's title-bar player.
  *
  * @example {@include ./examples.mdx}
  */

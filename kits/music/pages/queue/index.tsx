@@ -10,8 +10,8 @@ import { SHELVES } from '../../mock/data'
 
 /**
  * The queue open beside Home: what plays now and up next in the side pane,
- * dragged to reorder by the grip or the keyboard. The player bar's queue
- * button and the pane's own toggle (or `]`) fold it; pressing a row plays
+ * dragged to reorder by the grip or the keyboard. The title bar's pane
+ * toggle (or `]`) folds it; pressing a row plays
  * from it and the bar follows.
  *
  * @example {@include ./examples.mdx}

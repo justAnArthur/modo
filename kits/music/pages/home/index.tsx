@@ -20,9 +20,10 @@ interface HomeProps {
  * Home opens the app: the provider's shelves (quick picks, listen again,
  * mixes, new releases), each a ShelfRow of MediaCards that scrolls sideways.
  * Around it is the whole window, the MusicShell: the MusicSidebar on the
- * left and the PlayerBar along the bottom, which plays, pauses, skips and
- * seeks here in memory; its queue button opens the QueuePanel beside the
- * screen. `loading` shows the shelves as the provider still fetches them.
+ * left and the TitlebarPlayer in the title bar, never along the bottom edge
+ * the Dock rises over. It plays, pauses, skips and seeks here in memory;
+ * press its pill and it grows into the full player card. The title bar's
+ * pane toggle (or `]`) opens the QueuePanel beside the screen. `loading` shows the shelves as the provider still fetches them.
  *
  * The other pages put the other screens in the same window: Library,
  * Search, a playlist, an album, an artist, Now Playing, the queue, the
