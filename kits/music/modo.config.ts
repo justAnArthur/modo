@@ -3,7 +3,7 @@ import { defineConfig } from '@justanarthur/modo/config'
 export default defineConfig({
   name: 'modo ui music',
   description:
-    'The UI of just-music on modo-ui: the shell with its title-bar player, shelves, library, search, albums, playlists and artists, the queue and a menu-bar mini player.',
+    'The UI of just-music on modo-ui: the shell with the player as its right aside, shelves, library, search, albums, playlists and artists, the queue and a menu-bar mini player.',
   css: './global.css',
   logo: '../../ui/modo.components.tsx#Logo',
   favicon: '../../.github/brand/favicon.svg',

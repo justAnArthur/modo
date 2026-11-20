@@ -14,18 +14,14 @@ interface MusicShellProps {
   sidebar: ReactNode
   /** The open screen, in the main card; it scrolls. */
   children: ReactNode
-  /** The title bar's middle: a TitlebarPlayer. */
+  /** The right aside: a PlayerAside. */
   player?: ReactNode
-  /** The side pane's content, such as the QueuePanel; the title bar's pane toggle opens it. */
-  pane?: ReactNode
-  /** The side pane is open (controlled). */
-  paneOpen?: boolean
-  /** The side pane is open at first. Defaults to `false`. */
-  defaultPaneOpen?: boolean
-  /** Called when the side pane opens or folds, from its toggle, `]` or a drag. */
-  onPaneOpenChange?: (open: boolean) => void
-  /** What the side pane holds, for its toggle's label. Defaults to `'Queue'`. */
-  paneLabel?: string
+  /** The player aside is open (controlled). */
+  playerOpen?: boolean
+  /** The player aside is open at first. Defaults to `true`. */
+  defaultPlayerOpen?: boolean
+  /** Called when the player aside opens or folds, from the window's pane toggle, `]` or a drag. */
+  onPlayerOpenChange?: (open: boolean) => void
   /** Draws stand-ins for the window controls, for a preview in the browser; a native window draws its own. Defaults to `false`. */
   showControls?: boolean
   /** Classes for the window. */
@@ -33,15 +29,15 @@ interface MusicShellProps {
 }
 
 /**
- * The whole window: the sidebar, the player in the title bar, the open
- * screen, and the queue beside it.
+ * The whole window: the sidebar on the left, the open screen in the middle,
+ * and the player with its queue as the right aside.
  *
- * It is modo-ui's DesktopShell. The player sits in the title bar (`player`,
- * a TitlebarPlayer), at the top of the window where every screen keeps it in
- * reach, never along the bottom edge the Dock rises over. The main card
- * scrolls its screen; `pane` is the side pane, opened and folded by the
- * title bar's own toggle labelled `paneLabel` (or `]`), so the queue needs
- * no button of its own. It fills its parent: give the parent a height.
+ * It is modo-ui's DesktopShell. The player (a PlayerAside) is its side pane:
+ * beside every screen, resizable, and folded or brought back by the window's
+ * pane toggle or `]`, never along the window's top or bottom edge where
+ * the menu bar and the Dock sit. Folded, the media keys and Control Center
+ * still drive playback. The main card scrolls its screen. It fills its
+ * parent: give the parent a height.
  *
  * @example {@include ./examples.mdx}
  */
@@ -49,11 +45,9 @@ export default function MusicShell({
   sidebar,
   children,
   player,
-  pane,
-  paneOpen,
-  defaultPaneOpen = false,
-  onPaneOpenChange,
-  paneLabel = 'Queue',
+  playerOpen,
+  defaultPlayerOpen = true,
+  onPlayerOpenChange,
   showControls = false,
   className,
 }: MusicShellProps) {
@@ -61,19 +55,20 @@ export default function MusicShell({
     <DesktopShell
       className={cn('h-full w-full', className)}
       showControls={showControls}
-      title={player}
       left={sidebar}
       main={
         <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade">
           <div className="flex min-w-0 flex-col gap-8 p-6">{children}</div>
         </ScrollArea>
       }
-      right={pane}
-      rightOpen={paneOpen}
-      defaultRightOpen={defaultPaneOpen}
-      onRightOpenChange={onPaneOpenChange}
-      defaultPaneSize={30}
-      rightLabel={paneLabel}
+      right={player}
+      rightOpen={playerOpen}
+      defaultRightOpen={defaultPlayerOpen}
+      onRightOpenChange={onPlayerOpenChange}
+      defaultPaneSize={28}
+      minPaneSize={22}
+      maxPaneSize={40}
+      rightLabel="Player"
     />
   )
 }

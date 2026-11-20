@@ -1,35 +1,34 @@
 import MusicShell from './index'
 import MusicSidebar from '../music-sidebar'
-import QueuePanel from '../queue-panel'
+import PlayerAside from '../player-aside'
 import ShelfRow from '../shelf-row'
-import TitlebarPlayer from '../titlebar-player'
 import { PLAYER, PLAYLISTS, QUEUE, SHELVES } from '../../mock/data'
 
 # Window
 
-The sidebar, the player in the title bar, and the screen. The title bar's pane toggle (or `]`) opens the queue.
+The sidebar, the screen, and the player with its queue as the right aside.
 
-<div className="h-[40rem] w-full overflow-hidden rounded-box border border-border">
+<div className="h-[44rem] w-full overflow-hidden rounded-box border border-border">
   <MusicShell
     showControls
     sidebar={<MusicSidebar playlists={PLAYLISTS} />}
-    player={<TitlebarPlayer player={PLAYER} onMutedChange={() => {}} onLyricsToggle={() => {}} />}
-    pane={<QueuePanel queue={QUEUE} title={false} />}
+    player={<PlayerAside player={PLAYER} queue={QUEUE} onMutedChange={() => {}} onLyricsToggle={() => {}} />}
   >
     <ShelfRow shelf={SHELVES[1]} />
     <ShelfRow shelf={SHELVES[3]} />
   </MusicShell>
 </div>
 
-# With the queue
+# Player folded
 
-<div className="h-[40rem] w-full overflow-hidden rounded-box border border-border">
+`defaultPlayerOpen={false}`: the pane toggle in the corner, or `]`, brings it back.
+
+<div className="h-[44rem] w-full overflow-hidden rounded-box border border-border">
   <MusicShell
     showControls
     sidebar={<MusicSidebar playlists={PLAYLISTS} />}
-    player={<TitlebarPlayer player={PLAYER} onMutedChange={() => {}} />}
-    pane={<QueuePanel queue={QUEUE} title={false} />}
-    defaultPaneOpen
+    player={<PlayerAside player={PLAYER} queue={QUEUE} />}
+    defaultPlayerOpen={false}
   >
     <ShelfRow shelf={SHELVES[1]} />
   </MusicShell>

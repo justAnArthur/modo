@@ -1,6 +1,6 @@
 /*!
  * Local addition: the music app's compact player card, for the menu-bar
- * popover and the title bar's expanded pill.
+ * popover.
  */
 
 'use client'
@@ -45,13 +45,13 @@ interface MiniPlayerProps {
  * A compact player: the artwork, the title and artists, the scrubber and the
  * transport.
  *
- * It is the content of a popover (the menu-bar item's, or the one the title
- * bar's pill grows into), so it draws no surface of its own. The scrubber is
+ * It is the content of a popover (the menu-bar item's), so it draws no
+ * surface of its own. The scrubber is
  * the notch kit's MediaScrubber in its quiet form, a thin line until hovered;
  * the transport is previous, play / pause and next, plus shuffle and repeat
  * when their handlers are given. `artwork="large"` puts the picture across
  * the card above the title, as given. The open button brings the app's
- * window up, or Now Playing (`openLabel`). Before anything plays, it says so
+ * window up (`openLabel` names it). Before anything plays, it says so
  * with the transport off.
  *
  * @example {@include ./examples.mdx}

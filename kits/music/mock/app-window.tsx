@@ -1,6 +1,6 @@
 /*!
  * Docs-only: the just-music window the pages put their screens in, the
- * kit's MusicShell (the player in its title bar) at a fixed window size, scaled down to the width it gets
+ * kit's MusicShell (the player as its right aside) at a fixed window size, scaled down to the width it gets
  * (CSS zoom, as the standards kit's AppWindow does), with a player that
  * plays, pauses, skips and seeks in memory.
  */
@@ -12,8 +12,7 @@ import { cn } from '@justanarthur/modo-ui/lib/utils'
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import MusicShell from '../blocks/music-shell'
 import MusicSidebar from '../blocks/music-sidebar'
-import QueuePanel from '../blocks/queue-panel'
-import TitlebarPlayer from '../blocks/titlebar-player'
+import PlayerAside from '../blocks/player-aside'
 import type { PlayerState, Queue, Track } from '../lib/types'
 import { PLAYER, PLAYLISTS, QUEUE } from './data'
 
@@ -56,8 +55,8 @@ interface AppWindowProps {
   children: ReactNode | ((demo: DemoPlayer) => ReactNode)
   /** The sidebar row that is current. Defaults to `'home'`. */
   current?: string
-  /** The queue opens beside the screen. Defaults to `false`. */
-  queueOpen?: boolean
+  /** The player aside is open. Defaults to `true`. */
+  playerOpen?: boolean
   /** The player state to start from. */
   player?: PlayerState
   /** The queue to start from. */
@@ -72,7 +71,7 @@ interface AppWindowProps {
 export function AppWindow({
   children,
   current = 'home',
-  queueOpen: queueOpenProp = false,
+  playerOpen: playerOpenProp = true,
   player: initialPlayer,
   queue: initialQueue,
   signedOut = false,
@@ -83,7 +82,7 @@ export function AppWindow({
   const outer = useRef<HTMLDivElement | null>(null)
   const [scale, setScale] = useState(1)
   const [view, setView] = useState(current)
-  const [queueOpen, setQueueOpen] = useState(queueOpenProp)
+  const [playerOpen, setPlayerOpen] = useState(playerOpenProp)
   const demo = useDemoPlayer(initialPlayer, initialQueue)
 
   useLayoutEffect(() => {
@@ -115,25 +114,20 @@ export function AppWindow({
             />
           }
           player={
-            <TitlebarPlayer
+            <PlayerAside
               player={demo.player}
-              {...demo.controls}
-              onLyricsToggle={() => {}}
-              onOpenNowPlaying={() => {}}
-            />
-          }
-          pane={
-            <QueuePanel
               queue={demo.queue}
-              playing={demo.player.playing}
+              {...demo.controls}
               onReorder={demo.onReorder}
               onPlayEntry={entry => demo.play(entry.track)}
               onRemove={() => {}}
-              title={false}
+              onOpenArtist={() => {}}
+              onOpenNowPlaying={() => {}}
+              onLyricsToggle={() => {}}
             />
           }
-          paneOpen={queueOpen}
-          onPaneOpenChange={setQueueOpen}
+          playerOpen={playerOpen}
+          onPlayerOpenChange={setPlayerOpen}
         >
           {typeof children === 'function' ? children(demo) : children}
         </MusicShell>

@@ -1,0 +1,30 @@
+import PlayerAside from './index'
+import { PLAYER, QUEUE } from '../../mock/data'
+
+# Playing
+
+The artwork, title and artists, the scrubber, the transport, lyrics and volume, then up next, which scrolls under them.
+
+<div className="h-[48rem] w-80 overflow-hidden rounded-box border border-border">
+  <PlayerAside
+    player={PLAYER}
+    queue={QUEUE}
+    onShuffleChange={() => {}}
+    onRepeatChange={() => {}}
+    onMutedChange={() => {}}
+    onLyricsToggle={() => {}}
+    onOpenArtist={() => {}}
+    onOpenNowPlaying={() => {}}
+    onRemove={() => {}}
+  />
+</div>
+
+# Nothing playing
+
+<div className="h-[36rem] w-80 overflow-hidden rounded-box border border-border">
+  <PlayerAside
+    player={{ ...PLAYER, track: null, playing: false, position: 0, duration: 0 }}
+    queue={{ current: null, upNext: [] }}
+    onLyricsToggle={() => {}}
+  />
+</div>
