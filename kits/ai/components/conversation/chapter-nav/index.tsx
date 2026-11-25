@@ -12,7 +12,7 @@ import List, { LIST_POPOVER } from '@justanarthur/modo-ui/components/data-displa
 import ChoiceList from '@justanarthur/modo-ui/components/inputs/choice-list'
 import Popover from '@justanarthur/modo-ui/components/overlays/popover'
 import { useControllableState } from '@justanarthur/modo-ui/lib/use-controllable-state'
-import { useIcon } from '../../../lib/icons'
+import { type IconName, useIcon } from '../../../lib/icons'
 
 interface ChapterNavItem {
   /** The id of its `ChapterNav.Break`. */
@@ -47,6 +47,10 @@ interface ChapterNavProps {
   defaultValue?: string
   /** Called with a chapter id when one is picked. */
   onValueChange?: (id: string) => void
+  /** The button's accessible name and the list's title. Defaults to `'Chapters'`. */
+  label?: string
+  /** The button's glyph. Defaults to `'list-tree'`. */
+  icon?: IconName
 }
 
 /**
@@ -55,7 +59,9 @@ interface ChapterNavProps {
  * A ghost icon button opens a Popover listing the chapters, numbered, each
  * with a short line under its title; the current one is checked. Picking a
  * chapter scrolls its `ChapterNav.Break` (a hairline with the title, placed
- * in the conversation) to the top of the view.
+ * in the conversation) to the top of the view. Any element with a chapter's
+ * `id` works as its break: `label` and `icon` make it another outline (a
+ * transcript's own prompts).
  *
  * Statics:
  * - `ChapterNav.Break` — the titled hairline a chapter starts with: `title`, `id`.
@@ -73,13 +79,19 @@ function align(target: HTMLElement, frames: number) {
 }
 
 const ChapterNav = Object.assign(
-  function ChapterNav({ chapters, defaultValue, onValueChange }: ChapterNavProps) {
+  function ChapterNav({
+    chapters,
+    defaultValue,
+    onValueChange,
+    label = 'Chapters',
+    icon = 'list-tree',
+  }: ChapterNavProps) {
     const [current, setCurrent] = useControllableState<string>(
       undefined,
       defaultValue ?? chapters[chapters.length - 1]?.id ?? '',
       onValueChange,
     )
-    const ListTree = useIcon('list-tree')
+    const Icon = useIcon(icon)
 
     const pick = (id: string) => {
       setCurrent(id)
@@ -91,15 +103,15 @@ const ChapterNav = Object.assign(
       <Popover>
         <Popover.Trigger
           render={
-            <Button variant="ghost" size="icon-compact" aria-label="Chapters">
-              <ListTree />
+            <Button variant="ghost" size="icon-compact" aria-label={label}>
+              <Icon />
             </Button>
           }
         />
         <Popover.Content side="bottom" align="end" sideOffset={8} className={LIST_POPOVER}>
-          <List.Section title="Chapters">
+          <List.Section title={label}>
             <ChoiceList
-              label="Chapters"
+              label={label}
               value={current}
               onValueChange={pick}
               options={chapters.map((chapter, i) => ({

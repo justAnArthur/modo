@@ -68,3 +68,43 @@ The footer stays under the column: the pinned task list folded to one row, then 
     <Transcript.Assistant>{'The file name sits outside the card padding there; the card should hold it on its bottom row.'}</Transcript.Assistant>
   </Transcript>
 </div>
+
+# Your prompts
+
+Each prompt carries its actions under the bubble on hover (here edit, rewind and fork); the list in the corner jumps to a prompt, and Alt+↑ / Alt+↓ step through them.
+
+<div className="flex h-[480px] w-full overflow-hidden rounded-xl border border-border bg-background">
+  <Transcript
+    prompts={[
+      { id: 'demo-prompt-1', title: 'Split the session store per profile.' },
+      { id: 'demo-prompt-2', title: 'Now update the callers.' },
+    ]}
+  >
+    <Transcript.User
+      id="demo-prompt-1"
+      actions={
+        <>
+          <Transcript.Action icon="pencil" label="Edit" />
+          <Transcript.Action icon="rotate-ccw" label="Rewind to here" />
+          <Transcript.Action icon="git-fork" label="Fork from here" />
+        </>
+      }
+    >
+      Split the session store per profile.
+    </Transcript.User>
+    <Transcript.Assistant>Split it: each profile has a store of its own, keyed by its config dir.</Transcript.Assistant>
+    <Transcript.User
+      id="demo-prompt-2"
+      actions={
+        <>
+          <Transcript.Action icon="pencil" label="Edit" />
+          <Transcript.Action icon="rotate-ccw" label="Rewind to here" />
+          <Transcript.Action icon="git-fork" label="Fork from here" />
+        </>
+      }
+    >
+      Now update the callers.
+    </Transcript.User>
+    <Transcript.Assistant>Updated the three callers; the tests pass.</Transcript.Assistant>
+  </Transcript>
+</div>
