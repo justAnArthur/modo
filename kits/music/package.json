@@ -1,7 +1,7 @@
 {
   "name": "@justanarthur/modo-ui-music",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The UI of just-music on modo-ui: a desktop music app's shell with the player as its right aside, shelves, library, search, albums, playlists, artists, the queue and a menu-bar mini player. Documented with modo.",
   "license": "MIT",
   "keywords": [
