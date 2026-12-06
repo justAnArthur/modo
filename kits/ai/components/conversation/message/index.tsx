@@ -14,6 +14,7 @@ import { useShape } from '@justanarthur/modo-ui/lib/shape-context'
 import { cn } from '@justanarthur/modo-ui/lib/utils'
 import type { ReactNode } from 'react'
 import { useIcon } from '../../../lib/icons'
+import { type ActionsProps, MessageAction, type MessageActionProps, MessageActions } from './actions'
 import { Working as WorkingDots, type WorkingProps } from './working'
 
 type MessageRole = 'user' | 'assistant'
@@ -77,6 +78,12 @@ interface MessageProps {
   attachments?: ReactNode
   /** The assistant's reply is still arriving: the working dots follow its last block. Defaults to `false`. */
   streaming?: boolean
+  /** A user's `Message.Action`s (edit, rewind, fork…), in a row under the bubble that shows on hover or focus. */
+  actions?: ReactNode
+  /** A user's message being edited elsewhere (in the composer): its bubble is ringed. Defaults to `false`. */
+  editing?: boolean
+  /** A user's message's root id, to scroll it into view (a prompt outline's entries). */
+  id?: string
   /** Classes for the root. */
   className?: string
 }
@@ -91,11 +98,17 @@ interface MessageProps {
  * Lightbox grown out of the thumbnail). The assistant's turn has no bubble: it is rendered
  * markdown on the page, in Markdown.Prose's type and rhythm, so a long answer reads
  * like a document. While the reply streams, the working dots follow its
- * last block.
+ * last block. Your turn can carry `actions` (Edit, Rewind, Fork): a row of
+ * ghost icon buttons under the bubble that shows while the message is
+ * hovered or holds focus (Tab reaches it), and always on a touch screen;
+ * `editing` rings the bubble while its text is back in the composer.
  *
  * Statics:
  * - `Message.Mention` — an @-file chip inline in the text: `path`.
  * - `Message.Attachment` — a file, image or pasted-text chip: `name`, `detail`, `kind`; with `src`, an image thumbnail that opens the image.
+ * - `Message.Action` — one of a user message's `actions`: `icon`, `label` (its
+ *   tooltip and name), `onClick`; `disabledReason` disables it and says why
+ *   in the tooltip instead.
  * - `Message.Working` — the in-flight dots on their own: three dots that melt
  *   into one blob and split again beside a word that cycles (Thinking,
  *   Planning, …) in the width of the longest, and an optional `label`. One
@@ -105,7 +118,16 @@ interface MessageProps {
  * @example {@include ./examples.mdx}
  */
 const Message = Object.assign(
-  function Message({ role, children, attachments, streaming = false, className }: MessageProps) {
+  function Message({
+    role,
+    children,
+    attachments,
+    streaming = false,
+    actions,
+    editing = false,
+    id,
+    className,
+  }: MessageProps) {
     const shape = useShape()
 
     if (role === 'assistant')
@@ -117,18 +139,44 @@ const Message = Object.assign(
       )
 
     return (
-      <div className={cn('flex flex-col items-end gap-2 pl-[12%]', className)}>
+      <div id={id} className={cn('group/message flex flex-col items-end gap-2 pl-[12%]', className)}>
         {attachments && <div className="flex flex-wrap items-end justify-end gap-2">{attachments}</div>}
-        <div className={cn('min-w-0 bg-muted px-3 py-2 text-body text-foreground', shape.container)}>{children}</div>
+        <div
+          data-editing={editing || undefined}
+          className={cn(
+            'min-w-0 bg-muted px-3 py-2 text-body text-foreground',
+            editing && 'ring-2 ring-focus-ring',
+            shape.container,
+          )}
+        >
+          {children}
+        </div>
+        {actions && <MessageActions>{actions}</MessageActions>}
       </div>
     )
   },
   // No key names a binding of this file: the declaration bundler renames a clashing
   // binding to Name2, and a key spelled like it goes along (`Message.Working2`).
-  { Mention: MentionChip, Attachment: AttachmentChip, Working: WorkingDots },
+  { Mention: MentionChip, Attachment: AttachmentChip, Working: WorkingDots, Action: MessageAction },
 )
 
-export type { AttachmentKind, AttachmentProps, MentionProps, MessageProps, MessageRole, WorkingProps }
-export { AttachmentChip as Attachment, MentionChip as Mention, Message, WorkingDots as Working }
+export type {
+  ActionsProps,
+  AttachmentKind,
+  AttachmentProps,
+  MentionProps,
+  MessageActionProps,
+  MessageProps,
+  MessageRole,
+  WorkingProps,
+}
+export {
+  AttachmentChip as Attachment,
+  MentionChip as Mention,
+  Message,
+  MessageAction,
+  MessageActions,
+  WorkingDots as Working,
+}
 
 export default Message

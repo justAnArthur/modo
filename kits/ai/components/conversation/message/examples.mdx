@@ -57,3 +57,34 @@ While the reply arrives, the working dots follow its last block.
 The dots on their own, with a line saying what is happening.
 
 <Message.Working label="Reading 4 files" />
+
+# Actions
+
+A user message can carry actions: they show under the bubble while it is hovered or holds focus. `disabledReason` keeps one in the row, says why in its tooltip and ignores presses; `editing` rings the bubble while its text is back in the composer.
+
+<div className="flex w-full max-w-2xl flex-col gap-5">
+  <Message
+    role="user"
+    actions={
+      <>
+        <Message.Action icon="pencil" label="Edit" />
+        <Message.Action icon="rotate-ccw" label="Rewind to here" />
+        <Message.Action icon="git-fork" label="Fork from here" />
+      </>
+    }
+  >
+    Split the session store per profile.
+  </Message>
+  <Message
+    role="user"
+    editing
+    actions={
+      <>
+        <Message.Action icon="pencil" label="Edit" disabledReason="Stop the reply first" />
+        <Message.Action icon="rotate-ccw" label="Rewind to here" disabledReason="Stop the reply first" />
+      </>
+    }
+  >
+    Now update the callers.
+  </Message>
+</div>

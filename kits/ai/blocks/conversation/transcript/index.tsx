@@ -40,7 +40,7 @@ type TurnProps = Omit<MessageProps, 'role'>
 // above it (40px from the reply before) than below (16px to its reply), and
 // the column reads as question and answer pairs; the assistant turn's `-my-1`
 // gives back the paint margin it adds.
-const USER_TURN = 'content-visibility-auto [contain-intrinsic-size:auto_5rem] mt-6 first:mt-0'
+const USER_TURN = 'content-visibility-auto [contain-intrinsic-size:auto_5rem] mt-6 first:mt-0 scroll-mt-4'
 const ASSISTANT_TURN = 'content-visibility-auto [contain-intrinsic-size:auto_20rem] -mx-4 px-4 -my-1 py-1'
 
 // No static's key names a binding of this file: the declaration bundler renames
@@ -142,11 +142,51 @@ function TranscriptNotice({ children, icon }: TranscriptNoticeProps) {
   )
 }
 
+/** A prompt in the outline: a `Transcript.User` given the same `id`. */
+interface TranscriptPrompt {
+  /** The id of its `Transcript.User`. */
+  id: string
+  /** What the outline shows: the prompt's first line. */
+  title: string
+  /** A short line under the title. */
+  detail?: string
+}
+
+/** Scrolls the transcript's viewport (only it) to put `target` near its top, again once the turns around it lay out. */
+function scrollTo(viewport: HTMLElement, target: HTMLElement, frames = 2) {
+  const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+  viewport.scrollTop += target.getBoundingClientRect().top - viewport.getBoundingClientRect().top - margin
+  if (frames > 0) requestAnimationFrame(() => scrollTo(viewport, target, frames - 1))
+}
+
+/** The prompt above the view's top (`-1`) or below it (`1`), or none. */
+function promptBeside(viewport: HTMLElement, ids: string[], direction: -1 | 1) {
+  const top = viewport.getBoundingClientRect().top
+  const targets = ids.flatMap(id => {
+    const el = document.getElementById(id)
+    return el && viewport.contains(el) ? [el] : []
+  })
+  // A prompt already scrolled to sits a margin below the top: past a few pixels counts as another one.
+  const offset = (el: HTMLElement) =>
+    el.getBoundingClientRect().top - top - (Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0)
+  if (direction === 1) return targets.find(el => offset(el) > 4)
+  return targets.reverse().find(el => offset(el) < -4)
+}
+
+/** A field with text in it: there Alt+↑/↓ move the caret. */
+function writing(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false
+  if (target.isContentEditable) return Boolean(target.textContent)
+  return (target instanceof HTMLTextAreaElement || target instanceof HTMLInputElement) && target.value !== ''
+}
+
 interface TranscriptProps {
   /** The turns: `Transcript.User`, `Transcript.Assistant` and the parts below. */
   children: ReactNode
   /** The session's chapters, for the chapter list in the corner. Omit for no list. */
   chapters?: ChapterNavItem[]
+  /** Your prompts, in order, each the `id` of its `Transcript.User`: an outline in the corner jumps to one, and Alt+↑ / Alt+↓ to the one before or after the view (not from a field with text in it). Omit for neither. */
+  prompts?: TranscriptPrompt[]
   /** Start with every turn's work unfolded. Defaults to `false`. */
   defaultShowWork?: boolean
   /** Pinned under the column, outside the scroll: a TodoList, a prompt, a Recap. */
@@ -167,7 +207,12 @@ interface TranscriptProps {
  * turn, so the output reads clean. Press a row to open it, or the eye in the
  * corner to show every turn's work at once. Chapters break the column with a
  * titled hairline, and the ChapterNav in the corner jumps between them; in a
- * narrow column both controls take a row of their own above it. The
+ * narrow column the controls take a row of their own above it. Given your
+ * `prompts` (each the `id` of its `Transcript.User`), a second list in the
+ * corner jumps to one, and Alt+↑ / Alt+↓ from anywhere move to the prompt
+ * before or after the top of the view (past the last, to the latest turn);
+ * a key something under focus already took, or one that moves the caret in
+ * a field with text, stays with it. The
  * `footer` stays put under the column: that is where the TodoList, a pending
  * prompt and the Recap live; it takes at most three quarters of the height
  * and scrolls past it, so a tall prompt on a short window stays answerable.
@@ -190,7 +235,7 @@ interface TranscriptProps {
  * - `Transcript.Tools` / `Transcript.Tool` — ToolCall.Group / ToolCall.
  * - `Transcript.Agent` — AgentRun.
  * - `Transcript.Chapter` — ChapterNav.Break.
- * - `Transcript.Mention` / `Transcript.Attachment` / `Transcript.Working` — Message.Mention / Message.Attachment / Message.Working.
+ * - `Transcript.Mention` / `Transcript.Attachment` / `Transcript.Working` / `Transcript.Action` — Message.Mention / Message.Attachment / Message.Working / Message.Action (one of a `Transcript.User`'s `actions`).
  * - `Transcript.TaskList` — TodoList.
  * - `Transcript.NextStep` — Recap.
  * - `Transcript.Compact` — where the conversation was compacted: a centered
@@ -204,7 +249,7 @@ interface TranscriptProps {
  * @example {@include ./examples.mdx}
  */
 const Transcript = Object.assign(
-  function Transcript({ children, chapters, defaultShowWork = false, footer, className }: TranscriptProps) {
+  function Transcript({ children, chapters, prompts, defaultShowWork = false, footer, className }: TranscriptProps) {
     const [showWork, setShowWork] = useState(defaultShowWork)
     const [following, setFollowing] = useState(true)
     const Eye = useIcon('eye')
@@ -274,6 +319,27 @@ const Transcript = Object.assign(
       }
     }, [])
 
+    // Alt+↑ / Alt+↓ anywhere, unless something under focus took the keys (a queued message reorders with them) or
+    // they move the caret through text being written.
+    const promptIds = prompts?.map(p => p.id).join('\n') ?? ''
+    useEffect(() => {
+      if (!promptIds) return
+      const ids = promptIds.split('\n')
+      const onKey = (e: KeyboardEvent) => {
+        if (e.defaultPrevented || !e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return
+        if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return
+        if (writing(e.target)) return
+        const el = viewport.current
+        if (!el) return
+        e.preventDefault()
+        const target = promptBeside(el, ids, e.key === 'ArrowUp' ? -1 : 1)
+        if (target) scrollTo(el, target)
+        else if (e.key === 'ArrowDown') toEnd()
+      }
+      window.addEventListener('keydown', onKey)
+      return () => window.removeEventListener('keydown', onKey)
+    }, [promptIds])
+
     return (
       <div className={cn('@container relative flex min-h-0 flex-1 flex-col', className)}>
         {/* A narrow column has no margin to float them in: there they take a row of their own above it. */}
@@ -288,6 +354,9 @@ const Transcript = Object.assign(
           >
             <Eye />
           </Button>
+          {prompts && prompts.length > 1 && (
+            <ChapterNav key={prompts.length} chapters={prompts} label="Your prompts" icon="message-circle" />
+          )}
           {chapters && chapters.length > 0 && <ChapterNav chapters={chapters} />}
         </div>
         <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade">
@@ -334,6 +403,7 @@ const Transcript = Object.assign(
     Mention: Message.Mention,
     Attachment: Message.Attachment,
     Working: Message.Working,
+    Action: Message.Action,
     TaskList: TodoList,
     NextStep: Recap,
     Compact: CompactBoundary,
@@ -346,7 +416,7 @@ type TocChapter = ChapterNavItem
 /** A row of the pinned task list: TodoItem, named for the session. */
 type TaskItem = TodoItem
 
-export type { CompactBoundaryProps, TaskItem, TocChapter, TranscriptNoticeProps, TranscriptProps }
+export type { CompactBoundaryProps, TaskItem, TocChapter, TranscriptNoticeProps, TranscriptPrompt, TranscriptProps }
 
 export default Transcript
 
