@@ -83,7 +83,7 @@
     },
     "kits/ai": {
       "name": "@justanarthur/modo-ui-ai",
-      "version": "0.6.2",
+      "version": "0.7.0",
       "dependencies": {
         "lucide-react": "^1.47.0",
         "motion": "^13.4.0",
@@ -113,7 +113,7 @@
     },
     "kits/music": {
       "name": "@justanarthur/modo-ui-music",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "lucide-react": "^1.47.0",
       },
@@ -171,7 +171,7 @@
       "devDependencies": {
         "@justanarthur/modo": "workspace:*",
         "@justanarthur/modo-ui": "workspace:*",
-        "@justanarthur/modo-ui-ai": "^0.6.2",
+        "@justanarthur/modo-ui-ai": "workspace:*",
         "@types/react": "^18.3.0",
         "@types/react-dom": "^18.3.0",
         "bunup": "^0.16.0",
@@ -183,7 +183,7 @@
       },
       "peerDependencies": {
         "@justanarthur/modo-ui": "^2.6.0",
-        "@justanarthur/modo-ui-ai": "^0.6.2",
+        "@justanarthur/modo-ui-ai": "^0.6.2 || ^0.7.0",
         "react": ">=18",
         "react-dom": ">=18",
       },
@@ -227,7 +227,7 @@
     },
     "ui": {
       "name": "@justanarthur/modo-ui",
-      "version": "2.10.0",
+      "version": "2.10.1",
       "dependencies": {
         "@base-ui/react": "1.4.1",
         "@fontsource-variable/inter": "^5.3.0",
