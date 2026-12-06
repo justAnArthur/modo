@@ -1,0 +1,17 @@
+import VolumeControl from './index'
+
+# Volume
+
+The glyph follows the level; the button mutes.
+
+<VolumeControl volume={0.7} onMutedChange={() => {}} />
+
+# Muted
+
+<VolumeControl volume={0.4} muted onMutedChange={() => {}} />
+
+# Without mute
+
+No `onMutedChange`: the glyph only.
+
+<VolumeControl volume={0.2} className="w-56" />

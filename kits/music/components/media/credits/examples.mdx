@@ -1,0 +1,20 @@
+import Credits from './index'
+
+# Linked artists
+
+Each artist with a page is a link; one without an `id` stays plain text.
+
+<p className="text-body text-muted-foreground">
+  <Credits
+    artists={[{ id: 'UC-a', name: 'Juno Reyes' }, { id: 'UC-b', name: 'Glasshouse' }, { name: 'A guest' }]}
+    onOpenArtist={() => {}}
+  />
+</p>
+
+# Plain
+
+Without `onOpenArtist`, the names are text.
+
+<p className="text-body text-foreground">
+  <Credits artists={[{ id: 'UC-a', name: 'Low Tide Choir' }, { id: 'UC-b', name: 'Mara Vel' }]} />
+</p>

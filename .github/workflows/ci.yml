@@ -31,6 +31,8 @@ jobs:
         run: .github/scripts/check-kit-pack.sh notch
       - name: standards kit tarball contents
         run: .github/scripts/check-kit-pack.sh standards
+      - name: music kit tarball contents
+        run: .github/scripts/check-kit-pack.sh music
 
   # pages.yml builds it on main; this catches a broken site before the merge.
   site:

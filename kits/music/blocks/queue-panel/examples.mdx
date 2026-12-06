@@ -1,0 +1,22 @@
+import QueuePanel from './index'
+import { QUEUE } from '../../mock/data'
+
+# Queue
+
+Now playing, then up next: drag a row by its grip, or focus the grip and press Space and the arrows.
+
+<div className="w-full max-w-sm">
+  <QueuePanel queue={QUEUE} onRemove={() => {}} onClear={() => {}} />
+</div>
+
+# Paused
+
+<div className="w-full max-w-sm">
+  <QueuePanel queue={{ ...QUEUE, upNext: QUEUE.upNext.slice(0, 3) }} playing={false} />
+</div>
+
+# Empty
+
+<div className="w-full max-w-sm">
+  <QueuePanel queue={{ current: null, upNext: [] }} />
+</div>

@@ -1,0 +1,31 @@
+import Artwork from './index'
+import { cover } from '../../../mock/artwork'
+
+# Sizes
+
+A square at any size: a row's thumbnail, a card's cover, a page's header.
+
+<div className="flex items-end gap-4">
+  <Artwork src={cover(1)} className="size-10" />
+  <Artwork src={cover(3)} className="size-20" />
+  <Artwork src={cover(10)} className="size-40" />
+</div>
+
+# An artist's portrait
+
+`shape="circle"` for an artist.
+
+<div className="flex items-end gap-4">
+  <Artwork src={cover(9)} shape="circle" className="size-20" />
+  <Artwork src={cover(12)} shape="circle" className="size-32" />
+</div>
+
+# No artwork
+
+Without a `src`, a muted tile with a note, in both shapes.
+
+<div className="flex items-end gap-4">
+  <Artwork className="size-10" />
+  <Artwork className="size-20" />
+  <Artwork shape="circle" className="size-20" />
+</div>

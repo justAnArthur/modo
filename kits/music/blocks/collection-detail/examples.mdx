@@ -1,0 +1,31 @@
+import CollectionDetail from './index'
+import { ALBUMS, CURRENT, LATE_NIGHT, SALT_TRACKS, TRACKS } from '../../mock/data'
+
+# An album
+
+Credits, type and year, numbered rows; the current song carries the bars.
+
+<div className="w-full">
+  <CollectionDetail
+    collection={ALBUMS[0]}
+    tracks={SALT_TRACKS}
+    currentId={CURRENT.id}
+    playing
+    onShuffle={() => {}}
+    onOpenArtist={() => {}}
+  />
+</div>
+
+# A playlist
+
+Author and description; rows led by artwork, with the album column.
+
+<div className="w-full">
+  <CollectionDetail collection={LATE_NIGHT} tracks={TRACKS} onShuffle={() => {}} />
+</div>
+
+# Loading
+
+<div className="w-full">
+  <CollectionDetail collection={LATE_NIGHT} tracks={[]} loading />
+</div>

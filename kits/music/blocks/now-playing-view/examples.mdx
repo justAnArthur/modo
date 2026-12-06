@@ -1,0 +1,16 @@
+import NowPlayingView from './index'
+import { PLAYER, QUEUE } from '../../mock/data'
+
+# Now playing
+
+The artwork large, the scrubber and transport under it, the queue beside.
+
+<div className="w-full">
+  <NowPlayingView player={PLAYER} queue={QUEUE} onShuffleChange={() => {}} onRepeatChange={() => {}} onOpenArtist={() => {}} />
+</div>
+
+# Nothing playing
+
+<div className="w-full">
+  <NowPlayingView player={{ ...PLAYER, track: null, playing: false, position: 0, duration: 0 }} queue={{ current: null, upNext: [] }} />
+</div>

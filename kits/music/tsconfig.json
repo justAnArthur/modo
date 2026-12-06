@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    // modo-ui's and the notch kit's sources, as the docs build reads them, whether or not their dist exists
+    "paths": {
+      "@justanarthur/modo-ui": ["../../ui/index.ts"],
+      "@justanarthur/modo-ui/*": ["../../ui/*"],
+      "@justanarthur/modo-ui-notch/*": ["../notch/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", ".modo-tmp", "dist"]
+}

@@ -1,0 +1,28 @@
+import SearchView from './index'
+import { SEARCH } from '../../mock/data'
+
+# Results
+
+The top result, songs, then albums, artists and playlists.
+
+<div className="w-full">
+  <SearchView query="low tide" results={SEARCH} />
+</div>
+
+# Before a search
+
+<div className="w-full">
+  <SearchView query="" results={null} />
+</div>
+
+# Nothing found
+
+<div className="w-full">
+  <SearchView query="zzqx" results={{ songs: [], albums: [], artists: [], playlists: [] }} />
+</div>
+
+# Searching
+
+<div className="w-full">
+  <SearchView query="low tide" results={null} loading />
+</div>

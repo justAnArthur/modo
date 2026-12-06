@@ -1,0 +1,30 @@
+import TrackList from './index'
+import { CURRENT, SALT_TRACKS, TRACKS } from '../../../mock/data'
+
+# Songs
+
+Led by artwork, with the album column; the current song carries the level bars beside its length.
+
+<div className="w-full max-w-3xl">
+  <TrackList tracks={TRACKS.slice(0, 6)} currentId={TRACKS[2].id} />
+</div>
+
+# An album
+
+Numbered, no album column, no artist line; the current song's bars take its number's place.
+
+<div className="w-full max-w-2xl">
+  <TrackList tracks={SALT_TRACKS} lead="number" showAlbum={false} showArtists={false} currentId={CURRENT.id} playing={false} />
+</div>
+
+# Loading
+
+<div className="w-full max-w-3xl">
+  <TrackList tracks={[]} loading skeletonRows={4} />
+</div>
+
+# Empty
+
+<div className="w-full max-w-3xl">
+  <TrackList tracks={[]} />
+</div>

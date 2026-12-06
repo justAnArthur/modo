@@ -1,0 +1,16 @@
+import MusicSidebar from './index'
+import { PLAYLISTS } from '../../mock/data'
+
+# Sidebar
+
+Home, Search and Library, then the playlists; the one playing from carries the level bars.
+
+<div className="flex h-[32rem] w-64">
+  <MusicSidebar defaultValue="home" playlists={PLAYLISTS} playingId={PLAYLISTS[1].id} onNewPlaylist={() => {}} />
+</div>
+
+# A playlist open
+
+<div className="flex h-[32rem] w-64">
+  <MusicSidebar value={PLAYLISTS[2].id} playlists={PLAYLISTS} />
+</div>
