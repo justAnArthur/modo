@@ -1,11 +1,30 @@
 /*!
  * Local addition: the just-standards model as the UI reads it. It mirrors the
- * engine's `core/schema.ts` and `core/cells.ts` (zod there, plain types here),
- * plus the run states only the app knows: a worker on a cell, a PR open for it.
+ * engine's `core/workspace/schema.ts` and `core/checks/cells.ts` (zod there, plain
+ * types here, as parsed: defaults filled in), plus the run states only the app
+ * knows: a worker on a cell, a PR open for it.
  */
 
 /** What an asset is. The MVP's packs cover `website`, `webapp` and `repo`. */
 export type AssetKind = 'website' | 'webapp' | 'mobile' | 'repo' | 'social' | 'newsletter' | 'api'
+
+/**
+ * Fetches the value as a URL and holds the response to this. The body is read, so sizes are real bytes, and `sniff`,
+ * `image` and `video` look at what the file is, not what the server says it is.
+ */
+export interface Follow {
+  status: number
+  content_type?: string
+  max_bytes?: number
+  /** under this many bytes is a placeholder, not the file */
+  min_bytes?: number
+  /** what the bytes are, by their magic numbers */
+  sniff?: 'image' | 'video' | 'pdf' | 'html' | 'json' | 'text'
+  /** decoded pixel size: exact `width`/`height`, or at least `min_*` */
+  image?: { width?: number; height?: number; min_width?: number; min_height?: number }
+  /** duration, codecs and size from the file */
+  video?: { min_s?: number; max_s?: number; codecs?: string[]; min_width?: number }
+}
 
 /** Assertions on one value: a header, an attribute, a file, a field. A bare assertion means "exists". */
 export interface ValueAssertion {
@@ -18,27 +37,109 @@ export interface ValueAssertion {
   absolute_url?: boolean
   json?: boolean
   /** fetch the value as a URL and expect this of the response */
-  follow?: { status: number; content_type?: string; max_bytes?: number }
+  follow?: Follow
+  /** a missing value passes */
+  optional?: boolean
+  /** the value, resolved against the page, is the page's own URL */
+  self?: boolean
+  /** the value is written in the page's visible text, not only in markup */
+  visible_text?: boolean
 }
+
+/** The page's JSON-LD nodes of `type`: at least one, each with every `required` property, each `visible` one in the page's text. */
+export interface JsonLd {
+  type: string | string[]
+  required: string[]
+  visible: string[]
+  /** no node of the type passes */
+  optional?: boolean
+}
+
+/** Crawlers whose user agent `same_for_ua` sends; each must get the page a browser gets. */
+export type Crawler =
+  | 'googlebot'
+  | 'bingbot'
+  | 'gptbot'
+  | 'oai-searchbot'
+  | 'claudebot'
+  | 'perplexitybot'
+  | 'ccbot'
+  | 'applebot'
 
 export type HttpExpect =
   | { status: number }
+  | { jsonld: JsonLd }
+  | { same_for_ua: Crawler[] }
   | ({ header: string } & ValueAssertion)
   | ({ body: true } & ValueAssertion)
-  | ({ select: string; attr?: string } & ValueAssertion)
+  | ({
+      select: string
+      attr?: string
+      /** how many elements may match: `max_count: 1` for one h1 */
+      min_count?: number
+      max_count?: number
+      /** in a crawl: no two pages share the value */
+      unique?: boolean
+      /** one matching element holding the assertions is enough */
+      any?: boolean
+      /** the value isn't a copy of these fields of the same page */
+      differs_from?: { select: string; attr?: string }[]
+    } & ValueAssertion)
 
-/** `untracked`: a path that must not be tracked. */
-export type RepoExpect = ({ file: string } & ValueAssertion) | { untracked: string }
+/** `in_sitemap`: the crawl found no page the sitemap doesn't list. */
+export type CrawlExpect = HttpExpect | { in_sitemap: true }
+
+/** `untracked`: a path that must not be tracked; `glob`: between `min` and `max` tracked files match; `grep`: a regex over tracked files (`none` forbids a match). */
+export type RepoExpect =
+  | ({ file: string } & ValueAssertion)
+  | { untracked: string }
+  | { glob: string; min: number; max?: number; except: string[] }
+  | { grep: string; in: string; none: boolean }
 
 export type GithubField = 'description' | 'topics' | 'homepage' | 'license' | 'readme' | 'archived' | 'private'
 
-/** How an item is measured. */
+export type GithubExpect = { field: GithubField } & ValueAssertion
+
+/** Assertions over what a `browser` visit collected, on every page visited. */
+export type BrowserExpect =
+  | { axe: { impact: ('minor' | 'moderate' | 'serious' | 'critical')[] } }
+  | { console: { ignore?: string } }
+  | { transfer: { total_kb?: number; js_kb?: number } }
+  | { trackers: { allow_cookies?: string } }
+
+/** How an item is measured: every kind the engine reads, with its defaults filled in. */
 export type Check =
-  | { kind: 'http'; requests: { path: string; expect: HttpExpect[] }[] }
+  | {
+      kind: 'browser'
+      pages: string[]
+      /** pages sampled across the sitemap besides `pages` */
+      sample: number
+      viewport: 'mobile' | 'desktop'
+      reduced_motion: boolean
+      axe: boolean
+      /** press Tab this many times from the top of the page */
+      keyboard?: { tabs: number }
+      expect: BrowserExpect[]
+      /** the item's module: `probe` and a default judge */
+      script?: string
+    }
+  | { kind: 'http'; requests: { path: string; headers?: Record<string, string>; expect: HttpExpect[] }[] }
+  | { kind: 'crawl'; pages: number; expect: CrawlExpect[] }
+  | {
+      kind: 'dns'
+      records: { name: string; type: 'TXT' | 'MX' | 'CAA' | 'A' | 'AAAA' | 'CNAME'; expect: ValueAssertion }[]
+    }
+  | {
+      kind: 'psi'
+      path: string
+      strategy: 'mobile' | 'desktop'
+      field?: { lcp_ms?: number; inp_ms?: number; cls?: number }
+      lab?: { performance?: number }
+    }
   | { kind: 'repo'; expect: RepoExpect[] }
-  | { kind: 'github'; expect: ({ field: GithubField } & ValueAssertion)[] }
+  | { kind: 'github'; expect: GithubExpect[]; public_only: boolean }
   | { kind: 'script'; file: string }
-  | { kind: 'ai'; prompt: string; model: string }
+  | { kind: 'ai'; prompt: string; model: string; pages: string[] }
 
 /** One standard: a check plus why it matters. */
 export interface Item {

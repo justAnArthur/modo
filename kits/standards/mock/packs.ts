@@ -437,6 +437,7 @@ Don't add a Content-Security-Policy in this change: it needs its own testing.`,
       check: {
         kind: 'ai',
         model: 'haiku',
+        pages: ['/'],
         prompt:
           'Fetch the home page at the URL above and read its first screen: the main heading, the line under it, and the primary button or link.\nPass only if a stranger could tell from those alone (1) what the product or company is, (2) who it is for, and (3) what to do next.\nFail when any of the three is missing, or only implied through jargon or slogans. Quote the heading in your evidence and name what is missing.\n',
       },
@@ -481,6 +482,7 @@ const REPO: LoadedPack = {
       owner_role: 'engineering',
       check: {
         kind: 'github',
+        public_only: false,
         expect: [
           {
             field: 'readme',
@@ -534,6 +536,7 @@ The rules in this prompt win over the skill where they differ: open a pull reque
       owner_role: 'engineering',
       check: {
         kind: 'github',
+        public_only: false,
         expect: [
           {
             field: 'description',
@@ -560,6 +563,7 @@ The rules in this prompt win over the skill where they differ: open a pull reque
       owner_role: 'engineering',
       check: {
         kind: 'github',
+        public_only: false,
         expect: [
           {
             field: 'topics',
@@ -585,6 +589,7 @@ The rules in this prompt win over the skill where they differ: open a pull reque
       owner_role: 'engineering',
       check: {
         kind: 'github',
+        public_only: false,
         expect: [
           {
             field: 'homepage',
@@ -612,6 +617,7 @@ The rules in this prompt win over the skill where they differ: open a pull reque
       owner_role: 'engineering',
       check: {
         kind: 'github',
+        public_only: false,
         expect: [
           {
             field: 'license',
