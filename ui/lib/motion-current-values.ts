@@ -29,8 +29,7 @@ function isSVGTag(tag: unknown) {
  * and the visual element's constructor puts its bound MotionValues back to
  * them: an indicator that travelled in the meantime would jump back. Read
  * them afresh, under the keys motion itself uses (`attrX` for an SVG
- * attribute). Not filed upstream yet: motion assumes features arrive before
- * a value moves.
+ * attribute). Upstream: https://github.com/motiondivision/motion/issues/4160
  */
 export function withCurrentValues(renderer: Renderer): Renderer {
   return (Component, options) => {
