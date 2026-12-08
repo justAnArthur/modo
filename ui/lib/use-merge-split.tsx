@@ -8,9 +8,10 @@
 
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { GooLayer, union } from './goo-indicator'
+import { motion } from './motion'
 import { useReduceMotion } from './reduced-motion'
 import { spring } from './springs'
 import type { ItemRect } from './use-fluid-hover'

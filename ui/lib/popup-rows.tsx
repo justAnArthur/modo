@@ -6,9 +6,10 @@
 
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import { Children, forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 import type { IconComponent } from './icon-context'
+import { motion } from './motion'
 import { useReduceMotion } from './reduced-motion'
 import type { ShapeClasses } from './shape-context'
 import { type SizeClasses, useSize } from './size-context'

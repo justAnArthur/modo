@@ -10,7 +10,7 @@
 'use client'
 
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
-import { motion, useMotionValueEvent } from 'motion/react'
+import { useMotionValueEvent } from 'motion/react'
 import {
   createContext,
   type KeyboardEvent,
@@ -25,6 +25,7 @@ import {
 } from 'react'
 import { useIcon } from '../../../lib/icon-context'
 import { MorphSurface } from '../../../lib/morph-layers'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'
 import { spring, springEnter } from '../../../lib/springs'

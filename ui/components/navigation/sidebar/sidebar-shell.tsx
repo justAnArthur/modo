@@ -7,10 +7,10 @@
 
 'use client'
 
-import { motion } from 'motion/react'
 import { type CSSProperties, forwardRef, type HTMLAttributes, useEffect, useRef, useState } from 'react'
 import { inertProps } from '../../../lib/inert'
 import { useMergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'
 import { exitFallbackMs, spring } from '../../../lib/springs'

@@ -5,10 +5,11 @@
 
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import type { ReactNode } from 'react'
 import { FIELD_ACTION_RADIUS } from '../../../lib/field-classes'
 import { type IconComponent, useIcon } from '../../../lib/icon-context'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'
 import { type SizeVariant, useSize } from '../../../lib/size-context'

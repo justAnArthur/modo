@@ -7,9 +7,10 @@
 
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useIcon } from '../../../lib/icon-context'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { spring } from '../../../lib/springs'
 import { SURFACE_BG } from '../../../lib/surface-classes'

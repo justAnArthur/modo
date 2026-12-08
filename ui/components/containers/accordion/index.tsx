@@ -8,7 +8,7 @@
 'use client'
 
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import {
   type ForwardRefExoticComponent,
   forwardRef,
@@ -26,6 +26,7 @@ import {
 } from 'react'
 import { type IconComponent, useIcon } from '../../../lib/icon-context'
 import { mergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useRowPosition } from '../../../lib/row-index'
 import { useShape } from '../../../lib/shape-context'
 import { type SizeVariant, useSize } from '../../../lib/size-context'
@@ -41,6 +42,7 @@ import {
   type AccordionHighlight,
   AccordionItemContext,
   type AccordionValueProps,
+  HiddenUntilFoundContext,
   htmlProps,
   StandaloneContext,
   useAccordionItem,
@@ -66,6 +68,8 @@ type AccordionProps = {
   highlight?: AccordionHighlight
   /** Pins the accordion's rows to one step of the size ladder (default 36px, compact 28px). Omitted, they follow the surrounding SizeProvider. */
   size?: SizeVariant
+  /** Hides closed panels with `hidden="until-found"`, so the browser's find in page (and a link to an anchor inside) can reach their text and opens the item it lands in. Defaults to `false`. */
+  hiddenUntilFound?: boolean
 } & Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> &
   AccordionValueProps
 
@@ -95,38 +99,40 @@ type AccordionComponent = ForwardRefExoticComponent<AccordionProps & RefAttribut
  * rows below ride the shape's bottom edge, so nothing jumps.
  *
  * Statics:
- * - `Accordion.Group` — the grouped root: the same `type`, `collapsible`, `value`, `defaultValue`, `onValueChange`, `highlight` and `size`.
+ * - `Accordion.Group` — the grouped root: the same `type`, `collapsible`, `value`, `defaultValue`, `onValueChange`, `highlight`, `size` and `hiddenUntilFound`.
  * - `Accordion.Item` — `value`, `disabled`, and `index` to override its place in a group.
  * - `Accordion.Trigger` — the row that toggles its item: `icon` swaps or hides the chevron, `weightShift={false}` renders a rich label once, `render` / `asChild` make your own element the whole trigger (`nativeButton={false}` for a non-button).
- * - `Accordion.Content` — the collapsible panel: `effect` (`'goo'` or a plain `'morph'`), the spring `tier` (`'slow'` or `'moderate'`) and `contentClassName` for the inner row.
+ * - `Accordion.Content` — the collapsible panel: `effect` (`'goo'` or a plain `'morph'`), the spring `tier` (`'slow'` or `'moderate'`), `contentClassName` for the inner row and `hiddenUntilFound` for this panel alone.
  *
  * @example {@include ./examples.mdx}
  * @source https://github.com/mickadesign/fluid-functionalism/blob/b3587bdbd83fc66c2a6aae3817ffb856cb09260b/registry/base/accordion.tsx Fluid Functionalism
  * @license MIT © 2026 Micka Touillaud
  */
 const Accordion = forwardRef<HTMLDivElement, AccordionProps>((props, ref) => {
-  const { children, highlight, size, className, ...rest } = props
+  const { children, highlight, size, hiddenUntilFound, className, ...rest } = props
   const accordion = useAccordionValue(props)
   const standalone = useMemo(() => ({ open: new Set(accordion.open), highlight }), [accordion.open, highlight])
 
   return (
     <SizeScope size={size}>
-      <AccordionPrimitive.Root
-        value={accordion.open}
-        onValueChange={accordion.onValueChange}
-        multiple={accordion.multiple}
-        render={rootProps => {
-          const { style: _style, ...root } = rootProps as HTMLAttributes<HTMLDivElement>
-          return (
-            <div {...root} ref={ref} className={cn('flex flex-col', className)} {...htmlProps(rest)}>
-              {/* Its own root even inside a group's panel, not one more row of that group. */}
-              <AccordionGroupContext.Provider value={null}>
-                <StandaloneContext.Provider value={standalone}>{children}</StandaloneContext.Provider>
-              </AccordionGroupContext.Provider>
-            </div>
-          )
-        }}
-      />
+      <HiddenUntilFoundContext.Provider value={hiddenUntilFound ?? false}>
+        <AccordionPrimitive.Root
+          value={accordion.open}
+          onValueChange={accordion.onValueChange}
+          multiple={accordion.multiple}
+          render={rootProps => {
+            const { style: _style, ...root } = rootProps as HTMLAttributes<HTMLDivElement>
+            return (
+              <div {...root} ref={ref} className={cn('flex flex-col', className)} {...htmlProps(rest)}>
+                {/* Its own root even inside a group's panel, not one more row of that group. */}
+                <AccordionGroupContext.Provider value={null}>
+                  <StandaloneContext.Provider value={standalone}>{children}</StandaloneContext.Provider>
+                </AccordionGroupContext.Provider>
+              </div>
+            )
+          }}
+        />
+      </HiddenUntilFoundContext.Provider>
     </SizeScope>
   )
 }) as AccordionComponent

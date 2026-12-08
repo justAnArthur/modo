@@ -9,7 +9,7 @@
 'use client'
 
 import { type ToastManager, Toast as ToastPrimitive } from '@base-ui/react/toast'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import {
   cloneElement,
   createContext,
@@ -28,6 +28,7 @@ import {
 } from 'react'
 import { type IconComponent, type IconName, useIcon } from '../../../lib/icon-context'
 import { GooFilter } from '../../../lib/morph-layers'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'
 import { sizeMap } from '../../../lib/size-scale'

@@ -8,7 +8,6 @@
 'use client'
 
 import { cva, type VariantProps } from 'class-variance-authority'
-import { motion } from 'motion/react'
 import {
   type ButtonHTMLAttributes,
   type CSSProperties,
@@ -20,6 +19,7 @@ import {
 } from 'react'
 import { type IconComponent, useIcon } from '../../../lib/icon-context'
 import { mergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useShape } from '../../../lib/shape-context'
 import { type SizeVariant, useSize } from '../../../lib/size-context'
 import { resolveSlotTemplate, slotElement } from '../../../lib/slot'

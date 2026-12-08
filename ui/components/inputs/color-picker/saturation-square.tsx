@@ -6,8 +6,8 @@
 
 'use client'
 
-import { motion } from 'motion/react'
 import { useCallback, useRef, useState } from 'react'
+import { motion } from '../../../lib/motion'
 import { useShape } from '../../../lib/shape-context'
 import { cn } from '../../../lib/utils'
 import { clamp01, hsvToRgb } from './variants'

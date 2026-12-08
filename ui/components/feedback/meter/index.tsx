@@ -10,8 +10,8 @@
 'use client'
 
 import { Meter as MeterPrimitive } from '@base-ui/react/meter'
-import { motion } from 'motion/react'
 import { forwardRef, type ReactNode } from 'react'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { type SizeVariant, useSize } from '../../../lib/size-context'
 import { spring, springEnter } from '../../../lib/springs'

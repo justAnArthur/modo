@@ -37,6 +37,20 @@ const useClient: BunupPlugin = {
   },
 }
 
+// lib/motion.tsx loads motion's features by the package's own name: kept as
+// written, a host's bundler splits them into a chunk of their own, and Bun
+// weaves no chunk-preload runtime through the package's chunks.
+interface Resolver {
+  onResolve(options: { filter: RegExp }, resolve: (args: { path: string }) => { path: string; external: true }): void
+}
+
+const selfExternal = {
+  name: 'self-external',
+  setup(build: Resolver) {
+    build.onResolve({ filter: /^@justanarthur\/modo-ui\// }, ({ path }) => ({ path, external: true }))
+  },
+}
+
 // the components run in the browser; the UnoCSS preset and docs/vite.ts (a modo
 // `vite` extension) in the host's Node config, which never strips types under
 // node_modules, so both ship as JS
@@ -56,7 +70,7 @@ export default defineConfig([
       'docs/index.ts',
     ],
     target: 'browser',
-    plugins: [useClient],
+    plugins: [useClient, selfExternal],
   },
   { ...shared, name: 'preset', entry: ['preset.ts', 'docs/vite.ts'], target: 'node' },
 ])

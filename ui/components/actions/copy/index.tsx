@@ -7,7 +7,7 @@
 
 'use client'
 
-import { AnimatePresence, animate, motion, useMotionValue } from 'motion/react'
+import { AnimatePresence, useMotionValue } from 'motion/react'
 import {
   forwardRef,
   type HTMLAttributes,
@@ -20,8 +20,10 @@ import {
   useRef,
   useState,
 } from 'react'
+import { animate } from '../../../lib/animate'
 import { type IconComponent, useIcon } from '../../../lib/icon-context'
 import { GooFilter } from '../../../lib/morph-layers'
+import { motion } from '../../../lib/motion'
 import { clampRect, lerpRect, placeRect, type Rect } from '../../../lib/rect'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'

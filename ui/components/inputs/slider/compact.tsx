@@ -7,7 +7,7 @@
 'use client'
 
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
-import { AnimatePresence, animate, type MotionValue, motion, useMotionValue, useTransform } from 'motion/react'
+import { AnimatePresence, type MotionValue, useMotionValue, useTransform } from 'motion/react'
 import {
   type CSSProperties,
   forwardRef,
@@ -19,6 +19,8 @@ import {
   useRef,
   useState,
 } from 'react'
+import { animate } from '../../../lib/animate'
+import { motion } from '../../../lib/motion'
 import { spring } from '../../../lib/springs'
 import { cn } from '../../../lib/utils'
 import {

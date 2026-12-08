@@ -5,8 +5,9 @@
 
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import { memo } from 'react'
+import { motion } from './motion'
 import { useReduceMotion } from './reduced-motion'
 import { useShape } from './shape-context'
 import { spring } from './springs'

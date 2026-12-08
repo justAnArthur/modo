@@ -8,7 +8,7 @@
 'use client'
 
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import {
   type ComponentPropsWithoutRef,
   forwardRef,
@@ -20,6 +20,7 @@ import {
 } from 'react'
 import type { IconComponent } from '../../../lib/icon-context'
 import { useMergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useRowIndex } from '../../../lib/row-index'
 import { useShape } from '../../../lib/shape-context'
 import { type SizeClasses, useSize } from '../../../lib/size-context'

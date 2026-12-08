@@ -9,7 +9,6 @@
 'use client'
 
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer'
-import { motion } from 'motion/react'
 import {
   type ComponentProps,
   createContext,
@@ -21,6 +20,7 @@ import {
   useState,
 } from 'react'
 import { useMergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { type Side, usePortalContainer } from '../../../lib/overlay'
 import { PopupSurface } from '../../../lib/popup-surface'
 import { useShape } from '../../../lib/shape-context'

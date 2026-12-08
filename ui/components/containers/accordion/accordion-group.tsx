@@ -8,7 +8,7 @@
 'use client'
 
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import {
   forwardRef,
   type HTMLAttributes,
@@ -23,6 +23,7 @@ import {
 import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { FocusRing } from '../../../lib/focus-ring'
 import { mergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useRowFocus } from '../../../lib/row-group'
 import { IndexedRows } from '../../../lib/row-index'
 import { useShape } from '../../../lib/shape-context'
@@ -36,6 +37,7 @@ import {
   type AccordionGroupContextValue,
   type AccordionHighlight,
   type AccordionValueProps,
+  HiddenUntilFoundContext,
   htmlProps,
   useAccordionValue,
 } from './accordion-context'
@@ -44,6 +46,8 @@ type AccordionGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> 
   children: ReactNode
   size?: SizeVariant
   highlight?: AccordionHighlight
+  /** Hides closed panels with `hidden="until-found"`, so the browser's find in page (and a link to an anchor inside) can reach their text and opens the item it lands in. Defaults to `false`. */
+  hiddenUntilFound?: boolean
 } & AccordionValueProps
 
 const sameRects = (a: Map<number, ItemRect>, b: Map<number, ItemRect>) => {
@@ -56,7 +60,7 @@ const sameRects = (a: Map<number, ItemRect>, b: Map<number, ItemRect>) => {
 }
 
 const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>((props, ref) => {
-  const { children, highlight = 'item', size, className, ...rest } = props
+  const { children, highlight = 'item', size, hiddenUntilFound, className, ...rest } = props
   const accordion = useAccordionValue(props)
 
   const containerRef = useRef<HTMLDivElement>(null)
@@ -141,70 +145,72 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>((props, r
 
   return (
     <SizeScope size={size}>
-      <AccordionGroupContext.Provider value={groupContext}>
-        <AccordionPrimitive.Root
-          value={accordion.open}
-          onValueChange={accordion.onValueChange}
-          multiple={accordion.multiple}
-          render={rootProps => {
-            const {
-              style: _style,
-              onDrag: _onDrag,
-              onDragStart: _onDragStart,
-              onDragEnd: _onDragEnd,
-              onAnimationStart: _onAnimationStart,
-              onAnimationEnd: _onAnimationEnd,
-              onAnimationIteration: _onAnimationIteration,
-              ...root
-            } = rootProps as HTMLAttributes<HTMLDivElement>
-            return (
-              // biome-ignore lint/a11y/noStaticElementInteractions: the fluid hover tracks the pointer here; the triggers are the controls.
-              <div
-                {...root}
-                ref={mergeRefs(containerRef, ref)}
-                onMouseEnter={handlers.onMouseEnter}
-                onMouseMove={onMouseMove}
-                onMouseLeave={handlers.onMouseLeave}
-                onFocus={e => {
-                  setReflowing(false)
-                  focus.handlers.onFocus(e)
-                }}
-                onBlur={focus.handlers.onBlur}
-                className={cn('relative flex flex-col', className)}
-                {...htmlProps(rest)}
-              >
-                <AnimatePresence>
-                  {expandedRects.map(([index, rect]) => (
-                    <motion.div
-                      key={`expanded-${index}`}
-                      className={cn('absolute bg-accent/20 dark:bg-accent/12 pointer-events-none', shape.bg)}
-                      // Fades in at the row's rect; the geometry snaps so the fill hugs a moving row.
-                      initial={{ ...rect, opacity: 0 }}
-                      animate={{ ...rect, opacity: dimOpen ? 0.7 : 1 }}
-                      exit={{ opacity: 0, transition: spring.moderate.exit }}
-                      transition={{
-                        top: { duration: 0 },
-                        left: { duration: 0 },
-                        width: { duration: 0 },
-                        height: { duration: 0 },
-                        opacity: { duration: spring.moderate.exit.duration },
-                      }}
-                    />
-                  ))}
-                </AnimatePresence>
-                {/* One layer above the items' open tints. */}
-                <FluidHoverHighlight
-                  hover={hover}
-                  className={cn(shape.bg, 'z-1')}
-                  transition={reflowing ? false : undefined}
-                />
-                <FocusRing rect={focus.focusRect} instant={reflowing} />
-                <IndexedRows>{children}</IndexedRows>
-              </div>
-            )
-          }}
-        />
-      </AccordionGroupContext.Provider>
+      <HiddenUntilFoundContext.Provider value={hiddenUntilFound ?? false}>
+        <AccordionGroupContext.Provider value={groupContext}>
+          <AccordionPrimitive.Root
+            value={accordion.open}
+            onValueChange={accordion.onValueChange}
+            multiple={accordion.multiple}
+            render={rootProps => {
+              const {
+                style: _style,
+                onDrag: _onDrag,
+                onDragStart: _onDragStart,
+                onDragEnd: _onDragEnd,
+                onAnimationStart: _onAnimationStart,
+                onAnimationEnd: _onAnimationEnd,
+                onAnimationIteration: _onAnimationIteration,
+                ...root
+              } = rootProps as HTMLAttributes<HTMLDivElement>
+              return (
+                // biome-ignore lint/a11y/noStaticElementInteractions: the fluid hover tracks the pointer here; the triggers are the controls.
+                <div
+                  {...root}
+                  ref={mergeRefs(containerRef, ref)}
+                  onMouseEnter={handlers.onMouseEnter}
+                  onMouseMove={onMouseMove}
+                  onMouseLeave={handlers.onMouseLeave}
+                  onFocus={e => {
+                    setReflowing(false)
+                    focus.handlers.onFocus(e)
+                  }}
+                  onBlur={focus.handlers.onBlur}
+                  className={cn('relative flex flex-col', className)}
+                  {...htmlProps(rest)}
+                >
+                  <AnimatePresence>
+                    {expandedRects.map(([index, rect]) => (
+                      <motion.div
+                        key={`expanded-${index}`}
+                        className={cn('absolute bg-accent/20 dark:bg-accent/12 pointer-events-none', shape.bg)}
+                        // Fades in at the row's rect; the geometry snaps so the fill hugs a moving row.
+                        initial={{ ...rect, opacity: 0 }}
+                        animate={{ ...rect, opacity: dimOpen ? 0.7 : 1 }}
+                        exit={{ opacity: 0, transition: spring.moderate.exit }}
+                        transition={{
+                          top: { duration: 0 },
+                          left: { duration: 0 },
+                          width: { duration: 0 },
+                          height: { duration: 0 },
+                          opacity: { duration: spring.moderate.exit.duration },
+                        }}
+                      />
+                    ))}
+                  </AnimatePresence>
+                  {/* One layer above the items' open tints. */}
+                  <FluidHoverHighlight
+                    hover={hover}
+                    className={cn(shape.bg, 'z-1')}
+                    transition={reflowing ? false : undefined}
+                  />
+                  <FocusRing rect={focus.focusRect} instant={reflowing} />
+                  <IndexedRows>{children}</IndexedRows>
+                </div>
+              )
+            }}
+          />
+        </AccordionGroupContext.Provider>
+      </HiddenUntilFoundContext.Provider>
     </SizeScope>
   )
 })

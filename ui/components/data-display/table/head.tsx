@@ -7,9 +7,9 @@
 
 'use client'
 
-import { motion } from 'motion/react'
 import { forwardRef, type ThHTMLAttributes } from 'react'
 import { type IconName, useIcon } from '../../../lib/icon-context'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useSize } from '../../../lib/size-context'
 import { spring } from '../../../lib/springs'
