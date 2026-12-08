@@ -5,7 +5,7 @@
  */
 
 import { domMax, type FeatureBundle } from 'motion/react'
-import { withCurrentValues } from './motion-features'
+import { withCurrentValues } from './motion-current-values'
 
 const features: FeatureBundle = { ...domMax, renderer: withCurrentValues(domMax.renderer!) }
 

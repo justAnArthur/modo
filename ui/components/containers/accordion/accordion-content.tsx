@@ -9,7 +9,7 @@
 
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
 import { useMotionValue, useTransform } from 'motion/react'
-import { forwardRef, type HTMLAttributes, type ReactNode, useContext, useId, useRef } from 'react'
+import { forwardRef, type HTMLAttributes, type ReactNode, useContext, useId, useRef, useState } from 'react'
 import { animate } from '../../../lib/animate'
 import { useMergeRefs } from '../../../lib/merge-refs'
 import { GooFilter } from '../../../lib/morph-layers'
@@ -20,9 +20,9 @@ import { useShape } from '../../../lib/shape-context'
 import { useSize } from '../../../lib/size-context'
 import { spring, springEnter } from '../../../lib/springs'
 import { useIsoLayoutEffect } from '../../../lib/use-iso-layout-effect'
-import { GOO_BLUR_RATIO, holdExit } from '../../../lib/use-morph'
+import { GOO_BLUR_RATIO } from '../../../lib/use-morph'
 import { cn } from '../../../lib/utils'
-import { AccordionGroupContext, useAccordionItem } from './accordion-context'
+import { AccordionGroupContext, HiddenUntilFoundContext, useAccordionItem } from './accordion-context'
 
 interface AccordionContentProps extends HTMLAttributes<HTMLDivElement> {
   /** Collapsible content. */
@@ -31,13 +31,11 @@ interface AccordionContentProps extends HTMLAttributes<HTMLDivElement> {
   effect?: 'goo' | 'morph'
   /** Spring tier the panel opens on; it closes on the tier's faster exit tween. Defaults to `'slow'`. */
   tier?: 'moderate' | 'slow'
-  /** Hides this panel with `hidden="until-found"` while closed, so find in page can reach its text and opens it; overrides the root's `hiddenUntilFound`. */
+  /** Hides the panel with `hidden="until-found"` while closed, so the browser's find in page (or a link to text inside) can reach it and opens the item, at once. Overrides the root's `hiddenUntilFound`. */
   hiddenUntilFound?: boolean
   /** Classes for the inner row that holds the children, merged over its defaults (the row inset, the top and bottom padding, the muted body text), so `px-0 text-foreground` takes the content flush and full-strength. `className` sets the panel around it. */
   contentClassName?: string
 }
-
-const HOLD = { animationName: 'accordion-panel-hold' }
 
 // `t` stops at 1: the slow tier's bounce would push the rows below past their place and back.
 const grow = (a: Rect, b: Rect, t: number) => clampRect(lerpRect(a, b, Math.min(1, t)))
@@ -45,6 +43,8 @@ const grow = (a: Rect, b: Rect, t: number) => clampRect(lerpRect(a, b, Math.min(
 const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
   ({ children, className, effect = 'goo', tier = 'slow', contentClassName, hiddenUntilFound, ...props }, ref) => {
     const group = useContext(AccordionGroupContext)
+    const rootUntilFound = useContext(HiddenUntilFoundContext)
+    const untilFound = hiddenUntilFound ?? rootUntilFound
     const { isOpen, highlight, press } = useAccordionItem()
     const shape = useShape()
     const sizeClasses = useSize()
@@ -91,19 +91,48 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
       remeasure.current?.()
     }
 
+    // Base UI's Panel would apply `hidden` the moment a controlled item
+    // closes, cutting the morph off: the attribute is ours, set once the
+    // close has finished, and cleared during render so the panel is laid out
+    // before the opening morph's first frame.
+    const [exitComplete, setExitComplete] = useState(!isOpen)
+    if (isOpen && exitComplete) setExitComplete(false)
+
     // At rest the panel's height and the tint are their classes again, so
     // they follow content that resizes.
     const settle = (open: boolean) => {
       const { panel, content, goo, rest } = refs
       if (panel.current) panel.current.style.height = open ? '' : '0px'
-      // Closed, the content stays clipped shut and the tint goes: Base UI's
-      // `hidden` lands a beat later (a frame, when no morph held it), and
-      // neither may show meanwhile.
+      // Closed, the content stays clipped shut: `hidden` lands a commit later,
+      // and unclipped content would paint below the row for a frame.
       if (content.current) content.current.style.clipPath = open ? '' : 'inset(50%)'
       if (goo.current) goo.current.style.display = ''
-      if (rest.current) rest.current.style.display = open ? '' : 'none'
+      if (rest.current) rest.current.style.display = ''
       remeasure.current?.()
+      if (!open) setExitComplete(true)
     }
+
+    // Opened by find in page (`beforematch`): it shows at once, so the browser
+    // finds its text laid out, not clipped mid-morph.
+    const found = useRef(false)
+    const hidden = !isOpen && exitComplete
+
+    // React writes `hidden` as a boolean; `until-found` goes on by hand.
+    useIsoLayoutEffect(() => {
+      const el = refs.panel.current?.parentElement
+      if (el && hidden && untilFound) el.setAttribute('hidden', 'until-found')
+    }, [hidden, untilFound])
+
+    useIsoLayoutEffect(() => {
+      const el = refs.panel.current?.parentElement
+      if (!el) return
+      // Base UI's own `beforematch` listener on the panel opens the item.
+      const onBeforeMatch = () => {
+        found.current = true
+      }
+      el.addEventListener('beforematch', onBeforeMatch)
+      return () => el.removeEventListener('beforematch', onBeforeMatch)
+    }, [])
 
     const wasOpen = useRef(isOpen)
     useIsoLayoutEffect(() => {
@@ -119,7 +148,9 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
       if (isOpen && progress.get() === 0) g.x = press.current ?? g.width / 2
       press.current = null
 
-      if (reduceMotion) {
+      const snap = reduceMotion || (isOpen && found.current)
+      found.current = false
+      if (snap) {
         progress.set(isOpen ? 1 : 0)
         settle(isOpen)
         return
@@ -128,22 +159,12 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
       if (rest.current) rest.current.style.display = 'none'
       if (row.current) row.current.style.height = `${g.row}px`
       render(progress.get())
-      // Base UI hides a closed panel once its animations finish; the morph is
-      // JS, so an empty one on Base UI's element holds `hidden` off until the
-      // close has landed.
-      const hold = isOpen ? undefined : holdExit(panel.current.parentElement ?? panel.current, tier)
       const controls = animate(progress, isOpen ? 1 : 0, {
         ...(isOpen ? springEnter(spring[tier]) : spring[tier].exit),
         onUpdate: render,
-        onComplete: () => {
-          settle(isOpen)
-          hold?.finish()
-        },
+        onComplete: () => settle(isOpen),
       })
-      return () => {
-        controls.stop()
-        hold?.cancel()
-      }
+      return () => controls.stop()
     }, [isOpen])
 
     // The content keeps its natural size while the panel morphs, so this
@@ -164,17 +185,17 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
     return (
       <AccordionPrimitive.Panel
         keepMounted
-        hiddenUntilFound={hiddenUntilFound}
         render={panelProps => {
           // Base UI's `style` only carries its size vars, which stay `auto`: it never measures a JS animation.
-          const { hidden, style: _style, ...panel } = panelProps as HTMLAttributes<HTMLDivElement>
+          const {
+            hidden: _hidden,
+            style: _style,
+            ...panel
+          } = panelProps as HTMLAttributes<HTMLDivElement> & {
+            hidden?: boolean
+          }
           return (
-            // `hidden` is Base UI's (`until-found` under `hiddenUntilFound`).
-            // An animation name tells Base UI the panel animates, so it waits
-            // for the element's animations (the exit hold) before hiding it;
-            // no keyframes carry the name. Opening drops `hidden` at once, so
-            // the panel is laid out before the morph's first frame.
-            <div {...panel} hidden={hidden && !isOpen} style={HOLD}>
+            <div {...panel} hidden={hidden}>
               {/* Neither this nor the panel is positioned, so the tint covers the whole item (row + panel). */}
               <div ref={panelRef} className={className} {...props}>
                 {highlight === 'item' && (

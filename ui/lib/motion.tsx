@@ -14,16 +14,27 @@ import { type ComponentType, forwardRef, type RefAttributes } from 'react'
 interface Features {
   /** The bundle once it has arrived: later elements then load it in sync. */
   bundle?: FeatureBundle
+  /** Resolves once the bundle is in; a failed fetch is retried, with a growing pause, until it is. */
   load: () => Promise<FeatureBundle>
 }
 
+const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+
 function lazyFeatures(load: () => Promise<{ default: FeatureBundle }>): Features {
   let pending: Promise<FeatureBundle> | undefined
+  const attempt = async (pause: number): Promise<FeatureBundle> => {
+    try {
+      return (await load()).default
+    } catch {
+      await wait(pause)
+      return attempt(Math.min(pause * 2, 30_000))
+    }
+  }
   const features: Features = {
     load: () => {
-      pending ??= load().then(module => {
-        features.bundle = module.default
-        return module.default
+      pending ??= attempt(1000).then(bundle => {
+        features.bundle = bundle
+        return bundle
       })
       return pending
     },
@@ -39,7 +50,8 @@ const max = lazyFeatures(() => import('@justanarthur/modo-ui/lib/motion-features
 
 // In the browser the common bundle is fetched as soon as this module runs,
 // alongside hydration rather than after it, so it is rarely still on its way
-// when the first animation starts.
+// when the first animation starts. Layout and drag load when an element
+// first asks for them.
 if (typeof window !== 'undefined') animation.load()
 
 interface FeatureProps {
@@ -48,12 +60,16 @@ interface FeatureProps {
   drag?: unknown
 }
 
+// motion's mark for its components, read by `isMotionComponent`.
+const MOTION_COMPONENT = Symbol.for('motionComponentSymbol')
+
 const elements = new Map<string, unknown>()
 
 function lazyElement(tag: string) {
   const Element = (m as unknown as Record<string, unknown>)[tag] as ComponentType<FeatureProps & RefAttributes<unknown>>
   const Lazy = forwardRef<unknown, FeatureProps>(function Lazy(props, ref) {
     const features = props.layout || props.layoutId || props.drag ? max : animation
+    if (!features.bundle && typeof window !== 'undefined') features.load()
     return (
       <LazyMotion features={features.bundle ?? features.load}>
         <Element ref={ref} {...props} />
@@ -61,13 +77,17 @@ function lazyElement(tag: string) {
     )
   })
   Lazy.displayName = `motion.${tag}`
-  return Lazy
+  return Object.assign(Lazy, { [MOTION_COMPONENT]: (Element as unknown as Record<symbol, unknown>)[MOTION_COMPONENT] })
 }
 
-/** motion's `motion.<tag>`, with its features loaded lazily. */
+/**
+ * motion's `motion.<tag>`, with its features loaded lazily. Anything but a
+ * tag (`create`, symbols) is `m`'s own.
+ */
 export const motion: typeof m = new Proxy({} as typeof m, {
-  get(_, tag: string) {
-    if (!elements.has(tag)) elements.set(tag, lazyElement(tag))
-    return elements.get(tag)
+  get(_, key) {
+    if (typeof key !== 'string' || key === 'create') return Reflect.get(m, key)
+    if (!elements.has(key)) elements.set(key, lazyElement(key))
+    return elements.get(key)
   },
 })

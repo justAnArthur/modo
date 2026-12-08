@@ -96,6 +96,9 @@ interface AccordionGroupContextValue {
 const AccordionGroupContext = createContext<AccordionGroupContextValue | null>(null)
 
 /** A standalone root's open values and highlight. */
+/** A root's `hiddenUntilFound`, for its panels. */
+const HiddenUntilFoundContext = createContext(false)
+
 const StandaloneContext = createContext<{ open: Set<string>; highlight?: AccordionHighlight }>({ open: new Set() })
 
 interface AccordionItemContextValue {
@@ -120,6 +123,7 @@ export type { AccordionGroupContextValue, AccordionHighlight, AccordionItemConte
 export {
   AccordionGroupContext,
   AccordionItemContext,
+  HiddenUntilFoundContext,
   htmlProps,
   StandaloneContext,
   useAccordionItem,

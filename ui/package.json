@@ -153,6 +153,11 @@
       "source": "./lib/motion.tsx",
       "default": "./dist/lib/motion.js"
     },
+    "./lib/motion-current-values": {
+      "types": "./dist/lib/motion-current-values.d.ts",
+      "source": "./lib/motion-current-values.ts",
+      "default": "./dist/lib/motion-current-values.js"
+    },
     "./lib/motion-features": {
       "types": "./dist/lib/motion-features.d.ts",
       "source": "./lib/motion-features.ts",
@@ -374,6 +379,7 @@
     "@types/react-dom": "^18.3.0",
     "bunup": "^0.16.0",
     "esbuild": "^0.28.2",
+    "playwright-core": "1.65.2",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
     "typescript": "^5.4.0",

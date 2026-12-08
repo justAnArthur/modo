@@ -11,8 +11,8 @@ Reach for these before writing the pattern by hand. One line each: what it is, w
 ## State and motion
 
 - `use-controllable-state.ts` — `useControllableState(value, defaultValue, onChange)`: every two-way prop. With an optional default the state may be `undefined`, but `onChange` and the setter take `NonNullable<T>`.
-- `motion.tsx` — `motion.<tag>`: motion's own component (same props) as `m` under a `LazyMotion`, so its animation features load in a chunk of their own (`motion-features.ts`; `motion-features-max.ts` for an element with `layout`, `layoutId` or `drag`). Import it in place of motion's `motion`.
-- `animate.ts` — `animate(value, to, transition)`: motion's `animate` for one MotionValue or number, on motion's value engine with `animate`'s defaults. Import it in place of motion's `animate`.
+- `motion.tsx` — `motion.<tag>`: motion's own component (same props) as `m` under a `LazyMotion`, so its animation features load in a chunk of their own (`motion-features.ts`; `motion-features-max.ts` for an element with `layout`, `layoutId` or `drag`; both through `motion-current-values.ts`). Import it in place of motion's `motion`.
+- `animate.ts` — `animate(value, to, transition)`: motion's `animate` for one MotionValue or number, built as motion builds it (`animateSingleValue`). Import it in place of motion's `animate`.
 - `springs.ts` `springEnter(tier)` — a tier without its `exit`, for a `transition` that must not carry one. Replaces `const { exit: _exit, ...enter } = spring.x`.
 
 ## Size and surface

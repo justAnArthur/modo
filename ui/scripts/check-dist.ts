@@ -229,20 +229,107 @@ for (let file = queue.pop(); file; file = queue.pop()) {
   }
 }
 
-// motion's features stay out of a page's first load: chunks take the slim `m` (through
-// lib/motion.tsx) and the value engine (`animateValue`, through lib/animate.ts); only
-// the lazily loaded feature modules and Sortable (motion's Reorder, drag and layout)
-// reach for the full engine.
-const FULL_MOTION = new Set(['motion', 'animate', 'domAnimation', 'domMax', 'Reorder', 'useAnimate'])
-const MOTION_IMPORT = /import\s*\{([^}]*)\}\s*from\s*"motion\/react"/g
-const fullMotion = globSync('dist/**/*.js', { cwd: ROOT }).filter(file => {
-  const code = read(file)
-  if (/^\/\/ (lib\/motion-features(-max)?\.ts|primitives\/layout\/sortable\/index\.tsx)$/m.test(code)) return false
-  return [...code.matchAll(MOTION_IMPORT)].some(([, names = '']) =>
-    names.split(',').some(name => FULL_MOTION.has(name.trim().split(/\s+as\s+/)[0]!)),
-  )
-})
-for (const file of fullMotion) failures.push(`${file} imports motion's full engine; use lib/motion and lib/animate`)
+// motion's features stay out of a page's first load. Items take the slim `m` through
+// lib/motion.tsx, which loads the features by a dynamic import, and the value engine
+// through lib/animate.ts. Every import form is read, in every chunk:
+// - motion's other entries (the root package, framer-motion, react-client) never;
+// - from motion/react, no namespace, default or `export *`, and the full engine's
+//   bindings only in the feature modules (domAnimation, domMax) and Sortable's
+//   (Reorder, useDragControls);
+// - nothing reached from an item, a lib module or a block by static imports takes
+//   Sortable's bindings, the feature modules or the full engine;
+// - lib/motion keeps the feature modules behind its dynamic import.
+const MOTION_ENTRY = /^(motion|framer-motion|motion\/react-client|motion\/react-m|motion\/mini|motion\/dom)$/
+const FEATURES = /(^@justanarthur\/modo-ui\/lib\/|\/)motion-features(-max)?(\.js)?$/
+const FULL_ENGINE = new Set(['motion', 'animate', 'domAnimation', 'domMax', 'useAnimate', 'animateMini', 'LazyMotion'])
+const SORTABLE = new Set(['Reorder', 'useDragControls', 'DragControls'])
+const STATEMENT =
+  /^\s*(import|export)\s*(?:type\s+)?([^'";]*?)\s*from\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']\s*\)/gm
+
+interface MotionUse {
+  /** motion/react bindings, by their exported name; `*` for a namespace, default or star export. */
+  names: string[]
+  entries: string[]
+  staticFeatures: string[]
+  dynamicFeatures: string[]
+  statics: string[]
+}
+
+function motionUse(file: string): MotionUse {
+  const use: MotionUse = { names: [], entries: [], staticFeatures: [], dynamicFeatures: [], statics: [] }
+  for (const [, , clause = '', from, bare, dynamic] of read(file).matchAll(STATEMENT)) {
+    if (dynamic) {
+      if (FEATURES.test(dynamic)) use.dynamicFeatures.push(dynamic)
+      continue
+    }
+    const spec = (from ?? bare)!
+    if (spec.startsWith('.')) use.statics.push(join(dirname(file), spec))
+    if (FEATURES.test(spec)) use.staticFeatures.push(spec)
+    if (MOTION_ENTRY.test(spec)) use.entries.push(spec)
+    if (spec !== 'motion/react') continue
+    const named = clause.match(/\{([^}]*)\}/)?.[1]
+    if (
+      clause.includes('*') ||
+      clause
+        .replace(/\{[^}]*\}/, '')
+        .replace(/,/g, '')
+        .trim()
+    )
+      use.names.push('*')
+    for (const name of named?.split(',') ?? []) {
+      const exported = name
+        .trim()
+        .replace(/^type\s+/, '')
+        .split(/\s+as\s+/)[0]!
+      if (exported) use.names.push(exported)
+    }
+  }
+  return use
+}
+
+const motionFiles = globSync('dist/**/*.js', { cwd: ROOT })
+const uses = new Map(motionFiles.map(file => [file, motionUse(file)]))
+const isFeatureModule = (file: string) => /^dist\/lib\/motion-features(-max)?\.js$/.test(file)
+let sortableChunk: string | undefined
+for (const [file, use] of uses) {
+  for (const spec of use.entries) failures.push(`${file} imports ${spec}; take motion through motion/react`)
+  if (use.names.includes('*')) failures.push(`${file} takes all of motion/react (namespace, default or export *)`)
+  for (const name of use.names) {
+    if (FULL_ENGINE.has(name) && !(isFeatureModule(file) || (name === 'LazyMotion' && file.startsWith('dist/shared/'))))
+      failures.push(`${file} imports motion's ${name}; use lib/motion and lib/animate`)
+    if (SORTABLE.has(name)) {
+      if (sortableChunk && sortableChunk !== file) failures.push(`${file} imports motion's ${name}, outside Sortable`)
+      sortableChunk = file
+    }
+  }
+  for (const spec of use.staticFeatures) failures.push(`${file} imports ${spec} statically; it loads lazily`)
+}
+// LazyMotion belongs to lib/motion alone.
+const lazyMotion = [...uses].filter(([, use]) => use.names.includes('LazyMotion')).map(([file]) => file)
+if (lazyMotion.length !== 1)
+  failures.push(`LazyMotion is imported by ${lazyMotion.length} chunks, not lib/motion's one`)
+const motionChunk = lazyMotion[0]
+if (motionChunk && uses.get(motionChunk)!.dynamicFeatures.length !== 2)
+  failures.push(`${motionChunk} (lib/motion) no longer loads both feature modules by a dynamic import`)
+
+// What an item, a lib module or a block pulls in on first load.
+const firstLoad = new Set<string>()
+const entries = motionFiles.filter(
+  file => /^dist\/(components|blocks|lib|primitives)\//.test(file) && !isFeatureModule(file) && !file.endsWith('.d.ts'),
+)
+for (const entry of entries) {
+  if (entry.includes('/sortable/')) continue
+  const queue = [entry]
+  for (let file = queue.pop(); file; file = queue.pop()) {
+    if (firstLoad.has(file)) continue
+    firstLoad.add(file)
+    queue.push(...(uses.get(file)?.statics ?? []))
+  }
+}
+for (const file of firstLoad) {
+  if (isFeatureModule(file) || file === sortableChunk)
+    failures.push(`${file} is reached by static imports from an item; it must load only on demand`)
+}
 
 const client = [...chunks.values()].filter(chunk => chunk.client).length
 console.log(
@@ -254,7 +341,9 @@ console.log(
 console.log(`${specifiers.length} exports entries with JS and .d.ts, all loaded in Node`)
 console.log(`${statics.length} compound statics typed in the .d.ts`)
 console.log(`${sourceTargets.length} source targets shipped, reaching ${reached.size} shipped files`)
-console.log(`motion's full engine reached only from its lazy feature chunks and Sortable: ${!fullMotion.length}`)
+console.log(
+  `motion: ${firstLoad.size} first-load chunks, none with its features or Sortable; lib/motion loads them dynamically: ${Boolean(motionChunk)}`,
+)
 
 if (failures.length) {
   console.error(failures.join('\n'))

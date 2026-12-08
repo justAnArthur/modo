@@ -42,6 +42,7 @@ import {
   type AccordionHighlight,
   AccordionItemContext,
   type AccordionValueProps,
+  HiddenUntilFoundContext,
   htmlProps,
   StandaloneContext,
   useAccordionItem,
@@ -114,23 +115,24 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>((props, ref) => {
 
   return (
     <SizeScope size={size}>
-      <AccordionPrimitive.Root
-        value={accordion.open}
-        onValueChange={accordion.onValueChange}
-        multiple={accordion.multiple}
-        hiddenUntilFound={hiddenUntilFound}
-        render={rootProps => {
-          const { style: _style, ...root } = rootProps as HTMLAttributes<HTMLDivElement>
-          return (
-            <div {...root} ref={ref} className={cn('flex flex-col', className)} {...htmlProps(rest)}>
-              {/* Its own root even inside a group's panel, not one more row of that group. */}
-              <AccordionGroupContext.Provider value={null}>
-                <StandaloneContext.Provider value={standalone}>{children}</StandaloneContext.Provider>
-              </AccordionGroupContext.Provider>
-            </div>
-          )
-        }}
-      />
+      <HiddenUntilFoundContext.Provider value={hiddenUntilFound ?? false}>
+        <AccordionPrimitive.Root
+          value={accordion.open}
+          onValueChange={accordion.onValueChange}
+          multiple={accordion.multiple}
+          render={rootProps => {
+            const { style: _style, ...root } = rootProps as HTMLAttributes<HTMLDivElement>
+            return (
+              <div {...root} ref={ref} className={cn('flex flex-col', className)} {...htmlProps(rest)}>
+                {/* Its own root even inside a group's panel, not one more row of that group. */}
+                <AccordionGroupContext.Provider value={null}>
+                  <StandaloneContext.Provider value={standalone}>{children}</StandaloneContext.Provider>
+                </AccordionGroupContext.Provider>
+              </div>
+            )
+          }}
+        />
+      </HiddenUntilFoundContext.Provider>
     </SizeScope>
   )
 }) as AccordionComponent
