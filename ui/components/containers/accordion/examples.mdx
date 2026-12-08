@@ -163,3 +163,25 @@ Each panel drips out of the row where it was pressed (its middle, from the keybo
     </Accordion.Content>
   </Accordion.Item>
 </Accordion.Group>
+
+# Found in page
+
+`hiddenUntilFound` keeps closed panels searchable: they are hidden with
+`hidden="until-found"`, so the browser's find in page, or a link to text inside
+one, opens the item it lands in. Search this page for "lighthouse".
+
+<Accordion.Group className="w-72 max-w-full" type="multiple" hiddenUntilFound>
+  <Accordion.Item value="shipping">
+    <Accordion.Trigger>Shipping</Accordion.Trigger>
+    <Accordion.Content>
+      Orders leave the warehouse within two working days, packed by the
+      lighthouse team.
+    </Accordion.Content>
+  </Accordion.Item>
+  <Accordion.Item value="returns">
+    <Accordion.Trigger>Returns</Accordion.Trigger>
+    <Accordion.Content>
+      Send anything back within thirty days, unused and in its box.
+    </Accordion.Content>
+  </Accordion.Item>
+</Accordion.Group>
