@@ -7,9 +7,11 @@
 'use client'
 
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
-import { AnimatePresence, animate, type MotionValue, motion, useMotionValue, useTransform } from 'motion/react'
+import { AnimatePresence, type MotionValue, useMotionValue, useTransform } from 'motion/react'
 import { forwardRef, type HTMLAttributes, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { animate } from '../../../lib/animate'
 import { mergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useShape } from '../../../lib/shape-context'
 import { spring } from '../../../lib/springs'
 import { SURFACE_BG } from '../../../lib/surface-classes'

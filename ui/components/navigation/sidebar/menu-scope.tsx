@@ -7,7 +7,7 @@
 
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import {
   createContext,
   type FocusEvent,
@@ -27,6 +27,7 @@ import {
 import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { FocusRing } from '../../../lib/focus-ring'
 import { GooIndicator } from '../../../lib/goo-indicator'
+import { motion } from '../../../lib/motion'
 import { useShape } from '../../../lib/shape-context'
 import { spring } from '../../../lib/springs'
 import { type ItemRect, sameRect, useFluidHover } from '../../../lib/use-fluid-hover'

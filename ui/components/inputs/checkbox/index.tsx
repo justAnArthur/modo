@@ -9,7 +9,7 @@
 'use client'
 
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import {
   createContext,
   type ForwardRefExoticComponent,
@@ -28,6 +28,7 @@ import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { FocusRing } from '../../../lib/focus-ring'
 import { useIcon } from '../../../lib/icon-context'
 import { mergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { focusRowOnPress, useRowGroup } from '../../../lib/row-group'
 import { IndexedRows, useRowIndex } from '../../../lib/row-index'

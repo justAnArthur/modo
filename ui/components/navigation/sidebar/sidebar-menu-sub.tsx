@@ -7,7 +7,6 @@
 
 'use client'
 
-import { motion } from 'motion/react'
 import {
   type AnchorHTMLAttributes,
   type CSSProperties,
@@ -21,6 +20,7 @@ import {
 import type { IconComponent } from '../../../lib/icon-context'
 import { inertProps } from '../../../lib/inert'
 import { mergeRefs, useMergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useShape } from '../../../lib/shape-context'
 import { type SizeVariant, useSize } from '../../../lib/size-context'
 import { resolveSlotTemplate, slotElement } from '../../../lib/slot'

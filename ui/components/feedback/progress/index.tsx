@@ -11,7 +11,6 @@
 'use client'
 
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress'
-import { motion } from 'motion/react'
 import {
   type ComponentPropsWithoutRef,
   type ForwardRefExoticComponent,
@@ -20,6 +19,7 @@ import {
   type Ref,
   type RefAttributes,
 } from 'react'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { type SizeVariant, useSize } from '../../../lib/size-context'
 import { SpinnerGlyph } from '../../../lib/spinner-glyph'

@@ -8,11 +8,11 @@
 'use client'
 
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
-import { motion } from 'motion/react'
 import { type ComponentProps, forwardRef, type HTMLAttributes, type ReactNode, useId, useMemo } from 'react'
 import { useIcon } from '../../../lib/icon-context'
 import { useMergeRefs } from '../../../lib/merge-refs'
 import { MorphPartScope } from '../../../lib/morph-part'
+import { motion } from '../../../lib/motion'
 import {
   type OpenChangeDetails,
   OverlayContext,

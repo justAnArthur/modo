@@ -8,8 +8,10 @@
 'use client'
 
 import type { VariantProps } from 'class-variance-authority'
-import { AnimatePresence, animate, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import { forwardRef, type HTMLAttributes, type ReactNode, useLayoutEffect, useRef } from 'react'
+import { animate } from '../../../lib/animate'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'
 import { useSizeVariant } from '../../../lib/size-context'

@@ -7,7 +7,6 @@
 
 'use client'
 
-import { motion } from 'motion/react'
 import {
   Children,
   type CSSProperties,
@@ -26,6 +25,7 @@ import {
 } from 'react'
 import { useIcon } from '../../../lib/icon-context'
 import { inertProps } from '../../../lib/inert'
+import { motion } from '../../../lib/motion'
 import { useShape } from '../../../lib/shape-context'
 import { useSize } from '../../../lib/size-context'
 import { resolveSlotTemplate, slotElement } from '../../../lib/slot'

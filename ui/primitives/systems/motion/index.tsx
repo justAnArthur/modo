@@ -7,9 +7,10 @@
 
 'use client'
 
-import { MotionConfig, motion } from 'motion/react'
+import { MotionConfig } from 'motion/react'
 import type { ReactNode } from 'react'
 import Button from '../../../components/actions/button'
+import { motion } from '../../../lib/motion'
 import { spring } from '../../../lib/springs'
 import { useControllableState } from '../../../lib/use-controllable-state'
 import { cn } from '../../../lib/utils'

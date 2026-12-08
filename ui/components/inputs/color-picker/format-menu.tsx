@@ -7,11 +7,12 @@
 'use client'
 
 import { Menu } from '@base-ui/react/menu'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import { createContext, useContext, useEffect, useMemo, useRef } from 'react'
 import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { FocusRing } from '../../../lib/focus-ring'
 import { useIcon } from '../../../lib/icon-context'
+import { motion } from '../../../lib/motion'
 import { OverlayContext, useOverlay, useOverlayRoot, usePortalContainer } from '../../../lib/overlay'
 import { POPUP_SHAPE } from '../../../lib/popup'
 import { PopupSurface } from '../../../lib/popup-surface'

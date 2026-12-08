@@ -8,10 +8,12 @@
 'use client'
 
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
-import { animate, motion, useMotionValue, useTransform } from 'motion/react'
+import { useMotionValue, useTransform } from 'motion/react'
 import { forwardRef, type HTMLAttributes, type ReactNode, useContext, useId, useRef, useState } from 'react'
+import { animate } from '../../../lib/animate'
 import { useMergeRefs } from '../../../lib/merge-refs'
 import { GooFilter } from '../../../lib/morph-layers'
+import { motion } from '../../../lib/motion'
 import { clampRect, lerpRect, placeRect, type Rect } from '../../../lib/rect'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'

@@ -14,8 +14,9 @@
 
 'use client'
 
-import { animate, clamp, useMotionValue } from 'motion/react'
+import { clamp, useMotionValue } from 'motion/react'
 import { type RefObject, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { animate } from './animate'
 import { clampRect, lerpRect, placeRect, type Rect } from './rect'
 import { useReduceMotion } from './reduced-motion'
 import { exitFallbackMs, spring } from './springs'

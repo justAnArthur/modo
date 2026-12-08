@@ -8,7 +8,7 @@
 'use client'
 
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import {
   type ForwardRefExoticComponent,
   forwardRef,
@@ -26,6 +26,7 @@ import {
 } from 'react'
 import { type IconComponent, useIcon } from '../../../lib/icon-context'
 import { mergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useRowPosition } from '../../../lib/row-index'
 import { useShape } from '../../../lib/shape-context'
 import { type SizeVariant, useSize } from '../../../lib/size-context'

@@ -83,6 +83,11 @@
       "source": "./blocks/*/index.tsx",
       "default": "./dist/blocks/*/index.js"
     },
+    "./lib/animate": {
+      "types": "./dist/lib/animate.d.ts",
+      "source": "./lib/animate.ts",
+      "default": "./dist/lib/animate.js"
+    },
     "./lib/date-locale": {
       "types": "./dist/lib/date-locale.d.ts",
       "source": "./lib/date-locale.ts",
@@ -142,6 +147,21 @@
       "types": "./dist/lib/morph-part.d.ts",
       "source": "./lib/morph-part.tsx",
       "default": "./dist/lib/morph-part.js"
+    },
+    "./lib/motion": {
+      "types": "./dist/lib/motion.d.ts",
+      "source": "./lib/motion.tsx",
+      "default": "./dist/lib/motion.js"
+    },
+    "./lib/motion-features": {
+      "types": "./dist/lib/motion-features.d.ts",
+      "source": "./lib/motion-features.ts",
+      "default": "./dist/lib/motion-features.js"
+    },
+    "./lib/motion-features-max": {
+      "types": "./dist/lib/motion-features-max.d.ts",
+      "source": "./lib/motion-features-max.ts",
+      "default": "./dist/lib/motion-features-max.js"
     },
     "./lib/overlay": {
       "types": "./dist/lib/overlay.d.ts",

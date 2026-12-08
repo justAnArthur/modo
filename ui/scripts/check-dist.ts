@@ -200,8 +200,9 @@ for (const diagnostic of ts.getPreEmitDiagnostics(ts.createProgram([consumer], t
 
 // A modo host bundles and documents a re-exported item from its `source`: every file
 // that source reaches (relative imports, `{@include}`d examples) must ship, and every
-// package it imports must be one the host installs with ui.
-const installed = new Set([...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)])
+// package it imports must be one the host installs with ui (or ui itself: lib/motion.tsx
+// loads motion's features through the package's own name).
+const installed = new Set([pkg.name, ...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)])
 const SPECIFIER =
   /^\s*(?:import|export)\s[^'";]*?from\s*['"]([^'"]+)['"]|^\s*import\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)|\{@include(?:Code)?\s+([^\s}]+)\s*\}/gm
 // code to read in an examples.mdx, not code that runs
@@ -228,6 +229,21 @@ for (let file = queue.pop(); file; file = queue.pop()) {
   }
 }
 
+// motion's features stay out of a page's first load: chunks take the slim `m` (through
+// lib/motion.tsx) and the value engine (`animateValue`, through lib/animate.ts); only
+// the lazily loaded feature modules and Sortable (motion's Reorder, drag and layout)
+// reach for the full engine.
+const FULL_MOTION = new Set(['motion', 'animate', 'domAnimation', 'domMax', 'Reorder', 'useAnimate'])
+const MOTION_IMPORT = /import\s*\{([^}]*)\}\s*from\s*"motion\/react"/g
+const fullMotion = globSync('dist/**/*.js', { cwd: ROOT }).filter(file => {
+  const code = read(file)
+  if (/^\/\/ (lib\/motion-features(-max)?\.ts|primitives\/layout\/sortable\/index\.tsx)$/m.test(code)) return false
+  return [...code.matchAll(MOTION_IMPORT)].some(([, names]) =>
+    names.split(',').some(name => FULL_MOTION.has(name.trim().split(/\s+as\s+/)[0]!)),
+  )
+})
+for (const file of fullMotion) failures.push(`${file} imports motion's full engine; use lib/motion and lib/animate`)
+
 const client = [...chunks.values()].filter(chunk => chunk.client).length
 console.log(
   `${chunks.size} chunks, ${client} with "use client"; server-safe: ${[...SERVER_SAFE, ...variants].join(', ')}`,
@@ -238,6 +254,7 @@ console.log(
 console.log(`${specifiers.length} exports entries with JS and .d.ts, all loaded in Node`)
 console.log(`${statics.length} compound statics typed in the .d.ts`)
 console.log(`${sourceTargets.length} source targets shipped, reaching ${reached.size} shipped files`)
+console.log(`motion's full engine reached only from its lazy feature chunks and Sortable: ${!fullMotion.length}`)
 
 if (failures.length) {
   console.error(failures.join('\n'))

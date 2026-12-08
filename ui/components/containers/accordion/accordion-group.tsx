@@ -8,7 +8,7 @@
 'use client'
 
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import {
   forwardRef,
   type HTMLAttributes,
@@ -23,6 +23,7 @@ import {
 import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { FocusRing } from '../../../lib/focus-ring'
 import { mergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useRowFocus } from '../../../lib/row-group'
 import { IndexedRows } from '../../../lib/row-index'
 import { useShape } from '../../../lib/shape-context'

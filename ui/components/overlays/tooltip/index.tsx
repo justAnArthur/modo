@@ -8,7 +8,7 @@
 'use client'
 
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'
-import { type MotionValue, motion, useMotionValue } from 'motion/react'
+import { type MotionValue, useMotionValue } from 'motion/react'
 import {
   cloneElement,
   createContext,
@@ -26,6 +26,7 @@ import {
 } from 'react'
 import { useMergeRefs } from '../../../lib/merge-refs'
 import { MorphSurface } from '../../../lib/morph-layers'
+import { motion } from '../../../lib/motion'
 import {
   type Align,
   type CollisionProps,

@@ -8,7 +8,6 @@
 'use client'
 
 import { Field } from '@base-ui/react/field'
-import { motion } from 'motion/react'
 import {
   type ChangeEvent,
   type CSSProperties,
@@ -22,6 +21,7 @@ import {
 } from 'react'
 import { useFieldState } from '../../../lib/field-box'
 import { type IconComponent, useIcon } from '../../../lib/icon-context'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'
 import { type SizeVariant, useSize } from '../../../lib/size-context'

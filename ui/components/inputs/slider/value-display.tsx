@@ -6,8 +6,9 @@
 
 'use client'
 
-import { type MotionValue, motion, useTransform } from 'motion/react'
+import { type MotionValue, useTransform } from 'motion/react'
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { motion } from '../../../lib/motion'
 import { useShape } from '../../../lib/shape-context'
 import { spring } from '../../../lib/springs'
 import { cn } from '../../../lib/utils'

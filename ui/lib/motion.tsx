@@ -1,0 +1,64 @@
+/*
+ * Local addition (not part of Fluid Functionalism): the `motion` every item
+ * renders. It is motion's own `m` under a `LazyMotion`, so a page's first
+ * load carries only the slim component; the animation features arrive in a
+ * chunk of their own once the first animated element mounts. Same engine,
+ * same springs: `motion.div` here takes exactly the props of motion's.
+ */
+
+'use client'
+
+import { type FeatureBundle, LazyMotion, m } from 'motion/react'
+import { type ComponentType, forwardRef, type RefAttributes } from 'react'
+
+type Loader = () => Promise<FeatureBundle>
+
+/** The bundle once it has arrived (later elements then load in sync), else its loader. */
+function lazyBundle(load: () => Promise<{ default: FeatureBundle }>) {
+  let bundle: FeatureBundle | undefined
+  let pending: Promise<FeatureBundle> | undefined
+  const loader: Loader = () => {
+    pending ??= load().then(module => {
+      bundle = module.default
+      return bundle
+    })
+    return pending
+  }
+  return () => bundle ?? loader
+}
+
+// By the package's own name, not a relative path: the build keeps the
+// import as written, so a host's bundler splits the features off, and no
+// chunk-preload runtime is woven through the package's chunks.
+const animation = lazyBundle(() => import('@justanarthur/modo-ui/lib/motion-features'))
+const max = lazyBundle(() => import('@justanarthur/modo-ui/lib/motion-features-max'))
+
+interface FeatureProps {
+  layout?: unknown
+  layoutId?: unknown
+  drag?: unknown
+}
+
+const elements = new Map<string, unknown>()
+
+function lazyElement(tag: string) {
+  const Element = (m as unknown as Record<string, unknown>)[tag] as ComponentType<FeatureProps & RefAttributes<unknown>>
+  const Lazy = forwardRef<unknown, FeatureProps>(function Lazy(props, ref) {
+    const features = props.layout || props.layoutId || props.drag ? max() : animation()
+    return (
+      <LazyMotion features={features}>
+        <Element ref={ref} {...props} />
+      </LazyMotion>
+    )
+  })
+  Lazy.displayName = `motion.${tag}`
+  return Lazy
+}
+
+/** motion's `motion.<tag>`, with its features loaded lazily. */
+export const motion: typeof m = new Proxy({} as typeof m, {
+  get(_, tag: string) {
+    if (!elements.has(tag)) elements.set(tag, lazyElement(tag))
+    return elements.get(tag)
+  },
+})

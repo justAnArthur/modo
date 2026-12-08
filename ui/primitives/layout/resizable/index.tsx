@@ -7,7 +7,6 @@
 
 'use client'
 
-import { motion } from 'motion/react'
 import {
   Children,
   createContext,
@@ -25,6 +24,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { spring } from '../../../lib/springs'
 import { useControllableState } from '../../../lib/use-controllable-state'

@@ -6,10 +6,10 @@
 'use client'
 
 import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu'
-import { motion } from 'motion/react'
 import { type ComponentPropsWithoutRef, forwardRef, type ReactNode, useCallback, useContext } from 'react'
 import { useIcon } from '../../../lib/icon-context'
 import { mergeRefs } from '../../../lib/merge-refs'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'
 import { useSize } from '../../../lib/size-context'

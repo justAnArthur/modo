@@ -8,7 +8,7 @@
 'use client'
 
 import { Button as ButtonPrimitive } from '@base-ui/react/button'
-import { AnimatePresence, animate, motion, useMotionValue } from 'motion/react'
+import { AnimatePresence, useMotionValue } from 'motion/react'
 import {
   type ButtonHTMLAttributes,
   forwardRef,
@@ -18,7 +18,9 @@ import {
   useLayoutEffect,
   useRef,
 } from 'react'
+import { animate } from '../../../lib/animate'
 import type { IconComponent } from '../../../lib/icon-context'
+import { motion } from '../../../lib/motion'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'
 import { useSizeVariant } from '../../../lib/size-context'

@@ -8,8 +8,9 @@
 
 'use client'
 
-import { AnimatePresence, motion, type Transition } from 'motion/react'
+import { AnimatePresence, type Transition } from 'motion/react'
 import { GooIndicator } from './goo-indicator'
+import { motion } from './motion'
 import { spring } from './springs'
 import type { ItemRect, UseFluidHoverReturn } from './use-fluid-hover'
 import { cn } from './utils'

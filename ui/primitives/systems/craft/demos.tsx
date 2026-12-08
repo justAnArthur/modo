@@ -8,10 +8,10 @@
 'use client'
 
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
-import { motion } from 'motion/react'
 import { useState } from 'react'
 import Button from '../../../components/actions/button'
 import { useIcon } from '../../../lib/icon-context'
+import { motion } from '../../../lib/motion'
 import { useShape } from '../../../lib/shape-context'
 import { useSize } from '../../../lib/size-context'
 import { spring } from '../../../lib/springs'

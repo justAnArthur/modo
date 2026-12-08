@@ -10,8 +10,8 @@
 
 'use client'
 
-import { motion } from 'motion/react'
 import { createContext, type ReactNode, useContext } from 'react'
+import { motion } from './motion'
 import { useReduceMotion } from './reduced-motion'
 import { spring, springEnter } from './springs'
 

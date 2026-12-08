@@ -21,8 +21,10 @@
 
 'use client'
 
-import { animate, motion, type Transition, useMotionValue, type ValueAnimationTransition } from 'motion/react'
+import { type Transition, useMotionValue, type ValueAnimationTransition } from 'motion/react'
 import { memo, type ReactNode, useId, useLayoutEffect, useRef, useState } from 'react'
+import { animate } from './animate'
+import { motion } from './motion'
 import { useReduceMotion } from './reduced-motion'
 import { spring } from './springs'
 import { type ItemRect, sameRect } from './use-fluid-hover'

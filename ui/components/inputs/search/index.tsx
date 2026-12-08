@@ -14,10 +14,10 @@
 'use client'
 
 import { Autocomplete } from '@base-ui/react/autocomplete'
-import { motion } from 'motion/react'
 import { type KeyboardEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useIcon } from '../../../lib/icon-context'
+import { motion } from '../../../lib/motion'
 import { positionerProps, usePortalContainer } from '../../../lib/overlay'
 import { POPUP_SHAPE } from '../../../lib/popup'
 import { PopupSurface } from '../../../lib/popup-surface'
