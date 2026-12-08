@@ -82,7 +82,8 @@ function lazyElement(tag: string) {
 
 /**
  * motion's `motion.<tag>`, with its features loaded lazily. Anything but a
- * tag (`create`, symbols) is `m`'s own.
+ * tag (`create`, symbols) is `m`'s own: `motion.create` returns `m.create`'s
+ * component, which animates only under a `LazyMotion` of the caller's.
  */
 export const motion: typeof m = new Proxy({} as typeof m, {
   get(_, key) {
