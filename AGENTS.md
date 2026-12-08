@@ -199,6 +199,20 @@ Rules:
 - The site: `bun run build` in `demo/` builds every DS and kit into `demo/dist/<name>/` (`SITE_BASE` sets the public path). `.github/workflows/pages.yml` deploys it to GitHub Pages on push to `main`.
 - Checks (CI runs them on every push and pull request): `bun run lint`, `bun run build && bun run check` (typechecks every workspace), `bun run test` (the lib's parser tests and ui's `test/`), `.github/scripts/check-ui-pack.sh` (the ui tarball holds its entry, styles and licence, and `bun run check:dist` passes), `.github/scripts/check-kit-pack.sh ai`, `check-kit-pack.sh notch`, `check-kit-pack.sh standards` and `check-kit-pack.sh music` (the same for each kit) and `.github/scripts/smoke-init.sh` (packs the lib, `modo init`s a project with it and builds it). Pull requests also build the demo site.
 
+## root-cause fixes, never workarounds
+
+- Fix a problem where it's caused, not where it shows. A workaround that only makes a symptom or a check go away is not a fix.
+- Fix it in the layer that owns it: the lib for the renderer and the shell contract, ui for items and tokens, Base UI or UnoCSS upstream. Release that package, then bump its consumers (the kits, `@utegsk/ui`, host DSs). Never copy or fork ui code into a kit or lib code into a host; a kit reaches ui only through its package exports.
+- A lib or ui change keeps its public API, look and behaviour identical; prove it with before/after (the demo sites, screenshots, `check:dist`).
+- Fail closed: no silent config fallbacks and no empty secret defaults; a config the loader can't resolve, or a build step that can't do its work, throws.
+- No silencing: no bare `biome-ignore`/`eslint-disable`, `@ts-expect-error` or `as any`, no custom values to dodge the token lint (**styling**), no waivers or relaxed checks just to get green.
+- Don't tune for the metric; fix what it measures.
+- Previews never touch production data or storage; secrets are scoped; TLS is verified.
+- If the right fix is bigger or elsewhere, propose it first. If a temporary shortcut is unavoidable, name it and open an issue to remove it.
+- Every PR gets an independent review against these rules before merge.
+
+The `integrity` standards pack ([justAnArthur/standards-justanarthur](https://github.com/justAnArthur/standards-justanarthur)) checks several of these automatically.
+
 ## commits
 
 - Conventional commits drive releases: any commit scoped to the lib (`lib`, `modo`, `justanarthur`, `justanarthur/modo`, `@justanarthur/modo`) bumps and publishes it, and one scoped to ui (`ui`, `modo-ui`, `justanarthur/modo-ui`, `@justanarthur/modo-ui`) bumps and publishes `@justanarthur/modo-ui`, and one scoped to the ai kit (`ai`, `modo-ui-ai`, `justanarthur/modo-ui-ai`, `@justanarthur/modo-ui-ai`) bumps and publishes `@justanarthur/modo-ui-ai`, and one scoped to the notch kit (`notch`, `modo-ui-notch`, `justanarthur/modo-ui-notch`, `@justanarthur/modo-ui-notch`) bumps and publishes `@justanarthur/modo-ui-notch`, and one scoped to the standards kit (`standards`, `modo-ui-standards`, `justanarthur/modo-ui-standards`, `@justanarthur/modo-ui-standards`) bumps and publishes `@justanarthur/modo-ui-standards`, and one scoped to the music kit (`music`, `modo-ui-music`, `justanarthur/modo-ui-music`, `@justanarthur/modo-ui-music`) bumps and publishes `@justanarthur/modo-ui-music`, `refactor`/`docs`/`chore` included (`feat`/`perf` minor, a breaking change major, the rest patch; how the toolkit reads `!` is in `.github/AGENTS.md` §11); other scopes (`demo`) and unscoped commits don't. `[skip bump]` in the message suppresses it. Details in `.github/AGENTS.md`.
