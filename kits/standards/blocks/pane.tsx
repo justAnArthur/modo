@@ -14,7 +14,11 @@ import { toYaml } from '../lib/cells'
 import type { LoadedItem } from '../lib/types'
 
 const CHECK_KIND: Record<LoadedItem['check']['kind'], string> = {
+  browser: 'Loads pages in a real browser and judges what they did',
   http: 'Fetches the site and asserts on what it gets',
+  crawl: 'Crawls the site and holds every page to the same assertions',
+  dns: 'Reads the domain’s DNS records',
+  psi: 'Asks PageSpeed Insights for field data and the Lighthouse score',
   repo: 'Reads files in the local checkout',
   github: 'Asks GitHub about the repo',
   script: 'Runs the item’s check.ts',
