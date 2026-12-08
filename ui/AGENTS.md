@@ -58,7 +58,9 @@ is specific to this package.
   travels; `useMorph` + `MorphSurface` for any new overlay; `useReduceMotion()` wherever you drive motion.
 - **motion stays out of the first load.** `motion` comes from `lib/motion` (motion's `m` under a
   `LazyMotion` whose features load in a chunk of their own) and `animate` from `lib/animate` (motion's
-  single-value path); never `motion` / `animate` from `motion/react`, nor any other motion entry.
+  single-value path, whose engine rides in that same chunk: an animation started before it arrives
+  waits for it); never `motion` / `animate` / `animateSingleValue` from `motion/react`, nor any other
+  motion entry.
   Hooks, `AnimatePresence` and types still come from `motion/react`. Only Sortable takes `Reorder`;
   `check:dist` reads every import form and fails a chunk that breaks this or reaches the features
   statically.

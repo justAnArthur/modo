@@ -231,17 +231,26 @@ for (let file = queue.pop(); file; file = queue.pop()) {
 
 // motion's features stay out of a page's first load. Items take the slim `m` through
 // lib/motion.tsx, which loads the features by a dynamic import, and the value engine
-// through lib/animate.ts. Every import form is read, in every chunk:
+// through lib/animate.ts, which starts it from that same chunk. Every import form is read, in every chunk:
 // - motion's other entries (the root package, framer-motion, react-client) never;
 // - from motion/react, no namespace, default or `export *`, and the full engine's
-//   bindings only in the feature modules (domAnimation, domMax) and Sortable's
+//   bindings only in the feature modules (domAnimation, domMax, animateSingleValue) and Sortable's
 //   (Reorder, useDragControls);
 // - nothing reached from an item, a lib module or a block by static imports takes
 //   Sortable's bindings, the feature modules or the full engine;
 // - lib/motion keeps the feature modules behind its dynamic import.
 const MOTION_ENTRY = /^(motion|framer-motion|motion\/react-client|motion\/react-m|motion\/mini|motion\/dom)$/
 const FEATURES = /(^@justanarthur\/modo-ui\/lib\/|\/)motion-features(-max)?(\.js)?$/
-const FULL_ENGINE = new Set(['motion', 'animate', 'domAnimation', 'domMax', 'useAnimate', 'animateMini', 'LazyMotion'])
+const FULL_ENGINE = new Set([
+  'motion',
+  'animate',
+  'animateSingleValue',
+  'domAnimation',
+  'domMax',
+  'useAnimate',
+  'animateMini',
+  'LazyMotion',
+])
 const SORTABLE = new Set(['Reorder', 'useDragControls', 'DragControls'])
 const STATEMENT =
   /^\s*(import|export)\s*(?:type\s+)?([^'";]*?)\s*from\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']\s*\)/gm
