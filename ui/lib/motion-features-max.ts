@@ -4,4 +4,9 @@
  * for them (`layout`, `layoutId`, `drag`).
  */
 
-export { domMax as default } from 'motion/react'
+import { domMax, type FeatureBundle } from 'motion/react'
+import { withCurrentValues } from './motion-features'
+
+const features: FeatureBundle = { ...domMax, renderer: withCurrentValues(domMax.renderer!) }
+
+export default features

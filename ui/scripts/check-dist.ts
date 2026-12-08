@@ -238,7 +238,7 @@ const MOTION_IMPORT = /import\s*\{([^}]*)\}\s*from\s*"motion\/react"/g
 const fullMotion = globSync('dist/**/*.js', { cwd: ROOT }).filter(file => {
   const code = read(file)
   if (/^\/\/ (lib\/motion-features(-max)?\.ts|primitives\/layout\/sortable\/index\.tsx)$/m.test(code)) return false
-  return [...code.matchAll(MOTION_IMPORT)].some(([, names]) =>
+  return [...code.matchAll(MOTION_IMPORT)].some(([, names = '']) =>
     names.split(',').some(name => FULL_MOTION.has(name.trim().split(/\s+as\s+/)[0]!)),
   )
 })
