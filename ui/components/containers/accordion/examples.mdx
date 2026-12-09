@@ -170,6 +170,13 @@ Each panel drips out of the row where it was pressed (its middle, from the keybo
 `hidden="until-found"`, so the browser's find in page, or a link to text inside
 one, opens the item it lands in. Search this page for "lighthouse".
 
+Server-rendered HTML can't carry it yet: React writes `hidden` as a true/false
+attribute, so a closed panel arrives as `hidden=""` and becomes searchable only
+once the page has hydrated
+([facebook/react#24740](https://github.com/facebook/react/issues/24740)). The
+answers are still in the HTML for crawlers; only find in page before hydration
+misses them.
+
 <Accordion.Group className="w-72 max-w-full" type="multiple" hiddenUntilFound>
   <Accordion.Item value="shipping">
     <Accordion.Trigger>Shipping</Accordion.Trigger>

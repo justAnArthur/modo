@@ -11,33 +11,38 @@
 import { type FeatureBundle, LazyMotion, m } from 'motion/react'
 import { type ComponentType, forwardRef, type RefAttributes } from 'react'
 
-interface Features {
-  /** The bundle once it has arrived: later elements then load it in sync. */
-  bundle?: FeatureBundle
-  /** Resolves once the bundle is in; a failed fetch is retried, with a growing pause, until it is. */
+interface Features<M extends { default: FeatureBundle }> {
+  /** The module once it has arrived: later elements then load it in sync. */
+  module?: M
+  /** Resolves once the module is in; a failed fetch is retried, with a growing pause, until it is. */
+  loadModule: () => Promise<M>
+  /** The module's bundle, for `LazyMotion`. */
   load: () => Promise<FeatureBundle>
 }
 
+type AnimationModule = typeof import('./motion-features')
+
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
-function lazyFeatures(load: () => Promise<{ default: FeatureBundle }>): Features {
-  let pending: Promise<FeatureBundle> | undefined
-  const attempt = async (pause: number): Promise<FeatureBundle> => {
+function lazyFeatures<M extends { default: FeatureBundle }>(load: () => Promise<M>): Features<M> {
+  let pending: Promise<M> | undefined
+  const attempt = async (pause: number): Promise<M> => {
     try {
-      return (await load()).default
+      return await load()
     } catch {
       await wait(pause)
       return attempt(Math.min(pause * 2, 30_000))
     }
   }
-  const features: Features = {
-    load: () => {
-      pending ??= attempt(1000).then(bundle => {
-        features.bundle = bundle
-        return bundle
+  const features: Features<M> = {
+    loadModule: () => {
+      pending ??= attempt(1000).then(module => {
+        features.module = module
+        return module
       })
       return pending
     },
+    load: () => features.loadModule().then(module => module.default),
   }
   return features
 }
@@ -45,8 +50,21 @@ function lazyFeatures(load: () => Promise<{ default: FeatureBundle }>): Features
 // By the package's own name, not a relative path: the build keeps the
 // import as written, so a host's bundler splits the features off, and no
 // chunk-preload runtime is woven through the package's chunks.
-const animation = lazyFeatures(() => import('@justanarthur/modo-ui/lib/motion-features'))
+const animation = lazyFeatures<AnimationModule>(() => import('@justanarthur/modo-ui/lib/motion-features'))
 const max = lazyFeatures(() => import('@justanarthur/modo-ui/lib/motion-features-max'))
+
+/**
+ * motion's common features and value engine (`lib/motion-features`), the
+ * chunk `lib/animate` starts its animations on. `loaded` is the module once
+ * it has arrived; `load()` fetches it, once.
+ */
+export const animationFeatures: { readonly loaded: AnimationModule | undefined; load: () => Promise<AnimationModule> } =
+  {
+    get loaded() {
+      return animation.module
+    },
+    load: animation.loadModule,
+  }
 
 // In the browser the common bundle is fetched as soon as this module runs,
 // alongside hydration rather than after it, so it is rarely still on its way
@@ -69,9 +87,9 @@ function lazyElement(tag: string) {
   const Element = (m as unknown as Record<string, unknown>)[tag] as ComponentType<FeatureProps & RefAttributes<unknown>>
   const Lazy = forwardRef<unknown, FeatureProps>(function Lazy(props, ref) {
     const features = props.layout || props.layoutId || props.drag ? max : animation
-    if (!features.bundle && typeof window !== 'undefined') features.load()
+    if (!features.module && typeof window !== 'undefined') features.loadModule()
     return (
-      <LazyMotion features={features.bundle ?? features.load}>
+      <LazyMotion features={features.module?.default ?? features.load}>
         <Element ref={ref} {...props} />
       </LazyMotion>
     )

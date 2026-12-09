@@ -8,6 +8,7 @@
 
 import { Tooltip } from '@justanarthur/modo-ui/components/overlays/tooltip'
 import { useIcon } from '@justanarthur/modo-ui/lib/icon-context'
+import { claimReorderKeys } from '@justanarthur/modo-ui/lib/reorder-keys'
 import { useSize } from '@justanarthur/modo-ui/lib/size-context'
 import { spring } from '@justanarthur/modo-ui/lib/springs'
 import { cn } from '@justanarthur/modo-ui/lib/utils'
@@ -55,6 +56,8 @@ function QueuedRow({ item, index, total, reduceMotion, isTouch, onEdit, onRemove
           e.preventDefault()
           onMove(item, e.key === 'ArrowUp' ? -1 : 1)
         }
+        // The row moves by Alt+arrow and pointer drag only, not by motion's own Space and arrows.
+        claimReorderKeys(e, 'y')
       }}
       className={cn(
         'group/qrow flex items-center gap-2 rounded-lg bg-muted',

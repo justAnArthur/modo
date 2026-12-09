@@ -198,6 +198,11 @@
       "source": "./lib/reduced-motion.ts",
       "default": "./dist/lib/reduced-motion.js"
     },
+    "./lib/reorder-keys": {
+      "types": "./dist/lib/reorder-keys.d.ts",
+      "source": "./lib/reorder-keys.ts",
+      "default": "./dist/lib/reorder-keys.js"
+    },
     "./lib/row-group": {
       "types": "./dist/lib/row-group.d.ts",
       "source": "./lib/row-group.tsx",
@@ -345,7 +350,7 @@
     "dev": "modo dev",
     "check": "tsc --noEmit",
     "check:dist": "bun scripts/check-dist.ts",
-    "test": "bun test"
+    "test": "bun test --conditions source"
   },
   "dependencies": {
     "@base-ui/react": "1.4.1",
@@ -355,7 +360,7 @@
     "date-fns": "^4.4.0",
     "lucide-react": "^1.47.0",
     "marked": "^18.0.14",
-    "motion": "^13.4.0",
+    "motion": "^15.0.2",
     "react-day-picker": "^10.0.2",
     "sugar-high": "^2.5.1"
   },

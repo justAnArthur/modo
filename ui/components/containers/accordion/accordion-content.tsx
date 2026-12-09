@@ -31,7 +31,7 @@ interface AccordionContentProps extends HTMLAttributes<HTMLDivElement> {
   effect?: 'goo' | 'morph'
   /** Spring tier the panel opens on; it closes on the tier's faster exit tween. Defaults to `'slow'`. */
   tier?: 'moderate' | 'slow'
-  /** Hides the panel with `hidden="until-found"` while closed, so the browser's find in page (or a link to text inside) can reach it and opens the item, at once. Overrides the root's `hiddenUntilFound`. */
+  /** Hides the panel with `hidden="until-found"` while closed, so the browser's find in page (or a link to text inside) can reach it and opens the item, at once. Overrides the root's `hiddenUntilFound`. In server-rendered HTML React still writes `hidden=""` (facebook/react#24740), so the panel is searchable once the page has hydrated. */
   hiddenUntilFound?: boolean
   /** Classes for the inner row that holds the children, merged over its defaults (the row inset, the top and bottom padding, the muted body text), so `px-0 text-foreground` takes the content flush and full-strength. `className` sets the panel around it. */
   contentClassName?: string
