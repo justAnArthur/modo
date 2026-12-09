@@ -477,8 +477,9 @@ No upstream class string had to change. The current run covers 45 files and
 `lib/cn/tables.js`, which `bun run gen:cn` compiles from the class groups in
 `lib/cn/config.ts` (tailwind-merge's `extend` shape). `cn` is a drop-in for
 clsx + tailwind-merge. Compiling at build time keeps cn's config compiler out
-of the browser: 10.9 KB gz instead of 16.3 KB for `createCn` from `cn/config`.
-`cn` is pinned to an exact version, as the tables are in its engine's format.
+of the browser: 11.3 KB gz instead of 16.6 KB for `createCn` from `cn/config` (cn 0.3.3).
+`cn` is pinned to an exact version, as the tables are in its engine's format; `check:cn` fails
+when a newer release of the pinned line (0.3.x) merges anything differently, so the pin can't fall behind.
 The test checks the tables against a runtime compile of the config, and
 `bun run check:cn` (in CI) merges every ordered pair of the classes ui and the
 kits use both ways.
