@@ -1,0 +1,30 @@
+---
+title: Upgrading to 3.0
+description: modo-ui 3 runs on motion 15. Move your own motion to 15 too; here is what motion 15 changes for code that uses it directly.
+---
+
+## What to do
+
+Install motion 15 next to modo-ui 3, so the app has one copy of motion:
+
+```bash
+bun add @justanarthur/modo-ui@^3 motion@^15
+```
+
+A second copy of motion (your own 13 or 14 next to modo-ui's 15) still runs, but its `MotionConfig` and reduced-motion settings no longer reach modo-ui's components, and both copies ship to the browser. The extension kits move with it: modo-ui-ai 0.8, modo-ui-notch 0.9 and the kits built on them take modo-ui ^3.
+
+modo-ui's components look and behave as in 2.11. Its own motion elements load motion's features as before, and `lib/animate` now fetches its engine with them, so a page that only imports modo-ui loads less motion up front.
+
+## What motion 15 changes for your own motion code
+
+These come from motion itself and reach code that imports `motion/react` directly. modo-ui's components were checked frame by frame against 2.11 and are unaffected unless the item says otherwise.
+
+| Change | Who notices | What to do |
+|---|---|---|
+| `motion.*` components fetch their layout and drag code the first time one needs it. Animations and gestures are there from the start; `exit` loads with `AnimatePresence`. | Tests that drag or check a layout animation right after mount; the first layout change can run before the code arrives. modo-ui's own elements use `LazyMotion` and are unaffected. | In a test's setup, `await preloadFeatures()` from `motion/react`. In the app, call it ahead of an interaction that must not miss its first layout animation. |
+| `AnimatePresence` sets `inert` on an element for the length of its exit. | Focus inside a leaving element moves out when the exit starts, not when it ends. Role queries (`getByRole`) no longer find it during the exit, and it can't be clicked. | Query a leaving element by test id or text if a test needs it mid-exit, or wait for it to be gone. |
+| `opacity: 0` in `initial` renders as `0.001`, on the server and on first render. | Server HTML and snapshot tests show `opacity:0.001`. axe reports text at `0.001` as "needs review" (a 1:1 contrast it can't judge), not as a violation, so Lighthouse's score doesn't change. | Update snapshots. Nothing else. |
+| SVG values that are CSS properties (`cx`, `cy`, `r`, `fill`, …) are written as styles, not attributes. | Tests or CSS that read the attribute (`getAttribute('r')`). | Read `getComputedStyle` or the style instead. |
+| `pathLength` draws through a dash pattern whose gap defaults to `1 − pathLength`. | Only a path that also animates `pathOffset` can look different. modo-ui's Checkbox, Copy, Meter and menu check marks draw as before. | Set `pathSpacing` explicitly where a path depends on it. |
+| `Reorder.Item` has a keyboard layer: one item is the tab stop, arrows move focus, Space grabs, arrows and Home/End move the grabbed item, Escape restores. | Your own `Reorder` lists: rows gain `tabindex`, and Space and the arrows now act. | Use it, or claim the keys with `claimReorderKeys` from `@justanarthur/modo-ui/lib/reorder-keys` at the end of the item's `onKeyDown`, and set `tabIndex` yourself. modo-ui's `Sortable` does this and keeps its own keyboard moves and announcements. |
+| `animate()` returns its animation in `.group`. | Code that reads `animate(...).animations`. | Read `(animation.group ?? animation).animations`. |
