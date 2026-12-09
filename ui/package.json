@@ -198,6 +198,11 @@
       "source": "./lib/reduced-motion.ts",
       "default": "./dist/lib/reduced-motion.js"
     },
+    "./lib/reorder-keys": {
+      "types": "./dist/lib/reorder-keys.d.ts",
+      "source": "./lib/reorder-keys.ts",
+      "default": "./dist/lib/reorder-keys.js"
+    },
     "./lib/row-group": {
       "types": "./dist/lib/row-group.d.ts",
       "source": "./lib/row-group.tsx",

@@ -22,6 +22,7 @@ import {
 } from 'react'
 import { useIcon } from '../../../lib/icon-context'
 import { useReduceMotion } from '../../../lib/reduced-motion'
+import { claimReorderKeys } from '../../../lib/reorder-keys'
 import { useShape } from '../../../lib/shape-context'
 import { useSize } from '../../../lib/size-context'
 import { spring, springEnter } from '../../../lib/springs'
@@ -176,7 +177,7 @@ const Sortable = Object.assign(
       if (lifted) targets.current.get(lifted.id)?.focus({ preventScroll: true })
     }, [ids, lifted])
 
-    const onKeyDown = (id: string) => (e: KeyboardEvent) => {
+    const moveByKey = (id: string, e: KeyboardEvent) => {
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault()
         if (lifted) {
@@ -211,6 +212,13 @@ const Sortable = Object.assign(
       next.splice(to, 0, id)
       setIds(next)
       setAnnouncement(`Moved ${labelOf(id)} to ${position(next, id)}.`)
+    }
+
+    const onKeyDown = (id: string) => (e: KeyboardEvent) => {
+      moveByKey(id, e)
+      // Without `handle` the item itself takes the keys, and motion's Reorder.Item
+      // would move it (or the focus) on its own, past the announcements.
+      if (!handle) claimReorderKeys(e, horizontal ? 'x' : 'y')
     }
 
     const onBlur = (e: FocusEvent) => {
@@ -327,7 +335,9 @@ function Row({
       transition={transition}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
-      {...(handle ? {} : focusProps)}
+      // motion's Reorder.Item makes one item a tab stop of its own; every item is one
+      // here, or, with `handle`, none (the handle takes focus).
+      {...(handle ? { tabIndex: undefined } : focusProps)}
       className={cn(
         'relative transition-[background-color,box-shadow] duration-fast',
         shape.item,
