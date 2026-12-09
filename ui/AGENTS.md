@@ -43,8 +43,10 @@ is specific to this package.
   scans nothing), `vite.ts` holds `docsTheme` (the theme script) and `withUno(configFile)` (UnoCSS plus
   the theme script, the extension kits use). `global.css` imports `base.css` and `docs/chrome.css`; `vite.ts`
   at the root is `withUno` over ui's uno config; `modo.components.tsx` holds the site's `Logo`.
-- `guides/` — the docs' Getting started and Theming pages (not shipped). `test/` — `bun test` for the
-  pure helpers (`date-mask`, FileDropzone's `variants`) and the shape radii against their tokens.
+- `guides/` — the docs' Getting started and Theming pages (not shipped). `test/` — `bun run test` (`bun test`
+  on the `source` condition, so the package's own subpaths load from source, not `dist/`): the pure helpers,
+  `lib/animate` against motion, the shape radii against their tokens, and Chrome runs of Accordion and
+  Sortable (`dom-page.ts`).
 
 ## rules that matter most
 
@@ -97,7 +99,7 @@ cd .. && bun run lint
 ```
 
 ```bash
-bun run build && bun run check:dist && bun test
+bun run build && bun run check:dist && bun run test
 ```
 
 ```bash

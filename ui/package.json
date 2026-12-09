@@ -350,7 +350,7 @@
     "dev": "modo dev",
     "check": "tsc --noEmit",
     "check:dist": "bun scripts/check-dist.ts",
-    "test": "bun test"
+    "test": "bun test --conditions source"
   },
   "dependencies": {
     "@base-ui/react": "1.4.1",
