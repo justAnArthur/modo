@@ -1,0 +1,38 @@
+import { expect, test } from 'bun:test'
+import { spawnSync } from 'node:child_process'
+import { join } from 'node:path'
+import { compileToTables } from 'cn/compiler'
+import { createCn, defaultConfig, mergeConfigs } from 'cn/config'
+import { cnConfig } from '../lib/cn/config'
+import tables from '../lib/cn/tables'
+import { cn } from '../lib/utils'
+import { usedClasses } from '../scripts/cn-used-classes'
+
+// lib/utils's `cn` runs cn's engine on tables compiled from lib/cn/config.ts
+// at build time. cn's own `createCn(config)` runs the same engine on the same
+// config compiled at runtime, so equal tables merge identically.
+// `bun run check:cn` also compares them over every pair of classes in use.
+const ROOT = join(import.meta.dir, '..')
+
+test('lib/cn/tables.js is up to date with lib/cn/config.ts', () => {
+  const check = spawnSync('bun', ['scripts/gen-cn-tables.ts', '--check'], { cwd: ROOT, encoding: 'utf8' })
+  expect(check.stderr).toBe('')
+  expect(check.status).toBe(0)
+})
+
+test('the shipped tables are the runtime compile of the config, with no custom validators or prefix', () => {
+  const compiled = compileToTables(mergeConfigs(defaultConfig(), cnConfig))
+  expect(tables).toEqual(compiled.tables)
+  expect(compiled.validatorImpls).toEqual({})
+  expect(compiled.prefix).toBeUndefined()
+})
+
+test('every class string ui and the kits write merges as before', () => {
+  const runtime = createCn(cnConfig)
+  const { strings } = usedClasses(ROOT)
+  expect(strings.length).toBeGreaterThan(4000)
+  expect(strings.filter(s => cn(s) !== runtime(s))).toEqual([])
+  // modo's own groups: a role size and a color both stay; a later tier wins.
+  expect(cn('text-body', 'text-muted-foreground')).toBe('text-body text-muted-foreground')
+  expect(cn('duration-fast', 'duration-slow')).toBe('duration-slow')
+})

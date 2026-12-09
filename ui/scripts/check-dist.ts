@@ -223,7 +223,7 @@ for (let file = queue.pop(); file; file = queue.pop()) {
       continue
     }
     const base = join(dirname(file), spec)
-    const hit = ['', '.ts', '.tsx', '/index.ts', '/index.tsx'].map(ext => base + ext).find(f => shipped.has(f))
+    const hit = ['', '.ts', '.tsx', '.js', '/index.ts', '/index.tsx'].map(ext => base + ext).find(f => shipped.has(f))
     if (hit) queue.push(hit)
     else failures.push(`${file} imports ${spec}, which is not in the tarball`)
   }
@@ -353,6 +353,17 @@ console.log(`${sourceTargets.length} source targets shipped, reaching ${reached.
 console.log(
   `motion: ${firstLoad.size} first-load chunks, none with its features or Sortable; lib/motion loads them dynamically: ${Boolean(motionChunk)}`,
 )
+
+// `cn` ships its compiled tables (lib/cn/tables.js) and cn's engine, never the config
+// compiler: `cn` (root), `cn/config` and `cn/compiler` would each bring it into every page.
+for (const file of globSync('dist/**/*.js', { cwd: ROOT })) {
+  for (const [, spec] of readFileSync(join(ROOT, file), 'utf8').matchAll(
+    /(?:from|import)\s*\(?\s*['"](cn(?:\/[\w-]+)?)['"]/g,
+  )) {
+    if (spec !== 'cn/engine') failures.push(`${file} imports ${spec}; lib/utils takes cn/engine with lib/cn/tables.js`)
+  }
+}
+console.log('cn: only cn/engine is imported')
 
 if (failures.length) {
   console.error(failures.join('\n'))

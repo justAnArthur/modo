@@ -62,7 +62,7 @@ follow another project.
 
 | Upstream (`registry/default/…`) | Local | Modifications |
 |---|---|---|
-| `lib/utils.ts` | `lib/utils.ts` | `extendTailwindMerge` → `createCn` from `cn/config`, with the same font-size group extension; the local token utilities join their groups too (compact and `micro` type roles as font-size, `weight-*`, the `duration-*` / `delay-*` motion tiers, `rounded-box\|glyph`, and `text-trim` in a group of its own so it never reads as a text color) |
+| `lib/utils.ts` | `lib/utils.ts` + `lib/cn/` | `extendTailwindMerge` → cn's engine (`createCn` from `cn/engine`) on tables compiled at build time from `lib/cn/config.ts`, with the same font-size group extension; the local token utilities join their groups too (compact and `micro` type roles as font-size, `weight-*`, the `duration-*` / `delay-*` motion tiers, `rounded-box\|glyph`, and `text-trim` in a group of its own so it never reads as a text color) |
 | `lib/springs.ts` | `lib/springs.ts` | `goo` tier added (the morph engine's goo: 250ms to land, bounce 0.15, a 200ms spring back, so the neck reforms on the way back); `exitFallbackMs` also reads a spring exit's `visualDuration`; `springEnter(tier)`, a tier without its `exit` |
 | `lib/font-weight.ts` | — | not ported: its `fontWeights` became the `--weight-*` tokens in `tokens/typography.css` (the `weight-*` utilities) |
 | `lib/popup.ts` | `lib/popup.ts` | `popupMotionClass` dropped (the popups morph); `POPUP_SHAPE` (`shapeMap.rounded`), the one shape every popup list reads (Select, Combobox, Dropdown, Command, Search, ColorPicker's format menu) |
@@ -473,9 +473,15 @@ No upstream class string had to change. The current run covers 45 files and
 
 ## `cn`
 
-`lib/utils.ts` exports `cn = createCn({ extend: { classGroups: {
-'font-size': ['text-display', …] } } })` from `cn/config`. `cn` is a compiled
-drop-in for clsx + tailwind-merge with the same `extend` shape.
+`lib/utils.ts` exports `cn`: cn's engine (`createCn` from `cn/engine`) on
+`lib/cn/tables.js`, which `bun run gen:cn` compiles from the class groups in
+`lib/cn/config.ts` (tailwind-merge's `extend` shape). `cn` is a drop-in for
+clsx + tailwind-merge. Compiling at build time keeps cn's config compiler out
+of the browser: 10.9 KB gz instead of 16.3 KB for `createCn` from `cn/config`.
+`cn` is pinned to an exact version, as the tables are in its engine's format.
+The test checks the tables against a runtime compile of the config, and
+`bun run check:cn` (in CI) merges every ordered pair of the classes ui and the
+kits use both ways.
 
 The font-size extension keeps upstream's fix. Without it, `text-body` would
 be read as a text *color*, and `cn('text-body', 'text-muted-foreground')`
