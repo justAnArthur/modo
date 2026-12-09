@@ -50,7 +50,7 @@ Upstream's craft, docs and snippets assume a shadcn + Tailwind + Next app. Read 
 | Radix or `base/` flavor | Base UI only, `@base-ui/react` pinned at 1.4.1 (styling relies on its `--anchor-width`, `--available-height`, `data-side`). |
 | Tailwind v4, `@theme`, `@utility` | UnoCSS `presetWind4` (`uno.config.ts`): `theme` for colors/shadows, custom `rules` for `text-<role>`, `weight-*`, `duration-<tier>`, `rounded-box\|glyph\|pill\|focus-ring\|pill-focus-ring`. |
 | clsx + tailwind-merge | `cn` from `lib/utils.ts`; its class groups already know the local utilities, so `cn('text-body', 'text-muted-foreground')` keeps both. |
-| `framer-motion` | `motion/react` (motion 13). |
+| `framer-motion` | `motion/react` (motion 15): `motion` elements through `lib/motion`, `animate` through `lib/animate`; only the light names (`AnimatePresence`, `MotionConfig`, `useMotionValue`) straight from `motion/react`. |
 | `typeClass(role)`, `useSize().type.<role>`, `--fs-*` / `--lh-*` | `text-<role>` / `text-<role>-compact` utilities over `--text-*` / `--leading-*`. Compact keeps the role's leading. |
 | `fontWeights.semibold` + inline `fontVariationSettings` | `weight-normal\|medium\|semibold\|bold` utilities. |
 | `duration-80\|160\|240`, a hex focus ring | `duration-fast\|moderate\|slow[-exit]`; `ring-focus-ring` / `border-focus-ring`. |
