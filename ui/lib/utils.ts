@@ -7,24 +7,13 @@
  */
 
 import type { CnFunction } from 'cn'
-import { createCn } from 'cn/config'
+import { createCn } from 'cn/engine'
+import tables from './cn/tables'
 
-const TYPE_ROLES = ['display', 'title', 'subtitle', 'body', 'caption', 'micro']
-const TIERS = ['fast', 'fast-exit', 'moderate', 'moderate-exit', 'slow', 'slow-exit']
-
-// The type-scale role utilities (see /docs/sizes) are font sizes, but
-// tailwind-merge can't know that for custom classes — by default anything
-// text-<word> it doesn't recognize is treated as a text *color*, so
-// cn("text-body", "text-muted-foreground") would silently drop the size.
-export const cn: CnFunction = createCn({
-  extend: {
-    classGroups: {
-      'font-size': [{ text: TYPE_ROLES.flatMap(role => [role, `${role}-compact`]) }],
-      'font-variation': [{ weight: ['normal', 'medium', 'semibold', 'bold'] }],
-      duration: [{ duration: TIERS }],
-      delay: [{ delay: TIERS }],
-      rounded: [{ rounded: ['box', 'glyph', 'shell', 'pill-shell'] }],
-      'text-box': ['text-trim'],
-    },
-  },
-})
+/**
+ * clsx-style joining plus tailwind-merge's conflict resolution, with modo's
+ * own class groups (`./cn/config.ts`): `cn('text-body', 'text-muted-foreground')`
+ * keeps both, as one is a size and the other a color. The groups are compiled
+ * into `./cn/tables.js` at build time, so no config compiler ships.
+ */
+export const cn: CnFunction = createCn(tables)

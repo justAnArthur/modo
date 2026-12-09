@@ -23,6 +23,9 @@ jobs:
       - run: bun run build
       - run: bun run check
       - run: bun run test
+      # lib/utils's build-time `cn` tables against cn's runtime compile, over every pair of classes in use.
+      - run: bun run check:cn
+        working-directory: ui
       - name: ui tarball contents
         run: .github/scripts/check-ui-pack.sh
       - name: ai kit tarball contents

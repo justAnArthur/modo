@@ -20,7 +20,8 @@ is specific to this package.
 - `tokens/*.css` — colors (`light-dark()`), typography (`--text-*`, `--leading-*`, `--weight-*`), motion
   (`--duration-*`), radius, spacing. The surface ladder and shadows are in `primitives/systems/surface/surface.css`.
 - `uno.config.ts` — the utilities over the tokens (`text-<role>`, `weight-*`, `duration-<tier>`,
-  `bg-surface-N`, `shadow-surface-N`, `rounded-box|glyph|pill|focus-ring|pill-focus-ring|shell|pill-shell`). `lib/utils.ts` — `cn`, which knows them.
+  `bg-surface-N`, `shadow-surface-N`, `rounded-box|glyph|pill|focus-ring|pill-focus-ring|shell|pill-shell`). `lib/utils.ts` — `cn`, which knows them: its class groups live in `lib/cn/config.ts`; after changing them run
+  `bun run gen:cn` (the test fails on stale `lib/cn/tables.js`).
 - `lib/` — the shared systems: `springs` (+ `springEnter`), `size-context` (+ the pure `size-scale`),
   `shape-context` (+ the pure `shape-classes`), `surface-*` (+ `useLift`), `use-fluid-hover` +
   `fluid-hover-highlight`, `goo-indicator`, `use-morph` + `morph-layers` + `morph-part`,
