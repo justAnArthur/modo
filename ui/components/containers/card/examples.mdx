@@ -198,3 +198,27 @@ changing its look.
     </Card>
   </Card.Group>
 </div>
+
+# Image of your own
+
+`Card.Image` takes an element of yours through `render` (or `asChild`): it gets the banner's classes and
+`data-slot`, its own props win. Here an `<img>` with `decoding="async"` stands in for
+`next/image`'s `<Image src={…} alt="…" width={…} height={…} />`.
+
+<div className="w-full max-w-[320px]">
+  <Card border="outlined">
+    <Card.Image
+      render={
+        <img
+          decoding="async"
+          alt=""
+          src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'><radialGradient id='a' cx='.8' cy='.2' r='1'><stop stop-color='%23FF8A5B' stop-opacity='.9'/><stop offset='1' stop-color='%23FF8A5B' stop-opacity='.15'/></radialGradient><rect width='1' height='1' fill='white'/><rect width='1' height='1' fill='url(%23a)'/></svg>"
+        />
+      }
+    />
+    <Card.Header>
+      <Card.Title>Optimized image</Card.Title>
+      <Card.Description>The framework's image component, with the card's look</Card.Description>
+    </Card.Header>
+  </Card>
+</div>
