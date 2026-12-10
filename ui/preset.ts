@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Preset } from 'unocss'
+import type { Preset, Variant } from 'unocss'
 
 /*
  * The UI theme as a UnoCSS preset: the design system's own uno.config.ts
@@ -298,6 +298,17 @@ export function modoUiContent(): string {
     .join('\n')
 }
 
+/**
+ * `modo-dark:`, the variant the components are written with: inside a `.dark` ancestor, as upstream FF's
+ * `@custom-variant dark (&:is(.dark *))`. Its own name, so the host's `dark:` (a media query, a `[data-theme]`) is
+ * never redefined. tailwind.css declares it as `@custom-variant modo-dark`.
+ */
+export const MODO_DARK = 'modo-dark:'
+const modoDark: Variant = matcher =>
+  matcher.startsWith(MODO_DARK)
+    ? { matcher: matcher.slice(MODO_DARK.length), selector: input => `${input}:is(.dark *)` }
+    : undefined
+
 export interface PresetModoUiOptions {
   /**
    * Also generate the 3.x names (`bg-accent`, `text-title`, `font-sans` …)
@@ -308,7 +319,7 @@ export interface PresetModoUiOptions {
 }
 
 export function presetModoUi({ compat = false }: PresetModoUiOptions = {}): Preset {
-  if (!compat) return { name: '@justanarthur/modo-ui', theme, rules: Object.entries(utilities) }
+  if (!compat) return { name: '@justanarthur/modo-ui', theme, rules: Object.entries(utilities), variants: [modoDark] }
   return {
     name: '@justanarthur/modo-ui',
     theme: {
@@ -319,6 +330,7 @@ export function presetModoUi({ compat = false }: PresetModoUiOptions = {}): Pres
       dropShadow: { ...theme.dropShadow, ...legacyTheme.dropShadow },
     },
     rules: [...Object.entries(utilities), ...Object.entries(legacyUtilities)],
+    variants: [modoDark],
   }
 }
 

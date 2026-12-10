@@ -65,8 +65,9 @@ const tailwind = [
   '/* @justanarthur/modo-ui for Tailwind CSS v4: import after `@import "tailwindcss"`. */',
   '@import "./base.css";',
   ...COMPONENT_DIRS.map(dir => `@source "./${dir}";`),
-  // The components are written against a `.dark` ancestor, as upstream FF.
-  '@custom-variant dark (&:is(.dark *));',
+  // The components are written against a `.dark` ancestor, as upstream FF, under a variant of their own: the host's
+  // `dark:` stays the host's.
+  '@custom-variant modo-dark (&:is(.dark *));',
   // inline: a token is read where it is used, never re-emitted under its own name.
   `@theme inline {\n${themeVars(theme)}\n}`,
   ...Object.entries(utilities).map(tailwindUtility),
@@ -173,6 +174,8 @@ const compat = [
 const tailwindCompat = [
   '/* @justanarthur/modo-ui 3.x names for Tailwind CSS v4 (`bg-accent`, `text-title`, `shadow-surface-1` …), over compat.css: import after tailwind.css. */',
   '@import "./compat.css";',
+  // 3.x redefined the host's `dark:` as a `.dark` ancestor; a 3.x host keeps it.
+  '@custom-variant dark (&:is(.dark *));',
   // No fonts: 3.x left `font-sans` / `font-mono` to the host's Tailwind, over compat.css's `--font-*`.
   `@theme inline {\n${themeVars({ ...legacyTheme, font: undefined })}\n}`,
   ...Object.entries(legacyUtilities).map(tailwindUtility),

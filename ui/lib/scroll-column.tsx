@@ -226,7 +226,7 @@ function ScrollColumnItem<T extends number | string>({
         sizeClasses.text,
         shape.item,
         // FF's tint for a passive region (Accordion's open row); the pick is Select's checked row.
-        band && !selected && 'bg-modo-accent/20 dark:bg-modo-accent/12',
+        band && !selected && 'bg-modo-accent/20 modo-dark:bg-modo-accent/12',
         selected && 'bg-modo-active',
         band && band !== 'single' && 'rounded-none',
         band === 'start' && (horizontal ? 'rounded-s-modo-lg' : 'rounded-t-modo-lg'),

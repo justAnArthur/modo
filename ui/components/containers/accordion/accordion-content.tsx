@@ -209,7 +209,7 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
                   >
                     <motion.div className="absolute inset-0" style={{ opacity: tint }}>
                       {/* Solid shapes, so the goo threshold sees full alpha; the strength fades as one layer. */}
-                      <div className="absolute inset-0 opacity-20 dark:opacity-12">
+                      <div className="absolute inset-0 opacity-20 modo-dark:opacity-12">
                         <div ref={refs.rest} className={cn('absolute inset-0 bg-modo-accent', shape.bg)} />
                         {effect === 'goo' && <GooFilter id={gooId} blur={shape.bgRadius * GOO_BLUR_RATIO} />}
                         <div

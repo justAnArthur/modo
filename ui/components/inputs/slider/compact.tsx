@@ -678,7 +678,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
               {!hideFill && (
                 <motion.div
                   className={cn(
-                    'absolute bg-modo-selected/50 dark:bg-modo-accent/40',
+                    'absolute bg-modo-selected/50 modo-dark:bg-modo-accent/40',
                     vertical ? 'w-full' : 'h-full',
                     fillClassName,
                   )}

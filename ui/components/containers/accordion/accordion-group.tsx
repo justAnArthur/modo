@@ -183,7 +183,7 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>((props, r
                       <motion.div
                         key={`expanded-${index}`}
                         className={cn(
-                          'absolute bg-modo-accent/20 dark:bg-modo-accent/12 pointer-events-none',
+                          'absolute bg-modo-accent/20 modo-dark:bg-modo-accent/12 pointer-events-none',
                           shape.bg,
                         )}
                         // Fades in at the row's rect; the geometry snaps so the fill hugs a moving row.

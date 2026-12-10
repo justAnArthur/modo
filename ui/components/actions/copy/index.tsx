@@ -238,14 +238,14 @@ type CopyProps = CopyBaseProps &
 // The chip's fill: `bg-modo-muted` in light, and in dark three surface steps above the
 // substrate, so it still reads inside a Card or Dialog. Literal per level for the extractor.
 const DARK_CHIP_BG: Record<number, string> = {
-  1: 'dark:bg-modo-surface-1',
-  2: 'dark:bg-modo-surface-2',
-  3: 'dark:bg-modo-surface-3',
-  4: 'dark:bg-modo-surface-4',
-  5: 'dark:bg-modo-surface-5',
-  6: 'dark:bg-modo-surface-6',
-  7: 'dark:bg-modo-surface-7',
-  8: 'dark:bg-modo-surface-8',
+  1: 'modo-dark:bg-modo-surface-1',
+  2: 'modo-dark:bg-modo-surface-2',
+  3: 'modo-dark:bg-modo-surface-3',
+  4: 'modo-dark:bg-modo-surface-4',
+  5: 'modo-dark:bg-modo-surface-5',
+  6: 'modo-dark:bg-modo-surface-6',
+  7: 'modo-dark:bg-modo-surface-7',
+  8: 'modo-dark:bg-modo-surface-8',
 }
 
 /**

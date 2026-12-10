@@ -12,6 +12,7 @@ Breaking: every name modo-ui puts on the page is its own, so a host with a Tailw
 - The codemod `dist/codemod/v4.js` (also `@justanarthur/modo-ui/codemod/v4`) moves sources to the new names.
 - `docs/contract.css` wires modo's generic docs contract (`--border`, `--space-*`, the element roles …) onto the new tokens; docs sites import it before `docs/chrome.css`.
 - The variables an element sets for itself are prefixed too: `--modo-ui-skeleton-pulse-low`, `--modo-ui-scroll-divider-size`, `--modo-ui-scroll-divider-inset`, the `--modo-ui-sf-scroller` timeline.
+- The components' dark-only classes use `modo-dark:` (a `.dark` ancestor); `tailwind.css` no longer redefines the host's `dark:` variant (`tailwind-compat.css` keeps 3.x's). UnoCSS: `presetModoUi()` adds the variant.
 - `cn` groups modo's shadows as sizes (`shadow-modo-button-primary shadow-black/10` keeps both) and knows `rounded-modo-pill|focus-ring|pill-focus-ring`.
 - `@justanarthur/modo-ui/lib/corner` (`cornerPx`, `useCornerPx`): a corner class's radius in px, for corners drawn in JS.
 - The registered properties behind the scroll fades are `--modo-ui-sf-start`, `--modo-ui-sf-end` and `--modo-ui-scroll-fade-size`.
