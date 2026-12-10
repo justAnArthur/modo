@@ -37,13 +37,15 @@ test('every class string ui and the kits write merges as before', () => {
   expect(cn('duration-modo-fast', 'duration-modo-slow')).toBe('duration-modo-slow')
 })
 
-test("modo's shadows are sizes and its pill and focus-ring corners are corners", () => {
+test("modo's shadows are sizes and its pill, focus-ring, item and container corners are corners", () => {
   // a shadow size and a shadow colour both stay; two sizes, the later wins
   expect(cn('shadow-modo-button-primary', 'shadow-black/10')).toBe('shadow-modo-button-primary shadow-black/10')
   expect(cn('shadow-modo-surface-1', 'shadow-modo-surface-3')).toBe('shadow-modo-surface-3')
   expect(cn('shadow-surface-2', 'shadow-lg')).toBe('shadow-lg')
-  for (const corner of ['pill', 'focus-ring', 'pill-focus-ring'])
+  for (const corner of ['pill', 'focus-ring', 'pill-focus-ring', 'item', 'container'])
     expect(cn('rounded-modo-lg', `rounded-modo-${corner}`)).toBe(`rounded-modo-${corner}`)
+  expect(cn('rounded-t-modo-lg', 'rounded-t-modo-item')).toBe('rounded-t-modo-item')
+  expect(cn('rounded-modo-container', 'rounded-modo-3xl')).toBe('rounded-modo-3xl')
 })
 
 test('the shadow group lists every shadow the preset defines', async () => {

@@ -229,8 +229,8 @@ function ScrollColumnItem<T extends number | string>({
         band && !selected && 'bg-modo-accent/20 modo-dark:bg-modo-accent/12',
         selected && 'bg-modo-active',
         band && band !== 'single' && 'rounded-none',
-        band === 'start' && (horizontal ? 'rounded-s-modo-lg' : 'rounded-t-modo-lg'),
-        band === 'end' && (horizontal ? 'rounded-e-modo-lg' : 'rounded-b-modo-lg'),
+        band === 'start' && (horizontal ? 'rounded-s-modo-item' : 'rounded-t-modo-item'),
+        band === 'end' && (horizontal ? 'rounded-e-modo-item' : 'rounded-b-modo-item'),
         selected
           ? 'text-modo-foreground weight-modo-semibold'
           : band

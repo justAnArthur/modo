@@ -18,8 +18,11 @@ const SHADOWS = [
   'swatch-hover',
   'swatch-selected',
 ]
-// The corner scale over --modo-ui-radius (preset.ts): modo-ui's own names only, the 3.x ones were the host's.
-const SCALE = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', 'button', 'control'].map(step => `modo-${step}`)
+// The corner scale over --modo-ui-radius and the button, control, item and container corners (preset.ts): modo-ui's
+// own names only, the 3.x ones were the host's.
+const SCALE = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', 'button', 'control', 'item', 'container'].map(
+  step => `modo-${step}`,
+)
 const SIDES = ['t', 'r', 'b', 'l', 's', 'e']
 
 // Each value under its 4.0 name (`text-modo-body`) and its 3.x name

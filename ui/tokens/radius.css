@@ -16,11 +16,15 @@
        - --modo-ui-radius-box: 0.5 times the knob (5px): checkbox squares and keycaps
          (`rounded-modo-box`).
        - --modo-ui-radius-glyph: 0.3 times (3px): the composer's stop glyph (`rounded-modo-glyph`).
-       - --modo-ui-radius-focus-ring: 0.8 times + 2px (10px): the focus ring 2px outside a rounded
-         item, concentric with it (`rounded-modo-focus-ring`).
-       - --modo-ui-radius-shell: 1.2 times + --modo-ui-space-2 (20px): a shell one spacing step
-         around a 12px container (`rounded-modo-shell`, ShellCard).
-       Their defaults are preset.ts's DERIVED_RADII. */
+       - --modo-ui-radius-item: the `lg` step (8px): the rounded shape's rows, options, highlights
+         and indicators (`rounded-modo-item`, `shape.item` / `bg` / `mergedBg`).
+       - --modo-ui-radius-container: the `xl` step (12px): the surfaces around them, popups, cards,
+         dialogs and tracks (`rounded-modo-container`, `shape.container`).
+       - --modo-ui-radius-focus-ring: the item corner + 2px (10px): the focus ring 2px outside a
+         rounded item, concentric with it (`rounded-modo-focus-ring`).
+       - --modo-ui-radius-shell: the container corner + --modo-ui-space-2 (20px): a shell one spacing
+         step around a container (`rounded-modo-shell`, ShellCard).
+       Their defaults are preset.ts's ROLE_RADII and DERIVED_RADII. */
 
     /* The pill shape's own steps, fixed: its item corner, the focus ring 2px outside
        it, and a shell one spacing step around a 24px pill container

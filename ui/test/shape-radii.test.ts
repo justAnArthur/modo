@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { createGenerator } from 'unocss'
 import { shapeMap } from '../lib/shape-classes'
-import { RADIUS_SCALE } from '../preset'
+import { legacyUtilities, RADIUS_SCALE } from '../preset'
 import config from '../uno.config'
 
 const uno = await createGenerator(config)
@@ -67,7 +67,7 @@ describe('the corner scale', () => {
         ([name, value]) => name !== '--modo-ui-radius' && value.includes('--modo-ui-radius'),
       ),
     ).toEqual([])
-    for (const name of ['box', 'glyph', 'focus-ring', 'shell', 'lg', 'button', 'control']) {
+    for (const name of ['box', 'glyph', 'focus-ring', 'shell', 'lg', 'button', 'control', 'item', 'container']) {
       const { css } = await uno.generate(`rounded-modo-${name}`, { preflights: false })
       expect(css, name).toContain('var(--modo-ui-radius)')
     }
@@ -88,7 +88,19 @@ describe('the corner scale', () => {
   })
 
   test("is wind4's steps at the default --modo-ui-radius", async () => {
-    const steps = { xs: 2, sm: 4, md: 6, lg: 8, xl: 12, '2xl': 16, '3xl': 24, button: 8, control: 8 }
+    const steps = {
+      xs: 2,
+      sm: 4,
+      md: 6,
+      lg: 8,
+      xl: 12,
+      '2xl': 16,
+      '3xl': 24,
+      button: 8,
+      control: 8,
+      item: 8,
+      container: 12,
+    }
     for (const [step, value] of Object.entries(steps)) expect(await px(`rounded-modo-${step}`), step).toBe(value)
     expect(await px('rounded-t-modo-lg')).toBe(8)
     expect(Object.keys(RADIUS_SCALE)).toEqual(['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'])
@@ -130,11 +142,76 @@ describe('the corner scale', () => {
     expect(bare(context)).toContain(bare(`'${chain}'`))
   })
 
+  describe('the item and container corners', () => {
+    test("default to the knob's lg and xl steps, so the rounded shape draws what it did", async () => {
+      expect(await px('rounded-modo-item')).toBe(8)
+      expect(await px('rounded-modo-container')).toBe(12)
+      expect(await px('rounded-modo-item', { ...tokens, '--modo-ui-radius': '20px' })).toBe(16)
+      expect(await px('rounded-modo-container', { ...tokens, '--modo-ui-radius': '20px' })).toBe(24)
+      const { rounded } = shapeMap
+      expect([rounded.item, rounded.bg, rounded.mergedBg, rounded.container]).toEqual([
+        'rounded-modo-item',
+        'rounded-modo-item',
+        'rounded-modo-item',
+        'rounded-modo-container',
+      ])
+    })
+
+    test('--modo-ui-radius-item and --modo-ui-radius-container set them apart from the knob', async () => {
+      // camasys-web's 3.x look: 24px rows inside 12px surfaces, which no single knob gives
+      const host = { ...tokens, '--modo-ui-radius-item': '24px', '--modo-ui-radius-container': '0.75rem' }
+      for (const name of [shapeMap.rounded.item, shapeMap.rounded.bg, shapeMap.rounded.mergedBg, 'rounded-t-modo-item'])
+        expect(await px(name, host), name).toBe(24)
+      for (const name of [shapeMap.rounded.container, 'rounded-b-modo-container'])
+        expect(await px(name, host), name).toBe(12)
+      // the other corners keep following the knob
+      for (const [name, value] of Object.entries({ lg: 8, xl: 12, button: 8, control: 8, box: 5 }))
+        expect(await px(`rounded-modo-${name}`, host), name).toBe(value)
+    })
+
+    test('the focus ring stays 2px outside the item, the shell a spacing step around the container', async () => {
+      const host = { ...tokens, '--modo-ui-radius-item': '24px', '--modo-ui-radius-container': '18px' }
+      expect(await px(shapeMap.rounded.focusRing, host)).toBe(26)
+      expect(await px('rounded-modo-shell', host)).toBe(26)
+      // their own tokens still win
+      expect(await px('rounded-modo-focus-ring', { ...host, '--modo-ui-radius-focus-ring': '4px' })).toBe(4)
+      expect(await px('rounded-modo-shell', { ...host, '--modo-ui-radius-shell': '6px' })).toBe(6)
+    })
+
+    test('the pill shape keeps its own corners', async () => {
+      const host = { ...tokens, '--modo-ui-radius-item': '24px', '--modo-ui-radius-container': '18px' }
+      expect(await px(shapeMap.pill.item, host)).toBe(20)
+      expect(await px(shapeMap.pill.focusRing, host)).toBe(22)
+      expect(await px(shapeMap.pill.container, host)).toBe(24)
+    })
+
+    test('follow the lg and xl step tokens while their own are unset', async () => {
+      const steps = { ...tokens, '--modo-ui-radius-lg': '24px', '--modo-ui-radius-xl': '18px' }
+      expect(await px('rounded-modo-item', steps)).toBe(24)
+      expect(await px('rounded-modo-container', steps)).toBe(18)
+      expect(await px('rounded-modo-shell', steps)).toBe(26)
+      expect(await px('rounded-modo-item', { ...steps, '--modo-ui-radius-item': '6px' })).toBe(6)
+      expect(await px('rounded-modo-container', { ...steps, '--modo-ui-radius-container': '4px' })).toBe(4)
+    })
+
+    test('are modo-ui names only: the 3.x utilities never read them', () => {
+      expect(JSON.stringify(legacyUtilities)).not.toMatch(/radius-(item|container)/)
+      expect(legacyUtilities['rounded-focus-ring']).toEqual({
+        'border-radius': 'var(--radius-focus-ring, calc(var(--radius-lg, calc(var(--radius) * 0.8)) + 2px))',
+      })
+      expect(legacyUtilities['rounded-shell']).toEqual({
+        'border-radius': 'var(--radius-shell, calc(var(--radius) * 1.2 + var(--space-2)))',
+      })
+    })
+  })
+
   describe('does not depend on the root font size', () => {
     const corners = [
       ...Object.keys(RADIUS_SCALE),
       'button',
       'control',
+      'item',
+      'container',
       't-modo-lg',
       'box',
       'glyph',
@@ -182,6 +259,8 @@ describe('the corner scale', () => {
         '3xl': 24,
         button: 8,
         control: 8,
+        item: 8,
+        container: 12,
       }
       for (const [name, value] of Object.entries(v3))
         expect(await px(`rounded-modo-${name}`, tokens, 13), name).toBe(value)
