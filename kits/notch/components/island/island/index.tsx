@@ -136,7 +136,7 @@ function Layer({ shape, top = 0, reduced, interactive, children }: LayerProps) {
  * nothing is clipped or filtered: the clip runs only while the outline moves,
  * the goo only while the bubble detaches or rejoins.
  *
- * It is always true black (`fill-ink`), the color of the notch it grows from,
+ * It is always true black (`fill-modo-ink`), the color of the notch it grows from,
  * and its content takes modo-ui's dark scope one surface up, so a tile inside
  * reads as raised. Content reads the island's state and geometry with
  * `useIsland()`.
@@ -338,13 +338,13 @@ export default function Island({
       >
         {goo && (
           <div aria-hidden className="absolute top-0 left-1/2">
-            <GooLayer active blur={GOO_BLUR} box={goo} fill="bg-ink">
+            <GooLayer active blur={GOO_BLUR} box={goo} fill="bg-modo-ink">
               <motion.div
-                className="absolute top-0 left-0 bg-ink"
+                className="absolute top-0 left-0 bg-modo-ink"
                 style={{ x: bodyX, y: bodyY, width: w, height: bodyHeight, borderRadius: radius }}
               />
               <motion.div
-                className="absolute top-0 left-0 rounded-full bg-ink"
+                className="absolute top-0 left-0 rounded-full bg-modo-ink"
                 style={{ x: bubbleLeft, y: bubbleTop, width: bubbleSize, height: bubbleSize }}
               />
             </GooLayer>
@@ -352,7 +352,7 @@ export default function Island({
         )}
 
         <svg aria-hidden className="absolute top-0 left-1/2 overflow-visible" width="1" height="1">
-          <g className="pointer-events-auto fill-ink">
+          <g className="pointer-events-auto fill-modo-ink">
             <motion.path d={d} />
             {bubbleShown && <motion.circle cx={bubbleX} cy={notch.height / 2} r={bubbleR} />}
           </g>
@@ -363,7 +363,7 @@ export default function Island({
             type="button"
             aria-label={label}
             aria-expanded={false}
-            className="pointer-events-auto absolute top-0 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-focus-ring"
+            className="pointer-events-auto absolute top-0 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring"
             style={{
               left: `calc(50% - ${shape.w / 2}px)`,
               width: shape.w,
@@ -376,7 +376,7 @@ export default function Island({
         )}
 
         <motion.div
-          className="dark pointer-events-none absolute inset-0 text-foreground"
+          className="dark pointer-events-none absolute inset-0 text-modo-foreground"
           // 'none' at rest, not unset: motion keeps the last value it wrote.
           style={{ clipPath: moving ? clipPath : 'none' }}
         >
@@ -387,7 +387,7 @@ export default function Island({
 
         {(split || bubbleShown) && (
           <motion.div
-            className="dark pointer-events-auto absolute top-0 left-1/2 flex items-center justify-center text-foreground"
+            className="dark pointer-events-auto absolute top-0 left-1/2 flex items-center justify-center text-modo-foreground"
             style={{ x: bubbleLeft, y: notch.height / 2 - bubble.r, width: bubble.r * 2, height: bubble.r * 2 }}
           >
             <AnimatePresence initial={false}>

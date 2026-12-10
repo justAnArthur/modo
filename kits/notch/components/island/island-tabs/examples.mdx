@@ -9,7 +9,7 @@ import { Fit } from '../../../mock/island-content'
 Seven tabs balance across the wings, the left one taking the odd one; the pill melts across the gap.
 
 <Fit width={720}>
-<div className="dark w-full rounded-box bg-ink px-5 text-foreground">
+<div className="dark w-full rounded-modo-box bg-modo-ink px-5 text-modo-foreground">
   <IslandTabs tabs={TABS} size="compact" trailing={<Button variant="ghost" size="icon-compact" aria-label="Settings"><Settings size={14} strokeWidth={1.5} /></Button>} />
 </div>
 </Fit>
@@ -19,7 +19,7 @@ Seven tabs balance across the wings, the left one taking the odd one; the pill m
 Three tabs balance too, the left wing taking the odd one.
 
 <Fit width={720}>
-<div className="dark w-full rounded-box bg-ink px-5 text-foreground">
+<div className="dark w-full rounded-modo-box bg-modo-ink px-5 text-modo-foreground">
   <IslandTabs
     size="compact"
     defaultValue="calendar"
@@ -37,7 +37,7 @@ Three tabs balance too, the left wing taking the odd one.
 Past what both wings hold, the strip scrolls behind the notch; its edges fade and a vertical wheel scrolls it sideways.
 
 <Fit width={420}>
-<div className="dark w-full rounded-box bg-ink px-5 text-foreground">
+<div className="dark w-full rounded-modo-box bg-modo-ink px-5 text-modo-foreground">
   <IslandTabs tabs={[...TABS, ...TABS.map(t => ({ ...t, value: t.value + '-2' }))]} size="compact" />
 </div>
 </Fit>
@@ -47,7 +47,7 @@ Past what both wings hold, the strip scrolls behind the notch; its edges fade an
 The default step: 36px tabs for a roomier panel.
 
 <Fit width={720}>
-<div className="dark w-full rounded-box bg-ink px-5 text-foreground">
+<div className="dark w-full rounded-modo-box bg-modo-ink px-5 text-modo-foreground">
   <IslandTabs tabs={TABS} defaultValue="system" />
 </div>
 </Fit>

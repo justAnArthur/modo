@@ -74,7 +74,7 @@ export const EVENTS: AgendaEvent[] = [
     start: at(0, 0, 0),
     end: at(1, 0, 0),
     allDay: true,
-    color: 'var(--badge-green)',
+    color: 'var(--modo-ui-badge-green)',
   },
   {
     id: 'review',
@@ -82,16 +82,22 @@ export const EVENTS: AgendaEvent[] = [
     start: at(0, 10, 30),
     end: at(0, 11, 15),
     location: 'Studio 2',
-    color: 'var(--badge-blue)',
+    color: 'var(--modo-ui-badge-blue)',
   },
-  { id: 'lunch', title: 'Lunch with Ana', start: at(0, 12, 45), end: at(0, 13, 45), color: 'var(--badge-orange)' },
+  {
+    id: 'lunch',
+    title: 'Lunch with Ana',
+    start: at(0, 12, 45),
+    end: at(0, 13, 45),
+    color: 'var(--modo-ui-badge-orange)',
+  },
   {
     id: 'ship',
     title: 'Ship the island kit',
     start: at(0, 16, 0),
     end: at(0, 16, 30),
     meetingUrl: 'https://meet.example.com/ship',
-    color: 'var(--badge-violet)',
+    color: 'var(--modo-ui-badge-violet)',
   },
   {
     id: 'standup',
@@ -99,7 +105,7 @@ export const EVENTS: AgendaEvent[] = [
     start: at(1, 9, 30),
     end: at(1, 9, 45),
     meetingUrl: 'https://meet.example.com/standup',
-    color: 'var(--badge-blue)',
+    color: 'var(--modo-ui-badge-blue)',
   },
   {
     id: 'dentist',
@@ -107,7 +113,7 @@ export const EVENTS: AgendaEvent[] = [
     start: at(1, 14, 0),
     end: at(1, 15, 0),
     location: 'Main St 12',
-    color: 'var(--badge-rose)',
+    color: 'var(--modo-ui-badge-rose)',
   },
   {
     id: 'sync',
@@ -115,7 +121,7 @@ export const EVENTS: AgendaEvent[] = [
     start: at(1, 11, 0),
     end: at(1, 12, 0),
     meetingUrl: 'https://meet.example.com/sync',
-    color: 'var(--badge-blue)',
+    color: 'var(--modo-ui-badge-blue)',
   },
   {
     id: 'gym',
@@ -123,7 +129,7 @@ export const EVENTS: AgendaEvent[] = [
     start: at(1, 18, 30),
     end: at(1, 20, 0),
     location: 'Boulder Bar',
-    color: 'var(--badge-green)',
+    color: 'var(--modo-ui-badge-green)',
   },
   {
     id: 'retro',
@@ -131,7 +137,7 @@ export const EVENTS: AgendaEvent[] = [
     start: at(2, 15, 0),
     end: at(2, 16, 0),
     meetingUrl: 'https://meet.example.com/retro',
-    color: 'var(--badge-violet)',
+    color: 'var(--modo-ui-badge-violet)',
   },
   {
     id: 'conference',
@@ -139,7 +145,7 @@ export const EVENTS: AgendaEvent[] = [
     start: at(3, 0, 0),
     end: at(5, 0, 0),
     allDay: true,
-    color: 'var(--badge-orange)',
+    color: 'var(--modo-ui-badge-orange)',
   },
   {
     id: 'talk',
@@ -147,7 +153,7 @@ export const EVENTS: AgendaEvent[] = [
     start: at(3, 13, 30),
     end: at(3, 14, 15),
     location: 'Hall B',
-    color: 'var(--badge-orange)',
+    color: 'var(--modo-ui-badge-orange)',
   },
   {
     id: 'dinner',
@@ -155,7 +161,7 @@ export const EVENTS: AgendaEvent[] = [
     start: at(4, 19, 0),
     end: at(4, 21, 0),
     location: 'Bistro Dunaj',
-    color: 'var(--badge-rose)',
+    color: 'var(--modo-ui-badge-rose)',
   },
 ]
 
@@ -169,7 +175,7 @@ export function soonEvent(minutes = 4): AgendaEvent {
     end: start + 45 * MINUTE,
     location: 'Studio 2',
     meetingUrl: 'https://meet.example.com/review',
-    color: 'var(--badge-blue)',
+    color: 'var(--modo-ui-badge-blue)',
   }
 }
 

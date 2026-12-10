@@ -167,16 +167,16 @@ const GLYPH: Record<WeatherCondition, LucideIcon> = {
 
 // Literal table: UnoCSS only generates the classes it can read whole. The hue is the condition's: sun, water, the rest plain.
 const HUE: Record<WeatherCondition, string> = {
-  clear: 'text-status-warning',
-  'partly-cloudy': 'text-status-warning',
-  cloudy: 'text-foreground',
-  fog: 'text-foreground',
-  drizzle: 'text-status-info',
-  rain: 'text-status-info',
-  'heavy-rain': 'text-status-info',
-  sleet: 'text-status-info',
-  snow: 'text-foreground',
-  thunderstorm: 'text-status-info',
+  clear: 'text-modo-status-warning',
+  'partly-cloudy': 'text-modo-status-warning',
+  cloudy: 'text-modo-foreground',
+  fog: 'text-modo-foreground',
+  drizzle: 'text-modo-status-info',
+  rain: 'text-modo-status-info',
+  'heavy-rain': 'text-modo-status-info',
+  sleet: 'text-modo-status-info',
+  snow: 'text-modo-foreground',
+  thunderstorm: 'text-modo-status-info',
 }
 
 const HERO_GLYPH: Record<SizeVariant, number> = { default: 30, compact: 24 }
@@ -229,7 +229,7 @@ function glyphFor(condition: WeatherCondition, isDay = true): LucideIcon {
 
 /** The hue for a condition: the sun's only by day. */
 function hueFor(condition: WeatherCondition, isDay = true) {
-  if (!isDay && (condition === 'clear' || condition === 'partly-cloudy')) return 'text-foreground'
+  if (!isDay && (condition === 'clear' || condition === 'partly-cloudy')) return 'text-modo-foreground'
   return HUE[condition]
 }
 
@@ -288,7 +288,7 @@ function rainToday(today: WeatherDay | undefined, hours: WeatherHour[], midnight
 
 /** The first hour, from `now`, with a chance of rain worth saying, while it isn't raining already. */
 function rainAhead(current: WeatherNow, hours: WeatherHour[]) {
-  if (HUE[current.condition] === 'text-status-info') return undefined
+  if (HUE[current.condition] === 'text-modo-status-info') return undefined
   return hours.find(hour => (hour.precipitation ?? 0) >= 50)
 }
 
@@ -312,16 +312,16 @@ function Hours({ hours, unit, locale }: { hours: WeatherHour[]; unit: WeatherUni
     <div className="flex min-w-0 justify-between">
       {hours.map((hour, i) => (
         <div key={hour.time} className="flex min-w-0 flex-1 flex-col items-center gap-1 tabular-nums">
-          <span className="whitespace-nowrap text-caption text-muted-foreground">{labels[i]}</span>
+          <span className="whitespace-nowrap text-modo-caption text-modo-muted-foreground">{labels[i]}</span>
           <Glyph
             condition={hour.condition}
             isDay={hour.isDay}
             size={STRIP_GLYPH[size.variant]}
-            className="text-foreground"
+            className="text-modo-foreground"
           />
-          <span className="text-body text-foreground">{temp(hour.temperature, unit)}</span>
+          <span className="text-modo-body text-modo-foreground">{temp(hour.temperature, unit)}</span>
           {wet && (
-            <span className="h-4 text-caption text-status-info">
+            <span className="h-4 text-modo-caption text-modo-status-info">
               {(hour.precipitation ?? 0) >= WET && `${hour.precipitation}%`}
             </span>
           )}
@@ -337,14 +337,14 @@ function Tomorrow({ day, unit }: { day: WeatherDay; unit: WeatherUnit }) {
       leading="Tomorrow"
       trailing={
         <>
-          {(day.precipitation ?? 0) >= WET && <span className="text-status-info">{day.precipitation}%</span>}
-          <span className="text-foreground">{temp(day.high, unit)}</span>
+          {(day.precipitation ?? 0) >= WET && <span className="text-modo-status-info">{day.precipitation}%</span>}
+          <span className="text-modo-foreground">{temp(day.high, unit)}</span>
           <span>{temp(day.low, unit)}</span>
         </>
       }
     >
       <span className="flex min-w-0 items-center gap-2">
-        <Glyph condition={day.condition} size={14} className="text-muted-foreground" />
+        <Glyph condition={day.condition} size={14} className="text-modo-muted-foreground" />
         <span className="truncate">{LABEL[day.condition]}</span>
       </span>
     </Widget.Row>
@@ -385,16 +385,16 @@ function TemperatureCurve({ hours, unit }: { hours: WeatherHour[]; unit: Weather
           strokeWidth={1.5}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="text-muted-foreground"
+          className="text-modo-muted-foreground"
         />
         {points.map((point, i) => (
-          <circle key={hours[i]!.time} cx={point.x} cy={point.y} r={2.5} className="fill-foreground" />
+          <circle key={hours[i]!.time} cx={point.x} cy={point.y} r={2.5} className="fill-modo-foreground" />
         ))}
       </svg>
       {points.map((point, i) => (
         <span
           key={hours[i]!.time}
-          className="absolute w-12 -translate-y-full pb-1 text-center text-body text-foreground"
+          className="absolute w-12 -translate-y-full pb-1 text-center text-modo-body text-modo-foreground"
           style={{ left: i * COLUMN, top: point.y }}
         >
           {temp(hours[i]!.temperature, unit)}
@@ -415,7 +415,7 @@ function HourStrip({ hours, unit, locale }: StripProps) {
         <div className="flex">
           {hours.map((hour, i) => (
             <div key={hour.time} className="flex w-12 shrink-0 flex-col items-center gap-1.5">
-              <span className="whitespace-nowrap text-caption text-muted-foreground">{labels[i]}</span>
+              <span className="whitespace-nowrap text-modo-caption text-modo-muted-foreground">{labels[i]}</span>
               <Glyph
                 condition={hour.condition}
                 isDay={hour.isDay}
@@ -424,7 +424,7 @@ function HourStrip({ hours, unit, locale }: StripProps) {
               />
               {/* Under its own hour's glyph, not past the curve where it reads as a row of its own. */}
               {wet && (
-                <span className="h-4 text-caption text-status-info">
+                <span className="h-4 text-modo-caption text-modo-status-info">
                   {(hour.precipitation ?? 0) >= WET && `${hour.precipitation}%`}
                 </span>
               )}
@@ -448,22 +448,22 @@ function Week({ days, unit, locale }: WeekProps) {
   const low = Math.min(...days.map(day => day.low))
   const span = Math.max(...days.map(day => day.high)) - low || 1
   return days.map((day, i) => (
-    <div key={day.date} className="flex h-8 min-w-0 items-center gap-3 text-body tabular-nums">
-      <span className="w-12 shrink-0 truncate text-foreground">
+    <div key={day.date} className="flex h-8 min-w-0 items-center gap-3 text-modo-body tabular-nums">
+      <span className="w-12 shrink-0 truncate text-modo-foreground">
         {i === 0 ? 'Today' : new Date(day.date).toLocaleDateString(locale, { weekday: 'short' })}
       </span>
       <Glyph condition={day.condition} size={16} className={hueFor(day.condition)} />
-      <span className="w-9 shrink-0 text-caption text-status-info">
+      <span className="w-9 shrink-0 text-modo-caption text-modo-status-info">
         {(day.precipitation ?? 0) >= WET && `${day.precipitation}%`}
       </span>
-      <span className="w-8 shrink-0 text-right text-muted-foreground">{temp(day.low, unit)}</span>
-      <span className="relative h-1 min-w-12 flex-1 rounded-full bg-active">
+      <span className="w-8 shrink-0 text-right text-modo-muted-foreground">{temp(day.low, unit)}</span>
+      <span className="relative h-1 min-w-12 flex-1 rounded-full bg-modo-active">
         <span
-          className="absolute inset-y-0 rounded-full bg-foreground"
+          className="absolute inset-y-0 rounded-full bg-modo-foreground"
           style={{ left: `${((day.low - low) / span) * 100}%`, width: `${((day.high - day.low) / span) * 100}%` }}
         />
       </span>
-      <span className="w-8 shrink-0 text-foreground">{temp(day.high, unit)}</span>
+      <span className="w-8 shrink-0 text-modo-foreground">{temp(day.high, unit)}</span>
     </div>
   ))
 }
@@ -477,10 +477,10 @@ interface DetailProps {
 /** One fact of the tall layout's details: a glyph, what it is, muted, and its value. */
 function Detail({ icon: Icon, label, children }: DetailProps) {
   return (
-    <div className="flex h-8 min-w-0 items-center gap-2 text-body">
-      <Icon aria-hidden size={14} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
-      <span className="min-w-0 flex-1 truncate text-muted-foreground">{label}</span>
-      <span className="shrink-0 whitespace-nowrap tabular-nums text-foreground">{children}</span>
+    <div className="flex h-8 min-w-0 items-center gap-2 text-modo-body">
+      <Icon aria-hidden size={14} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
+      <span className="min-w-0 flex-1 truncate text-modo-muted-foreground">{label}</span>
+      <span className="shrink-0 whitespace-nowrap tabular-nums text-modo-foreground">{children}</span>
     </div>
   )
 }
@@ -532,7 +532,9 @@ function WeatherLeading({ current }: PartProps) {
 /** The compact island's right wing: the temperature. */
 function WeatherTrailing({ current, unit = 'celsius' }: PartProps & { unit?: WeatherUnit }) {
   return (
-    <span className="text-caption weight-semibold text-foreground tabular-nums">{temp(current.temperature, unit)}</span>
+    <span className="text-modo-caption weight-modo-semibold text-modo-foreground tabular-nums">
+      {temp(current.temperature, unit)}
+    </span>
   )
 }
 
@@ -558,9 +560,9 @@ type WeatherAlertSeverity = 'notice' | 'warning' | 'severe'
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const ALERT_TILE: Record<WeatherAlertSeverity, string> = {
-  notice: 'bg-status-info/16 text-status-info',
-  warning: 'bg-status-warning/16 text-status-warning',
-  severe: 'bg-status-error/16 text-status-error',
+  notice: 'bg-modo-status-info/16 text-modo-status-info',
+  warning: 'bg-modo-status-warning/16 text-modo-status-warning',
+  severe: 'bg-modo-status-error/16 text-modo-status-error',
 }
 
 interface WeatherAlertProps {
@@ -762,7 +764,7 @@ const Weather = Object.assign(
     const header = (
       <Widget.Header
         icon={MapPin}
-        trailing={freshness && <span className="whitespace-nowrap pr-1 text-caption">{freshness}</span>}
+        trailing={freshness && <span className="whitespace-nowrap pr-1 text-modo-caption">{freshness}</span>}
       >
         {location ?? 'Current location'}
       </Widget.Header>
@@ -807,7 +809,7 @@ const Weather = Object.assign(
                 <Week days={week} unit={unit} locale={locale} />
               </Widget.Section>
             )}
-            <Widget.Section label="Details" className="w-[38%] shrink-0 border-l border-border pl-5">
+            <Widget.Section label="Details" className="w-[38%] shrink-0 border-l border-modo-border pl-5">
               {current.apparent !== undefined && (
                 <Detail icon={Thermometer} label="Feels like">
                   {temp(current.apparent, unit)}

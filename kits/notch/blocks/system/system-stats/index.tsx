@@ -225,7 +225,7 @@ function Processes({ processes }: { processes: StatsProcess[] }) {
         </Widget.Row>
       ))}
       {more > 0 && (
-        <span className="flex h-6 items-center pl-17.5 text-caption text-muted-foreground">{more} more</span>
+        <span className="flex h-6 items-center pl-17.5 text-modo-caption text-modo-muted-foreground">{more} more</span>
       )}
     </Widget.Section>
   )
@@ -258,7 +258,7 @@ function Trend({ label, icon: Icon, value, unit, series, caption, className }: T
           area={!isFlat(series)}
           tone={toneOf(value ?? 0)}
           label={name}
-          className={cn('my-1 h-10 w-full', value === undefined && 'text-muted-foreground')}
+          className={cn('my-1 h-10 w-full', value === undefined && 'text-modo-muted-foreground')}
         />
       ) : (
         <span className="my-1 flex h-10 items-center">
@@ -300,7 +300,7 @@ function batteryTone({ level, charging }: StatsBattery): MeterTone {
 
 function ProcessTable({ processes }: { processes: StatsProcess[] }) {
   const top = [...processes].sort((a, b) => b.cpu - a.cpu).slice(0, SHEET_ROWS)
-  const head = 'text-caption weight-normal text-muted-foreground'
+  const head = 'text-modo-caption weight-modo-normal text-modo-muted-foreground'
   return (
     <Widget.Section label="Top processes" trailing={<span>by CPU</span>}>
       <Table>
@@ -314,7 +314,7 @@ function ProcessTable({ processes }: { processes: StatsProcess[] }) {
         <Table.Body>
           {top.map(process => (
             <Table.Row key={process.id}>
-              <Table.Cell className="text-foreground">{process.name}</Table.Cell>
+              <Table.Cell className="text-modo-foreground">{process.name}</Table.Cell>
               <Table.Cell>
                 <span className="flex items-center justify-end gap-3">
                   <Meter variant="line" value={process.cpu} label={`${process.name}, CPU`} className="w-24" />
@@ -373,21 +373,21 @@ function Sheet({ samples, hero, battery, disk, uptime, processes, size, classNam
     <Widget.Sheet size={size} className={className}>
       <div className="flex min-w-0 flex-col gap-2">
         <Widget.Header icon={Activity}>{uptime === undefined ? 'System' : `System · up ${span(uptime)}`}</Widget.Header>
-        <div className="grid grid-cols-2 divide-x divide-border [&>*]:px-6 [&>*:first-child]:pl-0 [&>*:last-child]:pr-0">
+        <div className="grid grid-cols-2 divide-x divide-modo-border [&>*]:px-6 [&>*:first-child]:pl-0 [&>*:last-child]:pr-0">
           {first}
           {second}
         </div>
       </div>
 
-      <div className="grid auto-cols-fr grid-flow-col divide-x divide-border [&>*]:px-6 [&>*:first-child]:pl-0 [&>*:last-child]:pr-0">
+      <div className="grid auto-cols-fr grid-flow-col divide-x divide-modo-border [&>*]:px-6 [&>*:first-child]:pl-0 [&>*:last-child]:pr-0">
         <div className="flex min-w-0 flex-col gap-1" aria-busy={!last}>
           <Widget.Header icon={Network}>Network</Widget.Header>
           <div className="flex min-w-0 items-baseline gap-5">
-            <span className="flex items-center gap-1.5 whitespace-nowrap text-title weight-semibold tabular-nums text-foreground">
-              <ArrowDown size={16} strokeWidth={1.5} aria-label="In" className="text-muted-foreground" />
+            <span className="flex items-center gap-1.5 whitespace-nowrap text-modo-title weight-modo-semibold tabular-nums text-modo-foreground">
+              <ArrowDown size={16} strokeWidth={1.5} aria-label="In" className="text-modo-muted-foreground" />
               {last ? rate(last.netIn) : '–'}
             </span>
-            <span className="flex items-center gap-1.5 whitespace-nowrap text-title weight-semibold tabular-nums text-muted-foreground">
+            <span className="flex items-center gap-1.5 whitespace-nowrap text-modo-title weight-modo-semibold tabular-nums text-modo-muted-foreground">
               <ArrowUp size={16} strokeWidth={1.5} aria-label="Out" />
               {last ? rate(last.netOut) : '–'}
             </span>
@@ -397,7 +397,7 @@ function Sheet({ samples, hero, battery, disk, uptime, processes, size, classNam
             secondary={isFlat(netOut) ? undefined : netOut}
             area={!isFlat(netIn)}
             label={last ? `Network, ${rate(last.netIn)} in, ${rate(last.netOut)} out` : 'Network, measuring'}
-            className={cn('my-1 h-9 w-full', !last && 'text-muted-foreground')}
+            className={cn('my-1 h-9 w-full', !last && 'text-modo-muted-foreground')}
           />
         </div>
         {battery && (
@@ -426,13 +426,17 @@ function Sheet({ samples, hero, battery, disk, uptime, processes, size, classNam
 
 /** The compact island's left wing: the CPU glyph. */
 function SystemStatsLeading() {
-  return <Cpu size={16} strokeWidth={1.5} className="text-muted-foreground" />
+  return <Cpu size={16} strokeWidth={1.5} className="text-modo-muted-foreground" />
 }
 
 /** The compact island's right wing: the CPU load, a dash until the first reading. */
 function SystemStatsTrailing({ sample }: { sample?: StatsSample }) {
-  if (!sample) return <span className="text-caption weight-semibold text-muted-foreground">–</span>
-  return <span className="text-caption weight-semibold tabular-nums text-foreground">{percent(sample.cpu)}</span>
+  if (!sample) return <span className="text-modo-caption weight-modo-semibold text-modo-muted-foreground">–</span>
+  return (
+    <span className="text-modo-caption weight-modo-semibold tabular-nums text-modo-foreground">
+      {percent(sample.cpu)}
+    </span>
+  )
 }
 
 /** The split island's bubble: the CPU load as a ring, in the warning hue from 75% and the error hue from 90%. */
@@ -541,7 +545,7 @@ const SystemStats = Object.assign(
               area={!isFlat(series)}
               tone={toneOf(load)}
               label={last ? `${name}, ${percent(load)}` : `${name}, measuring`}
-              className={cn('mb-1.5 h-9 min-w-0 flex-1', !last && 'text-muted-foreground')}
+              className={cn('mb-1.5 h-9 min-w-0 flex-1', !last && 'text-modo-muted-foreground')}
             />
           ) : (
             <Meter

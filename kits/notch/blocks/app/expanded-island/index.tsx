@@ -115,7 +115,7 @@ export default function ExpandedIsland({
       </SizeProvider>
       <div className="flex min-h-0 flex-1 flex-col pb-3">
         <div className="flex h-6 shrink-0 items-end" style={{ paddingInline: INSET }}>
-          <span className="truncate text-caption weight-medium text-muted-foreground">{title}</span>
+          <span className="truncate text-modo-caption weight-modo-medium text-modo-muted-foreground">{title}</span>
         </div>
         <ScrollArea
           key={tab?.value}
@@ -132,7 +132,9 @@ export default function ExpandedIsland({
             {tab ? (
               tab.content
             ) : (
-              <div className="flex items-center justify-center text-caption text-muted-foreground">{empty}</div>
+              <div className="flex items-center justify-center text-modo-caption text-modo-muted-foreground">
+                {empty}
+              </div>
             )}
           </motion.div>
         </ScrollArea>

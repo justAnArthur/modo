@@ -52,18 +52,18 @@ export function MockDesktop({
     <div ref={outer} className="w-full" style={{ height: height * scale }}>
       <div
         className={cn(
-          'relative overflow-hidden border border-border bg-linear-to-br from-brand/30 via-surface-2 to-status-info/25',
+          'relative overflow-hidden border border-modo-border bg-linear-to-br from-modo-brand/30 via-modo-surface-2 to-modo-status-info/25',
           shape.container,
           className,
         )}
         style={{ width, height, zoom: scale }}
       >
         <div
-          className="absolute inset-x-0 top-0 flex items-center bg-background/70 text-caption text-foreground"
+          className="absolute inset-x-0 top-0 flex items-center bg-modo-background/70 text-modo-caption text-modo-foreground"
           style={{ height: notchHeight }}
         >
           <div className="flex flex-1 items-center gap-4 px-4">
-            <span className="weight-semibold">{app}</span>
+            <span className="weight-modo-semibold">{app}</span>
             {MENUS.slice(1).map(menu => (
               <span key={menu}>{menu}</span>
             ))}

@@ -45,8 +45,8 @@ export const CLIPS: ClipboardClip[] = [
     id: 'brand',
     kind: 'color',
     // A theme token as copied from code; the swatch paints it, so it follows the scheme and no literal color sits in the docs.
-    content: '--badge-blue',
-    color: 'var(--badge-blue)',
+    content: '--modo-ui-badge-blue',
+    color: 'var(--modo-ui-badge-blue)',
     detail: 'modo-ui badge blue',
     app: 'Zed',
     copiedAt: ago(48),
@@ -85,8 +85,8 @@ export const CLIPS: ClipboardClip[] = [
   {
     id: 'accent',
     kind: 'color',
-    content: '--badge-amber',
-    color: 'var(--badge-amber)',
+    content: '--modo-ui-badge-amber',
+    color: 'var(--modo-ui-badge-amber)',
     detail: 'modo-ui badge amber',
     app: 'Figma',
     copiedAt: ago(29 * 60),

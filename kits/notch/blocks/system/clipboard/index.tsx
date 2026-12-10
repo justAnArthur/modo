@@ -153,7 +153,7 @@ function Picture({ preview, className }: { preview: string | ReactNode; classNam
       )}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-border ring-inset"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-modo-border ring-inset"
       />
     </span>
   )
@@ -165,7 +165,7 @@ function Mark({ clip }: { clip: ClipboardClip }) {
     return <span aria-hidden className="size-3.5 shrink-0 rounded-full" style={{ backgroundColor: paint(clip) }} />
   if (clip.preview != null) return <Picture preview={clip.preview} className="size-4 rounded-sm" />
   const Icon = KIND_ICON[clip.kind]
-  return <Icon size={14} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+  return <Icon size={14} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
 }
 
 const hasMedia = (clip: ClipboardClip) => clip.kind === 'image' || clip.kind === 'color' || clip.kind === 'file'
@@ -179,14 +179,17 @@ function Media({ clip }: { clip: ClipboardClip }) {
     return (
       <span
         aria-hidden
-        className="size-24 shrink-0 rounded-xl ring-1 ring-border ring-inset"
+        className="size-24 shrink-0 rounded-xl ring-1 ring-modo-border ring-inset"
         style={{ backgroundColor: paint(clip) }}
       />
     )
   if (clip.kind === 'file' || clip.kind === 'image')
     return (
       <span
-        className={cn('flex size-24 items-center justify-center rounded-xl text-muted-foreground', SURFACE_BG[level])}
+        className={cn(
+          'flex size-24 items-center justify-center rounded-xl text-modo-muted-foreground',
+          SURFACE_BG[level],
+        )}
       >
         {clip.kind === 'file' ? <File size={28} strokeWidth={1.25} /> : <Image size={28} strokeWidth={1.25} />}
       </span>
@@ -197,7 +200,11 @@ function Media({ clip }: { clip: ClipboardClip }) {
 /** The clip as the hero: the text over two lines, a link's domain, a name. */
 function Body({ clip }: { clip: ClipboardClip }) {
   if (clip.kind === 'text')
-    return <p className="line-clamp-2 min-w-0 text-title weight-medium break-words text-foreground">{clip.content}</p>
+    return (
+      <p className="line-clamp-2 min-w-0 text-modo-title weight-modo-medium break-words text-modo-foreground">
+        {clip.content}
+      </p>
+    )
   if (clip.kind === 'link')
     return (
       <div className="flex min-w-0 flex-col gap-0.5">
@@ -211,7 +218,7 @@ function Body({ clip }: { clip: ClipboardClip }) {
     )
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
-      <Widget.Title className={cn(clip.kind === 'color' && 'font-mono')}>{clip.content}</Widget.Title>
+      <Widget.Title className={cn(clip.kind === 'color' && 'font-modo-mono')}>{clip.content}</Widget.Title>
       {clip.detail && <Widget.Subtitle>{clip.detail}</Widget.Subtitle>}
     </div>
   )
@@ -273,7 +280,7 @@ interface ListProps {
 function List({ order, selected, pinned, now, searching, onPick, onCopy }: ListProps) {
   const level = useLift(1)
   if (!order.length)
-    return <span className="flex h-7 items-center text-body text-muted-foreground">No clips match</span>
+    return <span className="flex h-7 items-center text-modo-body text-modo-muted-foreground">No clips match</span>
 
   const start = Math.max(0, Math.min(selected - ROWS + 1, order.length - ROWS))
   const shown = order.slice(start, start + ROWS)
@@ -291,7 +298,7 @@ function List({ order, selected, pinned, now, searching, onPick, onCopy }: ListP
     <FluidHover className="-mx-2 flex flex-col gap-0" role="listbox" aria-label="Clipboard history">
       {groups.map(group => (
         <div key={group.label} role="presentation" className="flex min-w-0 flex-col">
-          <div className="flex h-6 items-center justify-between px-2 text-caption text-muted-foreground">
+          <div className="flex h-6 items-center justify-between px-2 text-modo-caption text-modo-muted-foreground">
             <span>{group.label}</span>
             <span className="tabular-nums">{group.count}</span>
           </div>
@@ -341,7 +348,7 @@ function Tile({ clip }: { clip: ClipboardClip }) {
     return (
       <span
         aria-hidden
-        className="size-8 shrink-0 rounded-lg ring-1 ring-border ring-inset"
+        className="size-8 shrink-0 rounded-lg ring-1 ring-modo-border ring-inset"
         style={{ backgroundColor: paint(clip) }}
       />
     )
@@ -351,7 +358,7 @@ function Tile({ clip }: { clip: ClipboardClip }) {
   return (
     <span
       className={cn(
-        'flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground',
+        'flex size-8 shrink-0 items-center justify-center rounded-lg text-modo-muted-foreground',
         SURFACE_BG[level],
       )}
     >
@@ -368,7 +375,7 @@ function Tile({ clip }: { clip: ClipboardClip }) {
 function SheetList({ order, selected, pinned, now, searching, onPick, onCopy }: ListProps) {
   const level = useLift(1)
   if (!order.length)
-    return <span className="flex h-12 items-center text-body text-muted-foreground">No clips match</span>
+    return <span className="flex h-12 items-center text-modo-body text-modo-muted-foreground">No clips match</span>
 
   const groups = [
     { label: 'Pinned', clips: order.filter(clip => pinned.includes(clip.id)) },
@@ -379,7 +386,7 @@ function SheetList({ order, selected, pinned, now, searching, onPick, onCopy }: 
     <FluidHover className="-mx-2 flex flex-col gap-0" role="listbox" aria-label="Clipboard history">
       {groups.map(group => (
         <div key={group.label} role="presentation" className="flex min-w-0 flex-col">
-          <div className="flex h-7 items-end justify-between px-2 pb-1 text-caption text-muted-foreground">
+          <div className="flex h-7 items-end justify-between px-2 pb-1 text-modo-caption text-modo-muted-foreground">
             <span>{group.label}</span>
             <span className="tabular-nums">{group.clips.length}</span>
           </div>
@@ -400,10 +407,10 @@ function SheetList({ order, selected, pinned, now, searching, onPick, onCopy }: 
                 <span className="flex w-full min-w-0 items-center gap-3">
                   <Tile clip={clip} />
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-body text-foreground">
+                    <span className="truncate text-modo-body text-modo-foreground">
                       {clip.kind === 'link' ? (clip.detail ?? domain(clip.content)) : clip.content}
                     </span>
-                    <span className="truncate text-caption text-muted-foreground">
+                    <span className="truncate text-modo-caption text-modo-muted-foreground">
                       {[
                         clip.kind === 'link' ? domain(clip.content) : (clip.app ?? KIND_LABEL[clip.kind]),
                         short(now - clip.copiedAt),
@@ -411,7 +418,12 @@ function SheetList({ order, selected, pinned, now, searching, onPick, onCopy }: 
                     </span>
                   </span>
                   {pinned.includes(clip.id) && (
-                    <Pin size={12} strokeWidth={1.5} aria-label="Pinned" className="shrink-0 text-muted-foreground" />
+                    <Pin
+                      size={12}
+                      strokeWidth={1.5}
+                      aria-label="Pinned"
+                      className="shrink-0 text-modo-muted-foreground"
+                    />
                   )}
                 </span>
               </FluidHover.Item>
@@ -428,7 +440,7 @@ function Full({ clip }: { clip: ClipboardClip }) {
   const level = useLift(1)
   if (clip.kind === 'text')
     return (
-      <p className="line-clamp-8 min-w-0 whitespace-pre-wrap text-title weight-medium break-words text-foreground">
+      <p className="line-clamp-8 min-w-0 whitespace-pre-wrap text-modo-title weight-modo-medium break-words text-modo-foreground">
         {clip.content}
       </p>
     )
@@ -440,7 +452,7 @@ function Full({ clip }: { clip: ClipboardClip }) {
         >
           {clip.detail ?? domain(clip.content)}
         </Widget.Title>
-        <span className="min-w-0 text-body break-all text-muted-foreground">{clip.content}</span>
+        <span className="min-w-0 text-modo-body break-all text-modo-muted-foreground">{clip.content}</span>
       </div>
     )
 
@@ -448,7 +460,7 @@ function Full({ clip }: { clip: ClipboardClip }) {
     clip.kind === 'color' ? (
       <span
         aria-hidden
-        className="block h-36 w-full rounded-2xl ring-1 ring-border ring-inset"
+        className="block h-36 w-full rounded-2xl ring-1 ring-modo-border ring-inset"
         style={{ backgroundColor: paint(clip) }}
       />
     ) : clip.kind === 'image' && clip.preview != null ? (
@@ -456,7 +468,7 @@ function Full({ clip }: { clip: ClipboardClip }) {
     ) : (
       <span
         className={cn(
-          'flex h-36 w-full items-center justify-center rounded-2xl text-muted-foreground',
+          'flex h-36 w-full items-center justify-center rounded-2xl text-modo-muted-foreground',
           SURFACE_BG[level],
         )}
       >
@@ -467,7 +479,7 @@ function Full({ clip }: { clip: ClipboardClip }) {
     <div className="flex min-w-0 flex-col gap-3">
       {picture}
       <div className="flex min-w-0 flex-col gap-0.5">
-        <Widget.Title className={cn(clip.kind === 'color' && 'font-mono')}>{clip.content}</Widget.Title>
+        <Widget.Title className={cn(clip.kind === 'color' && 'font-modo-mono')}>{clip.content}</Widget.Title>
         {clip.detail && <Widget.Subtitle>{clip.detail}</Widget.Subtitle>}
       </div>
     </div>
@@ -512,13 +524,13 @@ function Detail(props: HeroProps & { now: number }) {
 
 /** The compact island's left wing: the clipboard glyph. */
 function ClipboardHistoryLeading() {
-  return <ClipboardList size={16} strokeWidth={1.5} className="text-foreground" />
+  return <ClipboardList size={16} strokeWidth={1.5} className="text-modo-foreground" />
 }
 
 /** The compact island's right wing: how many clips came in since the island was last open. */
 function ClipboardHistoryTrailing({ count }: { count: number }) {
   return (
-    <span className="text-caption weight-semibold tabular-nums text-foreground">
+    <span className="text-modo-caption weight-modo-semibold tabular-nums text-modo-foreground">
       {count}
       <span className="sr-only"> new clips</span>
     </span>
@@ -540,14 +552,17 @@ function ClipboardHistoryCopied({ clip, onPin }: CopiedProps) {
     clip.kind === 'color' ? (
       <span
         aria-hidden
-        className="size-9 rounded-lg ring-1 ring-border ring-inset"
+        className="size-9 rounded-lg ring-1 ring-modo-border ring-inset"
         style={{ backgroundColor: paint(clip) }}
       />
     ) : clip.kind === 'image' && clip.preview != null ? (
       <Picture preview={clip.preview} className="size-9 rounded-lg" />
     ) : (
       <span
-        className={cn('flex size-9 items-center justify-center rounded-lg text-muted-foreground', SURFACE_BG[level])}
+        className={cn(
+          'flex size-9 items-center justify-center rounded-lg text-modo-muted-foreground',
+          SURFACE_BG[level],
+        )}
       >
         <Icon size={16} strokeWidth={1.5} />
       </span>
@@ -650,7 +665,7 @@ const ClipboardHistory = Object.assign(
     const status = (
       <>
         {paused ? (
-          <Widget.Chip color="var(--status-warning)">Not recording</Widget.Chip>
+          <Widget.Chip color="var(--modo-ui-status-warning)">Not recording</Widget.Chip>
         ) : (
           ignoredApp && <Widget.Chip>Ignoring {ignoredApp}</Widget.Chip>
         )}
@@ -740,7 +755,7 @@ const ClipboardHistory = Object.assign(
               <div className="w-[46%] min-w-0 shrink-0">
                 <SheetList {...listProps} />
               </div>
-              <div className="min-w-0 flex-1 border-l border-border pl-5">
+              <div className="min-w-0 flex-1 border-l border-modo-border pl-5">
                 <Detail
                   clip={hero}
                   pinned={heroPinned}

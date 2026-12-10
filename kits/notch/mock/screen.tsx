@@ -28,7 +28,7 @@ export function ScreenEdge({
   return (
     <div ref={outer} className="w-full" style={{ height: height * scale }}>
       <div
-        className="relative mx-auto overflow-hidden rounded-box bg-sunken"
+        className="relative mx-auto overflow-hidden rounded-modo-box bg-modo-sunken"
         style={{ width: scale < 1 ? width : '100%', maxWidth: width, height, zoom: scale }}
       >
         {children}

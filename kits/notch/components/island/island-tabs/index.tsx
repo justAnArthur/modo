@@ -94,15 +94,15 @@ function TabButton({ tab, index, selected, lit, size: sizeProp, register, onSele
       tabIndex={selected ? 0 : -1}
       data-fluid-hover-index={index}
       className={cn(
-        'relative z-10 flex shrink-0 cursor-pointer items-center justify-center bg-transparent outline-none transition-[color] duration-fast',
+        'relative z-10 flex shrink-0 cursor-pointer items-center justify-center bg-transparent outline-none transition-[color] duration-modo-fast',
         size.control,
         TAB_CLASS[size.variant],
         shape.bg,
-        lit ? 'text-foreground' : 'text-muted-foreground',
+        lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
       )}
       onClick={() => onSelect(index)}
     >
-      <Icon size={TAB_ICON} strokeWidth={lit ? 2 : 1.75} className="transition-[stroke-width] duration-fast" />
+      <Icon size={TAB_ICON} strokeWidth={lit ? 2 : 1.75} className="transition-[stroke-width] duration-modo-fast" />
     </button>
   )
 }
@@ -250,7 +250,7 @@ export default function IslandTabs({
           ref={viewport}
           className={cn(
             'h-full overflow-x-auto overflow-y-hidden scrollbar-hide',
-            layout.overflow && 'scroll-fade-x [--scroll-fade-size:16px]',
+            layout.overflow && 'scroll-fade-x [--modo-ui-scroll-fade-size:16px]',
           )}
         >
           <div
@@ -265,7 +265,7 @@ export default function IslandTabs({
             onFocus={focus.handlers.onFocus}
             onBlur={focus.handlers.onBlur}
           >
-            {rect && <GooIndicator rect={rect} className={cn('bg-active', shape.bg)} />}
+            {rect && <GooIndicator rect={rect} className={cn('bg-modo-active', shape.bg)} />}
             <FluidHoverHighlight hover={hover} hidden={hover.activeIndex === selected} className={shape.bg} />
             <FocusRing rect={focus.focusRect} />
             {tabs.slice(0, layout.before).map(button)}

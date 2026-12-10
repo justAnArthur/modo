@@ -29,7 +29,7 @@ interface EqualizerProps {
   bars?: number
   /** What screen readers hear. Without one the bars are hidden from them. */
   label?: string
-  /** Classes for the bars' fill. Defaults to `'bg-foreground'`. */
+  /** Classes for the bars' fill. Defaults to `'bg-modo-foreground'`. */
   barClassName?: string
   /** Classes for the row, such as its height. Defaults to `'h-3.5'`. */
   className?: string
@@ -87,7 +87,7 @@ export default function Equalizer({
   playing = true,
   bars = 4,
   label,
-  barClassName = 'bg-foreground',
+  barClassName = 'bg-modo-foreground',
   className,
 }: EqualizerProps) {
   const reduced = useReduceMotion()

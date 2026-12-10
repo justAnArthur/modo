@@ -98,24 +98,24 @@ const DEFAULTS: PomodoroSettings = { focus: 25, shortBreak: 5, longBreak: 15, ro
 
 // Literal tables: UnoCSS only generates the classes it can read whole. Focus is warm, a short break green, the long break blue.
 const RING: Record<PomodoroPhase, string> = {
-  focus: '[&_circle:last-child]:text-status-warning',
-  'short-break': '[&_circle:last-child]:text-status-success',
-  'long-break': '[&_circle:last-child]:text-status-info',
+  focus: '[&_circle:last-child]:text-modo-status-warning',
+  'short-break': '[&_circle:last-child]:text-modo-status-success',
+  'long-break': '[&_circle:last-child]:text-modo-status-info',
 }
 const DOT: Record<PomodoroPhase, string> = {
-  focus: 'bg-status-warning',
-  'short-break': 'bg-status-success',
-  'long-break': 'bg-status-info',
+  focus: 'bg-modo-status-warning',
+  'short-break': 'bg-modo-status-success',
+  'long-break': 'bg-modo-status-info',
 }
 const TILE: Record<PomodoroPhase, string> = {
-  focus: 'bg-status-warning/16 text-status-warning',
-  'short-break': 'bg-status-success/16 text-status-success',
-  'long-break': 'bg-status-info/16 text-status-info',
+  focus: 'bg-modo-status-warning/16 text-modo-status-warning',
+  'short-break': 'bg-modo-status-success/16 text-modo-status-success',
+  'long-break': 'bg-modo-status-info/16 text-modo-status-info',
 }
 const MARK: Record<PomodoroPhase, string> = {
-  focus: 'var(--status-warning)',
-  'short-break': 'var(--status-success)',
-  'long-break': 'var(--status-info)',
+  focus: 'var(--modo-ui-status-warning)',
+  'short-break': 'var(--modo-ui-status-success)',
+  'long-break': 'var(--modo-ui-status-info)',
 }
 // What's still to run is a neutral a few surfaces up: a wash of the phase's hue on the black island is too faint to read.
 const OPEN_LIFT = 3
@@ -297,12 +297,12 @@ function ZoneTile({ zone, now, locale, hour12, timeZone }: ZoneRowProps) {
   const time = timeParts(now, { locale, hour12, timeZone: zone.timeZone })
   return (
     <div className="flex min-w-0 flex-col gap-0.5 px-5 first:pl-0 last:pr-0">
-      <span className="truncate text-body text-foreground">{zone.city}</span>
+      <span className="truncate text-modo-body text-modo-foreground">{zone.city}</span>
       <span className="flex items-baseline gap-1 whitespace-nowrap tabular-nums">
-        <span className="text-title weight-semibold text-foreground">{time.text}</span>
-        {time.period && <span className="text-caption text-muted-foreground">{time.period}</span>}
+        <span className="text-modo-title weight-modo-semibold text-modo-foreground">{time.text}</span>
+        {time.period && <span className="text-modo-caption text-modo-muted-foreground">{time.period}</span>}
       </span>
-      <span className="flex min-w-0 items-center gap-1.5 text-caption text-muted-foreground">
+      <span className="flex min-w-0 items-center gap-1.5 text-modo-caption text-modo-muted-foreground">
         <DayGlyph size={12} strokeWidth={1.5} aria-label={DayGlyph === Sun ? 'Day' : 'Night'} className="shrink-0" />
         <span className="truncate tabular-nums">
           {day ?? 'Today'}, {offset}
@@ -321,7 +321,7 @@ interface WorldClocksProps extends Pick<ClockProps, 'locale' | 'hour12' | 'timeZ
 function WorldClocks({ zones, ...rest }: WorldClocksProps) {
   return (
     <Widget.Section label="World clock">
-      <div className="grid auto-cols-fr grid-flow-col divide-x divide-border pt-1">
+      <div className="grid auto-cols-fr grid-flow-col divide-x divide-modo-border pt-1">
         {zones.map(zone => (
           <ZoneTile key={zone.timeZone + zone.city} zone={zone} {...rest} />
         ))}
@@ -420,8 +420,8 @@ function TimeLeft({ run }: { run: PomodoroRun }) {
   return (
     <span
       className={cn(
-        'text-caption weight-semibold tabular-nums',
-        run.endsAt === undefined ? 'text-muted-foreground' : 'text-foreground',
+        'text-modo-caption weight-modo-semibold tabular-nums',
+        run.endsAt === undefined ? 'text-modo-muted-foreground' : 'text-modo-foreground',
       )}
     >
       {formatClock(Math.ceil(left / SECOND))}
@@ -775,7 +775,7 @@ const Clock = Object.assign(
         value={
           <>
             {time.text}
-            {second && <span className="text-muted-foreground">:{second.padStart(2, '0')}</span>}
+            {second && <span className="text-modo-muted-foreground">:{second.padStart(2, '0')}</span>}
           </>
         }
         unit={time.period}
@@ -824,17 +824,17 @@ const Clock = Object.assign(
               <div className="pt-1 pb-3">
                 <CycleStrip settings={settings} />
               </div>
-              <div className="grid grid-cols-3 divide-x divide-border">
+              <div className="grid grid-cols-3 divide-x divide-modo-border">
                 {PHASES.map(phase => (
                   <div key={phase} className="flex min-w-0 flex-col gap-0.5 px-5 first:pl-0">
-                    <span className="flex items-center gap-2 text-caption text-muted-foreground">
+                    <span className="flex items-center gap-2 text-modo-caption text-modo-muted-foreground">
                       <span aria-hidden className={cn('size-2 shrink-0 rounded-full', DOT[phase])} />
                       {phase === 'focus' ? 'Focus' : phase === 'long-break' ? 'Long break' : 'Short break'}
                     </span>
-                    <span className="text-title weight-semibold tabular-nums text-foreground">
+                    <span className="text-modo-title weight-modo-semibold tabular-nums text-modo-foreground">
                       {lengthOf(phase, settings) / MINUTE} min
                     </span>
-                    <span className="truncate text-caption text-muted-foreground">
+                    <span className="truncate text-modo-caption text-modo-muted-foreground">
                       {phase === 'focus'
                         ? `${settings.rounds} rounds`
                         : phase === 'long-break'
