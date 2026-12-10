@@ -304,14 +304,17 @@ export const LEGACY_SHADOWS = [
 ] as const
 export const LEGACY_DROP_SHADOWS = ['picker-cursor'] as const
 
-/** The 3.x token utilities: `text-<role>[-compact]`, `weight-*`, `duration-*` / `delay-*`, `rounded-*`, `font-*`. */
+/**
+ * The 3.x token utilities: `text-<role>[-compact]`, `weight-*`, `duration-*` / `delay-*`, `rounded-*`. `font-sans` and
+ * `font-mono` are left as written: they are Tailwind's own utilities too, and in an app they are the app's fonts.
+ * modo-ui's are `font-modo-sans` / `font-modo-mono`.
+ */
 export const LEGACY_UTILITIES: Record<string, readonly string[]> = {
   text: ['display', 'title', 'subtitle', 'body', 'caption', 'micro'].flatMap(r => [r, `${r}-compact`]),
   weight: ['normal', 'medium', 'semibold', 'bold'],
   duration: ['fast', 'moderate', 'slow'].flatMap(t => [t, `${t}-exit`]),
   delay: ['fast', 'moderate', 'slow'].flatMap(t => [t, `${t}-exit`]),
   rounded: ['box', 'glyph', 'pill', 'focus-ring', 'pill-focus-ring', 'shell', 'pill-shell'],
-  font: ['sans', 'mono'],
 }
 
 const COLOR_UTILITIES = [
@@ -365,14 +368,46 @@ const UTILITY = new RegExp(
   'g',
 )
 
-/** One file's text with the 3.x token names moved to their 4.0 names. Idempotent. */
-export function migrate(text: string): string {
+const COLOR_NAMES = new Set<string>(LEGACY_COLORS)
+
+function migrateNames(text: string): string {
   return text
     .replace(VAR, (_, name: string) => `${VAR_PREFIX}${name}`)
     .replace(UTILITY, (match: string, ...groups: unknown[]) => {
       const [utility, value] = groups.filter((g): g is string => typeof g === 'string')
-      return utility && value ? `${utility}-modo-${value}` : match
+      // `accent-foreground` is a colour's name (an object key, a token), not the `accent` utility.
+      if (!utility || !value || COLOR_NAMES.has(match)) return match
+      return `${utility}-modo-${value}`
     })
+}
+
+/**
+ * The variables an app's own Tailwind theme declares (`@theme { --font-sans: …; --radius-lg: … }`) are the app's,
+ * even where modo-ui 3 used the same name: their names stay, their values are migrated.
+ */
+function migrateThemeBlock(block: string): string {
+  return block.replace(
+    /(^|[{;\s])(--[\w-]+)(\s*:)([^;}]*)/g,
+    (_, head: string, name: string, colon: string, value: string) => `${head}${name}${colon}${migrateNames(value)}`,
+  )
+}
+
+/** One file's text with the 3.x token names moved to their 4.0 names. Idempotent. */
+export function migrate(text: string): string {
+  let out = ''
+  let from = 0
+  for (const start of [...text.matchAll(/@theme\b[^{;]*\{/g)].map(m => m.index!)) {
+    if (start < from) continue
+    let depth = 0
+    let end = text.indexOf('{', start)
+    for (; end < text.length; end++) {
+      if (text[end] === '{') depth++
+      else if (text[end] === '}' && --depth === 0) break
+    }
+    out += migrateNames(text.slice(from, start)) + migrateThemeBlock(text.slice(start, end + 1))
+    from = end + 1
+  }
+  return out + migrateNames(text.slice(from))
 }
 
 const EXTENSIONS = new Set([

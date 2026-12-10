@@ -48,6 +48,8 @@ import '@justanarthur/modo-ui/compat.css'
 
 The page then looks as it did on 3.1. `cn` knows both names (`cn('text-body', 'text-muted-foreground')` keeps both, as before).
 
+The 3.x names are wired on `:root`, `.light` and `.dark`, where modo-ui declares its tokens: a 3.x token set there (by the page, or on a `.dark` scope) reaches the components. One set on any other element (`.promo { --primary: red }`) no longer does; set `--modo-ui-primary` there instead.
+
 ### Move to the new names
 
 The codemod rewrites the 3.x class names and variables in your sources (`.ts`, `.tsx`, `.js`, `.css`, `.mdx`, `.md`, `.html` …), skipping `node_modules` and build output. It only touches whole names, and running it twice changes nothing:
@@ -56,7 +58,7 @@ The codemod rewrites the 3.x class names and variables in your sources (`.ts`, `
 node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js src app
 ```
 
-Review the diff: a dynamic name (`` `bg-surface-${level}` ``) is left as it is. Without compat.css, the generic names are the host's: `font-sans` and `font-medium` follow your Tailwind theme (500, not modo-ui's 450), and `var(--background)` is whatever you declare.
+Review the diff: a dynamic name (`` `bg-surface-${level}` ``) is left as it is. Names your own Tailwind theme declares (`@theme { --font-sans: …; --radius-lg: … }`) keep their names, and `font-sans` / `font-mono` stay as written: they are your fonts now (modo-ui's are `font-modo-sans` / `font-modo-mono`). A declaration outside `@theme` is renamed (`:root { --primary: … }` becomes `--modo-ui-primary`), which is what re-themes modo-ui; if the name was your own theme's too (a shadcn `--background` your `bg-background` reads), keep a copy under the old name. Without compat.css, the generic names are the host's: `font-medium` follows your Tailwind theme (500, not modo-ui's 450), and `var(--background)` is whatever you declare.
 
 ### A host with a theme of its own
 
@@ -75,5 +77,5 @@ Import `tailwind.css` (or `base.css`, or `tokens.css` to leave `html` and `body`
 ## Also
 
 - **Cascade layers.** The tokens are in `@layer theme`. An unlayered override wins in any order, and so does one in a later layer (`@layer base { :root { --modo-ui-primary: … } }`), which 3.x's unlayered tokens beat. The `.light.light` / `.dark.dark` scheme switches stay unlayered.
-- **modo docs sites.** modo's chrome reads the generic contract (`--border`, `--muted-foreground`, `--space-*`, `--font-sans`, the element roles …), which modo-ui no longer declares. A docs site on modo-ui imports `@justanarthur/modo-ui/docs/contract.css` before `docs/chrome.css`; a site on compat.css already has the names and imports chrome.css alone.
+- **modo docs sites.** modo's chrome reads the generic contract (`--border`, `--muted-foreground`, `--space-*`, `--font-sans`, the element roles …), which modo-ui no longer declares. A docs site on modo-ui imports `@justanarthur/modo-ui/docs/contract.css` before `docs/chrome.css`; a site on compat.css already has the names and imports chrome.css alone. Never both: contract.css points the 3.x names at the new ones and compat.css the new ones at the 3.x names, so together every token is a cycle and resolves to nothing.
 - **Kits.** modo-ui-ai 0.9, modo-ui-notch 0.11, modo-ui-standards 0.8 and modo-ui-music 0.4 take modo-ui ^4 and use the new names.

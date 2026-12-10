@@ -150,13 +150,13 @@ html.transitioning *::after {
    token ring as the components instead of the UA default. Lives in
    @layer base so `outline-none` (a utility) still wins — components that
    draw their own ring aren't double-ringed. The radius rides
-   --shape-input-radius (published by ShapeProvider); 8px = the rounded-mode
+   --modo-ui-shape-input-radius (published by ShapeProvider); 8px = the rounded-mode
    default. */
 @layer base {
   :focus-visible {
     outline: 1px solid var(--modo-ui-focus-ring);
     outline-offset: 2px;
-    border-radius: var(--shape-input-radius, 8px);
+    border-radius: var(--modo-ui-shape-input-radius, 8px);
   }
 
   /* Prose links are inline text boxes — the shape-system radius reads

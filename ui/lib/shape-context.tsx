@@ -64,7 +64,7 @@ function ShapeProvider({ children, defaultShape = 'rounded' }: { children: React
   // system — e.g. the @layer base :focus-visible fallback ring in
   // globals.css. Set on <html> so portalled content sees it too.
   useEffect(() => {
-    document.documentElement.style.setProperty('--shape-input-radius', `${shapeMap[shape].bgRadius}px`)
+    document.documentElement.style.setProperty('--modo-ui-shape-input-radius', `${shapeMap[shape].bgRadius}px`)
   }, [shape])
 
   const value = useMemo(() => ({ shape, setShape, classes: shapeMap[shape] }), [shape, setShape])

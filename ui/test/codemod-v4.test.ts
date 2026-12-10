@@ -37,13 +37,26 @@ describe('codemod v4', () => {
     expect(
       migrate('weight-medium duration-fast-exit delay-slow rounded-pill-shell font-mono ring-offset-background'),
     ).toBe(
-      'weight-modo-medium duration-modo-fast-exit delay-modo-slow rounded-modo-pill-shell font-modo-mono ring-offset-modo-background',
+      'weight-modo-medium duration-modo-fast-exit delay-modo-slow rounded-modo-pill-shell font-mono ring-offset-modo-background',
     )
     expect(migrate('color: var(--muted-foreground); --primary: red; font-family: var(--font-sans)')).toBe(
       'color: var(--modo-ui-muted-foreground); --modo-ui-primary: red; font-family: var(--modo-ui-font-sans)',
     )
     expect(migrate('bg-accentuate my-bg-accent --my-accent text-titles bg-red-500 text-trim')).toBe(
       'bg-accentuate my-bg-accent --my-accent text-titles bg-red-500 text-trim',
+    )
+  })
+
+  test("leaves an app's own names: its @theme declarations, font-sans / font-mono, a colour's name as a key", () => {
+    expect(
+      migrate(
+        '@theme inline {\n  --font-sans: var(--font-geist);\n  --color-brand: var(--primary);\n}\n.x { color: var(--primary) }',
+      ),
+    ).toBe(
+      '@theme inline {\n  --font-sans: var(--font-geist);\n  --color-brand: var(--modo-ui-primary);\n}\n.x { color: var(--modo-ui-primary) }',
+    )
+    expect(migrate("font-sans font-mono { 'accent-foreground': 1, 'accent-hover': 2 } accent-primary")).toBe(
+      "font-sans font-mono { 'accent-foreground': 1, 'accent-hover': 2 } accent-modo-primary",
     )
   })
 
