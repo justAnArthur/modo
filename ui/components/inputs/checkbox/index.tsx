@@ -490,8 +490,8 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
           <span
             id={descriptionId}
             className={cn(
-              'col-start-2 leading-relaxed text-muted-foreground',
-              compact ? 'text-caption-compact' : 'text-caption',
+              'col-start-2 leading-relaxed text-modo-muted-foreground',
+              compact ? 'text-modo-caption-compact' : 'text-modo-caption',
             )}
           >
             {description}
