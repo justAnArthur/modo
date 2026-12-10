@@ -90,6 +90,11 @@
       "source": "./lib/animate.ts",
       "default": "./dist/lib/animate.js"
     },
+    "./lib/cn/config": {
+      "types": "./dist/lib/cn/config.d.ts",
+      "source": "./lib/cn/config.ts",
+      "default": "./dist/lib/cn/config.js"
+    },
     "./lib/corner": {
       "types": "./dist/lib/corner.d.ts",
       "source": "./lib/corner.ts",

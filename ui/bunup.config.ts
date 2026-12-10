@@ -72,5 +72,11 @@ export default defineConfig([
     target: 'browser',
     plugins: [useClient, selfExternal],
   },
-  { ...shared, name: 'preset', entry: ['preset.ts', 'docs/vite.ts', 'codemod/v4.ts'], target: 'node' },
+  // lib/cn/config is the merge groups as data, for a package that extends `cn` with utilities of its own
+  {
+    ...shared,
+    name: 'preset',
+    entry: ['preset.ts', 'docs/vite.ts', 'codemod/v4.ts', 'lib/cn/config.ts'],
+    target: 'node',
+  },
 ])

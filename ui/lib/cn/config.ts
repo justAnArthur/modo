@@ -28,7 +28,9 @@ const both = (values: string[]) => values.flatMap(value => [`modo-${value}`, val
 
 /**
  * modo's class groups on top of tailwind-merge's defaults, compiled into
- * `./tables.js` by `bun run gen:cn`.
+ * `./tables.js` by `bun run gen:cn`. Exported (`@justanarthur/modo-ui/lib/cn/config`)
+ * for a package with utilities of its own to compile its `cn` from the same
+ * groups, `mergeConfigs(defaultConfig(), cnConfig, own)`.
  *
  * The type-scale role utilities (see /docs/sizes) are font sizes, but
  * tailwind-merge can't know that for custom classes — by default anything
