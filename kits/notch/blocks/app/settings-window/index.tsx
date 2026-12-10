@@ -92,6 +92,8 @@ interface AboutHeader {
 }
 
 interface AboutRow {
+  /** Keeps the row (and the state of its value) when its label changes, as "Last checked just now" does. Defaults to the label. */
+  id?: string
   label: string
   value: ReactNode
 }
@@ -267,7 +269,7 @@ function AboutRows({ rows }: { rows: AboutRow[] }) {
   return (
     <List>
       {rows.map(row => (
-        <List.Row key={row.label} label={<span className="text-muted-foreground">{row.label}</span>}>
+        <List.Row key={row.id ?? row.label} label={<span className="text-muted-foreground">{row.label}</span>}>
           <span className="min-w-0 truncate pr-3 text-body text-foreground">{row.value}</span>
         </List.Row>
       ))}
