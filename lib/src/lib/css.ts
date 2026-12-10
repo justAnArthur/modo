@@ -108,9 +108,25 @@ export function tokenNamespace(names: string[]): string {
   let common = names[0]!
   for (const name of names) while (!name.startsWith(common)) common = common.slice(0, -1)
   const namespace = common.slice(0, common.lastIndexOf('-') + 1)
-  // A shared group prefix (`--radius-` across a radius-only set) is a group, not a namespace.
-  return namespace.length > 2 && !(namespace in PREFIX_TO_GROUP) ? namespace : '--'
+  // A shared group prefix (`--radius-` across a radius-only set, Tailwind's `--color-`) is a group, not a namespace.
+  return namespace.length > 2 && !(namespace in PREFIX_TO_GROUP) && !THEME_NAMESPACES.has(namespace) ? namespace : '--'
 }
+
+/** Tailwind's theme namespaces: a set of only `--color-*` (or `--shadow-*`) tokens is unprefixed. */
+const THEME_NAMESPACES = new Set([
+  '--color-',
+  '--shadow-',
+  '--inset-shadow-',
+  '--drop-shadow-',
+  '--text-',
+  '--font-',
+  '--animate-',
+  '--breakpoint-',
+  '--container-',
+  '--blur-',
+  '--perspective-',
+  '--aspect-',
+])
 
 const unprefixed = (name: string, namespace: string) =>
   namespace !== '--' && name.startsWith(namespace) ? `--${name.slice(namespace.length)}` : name

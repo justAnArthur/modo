@@ -92,6 +92,7 @@ describe('tokenNamespace', () => {
   test('none when the names share only --, or a group prefix', () => {
     expect(tokenNamespace(['--background', '--border', '--text-title'])).toBe('--')
     expect(tokenNamespace(['--radius-sm', '--radius-md'])).toBe('--')
+    expect(tokenNamespace(['--color-text-muted', '--color-surface'])).toBe('--')
     expect(tokenNamespace([])).toBe('--')
   })
 
@@ -103,7 +104,11 @@ describe('tokenNamespace', () => {
 
 describe('a namespaced token set', () => {
   test('its leadings pair with their sizes instead of showing as sizes', () => {
-    const vars = parseTokenFile(':root { --modo-ui-text-title: 1rem; --modo-ui-leading-title: 1.375rem; }', 'typography.css', '--modo-ui-')
+    const vars = parseTokenFile(
+      ':root { --modo-ui-text-title: 1rem; --modo-ui-leading-title: 1.375rem; }',
+      'typography.css',
+      '--modo-ui-',
+    )
     expect(buildGroup('typography', vars).vars.map(v => v.swatch?.kind)).toEqual(['font-size', undefined])
   })
 })
