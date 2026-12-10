@@ -244,6 +244,24 @@ const speed = (kmh: number, unit: WeatherUnit) =>
 const hourOf = (ms: number, locale?: Intl.LocalesArgument) =>
   new Date(ms).toLocaleTimeString(locale, { hour: 'numeric' })
 
+/**
+ * The strips' labels: `Now`, then each hour's number with its AM/PM only where the period starts
+ * (`Now 10 AM 11 12 PM 1 2`), so six hours fit the short island's aside without running together.
+ */
+function hourLabels(hours: WeatherHour[], locale?: Intl.LocalesArgument) {
+  const format = new Intl.DateTimeFormat(locale, { hour: 'numeric' })
+  let shown: string | undefined
+  return hours.map((hour, i) => {
+    if (i === 0) return 'Now'
+    const parts = format.formatToParts(hour.time)
+    const number = parts.find(part => part.type === 'hour')?.value ?? format.format(hour.time)
+    const period = parts.find(part => part.type === 'dayPeriod')?.value
+    const label = period && period !== shown ? `${number} ${period}` : number
+    shown = period
+    return label
+  })
+}
+
 const clockOf = (ms: number, locale?: Intl.LocalesArgument) =>
   new Date(ms).toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' })
 
@@ -291,13 +309,12 @@ function Glyph({ condition, isDay, size, className }: GlyphProps) {
 function Hours({ hours, unit, locale }: { hours: WeatherHour[]; unit: WeatherUnit; locale?: Intl.LocalesArgument }) {
   const size = useSize()
   const wet = hours.some(hour => (hour.precipitation ?? 0) >= WET)
+  const labels = hourLabels(hours, locale)
   return (
     <div className="flex min-w-0 justify-between">
       {hours.map((hour, i) => (
         <div key={hour.time} className="flex min-w-0 flex-1 flex-col items-center gap-1 tabular-nums">
-          <span className="whitespace-nowrap text-caption text-muted-foreground">
-            {i === 0 ? 'Now' : hourOf(hour.time, locale)}
-          </span>
+          <span className="whitespace-nowrap text-caption text-muted-foreground">{labels[i]}</span>
           <Glyph
             condition={hour.condition}
             isDay={hour.isDay}
@@ -393,34 +410,30 @@ function TemperatureCurve({ hours, unit }: { hours: WeatherHour[]; unit: Weather
 function HourStrip({ hours, unit, locale }: StripProps) {
   const size = useSize()
   const wet = hours.some(hour => (hour.precipitation ?? 0) >= WET)
+  const labels = hourLabels(hours, locale)
   return (
     <ScrollArea orientation="horizontal" viewportClassName="scroll-fade-x">
       <div className="flex w-max flex-col gap-1.5 pb-3 tabular-nums">
         <div className="flex">
           {hours.map((hour, i) => (
             <div key={hour.time} className="flex w-12 shrink-0 flex-col items-center gap-1.5">
-              <span className="whitespace-nowrap text-caption text-muted-foreground">
-                {i === 0 ? 'Now' : hourOf(hour.time, locale)}
-              </span>
+              <span className="whitespace-nowrap text-caption text-muted-foreground">{labels[i]}</span>
               <Glyph
                 condition={hour.condition}
                 isDay={hour.isDay}
                 size={STRIP_GLYPH[size.variant]}
                 className={hueFor(hour.condition, hour.isDay)}
               />
+              {/* Under its own hour's glyph, not past the curve where it reads as a row of its own. */}
+              {wet && (
+                <span className="h-4 text-caption text-status-info">
+                  {(hour.precipitation ?? 0) >= WET && `${hour.precipitation}%`}
+                </span>
+              )}
             </div>
           ))}
         </div>
         <TemperatureCurve hours={hours} unit={unit} />
-        {wet && (
-          <div className="flex">
-            {hours.map(hour => (
-              <span key={hour.time} className="h-4 w-12 shrink-0 text-center text-caption text-status-info">
-                {(hour.precipitation ?? 0) >= WET && `${hour.precipitation}%`}
-              </span>
-            ))}
-          </div>
-        )}
       </div>
     </ScrollArea>
   )

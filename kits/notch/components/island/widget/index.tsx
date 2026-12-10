@@ -396,7 +396,7 @@ interface WidgetProps {
   children: ReactNode
   /** Step on the size ladder for every part inside. Omitted, the widget follows the surrounding SizeProvider. */
   size?: SizeVariant
-  /** `center` sets the columns' content in the middle of the widget's height; `start` at its top, for a widget whose columns differ in height (a list beside a hero). Defaults to `'center'`. */
+  /** `start` sets the columns' content at the widget's top, so every tab's first line sits on the same line under the tab strip; `center` in the middle of its height. Defaults to `'start'`. */
   align?: 'center' | 'start'
   /** Classes for the root, which fills the island's content area. */
   className?: string
@@ -436,7 +436,7 @@ interface WidgetProps {
  * @example {@include ./examples.mdx}
  */
 const Widget = Object.assign(
-  function Widget({ media, aside, children, size, align = 'center', className }: WidgetProps) {
+  function Widget({ media, aside, children, size, align = 'start', className }: WidgetProps) {
     const step = useSize(size)
     const justify = align === 'start' ? 'justify-start' : 'justify-center'
     return (

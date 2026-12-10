@@ -617,11 +617,24 @@ const RecentFiles = Object.assign(
       <Empty source={source} className={TILE[step]} />
     )
 
+    // The short island's aside holds the three names only with Clear cut off: there the others fold to their glyphs.
+    const short = layout !== 'tall'
     const tabs = (
-      <Tabs variant="subtle" size="compact" value={source} onValueChange={v => setSource(v as RecentFilesSource)}>
+      <Tabs
+        variant="subtle"
+        size="compact"
+        activeLabel={short}
+        value={source}
+        onValueChange={v => setSource(v as RecentFilesSource)}
+      >
         <Tabs.List className="-ml-2">
           {sources.map(item => (
-            <Tabs.Item key={item} value={item} label={SOURCE_LABEL[item]} />
+            <Tabs.Item
+              key={item}
+              value={item}
+              icon={short ? SOURCE_ICON[item] : undefined}
+              label={SOURCE_LABEL[item]}
+            />
           ))}
         </Tabs.List>
       </Tabs>

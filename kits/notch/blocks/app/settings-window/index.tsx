@@ -15,7 +15,7 @@ import type { IconComponent } from '@justanarthur/modo-ui/lib/icon-context'
 import { useControllableState } from '@justanarthur/modo-ui/lib/use-controllable-state'
 import { cn } from '@justanarthur/modo-ui/lib/utils'
 import ScrollArea from '@justanarthur/modo-ui/primitives/layout/scroll-area'
-import { ChevronLeft, ChevronRight, Info, Puzzle, Settings2, ShieldCheck } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Info, Puzzle, Settings2, ShieldCheck } from 'lucide-react'
 import type { ReactNode } from 'react'
 import PermissionList, {
   type PermissionState,
@@ -185,9 +185,15 @@ function General({ preferences, onChange }: GeneralProps) {
             value: screen.value,
             label: screen.label,
             content: (
-              <span className="flex min-w-0 flex-1 items-baseline justify-between gap-3">
+              <span className="flex min-w-0 flex-1 items-center gap-3">
                 <span className="truncate">{screen.label}</span>
-                <span className="truncate text-caption text-muted-foreground">{screen.note}</span>
+                <span className="ml-auto truncate text-caption text-muted-foreground">{screen.note}</span>
+                {/* The pick says itself, not only by its fill, which reads like hover. */}
+                <Check
+                  aria-hidden
+                  size={14}
+                  className={cn('shrink-0', screen.value === preferences.screens ? 'text-foreground' : 'invisible')}
+                />
               </span>
             ),
           }))}
@@ -410,7 +416,8 @@ export default function SettingsWindow({
       </Sidebar>
       <Sidebar.Inset className="min-h-0 min-w-0">
         <ScrollArea key={page} className="h-full" viewportClassName="scroll-fade">
-          <div className="mx-auto flex w-full max-w-160 flex-col gap-8 p-8">
+          {/* The top inset sets a page's title on the sidebar's first row. */}
+          <div className="mx-auto flex w-full max-w-160 flex-col gap-8 px-8 pt-3 pb-8">
             {page === 'general' && <General preferences={preferences} onChange={setPreferences} />}
             {page === 'plugins' && (
               <Plugins
