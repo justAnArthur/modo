@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { globSync, readFileSync } from 'node:fs'
+import { existsSync, globSync, readFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -364,6 +364,20 @@ for (const file of globSync('dist/**/*.js', { cwd: ROOT })) {
   }
 }
 console.log('cn: only cn/engine is imported')
+
+// Every `bin` ships, runs under node (its shebang) and prints its usage when given no paths.
+for (const [name, file] of Object.entries<string>(pkg.bin ?? {})) {
+  const path = join(ROOT, file)
+  if (!existsSync(path)) {
+    failures.push(`bin ${name}: ${file} is missing`)
+    continue
+  }
+  if (!read(file.slice(2)).startsWith('#!/usr/bin/env node\n'))
+    failures.push(`bin ${name}: ${file} has no node shebang`)
+  const run = spawnSync('node', [path], { encoding: 'utf8' })
+  if (!run.stderr.includes(`usage: ${name}`)) failures.push(`bin ${name}: running it printed no usage\n${run.stderr}`)
+}
+console.log(`${Object.keys(pkg.bin ?? {}).length} bin entries ship with a node shebang and run`)
 
 if (failures.length) {
   console.error(failures.join('\n'))

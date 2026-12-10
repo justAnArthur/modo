@@ -22,7 +22,7 @@ The components look and behave exactly as in 3.1: only the names moved. `text-tr
 
 ### Corners and helper classes
 
-Every corner follows `--modo-ui-radius` (10px). The scale `rounded-modo-xs` … `rounded-modo-3xl` is 0.2 … 2.4 times it, so 2, 4, 6, 8, 12, 16 and 24px by default: the corners the components had. Buttons draw `rounded-modo-button` and fields `rounded-modo-control`, the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart. The value sits in the utility, so the knob set on any element (`.promo { --modo-ui-radius: 1rem }`) reaches the corners below it. `rounded-modo-box`, `-glyph`, `-focus-ring` and `-shell` derive from it the same way (5, 3, 10 and 20px by default). Their tokens, `--modo-ui-radius-box` and the rest, are no longer declared on `:root`: set one to take that corner apart, and a CSS that read `var(--radius-box)` gives a fallback or reads the utility. In 3.x the components drew Tailwind's `rounded-lg`, so a host's `--radius-lg` changed them; it no longer does: set `--modo-ui-radius`.
+Every corner follows `--modo-ui-radius` (10px, in px, so the corners are 3.x's on a page whose root font size is not 16px). The scale `rounded-modo-xs` … `rounded-modo-3xl` is 0.2 … 2.4 times it, so 2, 4, 6, 8, 12, 16 and 24px by default: the corners the components had. Buttons draw `rounded-modo-button` and fields `rounded-modo-control`, the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart. The value sits in the utility, so the knob set on any element (`.promo { --modo-ui-radius: 1rem }`) reaches the corners below it. `rounded-modo-box`, `-glyph`, `-focus-ring` and `-shell` derive from it the same way (5, 3, 10 and 20px by default). Their tokens, `--modo-ui-radius-box` and the rest, are no longer declared on `:root`: set one to take that corner apart, and a CSS that read `var(--radius-box)` gives a fallback or reads the utility. In 3.x the components drew Tailwind's `rounded-lg`, so a host's `--radius-lg` changed them; it no longer does: set `--modo-ui-radius`.
 
 The components' dark-only classes use a variant of their own, `modo-dark:` (a `.dark` ancestor, as before). `tailwind.css` no longer declares `@custom-variant dark`, so a host's `dark:` keeps its own meaning (a media query, a `[data-theme]`); `tailwind-compat.css` still declares it for a 3.x host that relied on it.
 
@@ -67,6 +67,8 @@ The 3.x names are wired on `:root`, `.light` and `.dark`, where modo-ui declares
 The codemod rewrites the 3.x class names and variables in your sources (`.ts`, `.tsx`, `.js`, `.css`, `.mdx`, `.md`, `.html` …), skipping `node_modules` and build output. It only touches whole names, and running it twice changes nothing:
 
 ```bash
+npx modo-ui-codemod-v4 src app   # or bunx, pnpm exec, yarn
+# the same script by its path:
 node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js src app
 ```
 

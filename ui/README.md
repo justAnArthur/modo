@@ -114,7 +114,8 @@ in 3.x (re-pointing `--primary` restyles the components too):
 @import "@justanarthur/modo-ui/compat.css";
 ```
 
-Or move the code to the new names with the codemod:
+Or move the code to the new names with the codemod: `npx modo-ui-codemod-v4 src`
+(`bunx`, `pnpm exec` and `yarn` run it the same way), or
 `node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js src`. The
 [upgrade guide](./guides/04-upgrading-to-4.mdx) has the details.
 

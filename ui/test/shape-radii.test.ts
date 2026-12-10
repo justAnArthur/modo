@@ -32,21 +32,21 @@ function resolve(text: string, vars: Record<string, string>): string {
   return resolve(`${text.slice(0, start)}(${value})${text.slice(end + 1)}`, vars)
 }
 
-/** A CSS length expression in px: `var()` resolved from `vars`, rem at 16px, calc() as arithmetic. */
-function evaluate(expression: string, vars: Record<string, string>): number {
+/** A CSS length expression in px: `var()` resolved from `vars`, rem at `root` px, calc() as arithmetic. */
+function evaluate(expression: string, vars: Record<string, string>, root = 16): number {
   const arithmetic = resolve(expression, vars)
     .replaceAll('calc', '')
-    .replace(/([\d.]+)rem/g, (_, n: string) => String(Number(n) * 16))
+    .replace(/([\d.]+)rem/g, (_, n: string) => String(Number(n) * root))
     .replace(/([\d.]+)px/g, '$1')
   if (!/^[\d.\s()*+/-]+$/.test(arithmetic)) throw new Error(`not arithmetic: ${arithmetic}`)
   return Math.round(Function(`return ${arithmetic}`)() * 1000) / 1000
 }
 
-async function px(className: string, vars: Record<string, string> = tokens) {
+async function px(className: string, vars: Record<string, string> = tokens, root = 16) {
   const { css } = await uno.generate(className, { preflights: false })
   const value = css.match(/border-[\w-]*radius:([^;}]+)/)?.[1]
   if (!value) throw new Error(`${className} has no radius`)
-  return evaluate(value, { '--modo-ui-space-2': '8px', ...vars })
+  return evaluate(value, { '--modo-ui-space-2': '8px', ...vars }, root)
 }
 
 describe('shapeMap', () => {
@@ -102,5 +102,75 @@ describe('the corner scale', () => {
     expect(await px('rounded-modo-box', vars)).toBe(10)
     expect(await px('rounded-modo-button', { ...vars, '--modo-ui-radius-button': '999px' })).toBe(999)
     expect(await px('rounded-modo-control', { ...vars, '--modo-ui-radius-control': '4px' })).toBe(4)
+  })
+
+  describe('does not depend on the root font size', () => {
+    const corners = [
+      ...Object.keys(RADIUS_SCALE),
+      'button',
+      'control',
+      't-modo-lg',
+      'box',
+      'glyph',
+      'focus-ring',
+      'shell',
+      'pill',
+      'pill-focus-ring',
+      'pill-shell',
+    ].map(name => (name.includes('-modo-') ? `rounded-${name}` : `rounded-modo-${name}`))
+    /** base.css's own corners (kbd, the field, mark), as `border-radius` values. */
+    const baseCss = readFileSync(new URL('../base.css', import.meta.url), 'utf8')
+    const baseRadii = [...baseCss.matchAll(/border-radius:\s*([^;]+);/g)].map(([, value]) => value!.trim())
+
+    test('the knob is a px length, not rem or em', () => {
+      expect(tokens['--modo-ui-radius']).toMatch(/^\d+(\.\d+)?px$/)
+    })
+
+    test("at a 16px root every default is 4.0's (0.625rem), pixel for pixel", async () => {
+      const v4 = { ...tokens, '--modo-ui-radius': '0.625rem' }
+      for (const name of corners) expect(await px(name), name).toBe(await px(name, v4))
+      for (const value of baseRadii) {
+        expect(evaluate(value, tokens), value).toBe(evaluate(value, { ...tokens, ...v4 }))
+      }
+      for (const shape of Object.values(shapeMap)) {
+        expect(await px(shape.bg), shape.variant).toBe(await px(shape.bg, v4))
+      }
+    })
+
+    test("at a 13px root (Payload's admin) the defaults are 3.x's px corners", async () => {
+      // 3.x's tokens/radius.css (--radius-box: 5px …) and the steps its shape-context's numeric radii assume
+      const v3 = {
+        box: 5,
+        glyph: 3,
+        'focus-ring': 10,
+        shell: 20,
+        pill: 20,
+        'pill-focus-ring': 22,
+        'pill-shell': 32,
+        xs: 2,
+        sm: 4,
+        md: 6,
+        lg: 8,
+        xl: 12,
+        '2xl': 16,
+        '3xl': 24,
+        button: 8,
+        control: 8,
+      }
+      for (const [name, value] of Object.entries(v3))
+        expect(await px(`rounded-modo-${name}`, tokens, 13), name).toBe(value)
+      for (const shape of Object.values(shapeMap)) {
+        expect(await px(shape.bg, tokens, 13), shape.variant).toBe(shape.bgRadius)
+        expect(await px(shape.focusRing, tokens, 13), shape.variant).toBe(shape.bgRadius + 2)
+      }
+    })
+
+    test('a host that sets --modo-ui-radius still sets every corner, in its own unit', async () => {
+      const host = { ...tokens, '--modo-ui-radius': '1rem' }
+      expect(await px('rounded-modo-lg', host, 13)).toBe(10.4)
+      expect(await px('rounded-modo-box', host, 13)).toBe(6.5)
+      expect(await px('rounded-modo-focus-ring', host, 13)).toBe(12.4)
+      expect(await px('rounded-modo-shell', host, 13)).toBe(23.6)
+    })
   })
 })
