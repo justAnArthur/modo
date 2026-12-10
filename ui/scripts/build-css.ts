@@ -111,10 +111,12 @@ function legacyBlocks(css: string, names = new Set<string>()): string[] {
     }
     const selectors = prelude.split(/,(?![^(]*\))/).map(selector => selector.trim())
     if (!selectors.every(selector => ROOTISH.test(selector))) continue
-    const decls = [...body.matchAll(/(--modo-ui-[\w-]+)\s*:\s*([^;]+);?/g)].flatMap(([, name, value]) => {
-      names.add(name!)
-      return [`  ${legacyName(name!)}: ${legacyName(value!.trim())};`, `  ${name}: var(${legacyName(name!)});`]
-    })
+    const decls = [...body.matchAll(/(--modo-ui-[\w-]+)\s*:\s*([^;]+);?/g)].flatMap(
+      ([, name, value]) => (
+        names.add(name!),
+        [`  ${legacyName(name!)}: ${legacyName(value!.trim())};`, `  ${name}: var(${legacyName(name!)});`]
+      ),
+    )
     if (decls.length) out.push(`${selectors.join(',\n')} {\n${decls.join('\n')}\n}`)
   }
   return out
