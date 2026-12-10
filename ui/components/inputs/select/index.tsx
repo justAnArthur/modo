@@ -385,7 +385,10 @@ const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
                   className,
                 )}
               >
-                <ScrollArea className={popupScrollAreaClass} viewportClassName={cn(popupViewportClass, 'scroll-fade')}>
+                <ScrollArea
+                  className={popupScrollAreaClass}
+                  viewportClassName={cn(popupViewportClass, 'modo-scroll-fade')}
+                >
                   <div ref={containerRef} className="relative flex flex-col p-1">
                     {checkedRect && (
                       <GooIndicator

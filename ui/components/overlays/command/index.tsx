@@ -215,7 +215,7 @@ function CommandList({ onPick, emptyMessage, className }: CommandListProps) {
     <CommandRows.Provider value={registerItem}>
       <ScrollArea
         className={cn(popupScrollAreaClass, className)}
-        viewportClassName={cn(popupViewportClass, 'scroll-fade')}
+        viewportClassName={cn(popupViewportClass, 'modo-scroll-fade')}
       >
         <Autocomplete.Empty className="px-4 py-6 text-center text-modo-body text-modo-muted-foreground empty:hidden">
           {emptyMessage}

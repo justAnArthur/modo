@@ -28,7 +28,7 @@ import { cn } from '../../../lib/utils'
 // viewport at every scroll event and registers them non-inherited, except in
 // WebKit, where an inherited var re-styles every descendant per event: a long
 // list recalculated thousands of elements a frame. Only the viewport reads
-// them (`scroll-fade`), so they are registered for WebKit too.
+// them (`modo-scroll-fade`), so they are registered for WebKit too.
 if (typeof CSS !== 'undefined' && 'registerProperty' in CSS) {
   for (const edge of ['x-start', 'x-end', 'y-start', 'y-end']) {
     try {
@@ -49,7 +49,7 @@ if (typeof CSS !== 'undefined' && 'registerProperty' in CSS) {
 const ScrollAreaContext = createContext<boolean>(false)
 
 // A native viewport writes the same `--scroll-area-overflow-*` edges Base UI
-// does, so `scroll-fade` reads them instead of running a scroll-driven
+// does, so `modo-scroll-fade` reads them instead of running a scroll-driven
 // animation per area (WebKit ticks every one each frame). One observer serves
 // every native area, and a var is written only when its edge moved.
 const viewportOf = new WeakMap<Element, HTMLElement>()
@@ -97,7 +97,7 @@ function trackEdges(viewport: HTMLElement) {
 type Orientation = 'vertical' | 'horizontal' | 'both'
 
 interface ScrollAreaProps extends ComponentPropsWithoutRef<'div'> {
-  /** Classes for the inner scrolling viewport — where the `scroll-fade` / `scroll-fade-x` utility goes. */
+  /** Classes for the inner scrolling viewport — where the `modo-scroll-fade` / `modo-scroll-fade-x` utility goes. */
   viewportClassName?: string
   /** Which axes get scrollbars. Defaults to `"vertical"`. */
   orientation?: Orientation
@@ -115,15 +115,15 @@ type ScrollAreaComponent = ForwardRefExoticComponent<ScrollAreaProps & RefAttrib
 
 /**
  * A scrollbar that stays out of the way but never disappears, over shadcn's
- * scroll-fade as the baseline edge treatment — restyled to the shape system,
+ * modo-scroll-fade as the baseline edge treatment — restyled to the shape system,
  * with native scroll physics on touch.
  *
  * macOS hides the scrollbar until you start scrolling, so a clipped list
  * gives no sign it has more below. Here the thumb rests narrow and
  * low-contrast, then widens and darkens on hover, and its radius follows the
  * shape system. `className` constrains the outer box; `viewportClassName`
- * goes on the inner scrolling viewport, where the `scroll-fade` (or
- * `scroll-fade-x`) utility dissolves the edges that have more to scroll. On
+ * goes on the inner scrolling viewport, where the `modo-scroll-fade` (or
+ * `modo-scroll-fade-x`) utility dissolves the edges that have more to scroll. On
  * touch-primary devices the whole thing steps aside for native overflow
  * scrolling, and `native` does the same anywhere: the fade stays (it is
  * CSS), the drawn thumb gives way to the platform's. Built on Base UI's ScrollArea; scrollbar machinery adapted from

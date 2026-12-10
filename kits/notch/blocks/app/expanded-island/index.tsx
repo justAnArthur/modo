@@ -54,7 +54,7 @@ interface ExpandedIslandProps {
  * button at the right wing's far end when `onSettings` is given. Under it
  * the selected tab's title, or the hovered tab's as a preview. The view
  * fills the rest: the area keeps its height whatever the view holds, and a
- * taller view scrolls inside it, its edges fading with `scroll-fade` (a
+ * taller view scrolls inside it, its edges fading with `modo-scroll-fade` (a
  * modo-ui ScrollArea), back at the top on each new tab, where the new view
  * sharpens in the way the island swaps its content. Every part starts at
  * the island's one inset, clear of its rounded bottom corners.
@@ -120,7 +120,7 @@ export default function ExpandedIsland({
         <ScrollArea
           key={tab?.value}
           className="min-h-0 flex-1"
-          viewportClassName="scroll-fade [&>div]:flex [&>div]:min-h-full [&>div]:flex-col [&>div]:!min-w-0"
+          viewportClassName="modo-scroll-fade [&>div]:flex [&>div]:min-h-full [&>div]:flex-col [&>div]:!min-w-0"
         >
           <motion.div
             className="flex flex-1 flex-col py-1 [&>*]:flex-1"

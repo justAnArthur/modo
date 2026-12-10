@@ -130,7 +130,7 @@ function useWidth(ref: React.RefObject<HTMLElement | null>) {
  * a fluid hover highlight lights the tab under the pointer and the keyboard
  * gets a focus ring that springs between tabs. Past what both wings hold the
  * strip scrolls behind the notch, which hides the tabs passing under it; its
- * outer edges fade with `scroll-fade-x` and a vertical wheel scrolls it
+ * outer edges fade with `modo-scroll-fade-x` and a vertical wheel scrolls it
  * sideways.
  *
  * The strip shows icons only. Show the selected tab's title yourself, or the
@@ -249,8 +249,8 @@ export default function IslandTabs({
         <div
           ref={viewport}
           className={cn(
-            'h-full overflow-x-auto overflow-y-hidden scrollbar-hide',
-            layout.overflow && 'scroll-fade-x [--modo-ui-scroll-fade-size:16px]',
+            'h-full overflow-x-auto overflow-y-hidden modo-scrollbar-hide',
+            layout.overflow && 'modo-scroll-fade-x [--modo-ui-scroll-fade-size:16px]',
           )}
         >
           <div

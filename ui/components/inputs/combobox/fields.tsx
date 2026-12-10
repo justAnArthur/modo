@@ -24,7 +24,7 @@ import { type ComboboxItemData, itemLabel, itemNode, itemValue, useComboboxConte
 
 // The clear and chevron buttons sit inside the field's ring, so they need no frame.
 const fieldButtonClass =
-  'flex shrink-0 items-center justify-center rounded-md text-modo-muted-foreground outline-none transition-colors duration-modo-fast hover:text-modo-foreground focus-visible:ring-1 focus-visible:ring-modo-focus-ring data-[disabled]:pointer-events-none'
+  'flex shrink-0 items-center justify-center rounded-modo-md text-modo-muted-foreground outline-none transition-colors duration-modo-fast hover:text-modo-foreground focus-visible:ring-1 focus-visible:ring-modo-focus-ring data-[disabled]:pointer-events-none'
 // The clear ✕ is a real icon button; the chevron beside it only decorates the field.
 const clearButtonClass = cn(
   fieldButtonClass,
@@ -315,7 +315,7 @@ export const ComboboxChips = forwardRef<HTMLInputElement, ComboboxChipsProps>(
                             aria-label={label}
                             className={cn(
                               'inline-flex max-w-full shrink-0 items-center gap-0.5 bg-modo-hover pl-2 pr-0.5 text-modo-foreground outline-none',
-                              shape.variant === 'pill' ? 'rounded-full' : 'rounded-md',
+                              shape.variant === 'pill' ? 'rounded-full' : 'rounded-modo-md',
                               'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
                               compact ? 'h-5 text-modo-caption-compact' : 'h-6 text-modo-caption',
                             )}

@@ -410,7 +410,7 @@ function HourStrip({ hours, unit, locale }: StripProps) {
   const wet = hours.some(hour => (hour.precipitation ?? 0) >= WET)
   const labels = hourLabels(hours, locale)
   return (
-    <ScrollArea orientation="horizontal" viewportClassName="scroll-fade-x">
+    <ScrollArea orientation="horizontal" viewportClassName="modo-scroll-fade-x">
       <div className="flex w-max flex-col gap-1.5 pb-3 tabular-nums">
         <div className="flex">
           {hours.map((hour, i) => (

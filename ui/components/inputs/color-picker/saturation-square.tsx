@@ -130,7 +130,10 @@ export function SaturationSquare({ h, s, v, onChange }: SaturationSquareProps) {
       }}
     >
       <div
-        className={cn('absolute inset-0 overflow-hidden', shape.bg === 'rounded-[20px]' ? 'rounded-2xl' : shape.bg)}
+        className={cn(
+          'absolute inset-0 overflow-hidden',
+          shape.bg === 'rounded-[20px]' ? 'rounded-modo-2xl' : shape.bg,
+        )}
         style={{
           background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${h}, 100%, 50%))`,
         }}

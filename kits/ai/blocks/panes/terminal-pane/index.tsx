@@ -57,7 +57,7 @@ export default function TerminalPane({ shell, onRun }: TerminalPaneProps) {
       <div
         onClick={() => inputRef.current?.focus()}
         className={cn(
-          'flex cursor-text flex-col gap-1 rounded-xl p-3 font-modo-mono text-modo-caption text-modo-foreground',
+          'flex cursor-text flex-col gap-1 rounded-modo-xl p-3 font-modo-mono text-modo-caption text-modo-foreground',
           SURFACE_BG[level],
         )}
       >

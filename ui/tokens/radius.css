@@ -1,26 +1,30 @@
 @layer theme {
   :root {
-    /* Fluid Functionalism's corner token (upstream tokens/radius.css). */
+    /* Fluid Functionalism's corner token (upstream tokens/radius.css), and the one knob every
+       corner follows: the `rounded-modo-xs … 3xl` scale is 0.2 … 2.4 times it (2 … 24px, see
+       preset.ts), buttons and fields the `lg` step (8px) unless --modo-ui-radius-button /
+       --modo-ui-radius-control set them apart, and the steps below scale with it. The pill
+       steps are the pill shape's own and stay. */
     --modo-ui-radius: 0.625rem;
 
     /* Small-box corners between wind4's xs (2px) and md (6px) steps, read by
        the `rounded-modo-box|glyph` utility in preset.ts: checkbox squares and
        keycaps, and the composer's stop glyph. */
-    --modo-ui-radius-box: 5px;
-    --modo-ui-radius-glyph: 3px;
+    --modo-ui-radius-box: calc(var(--modo-ui-radius) * 0.5);
+    --modo-ui-radius-glyph: calc(var(--modo-ui-radius) * 0.3);
 
     /* shape-context's steps off wind4's scale, read by `rounded-modo-pill|focus-ring|
        pill-focus-ring` in preset.ts: the pill mode's item corner, and the focus
        ring 2px outside an item in each mode (item + 2, so it stays concentric).
        test/shape-radii.test.ts holds shape-classes' numeric radii to them. */
     --modo-ui-radius-pill: 20px;
-    --modo-ui-radius-focus-ring: 10px;
+    --modo-ui-radius-focus-ring: calc(var(--modo-ui-radius) * 0.8 + 2px);
     --modo-ui-radius-pill-focus-ring: 22px;
 
     /* A shell one spacing step around a container, concentric with it: the
        container's corner (12px rounded, 24px pill) plus the inset, read by
        `rounded-modo-shell|pill-shell` (ShellCard). */
-    --modo-ui-radius-shell: calc(12px + var(--modo-ui-space-2));
+    --modo-ui-radius-shell: calc(var(--modo-ui-radius) * 1.2 + var(--modo-ui-space-2));
     --modo-ui-radius-pill-shell: calc(24px + var(--modo-ui-space-2));
   }
 }

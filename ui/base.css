@@ -19,11 +19,11 @@
  *   `utilities`.
  * - §4–6 → below: html/body base, `@layer base` (text wrap, inline code chip,
  *   :focus-visible fallback), html.transitioning, native scrollbars,
- *   .scrollbar-hide, spinner keyframes, .scroll-fade(-x). The shimmer
+ *   .modo-scrollbar-hide, spinner keyframes, .modo-scroll-fade(-x). The shimmer
  *   keyframes and `.shimmer-text` left with ThinkingIndicator (the ai kit's
  *   Message.Working keeps its goo look only).
  *
- * Local addition: the `.spinner-glyph` / `.spinner-breathe` classes over the
+ * Local addition: the `.modo-spinner-glyph` / `.modo-spinner-breathe` classes over the
  * spinner keyframes, on `--modo-ui-duration-loop`, with a reduced-motion breathe.
  *
  * Local value changes: the inline code chip reads color tokens instead of
@@ -33,7 +33,7 @@
  * `@custom-variant`), the self-hosted Inter @font-face (replaced by
  * @fontsource-variable/inter/opsz), the Radix-only scroll-lock margin fix
  * (`body[data-scroll-locked]`), the reserved shadcn-compare colors, and the
- * docs-site-only CSS (.xl-fade-*, .inview-fade-block, .scroll-divider — only
+ * docs-site-only CSS (.xl-fade-*, .inview-fade-block, .modo-scroll-divider — only
  * the omitted Sidebar uses it — .bento-*, .shiki).
  *
  * Layers: UnoCSS (`outputToCssLayers`) declares `@layer properties, theme,
@@ -123,7 +123,7 @@ body {
      utilities. */
   code:not(pre code) {
     background: light-dark(var(--modo-ui-muted), var(--modo-ui-surface-4));
-    border-radius: 4px;
+    border-radius: calc(var(--modo-ui-radius) * 0.4);
     padding: 1px 4px;
     font-size: var(--modo-ui-text-caption, 12px);
     color: var(--modo-ui-foreground, inherit);
@@ -150,19 +150,19 @@ html.transitioning *::after {
    token ring as the components instead of the UA default. Lives in
    @layer base so `outline-none` (a utility) still wins — components that
    draw their own ring aren't double-ringed. The radius rides
-   --modo-ui-shape-input-radius (published by ShapeProvider); 8px = the rounded-mode
-   default. */
+   --modo-ui-shape-input-radius (published by ShapeProvider); the control corner
+   (rounded mode) by default. */
 @layer base {
   :focus-visible {
     outline: 1px solid var(--modo-ui-focus-ring);
     outline-offset: 2px;
-    border-radius: var(--modo-ui-shape-input-radius, 8px);
+    border-radius: var(--modo-ui-shape-input-radius, var(--modo-ui-radius-control, calc(var(--modo-ui-radius) * 0.8)));
   }
 
   /* Prose links are inline text boxes — the shape-system radius reads
      pill-ish at text height, so their ring takes a tight 2px corner. */
   a:focus-visible {
-    border-radius: 2px;
+    border-radius: calc(var(--modo-ui-radius) * 0.2);
   }
 }
 
@@ -220,12 +220,12 @@ html.transitioning *::after {
   }
 }
 
-.scrollbar-hide {
+.modo-scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-.scrollbar-hide::-webkit-scrollbar {
+.modo-scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
 
@@ -236,37 +236,37 @@ html.transitioning *::after {
    reduced motion it breathes in place instead (the glyph also swaps the class
    through useReduceMotion, for a MotionConfig that asks for it). */
 
-.spinner-glyph {
+.modo-spinner-glyph {
   stroke-dasharray: 15 85;
   animation:
-    spinner-move var(--modo-ui-duration-loop) linear infinite,
-    spinner-dash calc(var(--modo-ui-duration-loop) * 2) ease-in-out infinite;
+    modo-spinner-move var(--modo-ui-duration-loop) linear infinite,
+    modo-spinner-dash calc(var(--modo-ui-duration-loop) * 2) ease-in-out infinite;
 }
 
-.spinner-breathe {
-  animation: spinner-breathe var(--modo-ui-duration-loop) ease-in-out infinite;
+.modo-spinner-breathe {
+  animation: modo-spinner-breathe var(--modo-ui-duration-loop) ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spinner-glyph {
+  .modo-spinner-glyph {
     stroke-dasharray: none;
-    animation: spinner-breathe var(--modo-ui-duration-loop) ease-in-out infinite;
+    animation: modo-spinner-breathe var(--modo-ui-duration-loop) ease-in-out infinite;
   }
 }
 
-@keyframes spinner-breathe {
+@keyframes modo-spinner-breathe {
   50% {
     opacity: 0.4;
   }
 }
 
-@keyframes spinner-move {
+@keyframes modo-spinner-move {
   to {
     stroke-dashoffset: -100;
   }
 }
 
-@keyframes spinner-dash {
+@keyframes modo-spinner-dash {
   0%,
   100% {
     stroke-dasharray: 15 85;
@@ -276,7 +276,7 @@ html.transitioning *::after {
   }
 }
 
-/* scroll-fade — vendored equivalent of shadcn's scroll-fade utility. A
+/* modo-scroll-fade — vendored equivalent of shadcn's scroll-fade utility. A
    mask-image dissolves the content toward the edges that have more to
    scroll. CSS scroll-driven animations make it scroll-aware: the true
    start/end edge stays crisp until you scroll past it. Browsers without
@@ -294,7 +294,7 @@ html.transitioning *::after {
   initial-value: 1;
 }
 
-@keyframes sf-reveal-start {
+@keyframes modo-sf-reveal-start {
   from {
     --modo-ui-sf-start: 1;
   }
@@ -302,7 +302,7 @@ html.transitioning *::after {
     --modo-ui-sf-start: 0;
   }
 }
-@keyframes sf-reveal-end {
+@keyframes modo-sf-reveal-end {
   from {
     --modo-ui-sf-end: 0;
   }
@@ -311,7 +311,7 @@ html.transitioning *::after {
   }
 }
 
-/* Registered, not declared on .scroll-fade: a declaration there beats the size utilities
+/* Registered, not declared on .modo-scroll-fade: a declaration there beats the size utilities
    (`[--modo-ui-scroll-fade-size:16px]`), and an unregistered var would leak into nested scrollers. */
 @property --modo-ui-scroll-fade-size {
   syntax: "<length>";
@@ -320,7 +320,7 @@ html.transitioning *::after {
 }
 
 /* Static fallback: fade both edges. */
-.scroll-fade {
+.modo-scroll-fade {
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0,
@@ -336,7 +336,7 @@ html.transitioning *::after {
     transparent 100%
   );
 }
-.scroll-fade-x {
+.modo-scroll-fade-x {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
@@ -355,7 +355,7 @@ html.transitioning *::after {
 
 /* Scroll-aware: the start/end edge stays solid until there's content past it. */
 @supports (animation-timeline: scroll()) {
-  .scroll-fade {
+  .modo-scroll-fade {
     mask-image: linear-gradient(
       to bottom,
       rgba(0, 0, 0, var(--modo-ui-sf-start)) 0,
@@ -371,13 +371,13 @@ html.transitioning *::after {
       rgba(0, 0, 0, var(--modo-ui-sf-end)) 100%
     );
     animation:
-      sf-reveal-start both linear,
-      sf-reveal-end both linear;
+      modo-sf-reveal-start both linear,
+      modo-sf-reveal-end both linear;
     animation-timeline: scroll(self), scroll(self);
     animation-range-start: 0, calc(100% - var(--modo-ui-scroll-fade-size));
     animation-range-end: var(--modo-ui-scroll-fade-size), 100%;
   }
-  .scroll-fade-x {
+  .modo-scroll-fade-x {
     mask-image: linear-gradient(
       to right,
       rgba(0, 0, 0, var(--modo-ui-sf-start)) 0,
@@ -393,8 +393,8 @@ html.transitioning *::after {
       rgba(0, 0, 0, var(--modo-ui-sf-end)) 100%
     );
     animation:
-      sf-reveal-start both linear,
-      sf-reveal-end both linear;
+      modo-sf-reveal-start both linear,
+      modo-sf-reveal-end both linear;
     animation-timeline: scroll(self inline), scroll(self inline);
     animation-range-start: 0, calc(100% - var(--modo-ui-scroll-fade-size));
     animation-range-end: var(--modo-ui-scroll-fade-size), 100%;
@@ -404,7 +404,7 @@ html.transitioning *::after {
 /* In a ScrollArea, Base UI writes how far each edge has left to scroll
    (--scroll-area-overflow-*), so the fade reads that in every browser,
    Firefox included. */
-[data-scroll-edges].scroll-fade {
+[data-scroll-edges].modo-scroll-fade {
   animation: none;
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -421,7 +421,7 @@ html.transitioning *::after {
     transparent 100%
   );
 }
-[data-scroll-edges].scroll-fade-x {
+[data-scroll-edges].modo-scroll-fade-x {
   animation: none;
   -webkit-mask-image: linear-gradient(
     to right,

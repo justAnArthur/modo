@@ -83,7 +83,7 @@ export const FIELD_ACTION_END: Record<SizeVariant, string> = {
 
 /** A field action's corners: concentric with the box's 8px (4px inside it), or round in pill mode. */
 export const FIELD_ACTION_RADIUS: Record<ShapeVariant, string> = {
-  rounded: 'rounded-sm',
+  rounded: 'rounded-modo-sm',
   pill: 'rounded-full',
 }
 

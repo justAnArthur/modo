@@ -26,7 +26,7 @@ is specific to this package.
   `shape-context` (+ the pure `shape-classes`), `surface-*` (+ `useLift`), `use-fluid-hover` +
   `fluid-hover-highlight`, `goo-indicator`, `use-morph` + `morph-layers` + `morph-part`,
   `reduced-motion`, `use-controllable-state`, `slot`, `icon-context`, `field-classes` (the classes) +
-  `field-box` (`useFieldBox`, `useFieldState`), `spinner-glyph`, `date-locale` (+ `monthRange`),
+  `field-box` (`useFieldBox`, `useFieldState`), `modo-spinner-glyph`, `date-locale` (+ `monthRange`),
   `date-mask`, `popup` (`POPUP_SHAPE`), and the helpers listed in `lib/README.md` (refs, rects, focus
   ring, `WeightLabel`, row groups that skip `aria-disabled` rows, overlay roots and surfaces, popup
   rows). Use them before writing the pattern by hand.

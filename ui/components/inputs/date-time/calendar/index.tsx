@@ -276,7 +276,7 @@ function Calendar({
       <div
         ref={scroll.scrollerRef}
         onScroll={scroll.measure}
-        className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-1 scrollbar-hide scroll-fade [--modo-ui-scroll-fade-size:16px] [overflow-anchor:none]"
+        className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-1 modo-scrollbar-hide modo-scroll-fade [--modo-ui-scroll-fade-size:16px] [overflow-anchor:none]"
       >
         <DayPicker
           {...props}

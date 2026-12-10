@@ -317,6 +317,9 @@ export const LEGACY_UTILITIES: Record<string, readonly string[]> = {
   rounded: ['box', 'glyph', 'pill', 'focus-ring', 'pill-focus-ring', 'shell', 'pill-shell'],
 }
 
+/** The helper classes base.css draws, which 4.0 names `modo-*` (`scroll-fade` → `modo-scroll-fade`). */
+export const LEGACY_HELPERS = ['scroll-fade-x', 'scroll-fade', 'scroll-divider', 'scrollbar-hide'] as const
+
 const COLOR_UTILITIES = [
   'bg',
   'text',
@@ -369,9 +372,12 @@ const UTILITY = new RegExp(
 )
 
 const COLOR_NAMES = new Set<string>(LEGACY_COLORS)
+// A class name: not inside a longer name, a path (`./scroll-fade`) or a variable (`--modo-ui-scroll-fade-size`).
+const HELPER = new RegExp(`(?<![\\w/-])(${alternation(LEGACY_HELPERS)})(?![\\w-])`, 'g')
 
 function migrateNames(text: string): string {
   return text
+    .replace(HELPER, (_, name: string) => `modo-${name}`)
     .replace(VAR, (_, name: string) => `${VAR_PREFIX}${name}`)
     .replace(UTILITY, (match: string, ...groups: unknown[]) => {
       const [utility, value] = groups.filter((g): g is string => typeof g === 'string')

@@ -51,7 +51,7 @@ re-resolves the whole ladder inside it.
     {['dark', 'light'].map((scheme) => (
       <div key={scheme} className={scheme === 'dark' ? 'dark flex flex-col gap-2' : 'light flex flex-col gap-2'}>
         <span className="text-modo-caption-compact weight-modo-semibold text-modo-muted-foreground tracking-wider capitalize">{scheme}</span>
-        <ScrollArea orientation="horizontal" viewportClassName="scroll-fade-x" className="rounded-2xl bg-modo-background">
+        <ScrollArea orientation="horizontal" viewportClassName="modo-scroll-fade-x" className="rounded-2xl bg-modo-background">
           <div className="flex flex-wrap gap-3 p-4 w-max">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
               <div key={n} className="flex flex-col items-center gap-2 shrink-0">

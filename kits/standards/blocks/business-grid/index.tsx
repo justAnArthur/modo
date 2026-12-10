@@ -34,7 +34,7 @@ function groupByKind(assets: Asset[]) {
 }
 
 const HEAD_BUTTON =
-  'cursor-pointer select-none rounded-lg outline-none transition-colors duration-modo-fast hover:bg-modo-hover hover:text-modo-foreground focus-visible:ring-1 focus-visible:ring-modo-focus-ring'
+  'cursor-pointer select-none rounded-modo-lg outline-none transition-colors duration-modo-fast hover:bg-modo-hover hover:text-modo-foreground focus-visible:ring-1 focus-visible:ring-modo-focus-ring'
 
 interface HeadProps extends HTMLAttributes<HTMLElement> {
   /** Opens what the head names; without it the head is plain text. */

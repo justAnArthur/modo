@@ -316,7 +316,7 @@ function TranscriptSearchPanel({
         )}
       </div>
 
-      <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade">
+      <ScrollArea className="min-h-0 flex-1" viewportClassName="modo-scroll-fade">
         <div
           ref={containerRef}
           id={listId}

@@ -79,14 +79,14 @@ export default function PermissionRequest({
           {command}
         </span>
       ) : (
-        <ScrollArea className="max-h-72 min-h-0 rounded-xl" viewportClassName="scroll-fade">
+        <ScrollArea className="max-h-72 min-h-0 rounded-modo-xl" viewportClassName="modo-scroll-fade">
           <Code language="sh" className="[&_pre]:w-auto [&_pre]:whitespace-pre-wrap [&_pre]:break-all">
             {command}
           </Code>
         </ScrollArea>
       )}
       {detail && (
-        <ScrollArea className="max-h-72 min-h-0" viewportClassName="scroll-fade">
+        <ScrollArea className="max-h-72 min-h-0" viewportClassName="modo-scroll-fade">
           {detail}
         </ScrollArea>
       )}

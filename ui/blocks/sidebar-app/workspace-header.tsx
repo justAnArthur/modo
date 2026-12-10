@@ -102,7 +102,7 @@ export function WorkspaceTile({ children, className }: { children: ReactNode; cl
     <span
       className={cn(
         'flex size-5 shrink-0 items-center justify-center bg-modo-foreground text-modo-micro-compact weight-modo-semibold text-modo-background',
-        shape.bgRadius >= 20 ? 'rounded-full' : 'rounded-md',
+        shape.bgRadius >= 20 ? 'rounded-full' : 'rounded-modo-md',
         className,
       )}
     >

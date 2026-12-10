@@ -12,7 +12,7 @@ function Area({ orientation, native }: { orientation: Orientation; native: boole
       orientation={orientation}
       native={native}
       className="h-40 w-64"
-      viewportClassName="scroll-fade"
+      viewportClassName="modo-scroll-fade"
     >
       <div className="w-[258px]">
         {Array.from({ length: 20 }, (_, i) => (

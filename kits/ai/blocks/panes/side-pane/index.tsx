@@ -252,7 +252,7 @@ export default function SidePane({
               </Tooltip>
             )}
           </div>
-          <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade">
+          <ScrollArea className="min-h-0 flex-1" viewportClassName="modo-scroll-fade">
             <Tabs.Panel value={shown} className="px-2 pb-4 [contain:inline-size]">
               {CONTENT[shown](data, paneProps)}
             </Tabs.Panel>

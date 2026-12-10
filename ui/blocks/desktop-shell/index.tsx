@@ -63,8 +63,8 @@ const PEEK_BG: Record<number, string> = {
   8: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-modo-surface-8',
 }
 const PEEK_RADIUS = {
-  rounded: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:rounded-xl',
-  pill: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:rounded-3xl',
+  rounded: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:rounded-modo-xl',
+  pill: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:rounded-modo-3xl',
 }
 
 // The peek folds back this long after the pointer leaves, like Sidebar's open on hover.
@@ -248,7 +248,7 @@ function MainCard({ children }: { children: ReactNode }) {
           'relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden',
           SURFACE_BG[level],
           SURFACE_SHADOW[2],
-          shape.bgRadius >= 20 ? 'rounded-3xl' : 'rounded-xl',
+          shape.bgRadius >= 20 ? 'rounded-modo-3xl' : 'rounded-modo-xl',
         )}
       >
         {children}

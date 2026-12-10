@@ -22,8 +22,12 @@ import type { Preset } from 'unocss'
  *   primitives/systems/surface/surface.css. wind4 applies an opacity modifier to a
  *   var() color with color-mix(), so `bg-modo-accent/12` works on the
  *   light-dark() tokens.
- * - The radius scale is wind4's default on purpose: shape-context pairs
- *   `rounded-lg` (8px) with JS pixel radii, so it must not follow `--modo-ui-radius`.
+ * - Every corner follows one knob, `--modo-ui-radius` (10px): `rounded-modo-xs|sm|md|lg|xl|2xl|3xl`
+ *   are 0.2 … 2.4 times it (2, 4, 6, 8, 12, 16 and 24px by default, wind4's own steps), with
+ *   side variants (`rounded-t-modo-lg`). The value is inlined in each utility, so the knob set on
+ *   any element reaches the corners below it. `rounded-modo-button` / `rounded-modo-control` are
+ *   the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart.
+ *   The host's own `rounded-modo-lg` / `--radius-lg` never meet them.
  * - Every name is modo-ui's own (since 4.0): the theme keys carry `modo-`
  *   (`bg-modo-accent`, `shadow-modo-surface-1`, `font-modo-mono`), the
  *   utilities too (`text-modo-title`, `rounded-modo-box`), and they read the
@@ -41,6 +45,26 @@ const TYPE_ROLES = ['display', 'title', 'subtitle', 'body', 'caption', 'micro'] 
 const WEIGHTS = ['normal', 'medium', 'semibold', 'bold'] as const
 const TIERS = ['fast', 'moderate', 'slow'] as const
 const RADII = ['box', 'glyph', 'pill', 'focus-ring', 'pill-focus-ring', 'shell', 'pill-shell'] as const
+/** The corner scale as multiples of `--modo-ui-radius` (10px): wind4's 2 … 24px steps by default. */
+export const RADIUS_SCALE = { xs: 0.2, sm: 0.4, md: 0.6, lg: 0.8, xl: 1.2, '2xl': 1.6, '3xl': 2.4 } as const
+const SIDES = {
+  t: ['top-left', 'top-right'],
+  r: ['top-right', 'bottom-right'],
+  b: ['bottom-right', 'bottom-left'],
+  l: ['top-left', 'bottom-left'],
+  s: ['start-start', 'end-start'],
+  e: ['start-end', 'end-end'],
+} as const
+
+/** The scale, the button and the control corners as `[name, value]`, over the knob `v('radius')`. */
+function radiusScale(v: (name: string) => string): [string, string][] {
+  const step = (factor: number) => `calc(var(${v('radius')}) * ${factor})`
+  return [
+    ...Object.entries(RADIUS_SCALE).map(([key, factor]) => [key, step(factor)] as [string, string]),
+    ['button', `var(${v('radius-button')}, ${step(RADIUS_SCALE.lg)})`],
+    ['control', `var(${v('radius-control')}, ${step(RADIUS_SCALE.lg)})`],
+  ]
+}
 
 type Tree = string | { [key: string]: Tree }
 
@@ -195,8 +219,21 @@ function tokenUtilities(ns: string, v: (name: string) => string): Record<string,
   ])
 }
 
+/** `rounded-modo-<step>` and `rounded-<side>-modo-<step>` (see the header). Not in the 3.x names: those were the host's own. */
+const radiusUtilities = (v: (name: string) => string): Record<string, Record<string, string>> =>
+  Object.fromEntries(
+    radiusScale(v).flatMap(([key, value]) => [
+      [`rounded-modo-${key}`, { 'border-radius': value }],
+      ...Object.entries(SIDES).map(([side, corners]) => [
+        `rounded-${side}-modo-${key}`,
+        Object.fromEntries(corners.map(corner => [`border-${corner}-radius`, value])),
+      ]),
+    ]),
+  )
+
 export const utilities: Record<string, Record<string, string>> = {
   ...tokenUtilities('modo-', name => `--modo-ui-${name}`),
+  ...radiusUtilities(name => `--modo-ui-${name}`),
   // A label's box from cap height to baseline, so it centres in a fixed-height row.
   'text-trim': { 'text-box': 'trim-both cap alphabetic' },
 }

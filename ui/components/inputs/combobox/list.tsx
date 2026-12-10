@@ -19,6 +19,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { useCornerPx } from '../../../lib/corner'
 import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { GooIndicator } from '../../../lib/goo-indicator'
 import { type IconComponent, useIcon } from '../../../lib/icon-context'
@@ -267,12 +268,16 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(({ cla
   const firstChecked = checkedIndices[0]
   const checkedRect = isMeasured && !multiple && firstChecked !== undefined ? (itemRects[firstChecked] ?? null) : null
   const runs = useSelectionRuns(multiple ? checkedIndices : [])
-  const blocks = useMergeSplitBlocks(runs, isMeasured && open ? itemRects : [], POPUP_SHAPE.bgRadius)
+  const blocks = useMergeSplitBlocks(
+    runs,
+    isMeasured && open ? itemRects : [],
+    useCornerPx(POPUP_SHAPE.bg, POPUP_SHAPE.bgRadius),
+  )
   const listCtx = useMemo(() => ({ registerItem, activeIndex, setChecked }), [registerItem, activeIndex, setChecked])
 
   return (
     <ComboboxListContext.Provider value={listCtx}>
-      <ScrollArea className={popupScrollAreaClass} viewportClassName={cn(popupViewportClass, 'scroll-fade')}>
+      <ScrollArea className={popupScrollAreaClass} viewportClassName={cn(popupViewportClass, 'modo-scroll-fade')}>
         <ComboboxPrimitive.List
           ref={listRef}
           onMouseEnter={handlers.onMouseEnter}

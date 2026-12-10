@@ -270,7 +270,7 @@ export default function Onboarding({
       <BusinessForm
         {...businessForm}
         onCancel={() => setAdding(false)}
-        className="rounded-xl border border-modo-border"
+        className="rounded-modo-xl border border-modo-border"
       />
     ) : (
       <>

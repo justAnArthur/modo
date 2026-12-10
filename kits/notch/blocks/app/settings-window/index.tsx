@@ -420,7 +420,7 @@ export default function SettingsWindow({
         </Sidebar.Content>
       </Sidebar>
       <Sidebar.Inset className="min-h-0 min-w-0">
-        <ScrollArea key={page} className="h-full" viewportClassName="scroll-fade">
+        <ScrollArea key={page} className="h-full" viewportClassName="modo-scroll-fade">
           {/* The top inset sets a page's title on the sidebar's first row. */}
           <div className="mx-auto flex w-full max-w-160 flex-col gap-8 px-8 pt-3 pb-8">
             {page === 'general' && <General preferences={preferences} onChange={setPreferences} />}

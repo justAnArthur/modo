@@ -64,7 +64,7 @@ const PLACEMENT: Record<SheetSide, string> = {
 }
 
 // Literal per shape so the class extractor sees each one.
-const INDENT_RADIUS = { pill: 'data-[active]:rounded-3xl', rounded: 'data-[active]:rounded-xl' }
+const INDENT_RADIUS = { pill: 'data-[active]:rounded-modo-3xl', rounded: 'data-[active]:rounded-modo-xl' }
 
 type DrawerPopupProps = ComponentProps<typeof DrawerPrimitive.Popup>
 

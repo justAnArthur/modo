@@ -138,10 +138,10 @@ function ScrollColumn<T extends number | string>({
         pointerInside.current = false
       }}
       className={cn(
-        'scrollbar-hide [--modo-ui-scroll-fade-size:24px]',
+        'modo-scrollbar-hide [--modo-ui-scroll-fade-size:24px]',
         horizontal
-          ? 'overflow-x-auto overflow-y-hidden scroll-fade-x'
-          : 'overflow-y-auto overflow-x-hidden scroll-fade',
+          ? 'overflow-x-auto overflow-y-hidden modo-scroll-fade-x'
+          : 'overflow-y-auto overflow-x-hidden modo-scroll-fade',
         className,
       )}
     >
@@ -229,8 +229,8 @@ function ScrollColumnItem<T extends number | string>({
         band && !selected && 'bg-modo-accent/20 dark:bg-modo-accent/12',
         selected && 'bg-modo-active',
         band && band !== 'single' && 'rounded-none',
-        band === 'start' && (horizontal ? 'rounded-s-lg' : 'rounded-t-lg'),
-        band === 'end' && (horizontal ? 'rounded-e-lg' : 'rounded-b-lg'),
+        band === 'start' && (horizontal ? 'rounded-s-modo-lg' : 'rounded-t-modo-lg'),
+        band === 'end' && (horizontal ? 'rounded-e-modo-lg' : 'rounded-b-modo-lg'),
         selected
           ? 'text-modo-foreground weight-modo-semibold'
           : band

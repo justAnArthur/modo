@@ -13,6 +13,8 @@ Breaking: every name modo-ui puts on the page is its own, so a host with a Tailw
 - `docs/contract.css` wires modo's generic docs contract (`--border`, `--space-*`, the element roles …) onto the new tokens; docs sites import it before `docs/chrome.css`.
 - The registered properties behind the scroll fades are `--modo-ui-sf-start`, `--modo-ui-sf-end` and `--modo-ui-scroll-fade-size`.
 - The kits take modo-ui ^4 and use the new names.
+- Every corner follows one knob, `--modo-ui-radius` (10px): the components draw `rounded-modo-xs|sm|md|lg|xl|2xl|3xl` (0.2 … 2.4 times the knob: 2, 4, 6, 8, 12, 16, 24px, the corners they had) with side variants (`rounded-t-modo-lg`), and buttons and fields `rounded-modo-button` / `rounded-modo-control`, the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart. Set on any element, the knob reaches the corners below it. A host's `rounded-lg` or `--radius-lg` no longer reaches the components (in 3.x it did).
+- The helper classes and keyframes are `modo-*`: `.modo-scroll-fade`, `.modo-scroll-fade-x`, `.modo-scrollbar-hide`, `.modo-scroll-divider`, `.modo-spinner-glyph`, `.modo-skeleton-pulse` …; compat.css keeps `.scroll-fade`, `.scroll-fade-x` and `.scrollbar-hide`, and the codemod moves them.
 
 ### @justanarthur/modo
 

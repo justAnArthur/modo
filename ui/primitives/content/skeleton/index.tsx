@@ -55,7 +55,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
           aria-hidden
           data-reduced={reduced}
           {...props}
-          className={cn('skeleton-pulse bg-modo-skeleton', shape.item, className)}
+          className={cn('modo-skeleton-pulse bg-modo-skeleton', shape.item, className)}
         />
       )
 
@@ -74,7 +74,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
           <div
             key={i}
             data-reduced={reduced}
-            className={cn('skeleton-pulse w-full bg-modo-skeleton', size.control, shape.item)}
+            className={cn('modo-skeleton-pulse w-full bg-modo-skeleton', size.control, shape.item)}
           />
         ))}
       </div>

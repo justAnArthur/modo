@@ -75,7 +75,7 @@ function ShortcutsSheetPanel({ groups, query, defaultQuery = '', onQueryChange, 
           onValueChange={setQ}
         />
       </div>
-      <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade">
+      <ScrollArea className="min-h-0 flex-1" viewportClassName="modo-scroll-fade">
         {shown.length === 0 ? (
           <p className="m-0 py-[var(--modo-ui-space-6)] text-center text-modo-body text-modo-muted-foreground">
             No shortcut matches “{q.trim()}”.

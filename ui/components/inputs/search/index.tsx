@@ -288,7 +288,7 @@ function Search({
                       setQuery('')
                       input.current?.focus()
                     }}
-                    className="flex size-6 shrink-0 items-center justify-center rounded-md text-modo-muted-foreground outline-none transition-[color,background-color] duration-modo-fast hover:bg-modo-hover hover:text-modo-foreground active:bg-modo-active focus-visible:ring-1 focus-visible:ring-modo-focus-ring"
+                    className="flex size-6 shrink-0 items-center justify-center rounded-modo-md text-modo-muted-foreground outline-none transition-[color,background-color] duration-modo-fast hover:bg-modo-hover hover:text-modo-foreground active:bg-modo-active focus-visible:ring-1 focus-visible:ring-modo-focus-ring"
                   >
                     <XIcon size={size.icon - 2} strokeWidth={1.5} />
                   </button>

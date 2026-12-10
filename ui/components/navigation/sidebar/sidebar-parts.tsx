@@ -27,7 +27,9 @@ const SidebarInset = forwardRef<HTMLElement, SidebarInsetProps>(({ className, ..
         // Collapsed away, the sidebar side gets its margin back: symmetric insets.
         'peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=left]:ml-2 peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=right]:mr-2',
         'transition-[margin] duration-modo-fast',
-        shape.bgRadius >= 20 ? 'peer-data-[variant=inset]:rounded-3xl' : 'peer-data-[variant=inset]:rounded-xl',
+        shape.bgRadius >= 20
+          ? 'peer-data-[variant=inset]:rounded-modo-3xl'
+          : 'peer-data-[variant=inset]:rounded-modo-xl',
         'peer-data-[variant=inset]:bg-modo-surface-2 peer-data-[variant=inset]:shadow-modo-surface-2',
         className,
       )}

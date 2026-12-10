@@ -245,7 +245,7 @@ function InboxList({ items, onAction, onMarkAllRead, header = true, className }:
           </span>
         </div>
       ) : (
-        <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade">
+        <ScrollArea className="min-h-0 flex-1" viewportClassName="modo-scroll-fade">
           {/* Inline-size containment: the scroll content takes the pane's width, so long lines truncate instead of widening it. */}
           <div
             ref={containerRef}

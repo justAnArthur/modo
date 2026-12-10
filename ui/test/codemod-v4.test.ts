@@ -11,6 +11,28 @@ const shipped = ['tokens/*.css', 'base.css', '{primitives,components,blocks}/**/
   .join('\n')
 
 describe('codemod v4', () => {
+  test('every class and keyframes name the shipped stylesheets draw globally is modo-*', () => {
+    const css = shipped.replace(/\/\*[\s\S]*?\*\//g, '')
+    const keyframes = [...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(([, name]) => name!)
+    // Top-level selectors only: a class inside :where(.dark) / .light is the theme's scope, not a helper.
+    const classes = [...css.matchAll(/(?:^|[}\s,])\.([a-z][\w-]*)(?=[^{};]*\{)/g)]
+      .map(([, name]) => name!)
+      .filter(name => !['light', 'dark', 'transitioning'].includes(name))
+    expect(keyframes.filter(name => !name.startsWith('modo-'))).toEqual([])
+    expect([...new Set(classes.filter(name => !name.startsWith('modo-')))]).toEqual([])
+  })
+
+  test('moves the helper classes to modo-*, and leaves paths and variables alone', () => {
+    expect(migrate('<div className="scroll-fade overflow-auto scrollbar-hide">')).toBe(
+      '<div className="modo-scroll-fade overflow-auto modo-scrollbar-hide">',
+    )
+    expect(migrate('.scroll-fade-x { } [--scroll-fade-size:8px]')).toBe(
+      '.modo-scroll-fade-x { } [--modo-ui-scroll-fade-size:8px]',
+    )
+    expect(migrate("import './scroll-fade'")).toBe("import './scroll-fade'")
+    expect(migrate('modo-scroll-fade')).toBe('modo-scroll-fade')
+  })
+
   test('LEGACY_VARS is every global variable the package declares', () => {
     const declared = new Set(
       [...shipped.matchAll(/(--modo-ui-[\w-]+)\s*:/g)].map(([, name]) => name!.slice('--modo-ui-'.length)),

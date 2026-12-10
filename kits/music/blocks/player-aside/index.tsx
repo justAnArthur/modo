@@ -158,7 +158,7 @@ export default function PlayerAside({
         </div>
       </div>
       {queue.upNext.length > 0 && (
-        <ScrollArea native className="min-h-0 flex-1 border-t border-modo-border" viewportClassName="scroll-fade">
+        <ScrollArea native className="min-h-0 flex-1 border-t border-modo-border" viewportClassName="modo-scroll-fade">
           <QueuePanel
             queue={{ current: null, upNext: queue.upNext }}
             playing={player.playing}

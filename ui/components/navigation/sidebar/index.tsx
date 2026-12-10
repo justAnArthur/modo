@@ -326,11 +326,11 @@ const SidebarContent = forwardRef<HTMLDivElement, SidebarContentProps>(
     // would erase it, so the region is wrapped as ScrollArea wraps its viewport.
     if (isMobile) {
       return (
-        <div className="scroll-divider [--scroll-divider-inset:8px] flex min-h-0 w-full flex-1 flex-col">
+        <div className="modo-scroll-divider [--scroll-divider-inset:8px] flex min-h-0 w-full flex-1 flex-col">
           <div
             ref={ref}
             data-sidebar="content"
-            className={cn('scroll-fade flex min-h-0 w-full flex-1 flex-col overflow-y-auto', className)}
+            className={cn('modo-scroll-fade flex min-h-0 w-full flex-1 flex-col overflow-y-auto', className)}
             {...props}
           >
             {children}
@@ -343,8 +343,8 @@ const SidebarContent = forwardRef<HTMLDivElement, SidebarContentProps>(
     // instead of truncating: it is forced back to a plain block.
     return (
       <ScrollArea
-        className={cn('scroll-divider min-h-0 w-full flex-1', className)}
-        viewportClassName={cn('scroll-fade [&>div]:!block [&>div]:!min-w-0', viewportClassName)}
+        className={cn('modo-scroll-divider min-h-0 w-full flex-1', className)}
+        viewportClassName={cn('modo-scroll-fade [&>div]:!block [&>div]:!min-w-0', viewportClassName)}
       >
         <div
           ref={mergedRef}

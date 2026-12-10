@@ -193,11 +193,14 @@ const SidebarMenuSkeleton = forwardRef<HTMLDivElement, SidebarMenuSkeletonProps>
         {...props}
       >
         {showIcon && (
-          <div data-sidebar="menu-skeleton-icon" className="size-4 shrink-0 animate-pulse rounded-md bg-modo-hover" />
+          <div
+            data-sidebar="menu-skeleton-icon"
+            className="size-4 shrink-0 animate-pulse rounded-modo-md bg-modo-hover"
+          />
         )}
         <div
           data-sidebar="menu-skeleton-text"
-          className="h-4 flex-1 animate-pulse rounded-md bg-modo-hover"
+          className="h-4 flex-1 animate-pulse rounded-modo-md bg-modo-hover"
           style={{ maxWidth: SKELETON_WIDTHS[sum % SKELETON_WIDTHS.length] }}
         />
       </div>

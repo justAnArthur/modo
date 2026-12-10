@@ -272,7 +272,7 @@ function PluginCatalogPanel({
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-[var(--modo-ui-space-6)] @2xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
-        <ScrollArea className={cn('min-h-0', detail && 'hidden @2xl:block')} viewportClassName="scroll-fade">
+        <ScrollArea className={cn('min-h-0', detail && 'hidden @2xl:block')} viewportClassName="modo-scroll-fade">
           {shown.length === 0 ? (
             <EmptyState
               size="compact"
@@ -330,7 +330,7 @@ function PluginCatalogPanel({
           )}
         </ScrollArea>
 
-        <ScrollArea className={cn('min-h-0', !detail && 'hidden @2xl:block')} viewportClassName="scroll-fade">
+        <ScrollArea className={cn('min-h-0', !detail && 'hidden @2xl:block')} viewportClassName="modo-scroll-fade">
           {detail ? (
             <Detail plugin={detail} handlers={handlers} onBack={() => setPicked('')} />
           ) : (

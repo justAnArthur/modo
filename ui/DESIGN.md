@@ -467,7 +467,7 @@ A component's own `size` prop wins over the provider.
 
 Other fixed measures: popovers cap at `min(92vw, 20rem)`; dialogs are 400 / 540 / 880px wide (`width`
 `sm`, `lg`, `xl`), one notch narrower in compact regions; popup lists cap at `min(300px,
-var(--available-height))` and scroll inside `ScrollArea` with a scroll-aware `scroll-fade`; reading
+var(--available-height))` and scroll inside `ScrollArea` with a scroll-aware `modo-scroll-fade`; reading
 columns cap at `--modo-measure` (45rem). Native scrollbars are thin and low-contrast (overlay 8% → 12% on
 hover → 16% while dragging), matching the `ScrollArea` thumb.
 

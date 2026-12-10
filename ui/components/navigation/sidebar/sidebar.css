@@ -1,15 +1,15 @@
 /*!
  * Ported from Fluid Functionalism — github.com/mickadesign/fluid-functionalism
- * `app/globals.css` (`.scroll-divider`) @ b3587bdbd83fc66c2a6aae3817ffb856cb09260b
+ * `app/globals.css` (`.modo-scroll-divider`) @ b3587bdbd83fc66c2a6aae3817ffb856cb09260b
  * MIT License © 2026 Micka Touillaud — fluidfunctionalism.com (notice: LICENSE.fluid-functionalism)
  * Local changes: see PORTING.md.
  */
 
-/* A hairline at a scroll edge, paired with .scroll-fade on a descendant
+/* A hairline at a scroll edge, paired with .modo-scroll-fade on a descendant
    viewport. It can't live in the scroller (the fade's mask would erase it),
    so it rides the parent's pseudo-elements and borrows the scroller's
    timeline by name. Without scroll-driven timelines there is only the fade. */
-@keyframes sf-divider-start {
+@keyframes modo-sf-divider-start {
   from {
     opacity: 0;
   }
@@ -17,7 +17,7 @@
     opacity: 1;
   }
 }
-@keyframes sf-divider-end {
+@keyframes modo-sf-divider-end {
   from {
     opacity: 1;
   }
@@ -27,16 +27,16 @@
 }
 
 @supports (timeline-scope: --sf) {
-  .scroll-divider {
+  .modo-scroll-divider {
     position: relative;
     timeline-scope: --sf-scroller;
     --scroll-divider-size: 48px;
   }
-  .scroll-divider .scroll-fade {
+  .modo-scroll-divider .modo-scroll-fade {
     scroll-timeline-name: --sf-scroller;
   }
-  .scroll-divider::before,
-  .scroll-divider::after {
+  .modo-scroll-divider::before,
+  .modo-scroll-divider::after {
     content: "";
     position: absolute;
     /* The inset variant hugs the rows' 8px gutter. */
@@ -49,21 +49,21 @@
     opacity: 0;
   }
   /* Top edge: absent at rest, fading in as content passes above. */
-  .scroll-divider::before {
+  .modo-scroll-divider::before {
     top: 0;
-    animation: sf-divider-start both linear;
+    animation: modo-sf-divider-start both linear;
     animation-timeline: --sf-scroller;
     animation-range: 0 var(--scroll-divider-size);
   }
   /* A region flush with the panel's own top edge has nothing above for
      content to pass under, so the start line would read as a stray border. */
-  .scroll-divider:first-child::before {
+  .modo-scroll-divider:first-child::before {
     content: none;
   }
   /* Bottom edge: present while content continues below, gone at the end. */
-  .scroll-divider::after {
+  .modo-scroll-divider::after {
     bottom: 0;
-    animation: sf-divider-end both linear;
+    animation: modo-sf-divider-end both linear;
     animation-timeline: --sf-scroller;
     animation-range: calc(100% - var(--scroll-divider-size)) 100%;
   }

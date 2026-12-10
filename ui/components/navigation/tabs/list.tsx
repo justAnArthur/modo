@@ -42,9 +42,9 @@ interface TabsListProps extends ComponentPropsWithoutRef<typeof TabsPrimitive.Li
 // -m-1 p-1 leaves the 2px-outset focus ring room; its max-width adds the
 // margins back, since a fit-content parent sizes against the margin box.
 const segmentedClass =
-  'relative inline-flex max-w-full items-center overflow-x-auto scrollbar-hide select-none bg-modo-muted'
+  'relative inline-flex max-w-full items-center overflow-x-auto modo-scrollbar-hide select-none bg-modo-muted'
 const subtleClass =
-  'relative flex items-center select-none overflow-x-auto max-w-[calc(100%_+_8px)] scrollbar-hide -mx-1 px-1 -my-1 py-1'
+  'relative flex items-center select-none overflow-x-auto max-w-[calc(100%_+_8px)] modo-scrollbar-hide -mx-1 px-1 -my-1 py-1'
 
 const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
   ({ children, className, activateOnFocus, ...props }, ref) => {

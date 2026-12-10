@@ -90,7 +90,7 @@ function CardImage({ src, alt, className }: CardImageProps) {
       alt={alt ?? ''}
       data-slot="card-image"
       className={cn(
-        'object-cover rounded-xs',
+        'object-cover rounded-modo-xs',
         orientation === 'inline' ? 'size-40 shrink-0' : 'w-full aspect-[16/9]',
         className,
       )}

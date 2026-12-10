@@ -36,7 +36,8 @@ const CHECK_TITLE: Record<Result['state'], string> = {
   error: "Couldn't check",
 }
 
-const EVIDENCE = 'break-words rounded-lg bg-modo-muted px-3 py-2 font-modo-mono text-modo-caption text-modo-foreground'
+const EVIDENCE =
+  'break-words rounded-modo-lg bg-modo-muted px-3 py-2 font-modo-mono text-modo-caption text-modo-foreground'
 
 function WaiveForm({ onWaive, onCancel }: { onWaive?: CellDetailProps['onWaive']; onCancel: () => void }) {
   const [reason, setReason] = useState('')

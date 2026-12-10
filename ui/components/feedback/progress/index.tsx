@@ -143,7 +143,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
             <span
               className={cn(
                 'absolute inset-y-0 left-0 rounded-full bg-modo-foreground',
-                reduced ? 'w-full spinner-breathe' : 'w-2/5 progress-sweep',
+                reduced ? 'w-full modo-spinner-breathe' : 'w-2/5 modo-progress-sweep',
               )}
             />
           ) : (

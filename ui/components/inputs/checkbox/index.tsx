@@ -25,6 +25,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { useCornerPx } from '../../../lib/corner'
 import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { FocusRing } from '../../../lib/focus-ring'
 import { useIcon } from '../../../lib/icon-context'
@@ -111,7 +112,8 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
     const rowGroup = useRowGroup(hover)
     const shape = useShape()
 
-    const blocks = useMergeSplitBlocks(checkedGroups, itemRects, shape.mergedRadius)
+    const mergedRadius = useCornerPx(shape.mergedBg, shape.mergedRadius, containerRef)
+    const blocks = useMergeSplitBlocks(checkedGroups, itemRects, mergedRadius)
 
     return (
       <SizeScope size={size}>
@@ -208,7 +210,7 @@ function CheckboxBox({ checked, indeterminate, active, compact, skipAnimation, b
       <div
         className={cn(
           'absolute inset-0 border-solid border-[1.5px] transition-all duration-modo-fast',
-          compact ? 'rounded-sm' : 'rounded-modo-box',
+          compact ? 'rounded-modo-sm' : 'rounded-modo-box',
           marked && !bare ? 'border-transparent' : active || marked ? 'border-modo-control' : 'border-modo-border',
         )}
       />
@@ -414,7 +416,7 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
           className={cn(
             'relative inline-flex shrink-0 cursor-pointer outline-none',
             'focus-visible:ring-1 focus-visible:ring-modo-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-modo-background',
-            compact ? 'size-3.5 rounded-sm' : 'size-4 rounded-modo-box',
+            compact ? 'size-3.5 rounded-modo-sm' : 'size-4 rounded-modo-box',
             disabled && 'opacity-50 pointer-events-none',
             className,
           )}

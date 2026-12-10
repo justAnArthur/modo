@@ -6,7 +6,7 @@ A clipped list with the fade and the hover-revealed scrollbar. The thumb
 widens and darkens as you reach for it; the fade keeps the true start and
 end edges crisp.
 
-<ScrollArea viewportClassName="scroll-fade" className="h-56 w-64 border border-modo-border rounded-xl">
+<ScrollArea viewportClassName="modo-scroll-fade" className="h-56 w-64 border border-modo-border rounded-xl">
   <div className="flex flex-col p-3">
     {[23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map((n) => (
       <div key={n} className="px-3 py-2 text-modo-body text-modo-foreground whitespace-nowrap">
@@ -21,7 +21,7 @@ end edges crisp.
 A row wider than its container, faded with the x variant: `w-max` lets the
 content keep its natural width instead of squeezing in.
 
-<ScrollArea orientation="horizontal" viewportClassName="scroll-fade-x" className="w-full">
+<ScrollArea orientation="horizontal" viewportClassName="modo-scroll-fade-x" className="w-full">
   <div className="flex flex-wrap gap-2 p-3 w-max">
     {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((month) => (
       <div key={month} className="flex flex-wrap items-center justify-center h-20 w-28 shrink-0 border border-modo-border rounded-lg text-modo-body text-modo-foreground">
@@ -37,7 +37,7 @@ content keep its natural width instead of squeezing in.
 with no observers behind it, for scrollers that come by the hundred: every
 Code block is one. The fade stays the same.
 
-<ScrollArea native orientation="horizontal" viewportClassName="scroll-fade-x" className="w-full">
+<ScrollArea native orientation="horizontal" viewportClassName="modo-scroll-fade-x" className="w-full">
   <div className="flex gap-2 p-3 w-max">
     {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((month) => (
       <div key={month} className="flex items-center justify-center h-20 w-28 shrink-0 border border-modo-border rounded-lg text-modo-body text-modo-foreground">

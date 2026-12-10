@@ -11,6 +11,7 @@ import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
 import { useMotionValue, useTransform } from 'motion/react'
 import { forwardRef, type HTMLAttributes, type ReactNode, useContext, useId, useRef, useState } from 'react'
 import { animate } from '../../../lib/animate'
+import { cornerPx } from '../../../lib/corner'
 import { useMergeRefs } from '../../../lib/merge-refs'
 import { GooFilter } from '../../../lib/morph-layers'
 import { motion } from '../../../lib/motion'
@@ -78,7 +79,7 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
       const { x, width, row, body } = geometry.current
       const rect = grow(
         { x, y: row / 2, w: 0, h: 0, r: width },
-        { x: 0, y: 0, w: width, h: row + body, r: shape.bgRadius },
+        { x: 0, y: 0, w: width, h: row + body, r: cornerPx(shape.bg, refs.panel.current) ?? shape.bgRadius },
         p,
       )
       const reach = rect.y + rect.h - row

@@ -4,17 +4,17 @@
  * Under reduced motion it stays (DESIGN.md keeps fades) but dims half as far.
  */
 
-@keyframes skeleton-pulse {
+@keyframes modo-skeleton-pulse {
   50% {
     opacity: var(--skeleton-pulse-low);
   }
 }
 
-.skeleton-pulse {
+.modo-skeleton-pulse {
   --skeleton-pulse-low: 0.5;
-  animation: skeleton-pulse var(--modo-ui-duration-loop) ease-in-out infinite;
+  animation: modo-skeleton-pulse var(--modo-ui-duration-loop) ease-in-out infinite;
 }
 
-.skeleton-pulse[data-reduced] {
+.modo-skeleton-pulse[data-reduced] {
   --skeleton-pulse-low: 0.75;
 }

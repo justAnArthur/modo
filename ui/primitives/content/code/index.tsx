@@ -76,8 +76,8 @@ export default function Code({
     <ScrollArea
       native
       orientation="horizontal"
-      viewportClassName="scroll-fade-x"
-      className={cn('rounded-xl', SURFACE_BG[level], className)}
+      viewportClassName="modo-scroll-fade-x"
+      className={cn('rounded-modo-xl', SURFACE_BG[level], className)}
     >
       <pre className="m-0 w-max min-w-full p-4 font-modo-mono text-modo-caption leading-relaxed text-modo-foreground">
         {code}

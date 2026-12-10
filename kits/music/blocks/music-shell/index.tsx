@@ -57,7 +57,7 @@ export default function MusicShell({
       showControls={showControls}
       left={sidebar}
       main={
-        <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade">
+        <ScrollArea className="min-h-0 flex-1" viewportClassName="modo-scroll-fade">
           <div className="flex min-w-0 flex-col gap-8 p-6">{children}</div>
         </ScrollArea>
       }
