@@ -67,6 +67,8 @@ The 3.x names are wired on `:root`, `.light` and `.dark`, where modo-ui declares
 The codemod rewrites the 3.x class names and variables in your sources (`.ts`, `.tsx`, `.js`, `.css`, `.mdx`, `.md`, `.html` …), skipping `node_modules` and build output. It only touches whole names, and running it twice changes nothing:
 
 ```bash
+npx modo-ui-codemod-v4 src app   # or bunx, pnpm exec, yarn
+# the same script by its path:
 node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js src app
 ```
 

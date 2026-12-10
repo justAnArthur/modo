@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { extname, join, resolve } from 'node:path'
+import { readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import { extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /*
@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url'
  * given. A host that keeps the 3.x names instead imports `compat.css`
  * (see guides/04-upgrading-to-4.mdx).
  *
+ *   npx modo-ui-codemod-v4 src app      (or bunx, pnpm exec)
  *   node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js src app
  */
 
@@ -459,7 +460,7 @@ function walk(path: string, out: string[]): string[] {
 }
 
 function main(paths: string[]) {
-  if (paths.length === 0) throw new Error('usage: modo-ui codemod v4 <path> [path …]')
+  if (paths.length === 0) throw new Error('usage: modo-ui-codemod-v4 <path> [path …]')
   let changed = 0
   for (const file of paths.flatMap(path => walk(path, []))) {
     const before = readFileSync(file, 'utf8')
@@ -472,4 +473,9 @@ function main(paths: string[]) {
   console.log(`modo-ui v4 codemod: ${changed} file(s) changed`)
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2))
+/** Whether this module is the script being run. Bun and pnpm link the package into node_modules and npm links the bin, so the path it was run by and this module's path are compared as real paths. */
+export function isMain(argv1: string | undefined, moduleUrl: string): boolean {
+  return argv1 !== undefined && realpathSync(argv1) === realpathSync(fileURLToPath(moduleUrl))
+}
+
+if (isMain(process.argv[1], import.meta.url)) main(process.argv.slice(2))

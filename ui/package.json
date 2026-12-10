@@ -57,6 +57,9 @@
     "**/*.ts",
     "**/*.tsx"
   ],
+  "bin": {
+    "modo-ui-codemod-v4": "./dist/codemod/v4.js"
+  },
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { globSync, readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { LEGACY_VARS, migrate } from '../codemod/v4'
+import { pathToFileURL } from 'node:url'
+import { isMain, LEGACY_VARS, migrate } from '../codemod/v4'
 import { DERIVED_RADII, legacyTheme, legacyUtilities, theme, utilities } from '../preset'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -135,4 +138,59 @@ describe('codemod v4', () => {
 test('compat.css draws the cross-fade under .transitioning too', () => {
   const compat = readFileSync(join(ROOT, 'dist/compat.css'), 'utf8')
   for (const part of ['*', '*::before', '*::after']) expect(compat).toContain(`html.transitioning ${part}`)
+})
+
+// Bun and pnpm link the package into node_modules, npm links the bin into node_modules/.bin: the documented
+// `node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js` and `npx modo-ui-codemod-v4` run it through a symlink.
+describe('codemod v4 run through a symlink', () => {
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
+
+  function project() {
+    const dir = mkdtempSync(join(tmpdir(), 'modo-ui-codemod-'))
+    mkdirSync(join(dir, 'node_modules/@justanarthur'), { recursive: true })
+    mkdirSync(join(dir, 'node_modules/.bin'))
+    symlinkSync(ROOT, join(dir, 'node_modules/@justanarthur/modo-ui'), 'dir')
+    symlinkSync(
+      join('..', '@justanarthur/modo-ui', pkg.bin['modo-ui-codemod-v4']),
+      join(dir, 'node_modules/.bin/modo-ui-codemod-v4'),
+    )
+    mkdirSync(join(dir, 'src'))
+    writeFileSync(join(dir, 'src/app.tsx'), '<div className="bg-accent text-title" />\n')
+    return dir
+  }
+
+  test('isMain compares real paths', () => {
+    const dir = project()
+    try {
+      const real = join(ROOT, 'codemod/v4.ts')
+      const linked = join(dir, 'node_modules/@justanarthur/modo-ui/codemod/v4.ts')
+      expect(isMain(linked, pathToFileURL(real).href)).toBe(true)
+      expect(isMain(real, pathToFileURL(real).href)).toBe(true)
+      expect(isMain(join(ROOT, 'preset.ts'), pathToFileURL(real).href)).toBe(false)
+      expect(isMain(undefined, pathToFileURL(real).href)).toBe(false)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  const runs: [string, string[]][] = [
+    ['node, the documented dist path', ['node', 'node_modules/@justanarthur/modo-ui/dist/codemod/v4.js']],
+    ['node, the bin npx and bunx run', ['node', 'node_modules/.bin/modo-ui-codemod-v4']],
+    ['bun, the source', ['bun', 'node_modules/@justanarthur/modo-ui/codemod/v4.ts']],
+  ]
+  for (const [name, [runtime, script]] of runs) {
+    test(`migrates the files under ${name}`, () => {
+      const dir = project()
+      try {
+        const run = spawnSync(runtime!, [script!, 'src'], { cwd: dir, encoding: 'utf8' })
+        expect(run.stderr).toBe('')
+        expect(run.stdout).toContain('1 file(s) changed')
+        expect(readFileSync(join(dir, 'src/app.tsx'), 'utf8')).toBe(
+          '<div className="bg-modo-accent text-modo-title" />\n',
+        )
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    })
+  }
 })
