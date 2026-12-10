@@ -261,7 +261,18 @@ const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(
             aria-invalid={field.invalid || undefined}
             // Only when given: an undefined one would override the Field's own.
             {...(ariaDescribedBy && { 'aria-describedby': ariaDescribedBy })}
-            render={<input type="file" accept={accept} multiple={multiple} onChange={onChange} className="sr-only" />}
+            // A given id also rides on the render element: as a prop alone, Base UI renders its own until an
+            // effect registers it. Only when given: an undefined one would override the Field's own.
+            render={
+              <input
+                {...(id !== undefined && { id })}
+                type="file"
+                accept={accept}
+                multiple={multiple}
+                onChange={onChange}
+                className="sr-only"
+              />
+            }
           />
           {children ?? (
             <>

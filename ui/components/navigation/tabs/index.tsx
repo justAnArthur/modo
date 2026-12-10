@@ -14,6 +14,8 @@ import {
   forwardRef,
   type ReactNode,
   type RefAttributes,
+  useCallback,
+  useId,
   useMemo,
   useState,
 } from 'react'
@@ -21,7 +23,7 @@ import type { SizeVariant } from '../../../lib/size-context'
 import { useControllableState } from '../../../lib/use-controllable-state'
 import { cn } from '../../../lib/utils'
 import { SizeScope } from '../../../primitives/systems/sizes'
-import { TabsContext, type TabsVariant } from './context'
+import { TabsContext, type TabsVariant, useTabs } from './context'
 import { TabItem } from './item'
 import { TabsList } from './list'
 
@@ -75,6 +77,10 @@ type TabsComponent = ForwardRefExoticComponent<TabsProps & RefAttributes<HTMLDiv
  * - `Tabs.Item` — one tab: `value`, `label`, optional `icon`, `href` for a link tab.
  * - `Tabs.Panel` — content shown while the tab with the same `value` is active.
  *
+ * Each tab's id derives from the Tabs' `id` (generated when unset) and its
+ * `value`, and its panel is labelled by it from the first render, so the
+ * server's HTML already pairs them.
+ *
  * @example {@include ./examples.mdx}
  * @source https://github.com/mickadesign/fluid-functionalism/blob/b3587bdbd83fc66c2a6aae3817ffb856cb09260b/registry/base/tabs.tsx Fluid Functionalism
  * @license MIT © 2026 Micka Touillaud
@@ -89,6 +95,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
       activeLabel = false,
       size,
       children,
+      id,
       ...props
     },
     ref,
@@ -96,9 +103,14 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
     const [fallback, setFallback] = useState<string>()
     const selectedValue = value ?? fallback
+    // Base UI links a tab and its panel only once it has measured them on the
+    // client, so server HTML would carry an active tab with no panel naming it.
+    const generatedId = useId()
+    const base = id ?? generatedId
+    const tabId = useCallback((tabValue: string) => `${base}-tab-${encodeURIComponent(tabValue)}`, [base])
     const ctx = useMemo(
-      () => ({ variant, activeLabel, selectedValue, setFallback }),
-      [variant, activeLabel, selectedValue],
+      () => ({ variant, activeLabel, selectedValue, setFallback, tabId }),
+      [variant, activeLabel, selectedValue, tabId],
     )
 
     return (
@@ -108,6 +120,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
               list reports the first tab before paint. */}
           <TabsPrimitive.Root
             ref={ref}
+            id={id}
             value={selectedValue ?? ''}
             onValueChange={next => setValue(next as string)}
             {...props}
@@ -127,9 +140,18 @@ interface TabPanelProps extends ComponentPropsWithoutRef<typeof TabsPrimitive.Pa
   value: string
 }
 
-const TabPanel = forwardRef<HTMLDivElement, TabPanelProps>(({ className, ...props }, ref) => (
-  <TabsPrimitive.Panel ref={ref} className={cn('outline-none', className)} {...props} />
-))
+const TabPanel = forwardRef<HTMLDivElement, TabPanelProps>(({ className, ...props }, ref) => {
+  const { tabId } = useTabs('Tabs.Panel')
+  return (
+    <TabsPrimitive.Panel
+      ref={ref}
+      // Named by its tab from the first render, server HTML included.
+      aria-labelledby={tabId(props.value)}
+      className={cn('outline-none', className)}
+      {...props}
+    />
+  )
+})
 
 TabPanel.displayName = 'TabPanel'
 
