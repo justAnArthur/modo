@@ -40,16 +40,16 @@ function ShapeProvider({ children, defaultShape = 'rounded' }: { children: React
   const [shape, setShapeState] = useState<ShapeVariant>(defaultShape)
   const transitionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  // Run a state change under the `.transitioning` guard (added + reflow-flushed
+  // Run a state change under the `.modo-transitioning` guard (added + reflow-flushed
   // first so the 180ms border-radius cross-fade applies). Clearing the previous
   // timeout first keeps a double-press from removing the class mid-fade.
   const transitionShape = useCallback((callback: () => void) => {
     const root = document.documentElement
-    root.classList.add('transitioning')
+    root.classList.add('modo-transitioning')
     void root.offsetHeight
     callback()
     if (transitionTimeoutRef.current) clearTimeout(transitionTimeoutRef.current)
-    transitionTimeoutRef.current = setTimeout(() => root.classList.remove('transitioning'), 200)
+    transitionTimeoutRef.current = setTimeout(() => root.classList.remove('modo-transitioning'), 200)
   }, [])
 
   const setShape = useCallback(
@@ -64,7 +64,12 @@ function ShapeProvider({ children, defaultShape = 'rounded' }: { children: React
   // system — e.g. the @layer base :focus-visible fallback ring in
   // globals.css. Set on <html> so portalled content sees it too.
   useEffect(() => {
-    document.documentElement.style.setProperty('--shape-input-radius', `${shapeMap[shape].bgRadius}px`)
+    document.documentElement.style.setProperty(
+      '--modo-ui-shape-input-radius',
+      shape === 'pill'
+        ? 'var(--modo-ui-radius-pill)'
+        : 'var(--modo-ui-radius-control, calc(var(--modo-ui-radius) * 0.8))',
+    )
   }, [shape])
 
   const value = useMemo(() => ({ shape, setShape, classes: shapeMap[shape] }), [shape, setShape])

@@ -32,8 +32,8 @@ const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(({ className,
     {...props}
     className={cn(
       // An outline paints over the image; an inset shadow would sit beneath it.
-      'size-full rounded-[inherit] object-cover outline outline-1 -outline-offset-1 outline-border',
-      'transition-opacity duration-fast data-[starting-style]:opacity-0',
+      'size-full rounded-[inherit] object-cover outline outline-1 -outline-offset-1 outline-modo-border',
+      'transition-opacity duration-modo-fast data-[starting-style]:opacity-0',
       className,
     )}
   />
@@ -111,7 +111,7 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
           {...props}
           className={cn(
             'relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden align-middle',
-            'bg-accent text-foreground weight-medium',
+            'bg-modo-accent text-modo-foreground weight-modo-medium',
             BOX[size.variant],
             size.text,
             shape === 'circle' ? 'rounded-full' : shapes.item,

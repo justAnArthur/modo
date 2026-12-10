@@ -67,7 +67,7 @@ interface MotionProps {
  * - `exitFallbackMs(tier)` (also exported) is the tier's exit in ms plus a 100ms
  *   buffer, for deferred-unmount timers that guard an exit tween.
  * - CSS consumers get the same tiers from `tokens/motion.css`
- *   (`--duration-<tier>` and `--duration-<tier>-exit`).
+ *   (`--modo-ui-duration-<tier>` and `--modo-ui-duration-<tier>-exit`).
  *
  * ## Reduced motion
  *
@@ -131,7 +131,7 @@ export default function Motion({
           >
             {shown ? 'Hide' : 'Show'}
           </Button>
-          <span className="font-mono text-caption-compact text-muted-foreground">
+          <span className="font-modo-mono text-modo-caption-compact text-modo-muted-foreground">
             spring.{tier} {enter.duration}s{enter.bounce ? ` bounce ${enter.bounce}` : ''} · exit {leave.duration}s
           </span>
         </div>

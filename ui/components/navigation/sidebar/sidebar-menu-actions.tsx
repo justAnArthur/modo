@@ -60,7 +60,7 @@ const SidebarMenuAction = forwardRef<HTMLButtonElement, SidebarMenuActionProps>(
         'data-sidebar': 'menu-action',
         'data-show-on-hover': showOnHover ? '' : undefined,
         className: cn(
-          'flex size-6 items-center justify-center text-muted-foreground outline-none',
+          'flex size-6 items-center justify-center text-modo-muted-foreground outline-none',
           // right-1.5 puts the 24px box on the badge's axis, 18px from the
           // row's edge; beside a badge the action moves left of it.
           inCluster ? 'relative shrink-0' : 'absolute right-1.5 z-10',
@@ -69,10 +69,10 @@ const SidebarMenuAction = forwardRef<HTMLButtonElement, SidebarMenuActionProps>(
               ? 'group-has-[>[data-sidebar=menu-badge]]/menu-sub-item:right-8.5'
               : 'group-has-[>[data-sidebar=menu-badge]]/menu-item:right-8.5'),
           !inCluster && (item?.isSubRow || size.variant === 'compact' ? 'top-0.5' : 'top-1'),
-          'hover:bg-hover hover:text-foreground transition-[color,background-color,opacity] duration-fast',
-          'focus-visible:ring-1 focus-visible:ring-focus-ring',
+          'hover:bg-modo-hover hover:text-modo-foreground transition-[color,background-color,opacity] duration-modo-fast',
+          'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           // Bare icons at the leading icons' size and a 1.5 stroke, 2 on hover.
-          '[&_svg]:size-[var(--icon-size)] [&_svg]:shrink-0 [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-fast hover:[&_svg]:stroke-[2]',
+          '[&_svg]:size-[var(--modo-ui-icon-size)] [&_svg]:shrink-0 [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-modo-fast hover:[&_svg]:stroke-[2]',
           shape.item,
           // Reveal on the own row only: a sub action's nearest menu-item group
           // is the parent `<li>`, and a parent row's `<li>` also wraps its
@@ -90,7 +90,7 @@ const SidebarMenuAction = forwardRef<HTMLButtonElement, SidebarMenuActionProps>(
           onClick?.(event)
         },
         ...props,
-        style: { '--icon-size': `${size.icon}px`, ...style } as CSSProperties,
+        style: { '--modo-ui-icon-size': `${size.icon}px`, ...style } as CSSProperties,
       },
       content,
     )
@@ -128,8 +128,8 @@ const SidebarMenuActions = forwardRef<HTMLDivElement, SidebarMenuActionsProps>(
           item?.isSubRow || size.variant === 'compact' ? 'top-0.5' : 'top-1',
           showOnHover &&
             (item?.isSubRow
-              ? 'opacity-0 transition-opacity duration-fast group-hover/menu-sub-item:opacity-100 group-focus-within/menu-sub-item:opacity-100 has-[[data-popup-open]]:opacity-100'
-              : 'opacity-0 transition-opacity duration-fast peer-hover/menu-button:opacity-100 peer-focus-visible/menu-button:opacity-100 hover:opacity-100 focus-within:opacity-100 has-[[data-popup-open]]:opacity-100'),
+              ? 'opacity-0 transition-opacity duration-modo-fast group-hover/menu-sub-item:opacity-100 group-focus-within/menu-sub-item:opacity-100 has-[[data-popup-open]]:opacity-100'
+              : 'opacity-0 transition-opacity duration-modo-fast peer-hover/menu-button:opacity-100 peer-focus-visible/menu-button:opacity-100 hover:opacity-100 focus-within:opacity-100 has-[[data-popup-open]]:opacity-100'),
           className,
         )}
         {...props}
@@ -160,9 +160,9 @@ const SidebarMenuBadge = forwardRef<HTMLDivElement, SidebarMenuBadgeProps>(({ cl
       data-sidebar="menu-badge"
       className={cn(
         'pointer-events-none absolute right-2 z-10 flex h-5 min-w-5 items-center justify-center px-1 tabular-nums',
-        size.variant === 'compact' ? 'top-1 text-micro-compact' : 'top-1.5 text-micro',
-        'transition-[color,font-variation-settings] duration-fast',
-        lit ? 'text-foreground weight-semibold' : 'text-muted-foreground weight-normal',
+        size.variant === 'compact' ? 'top-1 text-modo-micro-compact' : 'top-1.5 text-modo-micro',
+        'transition-[color,font-variation-settings] duration-modo-fast',
+        lit ? 'text-modo-foreground weight-modo-semibold' : 'text-modo-muted-foreground weight-modo-normal',
         className,
       )}
       {...props}
@@ -193,11 +193,14 @@ const SidebarMenuSkeleton = forwardRef<HTMLDivElement, SidebarMenuSkeletonProps>
         {...props}
       >
         {showIcon && (
-          <div data-sidebar="menu-skeleton-icon" className="size-4 shrink-0 animate-pulse rounded-md bg-hover" />
+          <div
+            data-sidebar="menu-skeleton-icon"
+            className="size-4 shrink-0 animate-pulse rounded-modo-md bg-modo-hover"
+          />
         )}
         <div
           data-sidebar="menu-skeleton-text"
-          className="h-4 flex-1 animate-pulse rounded-md bg-hover"
+          className="h-4 flex-1 animate-pulse rounded-modo-md bg-modo-hover"
           style={{ maxWidth: SKELETON_WIDTHS[sum % SKELETON_WIDTHS.length] }}
         />
       </div>

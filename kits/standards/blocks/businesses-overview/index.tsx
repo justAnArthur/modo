@@ -22,11 +22,11 @@ import type { Business, CellStatus, LoadedPack } from '../../lib/types'
 
 function Stat({ label, value, detail }: { label: string; value: ReactNode; detail?: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-1 border-border border-l px-4 py-3 first:border-l-0">
-      <span className="text-caption text-muted-foreground">{label}</span>
+    <div className="flex min-w-0 flex-col gap-1 border-modo-border border-l px-4 py-3 first:border-l-0">
+      <span className="text-modo-caption text-modo-muted-foreground">{label}</span>
       <span className="flex items-baseline gap-2">
-        <span className="text-title weight-semibold tabular-nums text-foreground">{value}</span>
-        {detail && <span className="truncate text-caption text-muted-foreground">{detail}</span>}
+        <span className="text-modo-title weight-modo-semibold tabular-nums text-modo-foreground">{value}</span>
+        {detail && <span className="truncate text-modo-caption text-modo-muted-foreground">{detail}</span>}
       </span>
     </div>
   )
@@ -44,7 +44,7 @@ function Legend() {
       text: 'Some of its cells are being checked: the figures are the last results until theirs land.',
     },
     {
-      sample: <span className="text-caption text-muted-foreground">v1</span>,
+      sample: <span className="text-modo-caption text-modo-muted-foreground">v1</span>,
       text: 'Stays on an older version of the pack.',
     },
     {
@@ -67,7 +67,7 @@ function Legend() {
         <Popover.Title>Legend</Popover.Title>
         <ul className="flex flex-col gap-3">
           {rows.map(row => (
-            <li key={row.text} className="flex flex-col items-start gap-1 text-caption text-foreground">
+            <li key={row.text} className="flex flex-col items-start gap-1 text-modo-caption text-modo-foreground">
               {row.sample}
               {row.text}
             </li>
@@ -147,8 +147,9 @@ export default function BusinessesOverview({
       />
     )
 
-  const sticky = cn('sticky z-10 border-border', surface)
-  const head = 'h-9 border-border border-b px-3 text-left align-middle text-caption weight-normal text-muted-foreground'
+  const sticky = cn('sticky z-10 border-modo-border', surface)
+  const head =
+    'h-9 border-modo-border border-b px-3 text-left align-middle text-modo-caption weight-modo-normal text-modo-muted-foreground'
   const last = businesses.at(-1)
 
   return (
@@ -166,7 +167,7 @@ export default function BusinessesOverview({
 
       <div className="flex min-h-0 flex-col gap-3">
         <div className="flex min-h-9 shrink-0 items-center gap-3">
-          <span className="text-caption text-muted-foreground">
+          <span className="text-modo-caption text-modo-muted-foreground">
             {businesses.length} businesses × {packs.length} packs
           </span>
           <Legend />
@@ -175,7 +176,7 @@ export default function BusinessesOverview({
 
         <Card border="outlined" className="min-h-0 pb-0">
           <div className="min-h-0 overflow-auto">
-            <table className="w-max min-w-full border-separate border-spacing-0 text-body">
+            <table className="w-max min-w-full border-separate border-spacing-0 text-modo-body">
               <thead>
                 <tr>
                   <th scope="col" className={cn(head, sticky, 'top-0 left-0 z-30 min-w-56 border-r pl-4')}>
@@ -183,7 +184,7 @@ export default function BusinessesOverview({
                   </th>
                   {packs.map(pack => (
                     <th key={pack.id} scope="col" className={cn(head, sticky, 'top-0 z-20 min-w-36')}>
-                      <span className="text-foreground">{pack.title}</span> v{pack.version}
+                      <span className="text-modo-foreground">{pack.title}</span> v{pack.version}
                     </th>
                   ))}
                   <th scope="col" className={cn(head, sticky, 'top-0 z-20 min-w-36 pr-4')}>
@@ -196,7 +197,7 @@ export default function BusinessesOverview({
                   const cells = status[business.id] ?? []
                   const all = coverageOf(cells)
                   const cell = cn(
-                    'h-9 border-border px-3 py-0 group-hover/row:bg-hover',
+                    'h-9 border-modo-border px-3 py-0 group-hover/row:bg-modo-hover',
                     business !== last && 'border-b',
                   )
                   return (
@@ -205,19 +206,19 @@ export default function BusinessesOverview({
                         scope="row"
                         className={cn(
                           sticky,
-                          'left-0 border-r p-0 text-left weight-normal',
+                          'left-0 border-r p-0 text-left weight-modo-normal',
                           business !== last && 'border-b',
                         )}
                       >
-                        <div className="flex h-9 items-center gap-2 pr-3 pl-4 group-hover/row:bg-hover">
+                        <div className="flex h-9 items-center gap-2 pr-3 pl-4 group-hover/row:bg-modo-hover">
                           <button
                             type="button"
                             onClick={() => onOpenBusiness?.(business.id)}
-                            className="min-w-0 cursor-pointer truncate text-left text-foreground outline-none hover:underline focus-visible:ring-1 focus-visible:ring-focus-ring"
+                            className="min-w-0 cursor-pointer truncate text-left text-modo-foreground outline-none hover:underline focus-visible:ring-1 focus-visible:ring-modo-focus-ring"
                           >
                             {business.name}
                           </button>
-                          <span className="ml-auto shrink-0 text-caption text-muted-foreground">
+                          <span className="ml-auto shrink-0 text-modo-caption text-modo-muted-foreground">
                             {business.assets.length} {business.assets.length === 1 ? 'asset' : 'assets'}
                           </span>
                         </div>

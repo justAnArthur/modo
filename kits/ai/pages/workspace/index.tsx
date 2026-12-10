@@ -178,7 +178,9 @@ function SplitSession({ id, onClose }: { id: string; onClose: () => void }) {
   return (
     <section aria-label={`Split: ${session?.title}`} className="flex h-full min-w-0 flex-col">
       <div className="flex h-12 shrink-0 items-center gap-2 px-1.5">
-        <span className="min-w-0 truncate text-body weight-medium text-foreground">{session?.title}</span>
+        <span className="min-w-0 truncate text-modo-body weight-modo-medium text-modo-foreground">
+          {session?.title}
+        </span>
         <Badge size="compact" color="gray" className="shrink-0">
           {session?.profile}
         </Badge>
@@ -350,10 +352,10 @@ export default function Workspace({
             label="Session title"
             value={titles[selected] ?? session?.title}
             onValueChange={title => setTitles({ ...titles, [selected]: title })}
-            className="min-w-24 weight-medium"
+            className="min-w-24 weight-modo-medium"
           />
           {profile && (
-            <span className="hidden shrink-0 text-caption text-muted-foreground @2xl:inline">
+            <span className="hidden shrink-0 text-modo-caption text-modo-muted-foreground @2xl:inline">
               {profile.name} · {profile.defaultModel}
             </span>
           )}

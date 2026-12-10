@@ -33,15 +33,17 @@ const STEPS: { id: OnboardingStep; title: string; skippable: boolean }[] = [
 function Glyph({ state, number }: { state: StepState; number: number }) {
   if (state === 'done')
     return (
-      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-status-success/16 text-status-success">
+      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-modo-status-success/16 text-modo-status-success">
         <Check size={14} strokeWidth={2} />
       </span>
     )
   return (
     <span
       className={cn(
-        'flex size-6 shrink-0 items-center justify-center rounded-full text-micro weight-medium tabular-nums',
-        state === 'current' ? 'bg-foreground text-background' : 'border border-border text-muted-foreground',
+        'flex size-6 shrink-0 items-center justify-center rounded-full text-modo-micro weight-modo-medium tabular-nums',
+        state === 'current'
+          ? 'bg-modo-foreground text-modo-background'
+          : 'border border-modo-border text-modo-muted-foreground',
       )}
     >
       {number}
@@ -66,18 +68,23 @@ function Step({ number, title, state, summary, action, children }: StepProps) {
   return (
     <li
       aria-current={state === 'current' ? 'step' : undefined}
-      className={cn('flex gap-3 border border-border p-4', shape.container)}
+      className={cn('flex gap-3 border border-modo-border p-4', shape.container)}
     >
       <Glyph state={state} number={number} />
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <div className="flex min-h-6 items-center gap-3">
           <div className="flex min-w-0 flex-1 flex-col">
-            <h2 className={cn('text-subtitle', state === 'todo' ? 'text-muted-foreground' : 'text-foreground')}>
+            <h2
+              className={cn(
+                'text-modo-subtitle',
+                state === 'todo' ? 'text-modo-muted-foreground' : 'text-modo-foreground',
+              )}
+            >
               {title}
             </h2>
-            {state === 'skipped' && <span className="text-caption text-muted-foreground">Skipped</span>}
+            {state === 'skipped' && <span className="text-modo-caption text-modo-muted-foreground">Skipped</span>}
             {state === 'done' && summary && (
-              <span className="min-w-0 truncate text-caption text-muted-foreground">{summary}</span>
+              <span className="min-w-0 truncate text-modo-caption text-modo-muted-foreground">{summary}</span>
             )}
           </div>
           {action}
@@ -209,7 +216,7 @@ export default function Onboarding({
   const body: Record<OnboardingStep, ReactNode> = {
     workspace: (
       <>
-        <p className="text-body text-muted-foreground">
+        <p className="text-modo-body text-modo-muted-foreground">
           The folder that holds your businesses and workers. Pick one you have, or create a new one.
         </p>
         <div className="flex flex-wrap gap-2">
@@ -224,7 +231,7 @@ export default function Onboarding({
     ),
     profile: (
       <>
-        <p className="text-body text-muted-foreground">The Claude Code profile the workers run on.</p>
+        <p className="text-modo-body text-modo-muted-foreground">The Claude Code profile the workers run on.</p>
         <ChoiceList
           label="Claude Code profile"
           value={profile ?? ''}
@@ -239,8 +246,10 @@ export default function Onboarding({
             content: (
               <span className="flex min-w-0 flex-1 items-baseline gap-2">
                 <span className="shrink-0">{p.label}</span>
-                <span className="min-w-0 truncate font-mono text-caption text-muted-foreground">{p.configDir}</span>
-                <span className="ml-auto shrink-0 text-caption text-muted-foreground">
+                <span className="min-w-0 truncate font-modo-mono text-modo-caption text-modo-muted-foreground">
+                  {p.configDir}
+                </span>
+                <span className="ml-auto shrink-0 text-modo-caption text-modo-muted-foreground">
                   {p.signedIn ? (p.account ?? 'Signed in') : 'Not signed in'}
                 </span>
               </span>
@@ -251,15 +260,21 @@ export default function Onboarding({
     ),
     github: (
       <>
-        <p className="text-body text-muted-foreground">So fixes can open pull requests, and you can merge them here.</p>
+        <p className="text-modo-body text-modo-muted-foreground">
+          So fixes can open pull requests, and you can merge them here.
+        </p>
         <GithubStatus {...github} />
       </>
     ),
     business: adding ? (
-      <BusinessForm {...businessForm} onCancel={() => setAdding(false)} className="rounded-xl border border-border" />
+      <BusinessForm
+        {...businessForm}
+        onCancel={() => setAdding(false)}
+        className="rounded-modo-xl border border-modo-border"
+      />
     ) : (
       <>
-        <p className="text-body text-muted-foreground">
+        <p className="text-modo-body text-modo-muted-foreground">
           Something you run: a site, an app, the repos behind them, and the packs of standards it is measured against.
         </p>
         <div>
@@ -272,18 +287,18 @@ export default function Onboarding({
   }
 
   const summary: Record<OnboardingStep, ReactNode> = {
-    workspace: <span className="font-mono">{workspace}</span>,
+    workspace: <span className="font-modo-mono">{workspace}</span>,
     profile: picked && [picked.label, picked.signedIn ? picked.account : 'not signed in'].filter(Boolean).join(' · '),
     github: github.status?.user && `Signed in as ${github.status.user}`,
     business,
   }
 
   return (
-    <div className={cn('flex min-h-full w-full justify-center bg-background px-6 py-12', className)}>
+    <div className={cn('flex min-h-full w-full justify-center bg-modo-background px-6 py-12', className)}>
       <div className="flex w-full max-w-xl flex-col gap-6">
         <header className="flex flex-col gap-1">
-          <h1 className="text-display text-foreground">Set up just-standards</h1>
-          <p className="text-body text-muted-foreground">
+          <h1 className="text-modo-display text-modo-foreground">Set up just-standards</h1>
+          <p className="text-modo-body text-modo-muted-foreground">
             Four steps to a business measured against its standards, and a worker to fix what fails.
           </p>
         </header>
@@ -302,7 +317,9 @@ export default function Onboarding({
           ))}
         </ol>
         <footer className="flex items-center justify-between gap-3">
-          <span className="text-caption text-muted-foreground">You can change all of this later in Settings.</span>
+          <span className="text-modo-caption text-modo-muted-foreground">
+            You can change all of this later in Settings.
+          </span>
           <Button disabled={!done.workspace || !done.profile} onClick={onFinish}>
             Open just-standards
           </Button>

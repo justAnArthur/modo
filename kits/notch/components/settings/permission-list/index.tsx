@@ -78,7 +78,7 @@ function PermissionRow({ permission, onFix }: { permission: PermissionItem; onFi
         {known.button}
       </Button>
     ) : (
-      <span className="pr-3 text-caption text-muted-foreground">{known ? known.word : 'Checking…'}</span>
+      <span className="pr-3 text-modo-caption text-modo-muted-foreground">{known ? known.word : 'Checking…'}</span>
     ))
 
   return (
@@ -88,7 +88,7 @@ function PermissionRow({ permission, onFix }: { permission: PermissionItem; onFi
           <StatusDot status={known?.dot ?? 'running'} label={known?.word ?? 'Checking'} />
           <span className="truncate">{permission.label}</span>
           {known && state !== 'allowed' && (
-            <span className="shrink-0 text-caption text-muted-foreground">{known.word}</span>
+            <span className="shrink-0 text-modo-caption text-modo-muted-foreground">{known.word}</span>
           )}
         </span>
       }

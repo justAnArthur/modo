@@ -69,8 +69,8 @@ const TableCaption = forwardRef<HTMLTableCaptionElement, HTMLAttributes<HTMLTabl
       <caption
         ref={ref}
         className={cn(
-          'caption-bottom text-left text-muted-foreground',
-          compact ? 'px-2.5 pt-2 text-caption-compact' : 'px-3 pt-3 text-caption',
+          'caption-bottom text-left text-modo-muted-foreground',
+          compact ? 'px-2.5 pt-2 text-modo-caption-compact' : 'px-3 pt-3 text-modo-caption',
           // A stacked table is a flex column: the caption keeps its place below.
           stacked && 'order-last block @lg:table-caption',
           className,
@@ -112,10 +112,10 @@ const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
         ref={mergeRefs(internalRef, ref)}
         data-fluid-hover-index={index}
         className={cn(
-          'group/row relative z-10 border-b transition-[border-color] duration-fast',
-          hideBorder ? 'border-transparent' : 'border-accent/40',
+          'group/row relative z-10 border-b transition-[border-color] duration-modo-fast',
+          hideBorder ? 'border-transparent' : 'border-modo-accent/40',
           isBodyRow && activeIdx === index && 'is-active',
-          section === 'body' ? 'weight-normal' : 'weight-semibold',
+          section === 'body' ? 'weight-modo-normal' : 'weight-modo-semibold',
           stacked && 'grid grid-cols-2 py-1 @lg:table-row @lg:py-0',
           className,
         )}
@@ -143,11 +143,11 @@ const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(({ label, cla
     <td
       ref={ref}
       className={cn(
-        'transition-colors duration-fast',
-        footer ? 'text-foreground' : 'text-muted-foreground group-[.is-active]/row:text-foreground',
+        'transition-colors duration-modo-fast',
+        footer ? 'text-modo-foreground' : 'text-modo-muted-foreground group-[.is-active]/row:text-modo-foreground',
         useCellPadding(),
         // Stacked, the label is the muted line and the value leads.
-        stacked && !footer && 'text-foreground @lg:text-muted-foreground',
+        stacked && !footer && 'text-modo-foreground @lg:text-modo-muted-foreground',
         stacked && 'flex min-w-0 flex-col items-start @lg:table-cell',
         className,
       )}
@@ -156,8 +156,8 @@ const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(({ label, cla
       {stacked && label != null && (
         <span
           className={cn(
-            'text-muted-foreground weight-normal @lg:hidden',
-            compact ? 'text-caption-compact' : 'text-caption',
+            'text-modo-muted-foreground weight-modo-normal @lg:hidden',
+            compact ? 'text-modo-caption-compact' : 'text-modo-caption',
           )}
         >
           {label}
@@ -185,7 +185,7 @@ const TableEmpty = forwardRef<HTMLTableRowElement, TableEmptyProps>(
         <td
           colSpan={colSpan}
           className={cn(
-            'h-24 px-3 text-center align-middle text-muted-foreground',
+            'h-24 px-3 text-center align-middle text-modo-muted-foreground',
             stacked && 'flex items-center justify-center @lg:table-cell',
           )}
         >

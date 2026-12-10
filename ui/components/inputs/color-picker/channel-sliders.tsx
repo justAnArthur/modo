@@ -20,7 +20,7 @@ export function HueSlider({ h, onChange }: { h: number; onChange: (h: number) =>
       showValue={false}
       hideFill
       thumbColor={hueColor}
-      thumbBorderColor="var(--picker-thumb-border)"
+      thumbBorderColor="var(--modo-ui-picker-thumb-border)"
       trackStyle={{
         background:
           'linear-gradient(to right, hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%), hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%))',
@@ -58,9 +58,9 @@ export function AlphaSlider({
       showValue={false}
       hideFill
       thumbColor={solidColor}
-      thumbBorderColor="var(--picker-thumb-border)"
+      thumbBorderColor="var(--modo-ui-picker-thumb-border)"
       trackStyle={{
-        backgroundImage: `linear-gradient(to right, ${transparentColor} 0%, ${solidColor} 98%), conic-gradient(var(--checker-a) 0 25%, var(--checker-b) 0 50%, var(--checker-a) 0 75%, var(--checker-b) 0)`,
+        backgroundImage: `linear-gradient(to right, ${transparentColor} 0%, ${solidColor} 98%), conic-gradient(var(--modo-ui-checker-a) 0 25%, var(--modo-ui-checker-b) 0 50%, var(--modo-ui-checker-a) 0 75%, var(--modo-ui-checker-b) 0)`,
         backgroundSize: '100% 100%, 8px 8px',
         borderWidth: 0,
       }}

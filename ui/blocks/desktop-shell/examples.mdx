@@ -8,10 +8,10 @@ import { FileText, Folder, Inbox, Search, Star } from 'lucide-react'
 The title bar starts after the traffic lights (drawn here with `showControls`; a native window draws its own). Fold the sidebar with its toggle or `[`, the side pane with `]`. Drag the sidebar's rail, or the gutter between the card and the pane, to resize; double-click the gutter to reset it. The window is 960px wide: scroll it sideways in a narrow column.
 
 <div className="w-full overflow-x-auto">
-<div className="h-[560px] w-[960px] overflow-hidden rounded-xl border border-border">
+<div className="h-[560px] w-[960px] overflow-hidden rounded-xl border border-modo-border">
   <DesktopShell
     showControls
-    title={<span className="truncate text-body weight-medium text-foreground">Quarterly notes</span>}
+    title={<span className="truncate text-modo-body weight-modo-medium text-modo-foreground">Quarterly notes</span>}
     trailing={
       <Button variant="ghost" size="icon-compact" aria-label="Search">
         <Search />
@@ -33,14 +33,14 @@ The title bar starts after the traffic lights (drawn here with `showControls`; a
     }
     right={
       <div className="flex flex-col gap-2 p-4">
-        <span className="text-subtitle text-foreground">Details</span>
-        <span className="text-body text-muted-foreground">The side pane: anything about what the main card shows.</span>
+        <span className="text-modo-subtitle text-modo-foreground">Details</span>
+        <span className="text-modo-body text-modo-muted-foreground">The side pane: anything about what the main card shows.</span>
       </div>
     }
     main={
       <div className="flex flex-1 flex-col gap-2 p-6">
-        <span className="text-title text-foreground">Quarterly notes</span>
-        <span className="text-body text-muted-foreground">The main card keeps an even gutter to whichever sidebar is open.</span>
+        <span className="text-modo-title text-modo-foreground">Quarterly notes</span>
+        <span className="text-modo-body text-modo-muted-foreground">The main card keeps an even gutter to whichever sidebar is open.</span>
       </div>
     }
   />
@@ -52,11 +52,11 @@ The title bar starts after the traffic lights (drawn here with `showControls`; a
 With `titleBar="card"` nothing runs across the window: the traffic lights and the sidebar toggle sit in the sidebar's corner, and the title, your controls and the side pane toggle head the main card. Fold the sidebar and the card's header makes room for the corner.
 
 <div className="w-full overflow-x-auto">
-<div className="h-[560px] w-[960px] overflow-hidden rounded-xl border border-border">
+<div className="h-[560px] w-[960px] overflow-hidden rounded-xl border border-modo-border">
   <DesktopShell
     showControls
     titleBar="card"
-    title={<span className="truncate text-body weight-medium text-foreground">Quarterly notes</span>}
+    title={<span className="truncate text-modo-body weight-modo-medium text-modo-foreground">Quarterly notes</span>}
     trailing={
       <Button variant="ghost" size="icon-compact" aria-label="Search">
         <Search />
@@ -78,14 +78,14 @@ With `titleBar="card"` nothing runs across the window: the traffic lights and th
     }
     right={
       <div className="flex flex-col gap-2 p-4">
-        <span className="text-subtitle text-foreground">Details</span>
-        <span className="text-body text-muted-foreground">The side pane: anything about what the main card shows.</span>
+        <span className="text-modo-subtitle text-modo-foreground">Details</span>
+        <span className="text-modo-body text-modo-muted-foreground">The side pane: anything about what the main card shows.</span>
       </div>
     }
     main={
       <div className="flex flex-1 flex-col gap-2 p-6">
-        <span className="text-title text-foreground">Quarterly notes</span>
-        <span className="text-body text-muted-foreground">The main card keeps an even gutter to whichever sidebar is open.</span>
+        <span className="text-modo-title text-modo-foreground">Quarterly notes</span>
+        <span className="text-modo-body text-modo-muted-foreground">The main card keeps an even gutter to whichever sidebar is open.</span>
       </div>
     }
   />
@@ -97,12 +97,12 @@ With `titleBar="card"` nothing runs across the window: the traffic lights and th
 The sidebar starts folded. Hover the window's left edge or the sidebar toggle and it peeks: it slides in over the main card, which doesn't move, and folds back a beat after the pointer leaves; focus inside keeps it open. Click the toggle to pin it. The traffic lights, the toggle and the title share one centre line; `peek={false}` turns the peek off.
 
 <div className="w-full overflow-x-auto">
-<div className="h-[560px] w-[960px] overflow-hidden rounded-xl border border-border">
+<div className="h-[560px] w-[960px] overflow-hidden rounded-xl border border-modo-border">
   <DesktopShell
     showControls
     titleBar="card"
     defaultLeftOpen={false}
-    title={<span className="truncate text-body weight-medium text-foreground">Businesses</span>}
+    title={<span className="truncate text-modo-body weight-modo-medium text-modo-foreground">Businesses</span>}
     trailing={
       <Button variant="ghost" size="icon-compact" aria-label="Search">
         <Search />
@@ -124,8 +124,8 @@ The sidebar starts folded. Hover the window's left edge or the sidebar toggle an
     }
     main={
       <div className="flex flex-1 flex-col gap-2 p-6">
-        <span className="text-title text-foreground">Businesses</span>
-        <span className="text-body text-muted-foreground">The peek floats over this card instead of pushing it aside.</span>
+        <span className="text-modo-title text-modo-foreground">Businesses</span>
+        <span className="text-modo-body text-modo-muted-foreground">The peek floats over this card instead of pushing it aside.</span>
       </div>
     }
   />
@@ -137,19 +137,19 @@ The sidebar starts folded. Hover the window's left edge or the sidebar toggle an
 Off macOS the title bar starts at the edge; the stand-in window controls sit at its end. Here the side pane starts folded and there is no left sidebar.
 
 <div className="w-full overflow-x-auto">
-<div className="h-[420px] w-[960px] overflow-hidden rounded-xl border border-border">
+<div className="h-[420px] w-[960px] overflow-hidden rounded-xl border border-modo-border">
   <DesktopShell
     platform="windows"
     showControls
     defaultRightOpen={false}
     title={
-      <span className="flex min-w-0 items-center gap-2 text-body text-foreground">
+      <span className="flex min-w-0 items-center gap-2 text-modo-body text-modo-foreground">
         <FileText size={14} strokeWidth={1.5} className="shrink-0" />
         <span className="truncate">report.md</span>
       </span>
     }
-    right={<div className="p-4 text-body text-muted-foreground">Outline</div>}
-    main={<div className="p-6 text-body text-muted-foreground">The document.</div>}
+    right={<div className="p-4 text-modo-body text-modo-muted-foreground">Outline</div>}
+    main={<div className="p-6 text-modo-body text-modo-muted-foreground">The document.</div>}
   />
 </div>
 </div>
@@ -159,12 +159,12 @@ Off macOS the title bar starts at the edge; the stand-in window controls sit at 
 `size="compact"` steps the title bar down the ladder to 28px.
 
 <div className="w-full overflow-x-auto">
-<div className="h-[320px] w-[960px] overflow-hidden rounded-xl border border-border">
+<div className="h-[320px] w-[960px] overflow-hidden rounded-xl border border-modo-border">
   <DesktopShell
     size="compact"
     showControls
-    title={<span className="truncate text-body-compact text-foreground">Compact window</span>}
-    main={<div className="p-6 text-body text-muted-foreground">Only the main card.</div>}
+    title={<span className="truncate text-modo-body-compact text-modo-foreground">Compact window</span>}
+    main={<div className="p-6 text-modo-body text-modo-muted-foreground">Only the main card.</div>}
   />
 </div>
 </div>
@@ -173,11 +173,11 @@ Off macOS the title bar starts at the edge; the stand-in window controls sit at 
 
 Below 768px the open side pane takes the main card's place; fold it with `]` or its toggle to get the card back.
 
-<div className="h-[480px] w-[420px] max-w-full overflow-hidden rounded-xl border border-border">
+<div className="h-[480px] w-[420px] max-w-full overflow-hidden rounded-xl border border-modo-border">
   <DesktopShell
     showControls
     defaultLeftOpen={false}
-    title={<span className="truncate text-body weight-medium text-foreground">Narrow</span>}
+    title={<span className="truncate text-modo-body weight-modo-medium text-modo-foreground">Narrow</span>}
     left={
       <Sidebar variant="inset">
         <Sidebar.Content>
@@ -187,7 +187,7 @@ Below 768px the open side pane takes the main card's place; fold it with `]` or 
         </Sidebar.Content>
       </Sidebar>
     }
-    right={<div className="p-4 text-body text-muted-foreground">The side pane, in the card's place.</div>}
-    main={<div className="p-6 text-body text-muted-foreground">The main card.</div>}
+    right={<div className="p-4 text-modo-body text-modo-muted-foreground">The side pane, in the card's place.</div>}
+    main={<div className="p-6 text-modo-body text-modo-muted-foreground">The main card.</div>}
   />
 </div>

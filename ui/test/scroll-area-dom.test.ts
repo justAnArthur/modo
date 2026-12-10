@@ -8,7 +8,7 @@ const withPage = domPage('scroll-area-page', page => page.locator('[data-area="b
 
 const viewport = (page: Page, area: string) => page.locator(`[data-area="${area}"] [data-slot=scroll-area-viewport]`)
 
-/** Swipes over the area, sideways and down, and reads where the viewport came to rest and the edges `scroll-fade` reads. */
+/** Swipes over the area, sideways and down, and reads where the viewport came to rest and the edges `modo-scroll-fade` reads. */
 async function swipe(page: Page, area: string) {
   const box = (await viewport(page, area).boundingBox())!
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)

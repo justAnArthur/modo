@@ -36,7 +36,8 @@ const CHECK_TITLE: Record<Result['state'], string> = {
   error: "Couldn't check",
 }
 
-const EVIDENCE = 'break-words rounded-lg bg-muted px-3 py-2 font-mono text-caption text-foreground'
+const EVIDENCE =
+  'break-words rounded-modo-lg bg-modo-muted px-3 py-2 font-modo-mono text-modo-caption text-modo-foreground'
 
 function WaiveForm({ onWaive, onCancel }: { onWaive?: CellDetailProps['onWaive']; onCancel: () => void }) {
   const [reason, setReason] = useState('')
@@ -94,14 +95,14 @@ function RunView({ title, meta, onBack, onClose, fill, children, className }: Ru
           <ArrowLeft />
         </Button>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 pt-1">
-          <h2 className="truncate text-subtitle text-foreground">{title}</h2>
-          <span className="text-caption text-muted-foreground">{meta}</span>
+          <h2 className="truncate text-modo-subtitle text-modo-foreground">{title}</h2>
+          <span className="text-modo-caption text-modo-muted-foreground">{meta}</span>
         </div>
         <CloseButton onClose={onClose} />
       </header>
       <div
         className={cn(
-          'flex min-h-0 flex-1 flex-col border-border border-t',
+          'flex min-h-0 flex-1 flex-col border-modo-border border-t',
           fill ? 'overflow-hidden' : 'gap-4 overflow-y-auto p-5',
         )}
       >
@@ -114,13 +115,13 @@ function RunView({ title, meta, onBack, onClose, fill, children, className }: Ru
 /** The PR a fix run opened, pinned under its transcript. */
 function PrCard({ pr, branch }: { pr: NonNullable<FixRun['pr']>; branch: string }) {
   return (
-    <div className="flex items-center gap-2 border-border border-t pt-3">
+    <div className="flex items-center gap-2 border-modo-border border-t pt-3">
       <StateCell.Glyph state="pr-open" size="small" />
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="text-body text-foreground">
+        <span className="text-modo-body text-modo-foreground">
           PR #{pr.number} {pr.state}
         </span>
-        <span className="truncate font-mono text-caption text-muted-foreground">{branch}</span>
+        <span className="truncate font-modo-mono text-modo-caption text-modo-muted-foreground">{branch}</span>
       </div>
       <Button
         variant="secondary"
@@ -267,7 +268,7 @@ export default function CellDetail({
         ) : (
           <>
             <p className={EVIDENCE}>{check.evidence}</p>
-            <p className="text-caption text-muted-foreground">The engine kept no log of this check.</p>
+            <p className="text-modo-caption text-modo-muted-foreground">The engine kept no log of this check.</p>
           </>
         )}
       </RunView>
@@ -303,7 +304,7 @@ export default function CellDetail({
   return (
     <div className={cn(PANE, className)}>
       <PaneHeader title={item.title} onClose={onClose}>
-        <span className="text-caption text-muted-foreground">
+        <span className="text-modo-caption text-modo-muted-foreground">
           {assetName(asset)} · {business.name} · {pack.title} v{adoptedVersion(business, pack) ?? pack.version}
         </span>
         <div className="flex items-center gap-2 pt-1">
@@ -315,14 +316,14 @@ export default function CellDetail({
       </PaneHeader>
 
       {cell.checking && (
-        <div className="flex items-start gap-2 text-body text-foreground">
+        <div className="flex items-start gap-2 text-modo-body text-modo-foreground">
           <StatusDot status="running" className="mt-0.5" />
           <span>Checking now. Until the result lands, the cell keeps its last state: {STATE_LABEL[last]}.</span>
         </div>
       )}
 
       {run && (
-        <div className="flex items-start gap-2 text-body text-foreground">
+        <div className="flex items-start gap-2 text-modo-body text-modo-foreground">
           <StatusDot status={run.state === 'running' ? 'running' : 'waiting'} className="mt-0.5" />
           {run.state === 'running' ? (
             <span>{run.worker} is on it. The cell turns green once its check passes.</span>
@@ -377,7 +378,9 @@ export default function CellDetail({
               />
             )}
             {waiveDisabled && waiveDisabledReason && (
-              <p className="max-w-56 px-2 pt-1 pb-1.5 text-caption text-muted-foreground">{waiveDisabledReason}</p>
+              <p className="max-w-56 px-2 pt-1 pb-1.5 text-modo-caption text-modo-muted-foreground">
+                {waiveDisabledReason}
+              </p>
             )}
           </Dropdown.Content>
         </Dropdown.Menu>
@@ -387,7 +390,7 @@ export default function CellDetail({
 
       {waiver && (
         <Section title="Waiver" aside={waiver.until ? `until ${waiver.until}` : 'no end date'}>
-          <p className="text-body text-foreground">{waiver.reason}</p>
+          <p className="text-modo-body text-modo-foreground">{waiver.reason}</p>
         </Section>
       )}
 
@@ -401,7 +404,7 @@ export default function CellDetail({
       )}
 
       <Section title="Why">
-        <p className="text-body text-foreground">{item.why}</p>
+        <p className="text-modo-body text-modo-foreground">{item.why}</p>
       </Section>
 
       <CheckSection item={item} />
@@ -410,7 +413,7 @@ export default function CellDetail({
         {counts ? (
           <RunTimeline checks={history} fixes={fixRuns} now={now} onOpen={setOpen} />
         ) : (
-          <p className="text-body text-muted-foreground">Not checked yet.</p>
+          <p className="text-modo-body text-modo-muted-foreground">Not checked yet.</p>
         )}
       </Section>
     </div>

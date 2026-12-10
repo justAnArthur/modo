@@ -94,7 +94,7 @@ const TextColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
     return (
       <div
         className={cn(
-          'flex items-center px-2 bg-transparent hover:bg-hover active:bg-active transition-colors duration-fast focus-within:ring-1 focus-within:ring-focus-ring select-none',
+          'flex items-center px-2 bg-transparent hover:bg-modo-hover active:bg-modo-active transition-colors duration-modo-fast focus-within:ring-1 focus-within:ring-modo-focus-ring select-none',
           sizeClasses.control,
           shape.input,
           className,
@@ -103,7 +103,10 @@ const TextColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
       >
         {prefix && (
           <span
-            className={cn('text-muted-foreground mr-1 select-none', compact ? 'text-caption-compact' : 'text-caption')}
+            className={cn(
+              'text-modo-muted-foreground mr-1 select-none',
+              compact ? 'text-modo-caption-compact' : 'text-modo-caption',
+            )}
           >
             {prefix}
           </span>
@@ -144,11 +147,11 @@ const TextColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
           inputMode={inputMode}
           aria-label={ariaLabel}
           className={cn(
-            'flex-1 min-w-0 bg-transparent text-foreground outline-none tabular-nums',
+            'flex-1 min-w-0 bg-transparent text-modo-foreground outline-none tabular-nums',
             sizeClasses.text,
             align === 'center' && 'text-center',
             align === 'right' && 'text-right',
-            'weight-medium',
+            'weight-modo-medium',
             inputClassName,
           )}
         />
@@ -255,7 +258,7 @@ const ScrubColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
         largeStep={nudgeShiftStep ?? 10}
         format={format}
         className={cn(
-          'flex items-center bg-transparent hover:bg-hover active:bg-active transition-colors duration-fast focus-within:ring-1 focus-within:ring-focus-ring select-none',
+          'flex items-center bg-transparent hover:bg-modo-hover active:bg-modo-active transition-colors duration-modo-fast focus-within:ring-1 focus-within:ring-modo-focus-ring select-none',
           sizeClasses.control,
           shape.input,
           className,
@@ -277,12 +280,12 @@ const ScrubColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
           }}
           className={cn('flex flex-1 min-w-0 items-center self-stretch px-2', !editing && 'cursor-ew-resize')}
         >
-          <NumberField.ScrubAreaCursor className="drop-shadow-picker-cursor">
+          <NumberField.ScrubAreaCursor className="drop-shadow-modo-picker-cursor">
             <svg
               width={24}
               height={14}
               viewBox="0 0 24 14"
-              className="fill-picker-edge stroke-thumb"
+              className="fill-modo-picker-edge stroke-modo-thumb"
               strokeWidth={1}
               aria-hidden="true"
             >
@@ -292,8 +295,8 @@ const ScrubColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
           {prefix && (
             <span
               className={cn(
-                'text-muted-foreground mr-1 select-none',
-                compact ? 'text-caption-compact' : 'text-caption',
+                'text-modo-muted-foreground mr-1 select-none',
+                compact ? 'text-modo-caption-compact' : 'text-modo-caption',
               )}
             >
               {prefix}
@@ -331,12 +334,12 @@ const ScrubColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
               }
             }}
             className={cn(
-              'flex-1 min-w-0 bg-transparent text-foreground outline-none tabular-nums',
+              'flex-1 min-w-0 bg-transparent text-modo-foreground outline-none tabular-nums',
               sizeClasses.text,
               align === 'center' && 'text-center',
               align === 'right' && 'text-right',
               !editing && 'pointer-events-none',
-              'weight-medium',
+              'weight-modo-medium',
               inputClassName,
             )}
           />

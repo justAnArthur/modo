@@ -75,18 +75,18 @@ export default function PermissionRequest({
     >
       {/* With a detail (an edit's diff) the command is the path it touches: a line naming it, not a script to read. */}
       {detail ? (
-        <span className="min-w-0 truncate font-mono text-caption text-muted-foreground" title={command}>
+        <span className="min-w-0 truncate font-modo-mono text-modo-caption text-modo-muted-foreground" title={command}>
           {command}
         </span>
       ) : (
-        <ScrollArea className="max-h-72 min-h-0 rounded-xl" viewportClassName="scroll-fade">
+        <ScrollArea className="max-h-72 min-h-0 rounded-modo-xl" viewportClassName="modo-scroll-fade">
           <Code language="sh" className="[&_pre]:w-auto [&_pre]:whitespace-pre-wrap [&_pre]:break-all">
             {command}
           </Code>
         </ScrollArea>
       )}
       {detail && (
-        <ScrollArea className="max-h-72 min-h-0" viewportClassName="scroll-fade">
+        <ScrollArea className="max-h-72 min-h-0" viewportClassName="modo-scroll-fade">
           {detail}
         </ScrollArea>
       )}

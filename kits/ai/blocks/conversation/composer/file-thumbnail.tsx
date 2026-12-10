@@ -103,7 +103,7 @@ function FileThumbnail({ file, size, className }: FileThumbnailProps) {
 
   return (
     <div
-      className={cn('relative shrink-0 overflow-hidden bg-accent border border-border', shape.bg, className)}
+      className={cn('relative shrink-0 overflow-hidden bg-modo-accent border border-modo-border', shape.bg, className)}
       style={{ width: size, height: size }}
     >
       {previewUrl ? (
@@ -111,14 +111,14 @@ function FileThumbnail({ file, size, className }: FileThumbnailProps) {
       ) : isPending ? (
         <div className="absolute inset-0 flex items-center justify-center">
           <div
-            className="w-6 h-6 rounded-full border-2 border-border border-t-muted-foreground animate-spin"
+            className="w-6 h-6 rounded-full border-2 border-modo-border border-t-modo-muted-foreground animate-spin"
             aria-label="Loading preview"
             role="status"
           />
         </div>
       ) : (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-1.5 text-muted-foreground"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-1.5 text-modo-muted-foreground"
           role="img"
           aria-label={file.name}
         >
@@ -138,7 +138,7 @@ function FileThumbnail({ file, size, className }: FileThumbnailProps) {
           </svg>
           {/* Without a preview the name is all that tells two files apart; a tile too small for a line keeps the glyph. */}
           {size >= 48 && (
-            <span aria-hidden="true" className="max-w-full truncate text-micro">
+            <span aria-hidden="true" className="max-w-full truncate text-modo-micro">
               {file.name}
             </span>
           )}

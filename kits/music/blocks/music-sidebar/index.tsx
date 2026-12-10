@@ -87,7 +87,7 @@ export default function MusicSidebar({
             {playlists.map(playlist => (
               <Sidebar.MenuItem key={playlist.id}>
                 <Sidebar.MenuButton value={playlist.id}>
-                  <Artwork src={playlist.artwork} className="size-5 rounded-glyph" />
+                  <Artwork src={playlist.artwork} className="size-5 rounded-modo-glyph" />
                   <span className="min-w-0 truncate">{playlist.title}</span>
                 </Sidebar.MenuButton>
                 {playlist.id === playingId && (

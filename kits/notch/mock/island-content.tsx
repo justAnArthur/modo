@@ -138,7 +138,7 @@ export function IslandPlayground({ defaultState = 'compact' }: { defaultState?: 
         <DemoIsland state={state} onStateChange={setState} expandOnHover />
       </ScreenEdge>
       <Tabs variant="subtle" value={state} onValueChange={v => setState(v as IslandState)} size={size.variant}>
-        <Tabs.List className="max-w-full overflow-x-auto scrollbar-hide">
+        <Tabs.List className="max-w-full overflow-x-auto modo-scrollbar-hide">
           {ISLAND_STATES.map(s => (
             <Tabs.Item key={s} value={s} label={STATE_LABEL[s]} />
           ))}

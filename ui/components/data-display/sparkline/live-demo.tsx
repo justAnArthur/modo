@@ -27,8 +27,8 @@ export default function LiveDemo() {
   const latest = Math.round(cpu.at(-1) ?? 0)
 
   return (
-    <div className="flex w-64 items-center gap-3 text-body">
-      <span className="shrink-0 text-muted-foreground">CPU</span>
+    <div className="flex w-64 items-center gap-3 text-modo-body">
+      <span className="shrink-0 text-modo-muted-foreground">CPU</span>
       <Sparkline values={cpu} max={100} area label={`CPU, ${latest}%`} className="flex-1" />
       <span className="w-10 shrink-0 text-right tabular-nums">{latest}%</span>
     </div>

@@ -3,13 +3,13 @@ import { DEVICE_CODE } from '../../mock/setup'
 
 # Signed in
 
-<div className="w-[420px] max-w-full rounded-xl border border-border p-4">
+<div className="w-[420px] max-w-full rounded-xl border border-modo-border p-4">
   <GithubStatus status={{ loggedIn: true, user: 'justAnArthur', protocol: 'https' }} />
 </div>
 
 # Signed out
 
-<div className="w-[420px] max-w-full rounded-xl border border-border p-4">
+<div className="w-[420px] max-w-full rounded-xl border border-modo-border p-4">
   <GithubStatus status={{ loggedIn: false }} onSignIn={() => {}} />
 </div>
 
@@ -17,7 +17,7 @@ import { DEVICE_CODE } from '../../mock/setup'
 
 The code `gh auth login` printed, to copy and paste on GitHub's device page.
 
-<div className="w-[420px] max-w-full rounded-xl border border-border p-4">
+<div className="w-[420px] max-w-full rounded-xl border border-modo-border p-4">
   <GithubStatus status={{ loggedIn: false }} signingIn code={DEVICE_CODE} onOpenGithub={() => {}} onCancel={() => {}} />
 </div>
 
@@ -25,13 +25,13 @@ The code `gh auth login` printed, to copy and paste on GitHub's device page.
 
 Before `gh` has printed its code.
 
-<div className="w-[420px] max-w-full rounded-xl border border-border p-4">
+<div className="w-[420px] max-w-full rounded-xl border border-modo-border p-4">
   <GithubStatus status={{ loggedIn: false }} signingIn />
 </div>
 
 # Sign-in failed
 
-<div className="w-[420px] max-w-full rounded-xl border border-border p-4">
+<div className="w-[420px] max-w-full rounded-xl border border-modo-border p-4">
   <GithubStatus
     status={{ loggedIn: false }}
     error="The code expired before it was entered. Sign in again for a new one."
@@ -41,6 +41,6 @@ Before `gh` has printed its code.
 
 # Reading the status
 
-<div className="w-[420px] max-w-full rounded-xl border border-border p-4">
+<div className="w-[420px] max-w-full rounded-xl border border-modo-border p-4">
   <GithubStatus />
 </div>

@@ -100,7 +100,7 @@
     "motion": "^15.0.2"
   },
   "peerDependencies": {
-    "@justanarthur/modo-ui": "^3.0.0",
+    "@justanarthur/modo-ui": "^4.0.0",
     "pdfjs-dist": "^5.7.284",
     "react": ">=18",
     "react-dom": ">=18"

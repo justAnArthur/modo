@@ -53,7 +53,7 @@ sentence, copies its own text (or `value` when the text is not what you want
 copied), and shows the glyph after it. It is a real button, so Tab reaches it
 and Enter or Space copies; the result is announced through a live region.
 
-<p className="text-body text-muted-foreground">
+<p className="text-modo-body text-modo-muted-foreground">
   Run <Copy variant="chip">bun add @base-ui/react</Copy> to install, or copy the registry
   entry <Copy variant="chip" value="https://fluidfunctionalism.com/r/input-copy.json">input-copy</Copy> instead.
   In a dense region the chip steps down: <Copy variant="chip" size="compact">bun run dev</Copy>.
@@ -65,8 +65,8 @@ and Enter or Space copies; the result is announced through a live region.
 already shows it. Name it with `aria-label`: that is its tooltip and its
 accessible name. A press copies `value` and the glyph melts into the check.
 
-<div className="flex items-center gap-1 text-body">
-  <span className="font-mono text-foreground">INV-2026-0042</span>
+<div className="flex items-center gap-1 text-modo-body">
+  <span className="font-modo-mono text-modo-foreground">INV-2026-0042</span>
   <Copy variant="glyph" value="INV-2026-0042" aria-label="Copy invoice number" />
 </div>
 

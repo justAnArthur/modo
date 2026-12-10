@@ -30,12 +30,12 @@ function ListSection({ title, aside, children, className }: ListSectionProps) {
     <section aria-label={title} className={cn('flex flex-col gap-1', className)}>
       <div
         className={cn(
-          'flex items-baseline justify-between gap-2 pl-2 pr-3 text-muted-foreground',
-          size.variant === 'compact' ? 'text-caption-compact' : 'text-caption',
+          'flex items-baseline justify-between gap-2 pl-2 pr-3 text-modo-muted-foreground',
+          size.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption',
         )}
       >
         <span>{title}</span>
-        {aside && <span className="min-w-0 truncate text-foreground">{aside}</span>}
+        {aside && <span className="min-w-0 truncate text-modo-foreground">{aside}</span>}
       </div>
       {children}
     </section>
@@ -60,13 +60,13 @@ function ListRow({ label, description, children, className }: ListRowProps) {
   // gives way (a Select's value truncates) and the label is never cut.
   return (
     <div className={cn('grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 pl-2', size.text, className)}>
-      <span className="text-foreground">{label}</span>
+      <span className="text-modo-foreground">{label}</span>
       <div className={cn('flex min-w-0 items-center justify-end justify-self-end gap-1', size.control)}>{children}</div>
       {description && (
         <span
           className={cn(
-            'col-span-2 pb-2 pr-3 text-muted-foreground',
-            size.variant === 'compact' ? 'text-caption-compact' : 'text-caption',
+            'col-span-2 pb-2 pr-3 text-modo-muted-foreground',
+            size.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption',
           )}
         >
           {description}

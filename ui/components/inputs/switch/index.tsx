@@ -278,18 +278,24 @@ const Switch = forwardRef<HTMLDivElement, SwitchProps>(
 
     const trackClass = cn(
       'relative shrink-0 rounded-full outline-none cursor-pointer',
-      'transition-colors duration-fast',
+      'transition-colors duration-modo-fast',
       // Offset: a ring flush on the coloured track would read as part of it.
-      'focus-visible:ring-1 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-      isChecked ? (hovered ? 'bg-brand-hover' : 'bg-brand') : hovered ? 'bg-accent-hover' : 'bg-accent',
+      'focus-visible:ring-1 focus-visible:ring-modo-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-modo-background',
+      isChecked
+        ? hovered
+          ? 'bg-modo-brand-hover'
+          : 'bg-modo-brand'
+        : hovered
+          ? 'bg-modo-accent-hover'
+          : 'bg-modo-accent',
     )
     const trackStyle = { width: m.trackWidth, height: m.trackHeight }
     const thumbElement = (
       <SwitchPrimitive.Thumb className="pointer-events-none absolute inset-0">
         <GooIndicator
           rect={thumb}
-          className="rounded-full bg-thumb"
-          shadow="shadow-thumb"
+          className="rounded-full bg-modo-thumb"
+          shadow="shadow-modo-thumb"
           transition={dragX === null ? (thumbTransition ?? spring.moderate) : false}
         />
       </SwitchPrimitive.Thumb>
@@ -377,9 +383,13 @@ const Switch = forwardRef<HTMLDivElement, SwitchProps>(
             id={labelId}
             className={cn(
               // Centres the letterforms on the track, which is taller than the label.
-              'text-trim transition-[color] duration-fast',
+              'text-trim transition-[color] duration-modo-fast',
               sizeClasses.text,
-              description ? 'text-foreground weight-medium' : isChecked ? 'text-foreground' : 'text-muted-foreground',
+              description
+                ? 'text-modo-foreground weight-modo-medium'
+                : isChecked
+                  ? 'text-modo-foreground'
+                  : 'text-modo-muted-foreground',
             )}
           >
             {label}
@@ -388,8 +398,8 @@ const Switch = forwardRef<HTMLDivElement, SwitchProps>(
             <span
               id={descriptionId}
               className={cn(
-                'leading-relaxed text-muted-foreground',
-                sizeClasses.variant === 'compact' ? 'text-caption-compact' : 'text-caption',
+                'leading-relaxed text-modo-muted-foreground',
+                sizeClasses.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption',
               )}
             >
               {description}
@@ -397,7 +407,9 @@ const Switch = forwardRef<HTMLDivElement, SwitchProps>(
           )}
         </span>
 
-        {divider && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-border/60" />}
+        {divider && (
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-modo-border/60" />
+        )}
       </div>
     )
   },
@@ -432,7 +444,7 @@ const SwitchGroup = forwardRef<HTMLFieldSetElement, SwitchGroupProps>(
             onMouseLeave={hover.handlers.onMouseLeave}
             onClick={hover.handlers.onClick}
             className={cn(
-              'relative flex min-w-0 flex-col overflow-hidden border border-border/60 select-none',
+              'relative flex min-w-0 flex-col overflow-hidden border border-modo-border/60 select-none',
               shape.container,
               className,
             )}

@@ -94,15 +94,15 @@ function TabButton({ tab, index, selected, lit, size: sizeProp, register, onSele
       tabIndex={selected ? 0 : -1}
       data-fluid-hover-index={index}
       className={cn(
-        'relative z-10 flex shrink-0 cursor-pointer items-center justify-center bg-transparent outline-none transition-[color] duration-fast',
+        'relative z-10 flex shrink-0 cursor-pointer items-center justify-center bg-transparent outline-none transition-[color] duration-modo-fast',
         size.control,
         TAB_CLASS[size.variant],
         shape.bg,
-        lit ? 'text-foreground' : 'text-muted-foreground',
+        lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
       )}
       onClick={() => onSelect(index)}
     >
-      <Icon size={TAB_ICON} strokeWidth={lit ? 2 : 1.75} className="transition-[stroke-width] duration-fast" />
+      <Icon size={TAB_ICON} strokeWidth={lit ? 2 : 1.75} className="transition-[stroke-width] duration-modo-fast" />
     </button>
   )
 }
@@ -130,7 +130,7 @@ function useWidth(ref: React.RefObject<HTMLElement | null>) {
  * a fluid hover highlight lights the tab under the pointer and the keyboard
  * gets a focus ring that springs between tabs. Past what both wings hold the
  * strip scrolls behind the notch, which hides the tabs passing under it; its
- * outer edges fade with `scroll-fade-x` and a vertical wheel scrolls it
+ * outer edges fade with `modo-scroll-fade-x` and a vertical wheel scrolls it
  * sideways.
  *
  * The strip shows icons only. Show the selected tab's title yourself, or the
@@ -249,8 +249,8 @@ export default function IslandTabs({
         <div
           ref={viewport}
           className={cn(
-            'h-full overflow-x-auto overflow-y-hidden scrollbar-hide',
-            layout.overflow && 'scroll-fade-x [--scroll-fade-size:16px]',
+            'h-full overflow-x-auto overflow-y-hidden modo-scrollbar-hide',
+            layout.overflow && 'modo-scroll-fade-x [--modo-ui-scroll-fade-size:16px]',
           )}
         >
           <div
@@ -265,7 +265,7 @@ export default function IslandTabs({
             onFocus={focus.handlers.onFocus}
             onBlur={focus.handlers.onBlur}
           >
-            {rect && <GooIndicator rect={rect} className={cn('bg-active', shape.bg)} />}
+            {rect && <GooIndicator rect={rect} className={cn('bg-modo-active', shape.bg)} />}
             <FluidHoverHighlight hover={hover} hidden={hover.activeIndex === selected} className={shape.bg} />
             <FocusRing rect={focus.focusRect} />
             {tabs.slice(0, layout.before).map(button)}

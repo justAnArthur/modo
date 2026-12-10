@@ -46,7 +46,7 @@ export type FluidHoverHighlightProps = (HighlightFromHook | HighlightFromRect) &
    *  a nav menu its active route. Defaults to the rect itself. */
   from?: ItemRect | null
   /** Radius, z-index, anything else. Merged onto
-   *  `absolute bg-hover pointer-events-none`. */
+   *  `absolute bg-modo-hover pointer-events-none`. */
   className?: string
   /** The positional spring. Defaults to `spring.fast`. `false` snaps with no
    *  travel (a reflow moved the rows, not the hover). Reduced motion snaps too. */
@@ -85,7 +85,7 @@ export function FluidHoverHighlight(props: FluidHoverHighlightProps) {
           <GooIndicator
             rect={rect}
             from={from}
-            className={cn('bg-hover', className)}
+            className={cn('bg-modo-hover', className)}
             transition={transition ?? spring.fast}
           />
         </motion.div>

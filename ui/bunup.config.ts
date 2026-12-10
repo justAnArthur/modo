@@ -53,7 +53,7 @@ const selfExternal = {
 
 // the components run in the browser; the UnoCSS preset and docs/vite.ts (a modo
 // `vite` extension) in the host's Node config, which never strips types under
-// node_modules, so both ship as JS
+// node_modules, so both ship as JS (and the 4.0 codemod, run with node)
 export default defineConfig([
   {
     ...shared,
@@ -72,5 +72,11 @@ export default defineConfig([
     target: 'browser',
     plugins: [useClient, selfExternal],
   },
-  { ...shared, name: 'preset', entry: ['preset.ts', 'docs/vite.ts'], target: 'node' },
+  // lib/cn/config is the merge groups as data, for a package that extends `cn` with utilities of its own
+  {
+    ...shared,
+    name: 'preset',
+    entry: ['preset.ts', 'docs/vite.ts', 'codemod/v4.ts', 'lib/cn/config.ts'],
+    target: 'node',
+  },
 ])

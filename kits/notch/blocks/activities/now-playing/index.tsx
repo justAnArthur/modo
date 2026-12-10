@@ -136,7 +136,7 @@ function OutputChip({ track, glyphOnly }: { track: NowPlayingTrack; glyphOnly: b
         role="img"
         aria-label={`Playing on ${track.output}`}
         className={cn(
-          'inline-flex h-6 min-w-0 max-w-40 items-center gap-1.5 rounded-full text-caption text-muted-foreground outline-none focus-visible:ring-1 focus-visible:ring-focus-ring',
+          'inline-flex h-6 min-w-0 max-w-40 items-center gap-1.5 rounded-full text-modo-caption text-modo-muted-foreground outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           glyphOnly ? 'w-6 justify-center' : 'px-2',
           SURFACE_BG[level],
         )}
@@ -164,7 +164,7 @@ function Picture({ art, glyph }: { art: ShownArtwork['art']; glyph: number }) {
   if (typeof art === 'string') return <img alt="" src={art} draggable={false} className="size-full object-cover" />
   if (art != null) return art
   return (
-    <span className={cn('flex size-full items-center justify-center text-muted-foreground', SURFACE_BG[level])}>
+    <span className={cn('flex size-full items-center justify-center text-modo-muted-foreground', SURFACE_BG[level])}>
       <Music size={glyph} strokeWidth={1.5} />
     </span>
   )
@@ -213,7 +213,7 @@ function NowPlayingArtwork({ track, glyph = 14, className }: ArtworkProps) {
       </motion.span>
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-border ring-inset"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-modo-border ring-inset"
       />
     </span>
   )
@@ -230,7 +230,7 @@ interface PartProps {
 function TintedBars({ track, playing = true, className }: PartProps & { className?: string }) {
   const tint = useTint(track)
   return (
-    <span className={cn('inline-flex text-foreground', className)} style={tint ? { color: tint } : undefined}>
+    <span className={cn('inline-flex text-modo-foreground', className)} style={tint ? { color: tint } : undefined}>
       <Equalizer playing={playing} label={playing ? 'Playing' : 'Paused'} barClassName="bg-current" />
     </span>
   )
@@ -266,7 +266,7 @@ function NowPlayingFlash({ track, playing = true }: { track: NowPlayingTrack; pl
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const ART = { default: 'size-36 rounded-xl', compact: 'size-28 rounded-xl' }
 const SHEET_ART = { default: 'size-52 rounded-2xl', compact: 'size-44 rounded-2xl' }
-const SHEET_TITLE = { default: 'text-display', compact: 'text-display-compact' }
+const SHEET_TITLE = { default: 'text-modo-display', compact: 'text-modo-display-compact' }
 
 function Glow({ tint, children }: { tint?: string; children: ReactNode }) {
   return (
@@ -421,10 +421,15 @@ const NowPlaying = Object.assign(
               <Widget.Header icon={Disc3} trailing={<TintedBars track={track} playing={playing} />}>
                 {track.source ?? 'Now playing'}
               </Widget.Header>
-              <span className={cn('line-clamp-2 weight-bold text-foreground text-balance', SHEET_TITLE[size.variant])}>
+              <span
+                className={cn(
+                  'line-clamp-2 weight-modo-bold text-modo-foreground text-balance',
+                  SHEET_TITLE[size.variant],
+                )}
+              >
                 {track.title || 'Unknown title'}
               </span>
-              {track.artist && <span className="truncate text-title text-foreground">{track.artist}</span>}
+              {track.artist && <span className="truncate text-modo-title text-modo-foreground">{track.artist}</span>}
               {track.album && <Widget.Subtitle>{track.album}</Widget.Subtitle>}
             </div>
           </div>

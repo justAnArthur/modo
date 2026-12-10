@@ -43,9 +43,9 @@ export function SidebarUserFooter({ name, avatar, menu, className }: SidebarUser
             render={
               <SidebarMenuButton aria-label="Open user menu">
                 <span className="-ml-0.5 -mr-0.5 flex size-5 shrink-0 items-center justify-center">{avatar}</span>
-                <span className="min-w-0 truncate text-body text-foreground">{name}</span>
+                <span className="min-w-0 truncate text-modo-body text-modo-foreground">{name}</span>
                 <span className="ml-auto -mr-0.5 flex size-6 shrink-0 items-center justify-center">
-                  <ChevronsUpDown size={iconSize} strokeWidth={1.5} className="text-muted-foreground" />
+                  <ChevronsUpDown size={iconSize} strokeWidth={1.5} className="text-modo-muted-foreground" />
                 </span>
               </SidebarMenuButton>
             }

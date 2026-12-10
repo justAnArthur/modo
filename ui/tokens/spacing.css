@@ -1,9 +1,11 @@
-:root {
-  /* The docs chrome's spacing rhythm (AGENTS.md generic tokens). */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
+@layer theme {
+  :root {
+    /* The docs chrome's spacing rhythm (AGENTS.md generic tokens). */
+    --modo-ui-space-1: 4px;
+    --modo-ui-space-2: 8px;
+    --modo-ui-space-3: 12px;
+    --modo-ui-space-4: 16px;
+    --modo-ui-space-5: 24px;
+    --modo-ui-space-6: 32px;
+  }
 }

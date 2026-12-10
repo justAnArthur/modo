@@ -72,7 +72,7 @@ function matches(plugin: CatalogPlugin, query: string, category: string) {
 
 function Kinds({ plugin }: { plugin: CatalogPlugin }) {
   return (
-    <span className="flex flex-wrap gap-[var(--space-1)]">
+    <span className="flex flex-wrap gap-[var(--modo-ui-space-1)]">
       {kindsOf(plugin).map(kind => (
         <Badge key={kind} size="compact" color={KIND[kind].color}>
           {KIND[kind].label}
@@ -112,7 +112,7 @@ function Actions({ plugin, handlers, all = false }: { plugin: CatalogPlugin; han
     )
 
   return (
-    <span className="flex gap-[var(--space-1)]">
+    <span className="flex gap-[var(--modo-ui-space-1)]">
       {outdated && (
         <Button size="compact" leadingIcon={Refresh} loading={busy} onClick={() => handlers.onUpdate?.(plugin.id)}>
           Update
@@ -136,36 +136,36 @@ function Actions({ plugin, handlers, all = false }: { plugin: CatalogPlugin; han
 function Detail({ plugin, handlers, onBack }: { plugin: CatalogPlugin; handlers: Handlers; onBack: () => void }) {
   const Back = useIcon('arrow-left')
   return (
-    <div className="flex min-w-0 flex-col gap-[var(--space-4)]">
+    <div className="flex min-w-0 flex-col gap-[var(--modo-ui-space-4)]">
       <Button variant="ghost" size="compact" leadingIcon={Back} className="self-start @2xl:hidden" onClick={onBack}>
         All plugins
       </Button>
-      <div className="flex flex-wrap items-start gap-[var(--space-3)]">
-        <div className="flex min-w-0 flex-1 flex-col gap-[var(--space-1)]">
-          <h3 className="m-0 text-subtitle text-foreground">{plugin.name}</h3>
-          <span className="text-caption text-muted-foreground">
+      <div className="flex flex-wrap items-start gap-[var(--modo-ui-space-3)]">
+        <div className="flex min-w-0 flex-1 flex-col gap-[var(--modo-ui-space-1)]">
+          <h3 className="m-0 text-modo-subtitle text-modo-foreground">{plugin.name}</h3>
+          <span className="text-modo-caption text-modo-muted-foreground">
             {plugin.author} · {plugin.marketplace} · {plugin.version}
             {state(plugin) && ` · ${state(plugin)}`}
           </span>
         </div>
         <Actions plugin={plugin} handlers={handlers} all />
       </div>
-      <p className="m-0 text-body text-foreground">{plugin.description}</p>
+      <p className="m-0 text-modo-body text-modo-foreground">{plugin.description}</p>
       <Kinds plugin={plugin} />
       <Tabs variant="subtle" size="compact" defaultValue="readme">
         <Tabs.List aria-label={`${plugin.name} details`}>
           <Tabs.Item value="readme" label="README" />
           <Tabs.Item value="contents" label={`Contents · ${plugin.contents.length}`} />
         </Tabs.List>
-        <Tabs.Panel value="readme" className="pt-[var(--space-3)]">
+        <Tabs.Panel value="readme" className="pt-[var(--modo-ui-space-3)]">
           <Markdown>{plugin.readme}</Markdown>
         </Tabs.Panel>
-        <Tabs.Panel value="contents" className="pt-[var(--space-3)]">
+        <Tabs.Panel value="contents" className="pt-[var(--modo-ui-space-3)]">
           <ul aria-label="Contents" className="m-0 flex list-none flex-col p-0">
             {plugin.contents.map(item => (
               <li
                 key={`${item.kind}-${item.name}`}
-                className="flex min-w-0 items-baseline gap-[var(--space-3)] border-b border-border py-[var(--space-2)] last:border-b-0"
+                className="flex min-w-0 items-baseline gap-[var(--modo-ui-space-3)] border-b border-modo-border py-[var(--modo-ui-space-2)] last:border-b-0"
               >
                 <span className="w-20 shrink-0">
                   <Badge size="compact" color={KIND[item.kind].color}>
@@ -173,8 +173,10 @@ function Detail({ plugin, handlers, onBack }: { plugin: CatalogPlugin; handlers:
                   </Badge>
                 </span>
                 <span className="flex min-w-0 flex-col">
-                  <span className="truncate font-mono text-caption text-foreground">{item.name}</span>
-                  {item.description && <span className="text-caption text-muted-foreground">{item.description}</span>}
+                  <span className="truncate font-modo-mono text-modo-caption text-modo-foreground">{item.name}</span>
+                  {item.description && (
+                    <span className="text-modo-caption text-modo-muted-foreground">{item.description}</span>
+                  )}
                 </span>
               </li>
             ))}
@@ -241,9 +243,9 @@ function PluginCatalogPanel({
   const detail = plugins.find(p => p.id === picked)
 
   return (
-    <div className={cn('@container flex min-h-0 flex-col gap-[var(--space-4)]', className)}>
-      <div className="flex flex-wrap items-center gap-[var(--space-2)] pr-[var(--space-6)]">
-        <h2 className="m-0 mr-auto text-title text-foreground">Plugin catalog</h2>
+    <div className={cn('@container flex min-h-0 flex-col gap-[var(--modo-ui-space-4)]', className)}>
+      <div className="flex flex-wrap items-center gap-[var(--modo-ui-space-2)] pr-[var(--modo-ui-space-6)]">
+        <h2 className="m-0 mr-auto text-modo-title text-modo-foreground">Plugin catalog</h2>
         <Input
           variant="bordered"
           size="compact"
@@ -269,8 +271,8 @@ function PluginCatalogPanel({
         </Select>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-[var(--space-6)] @2xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
-        <ScrollArea className={cn('min-h-0', detail && 'hidden @2xl:block')} viewportClassName="scroll-fade">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-[var(--modo-ui-space-6)] @2xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+        <ScrollArea className={cn('min-h-0', detail && 'hidden @2xl:block')} viewportClassName="modo-scroll-fade">
           {shown.length === 0 ? (
             <EmptyState
               size="compact"
@@ -305,15 +307,21 @@ function PluginCatalogPanel({
                 label: plugin.name,
                 actions: <Actions plugin={plugin} handlers={handlers} />,
                 content: (
-                  <span className="flex min-w-0 flex-1 flex-col gap-[var(--space-1)]">
-                    <span className="flex min-w-0 items-baseline gap-[var(--space-2)]">
-                      <span className="truncate weight-medium text-foreground">{plugin.name}</span>
-                      <span className="shrink-0 truncate text-caption text-muted-foreground">{plugin.author}</span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-[var(--modo-ui-space-1)]">
+                    <span className="flex min-w-0 items-baseline gap-[var(--modo-ui-space-2)]">
+                      <span className="truncate weight-modo-medium text-modo-foreground">{plugin.name}</span>
+                      <span className="shrink-0 truncate text-modo-caption text-modo-muted-foreground">
+                        {plugin.author}
+                      </span>
                     </span>
-                    <span className="line-clamp-2 text-caption text-muted-foreground">{plugin.description}</span>
-                    <span className="flex flex-wrap items-center gap-[var(--space-2)]">
+                    <span className="line-clamp-2 text-modo-caption text-modo-muted-foreground">
+                      {plugin.description}
+                    </span>
+                    <span className="flex flex-wrap items-center gap-[var(--modo-ui-space-2)]">
                       <Kinds plugin={plugin} />
-                      {state(plugin) && <span className="text-caption text-muted-foreground">{state(plugin)}</span>}
+                      {state(plugin) && (
+                        <span className="text-modo-caption text-modo-muted-foreground">{state(plugin)}</span>
+                      )}
                     </span>
                   </span>
                 ),
@@ -322,7 +330,7 @@ function PluginCatalogPanel({
           )}
         </ScrollArea>
 
-        <ScrollArea className={cn('min-h-0', !detail && 'hidden @2xl:block')} viewportClassName="scroll-fade">
+        <ScrollArea className={cn('min-h-0', !detail && 'hidden @2xl:block')} viewportClassName="modo-scroll-fade">
           {detail ? (
             <Detail plugin={detail} handlers={handlers} onBack={() => setPicked('')} />
           ) : (

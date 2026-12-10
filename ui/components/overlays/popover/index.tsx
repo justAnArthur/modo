@@ -168,7 +168,7 @@ const PopoverTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingEl
   ({ className, ...props }, ref) => (
     <PopoverPrimitive.Title
       ref={ref}
-      className={cn('text-subtitle weight-semibold text-foreground', className)}
+      className={cn('text-modo-subtitle weight-modo-semibold text-modo-foreground', className)}
       {...props}
     />
   ),
@@ -179,7 +179,7 @@ const PopoverDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLP
   ({ className, ...props }, ref) => (
     <PopoverPrimitive.Description
       ref={ref}
-      className={cn('text-caption text-muted-foreground', className)}
+      className={cn('text-modo-caption text-modo-muted-foreground', className)}
       {...props}
     />
   ),

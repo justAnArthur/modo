@@ -70,10 +70,10 @@ export default function NowPlayingView({
     <div className={cn('@container', className)}>
       <div className="grid gap-8 @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="mx-auto flex w-full max-w-md flex-col gap-6">
-          <Artwork src={track?.artwork} className="w-full rounded-shell" />
+          <Artwork src={track?.artwork} className="w-full rounded-modo-shell" />
           <div className="flex min-w-0 flex-col gap-1">
-            <h1 className="truncate text-display text-foreground">{track?.title ?? 'Nothing playing'}</h1>
-            <p className="truncate text-body text-muted-foreground">
+            <h1 className="truncate text-modo-display text-modo-foreground">{track?.title ?? 'Nothing playing'}</h1>
+            <p className="truncate text-modo-body text-modo-muted-foreground">
               {track ? <Credits artists={track.artists} onOpenArtist={onOpenArtist} /> : 'Pick a song to start'}
               {track?.album && ` · ${track.album.title}`}
             </p>

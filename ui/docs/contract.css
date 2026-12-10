@@ -1,0 +1,36 @@
+/*
+ * modo's generic token contract (the root AGENTS.md: `--border`,
+ * `--muted-foreground`, `--ring`, `--background`, `--radius`, `--space-*`,
+ * `--font-sans`, `--font-weight-*`, `--duration-fast` and the element roles)
+ * on modo-ui's own tokens, for a docs site whose theme is modo-ui's: ui's
+ * docs and the kits'. modo-ui's own CSS never sets these names, so a host's
+ * theme keeps them. A host on compat.css already has them under their 3.x
+ * values: it loads docs/chrome.css alone, never this file (the two would be
+ * a cycle).
+ */
+
+@import "./elements.css";
+
+:root,
+.light,
+.dark {
+  --background: var(--modo-ui-background);
+  --foreground: var(--modo-ui-foreground);
+  --border: var(--modo-ui-border);
+  --muted-foreground: var(--modo-ui-muted-foreground);
+  --ring: var(--modo-ui-ring);
+  --radius: var(--modo-ui-radius);
+  --font-sans: var(--modo-ui-font-sans);
+  --font-mono: var(--modo-ui-font-mono);
+  --font-weight-normal: var(--modo-ui-font-weight-normal);
+  --font-weight-medium: var(--modo-ui-font-weight-medium);
+  --font-weight-semibold: var(--modo-ui-font-weight-semibold);
+  --font-weight-bold: var(--modo-ui-font-weight-bold);
+  --space-1: var(--modo-ui-space-1);
+  --space-2: var(--modo-ui-space-2);
+  --space-3: var(--modo-ui-space-3);
+  --space-4: var(--modo-ui-space-4);
+  --space-5: var(--modo-ui-space-5);
+  --space-6: var(--modo-ui-space-6);
+  --duration-fast: var(--modo-ui-duration-fast);
+}

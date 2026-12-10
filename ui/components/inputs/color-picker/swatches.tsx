@@ -15,7 +15,7 @@ import { parseColor, resolveCssColor, rgbToHexStr } from './variants'
 
 export const CHECKER_BG: CSSProperties = {
   backgroundImage:
-    'conic-gradient(var(--checker-a) 0 25%, var(--checker-b) 0 50%, var(--checker-a) 0 75%, var(--checker-b) 0)',
+    'conic-gradient(var(--modo-ui-checker-a) 0 25%, var(--modo-ui-checker-b) 0 50%, var(--modo-ui-checker-a) 0 75%, var(--modo-ui-checker-b) 0)',
   backgroundSize: '8px 8px',
 }
 
@@ -62,7 +62,7 @@ export function EyeDropperButton({ onPick }: { onPick: (hex: string) => void }) 
       onClick={handleClick}
       aria-label="Pick color from screen"
       className={cn(
-        'flex items-center justify-center text-muted-foreground bg-transparent hover:bg-hover hover:text-foreground active:bg-active transition-colors duration-fast outline-none focus-visible:ring-1 focus-visible:ring-focus-ring cursor-pointer',
+        'flex items-center justify-center text-modo-muted-foreground bg-transparent hover:bg-modo-hover hover:text-modo-foreground active:bg-modo-active transition-colors duration-modo-fast outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring cursor-pointer',
         sizeClasses.control,
         sizeClasses.px,
         shape.input,
@@ -84,7 +84,7 @@ export function ColorTile({ color, size = 24, className, style }: ColorTileProps
   const shape = useShape()
   return (
     <span
-      className={cn('inline-block relative shrink-0 overflow-hidden shadow-swatch', shape.bg, className)}
+      className={cn('inline-block relative shrink-0 overflow-hidden shadow-modo-swatch', shape.bg, className)}
       style={{
         width: size,
         height: size,
@@ -101,7 +101,7 @@ export const ColorSwatch = forwardRef<HTMLButtonElement, ColorSwatchProps>(
   ({ color, size = 28, selected, className, onMouseEnter, onMouseLeave, ...props }, ref) => {
     const shape = useShape()
     const [hovered, setHovered] = useState(false)
-    const ring = selected ? 'shadow-swatch-selected' : hovered ? 'shadow-swatch-hover' : 'shadow-swatch'
+    const ring = selected ? 'shadow-modo-swatch-selected' : hovered ? 'shadow-modo-swatch-hover' : 'shadow-modo-swatch'
     return (
       <button
         ref={ref}

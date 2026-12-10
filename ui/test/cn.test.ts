@@ -33,6 +33,24 @@ test('every class string ui and the kits write merges as before', () => {
   expect(strings.length).toBeGreaterThan(4000)
   expect(strings.filter(s => cn(s) !== runtime(s))).toEqual([])
   // modo's own groups: a role size and a color both stay; a later tier wins.
-  expect(cn('text-body', 'text-muted-foreground')).toBe('text-body text-muted-foreground')
-  expect(cn('duration-fast', 'duration-slow')).toBe('duration-slow')
+  expect(cn('text-modo-body', 'text-modo-muted-foreground')).toBe('text-modo-body text-modo-muted-foreground')
+  expect(cn('duration-modo-fast', 'duration-modo-slow')).toBe('duration-modo-slow')
+})
+
+test("modo's shadows are sizes and its pill and focus-ring corners are corners", () => {
+  // a shadow size and a shadow colour both stay; two sizes, the later wins
+  expect(cn('shadow-modo-button-primary', 'shadow-black/10')).toBe('shadow-modo-button-primary shadow-black/10')
+  expect(cn('shadow-modo-surface-1', 'shadow-modo-surface-3')).toBe('shadow-modo-surface-3')
+  expect(cn('shadow-surface-2', 'shadow-lg')).toBe('shadow-lg')
+  for (const corner of ['pill', 'focus-ring', 'pill-focus-ring'])
+    expect(cn('rounded-modo-lg', `rounded-modo-${corner}`)).toBe(`rounded-modo-${corner}`)
+})
+
+test('the shadow group lists every shadow the preset defines', async () => {
+  const { theme } = await import('../preset')
+  const config = await Bun.file(join(ROOT, 'lib/cn/config.ts')).text()
+  for (const name of Object.keys(theme.shadow)) {
+    expect(cn(`shadow-${name}`, 'shadow-black/10'), name).toBe(`shadow-${name} shadow-black/10`)
+  }
+  expect(config).toContain("'drop-shadow'")
 })

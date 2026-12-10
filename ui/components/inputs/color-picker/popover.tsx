@@ -84,7 +84,9 @@ export const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverP
     const parsed = useMemo(() => parseColor(value), [value])
     const swatchColor = parsed ? rgbToHexStr(parsed.r, parsed.g, parsed.b, parsed.a) : value
     const valueLabel = parsed ? rgbToHexStr(parsed.r, parsed.g, parsed.b, 1).replace(/^#/, '').toUpperCase() : value
-    const label = <span className={cn('text-muted-foreground px-1 select-none', sizeClasses.text)}>{triggerLabel}</span>
+    const label = (
+      <span className={cn('text-modo-muted-foreground px-1 select-none', sizeClasses.text)}>{triggerLabel}</span>
+    )
 
     return (
       <SizeScope size={size}>
@@ -105,7 +107,7 @@ export const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverP
               className={cn(
                 box.props.className,
                 // A button field has no caret: keyboard focus rings it.
-                'inline-flex items-center [&:has(:focus-visible)]:!ring-focus-ring',
+                'inline-flex items-center [&:has(:focus-visible)]:!ring-modo-focus-ring',
                 locked ? 'cursor-default' : 'cursor-pointer',
                 sizeClasses.control,
                 triggerClassName,
@@ -120,7 +122,7 @@ export const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverP
                 disabled={disabled}
                 tabIndex={readOnly ? -1 : undefined}
                 className={cn(
-                  'flex items-center self-stretch bg-transparent outline-none weight-medium',
+                  'flex items-center self-stretch bg-transparent outline-none weight-modo-medium',
                   !locked && 'cursor-pointer',
                   sizeClasses.gap,
                 )}
@@ -128,7 +130,7 @@ export const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverP
                 {triggerLabel && triggerLabelPosition === 'left' && label}
                 <ColorTile color={swatchColor} size={compact ? 16 : 20} />
                 {triggerShowValue && (
-                  <span className={cn('text-foreground tabular-nums', sizeClasses.text)}>{valueLabel}</span>
+                  <span className={cn('text-modo-foreground tabular-nums', sizeClasses.text)}>{valueLabel}</span>
                 )}
                 {triggerLabel && triggerLabelPosition === 'right' && label}
               </Popover.Trigger>
@@ -137,7 +139,7 @@ export const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverP
                   type="button"
                   aria-label={removeLabel}
                   onClick={onTriggerRemove}
-                  className="ml-1 flex items-center bg-transparent text-muted-foreground hover:text-foreground outline-none cursor-pointer"
+                  className="ml-1 flex items-center bg-transparent text-modo-muted-foreground hover:text-modo-foreground outline-none cursor-pointer"
                 >
                   <XIcon size={14} strokeWidth={1.5} />
                 </button>

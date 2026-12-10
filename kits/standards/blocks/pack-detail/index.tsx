@@ -19,7 +19,7 @@ const BUSINESS_COLUMNS = 'grid grid-cols-[minmax(0,1fr)_6rem_5.5rem] items-cente
 
 function Columns({ className, labels }: { className: string; labels: string[] }) {
   return (
-    <div aria-hidden className={cn(className, 'text-caption text-muted-foreground')}>
+    <div aria-hidden className={cn(className, 'text-modo-caption text-modo-muted-foreground')}>
       {labels.map(label => (
         <span key={label}>{label}</span>
       ))}
@@ -84,10 +84,10 @@ export default function PackDetail({
   return (
     <div className={cn(PANE, className)}>
       <PaneHeader title={pack.title} onClose={onClose}>
-        <span className="text-caption text-muted-foreground">
+        <span className="text-modo-caption text-modo-muted-foreground">
           v{pack.version} · {pack.entries.length} items · adopted by {adopters.length} of {businesses.length}
         </span>
-        {pack.description && <p className="pt-1 text-body text-foreground">{pack.description}</p>}
+        {pack.description && <p className="pt-1 text-modo-body text-modo-foreground">{pack.description}</p>}
       </PaneHeader>
 
       <PaneSection
@@ -104,17 +104,17 @@ export default function PackDetail({
                 className={cn(ITEM_COLUMNS, 'h-auto px-2 py-1.5')}
               >
                 <span className="flex min-w-0 flex-col">
-                  <span className="truncate text-body text-foreground">{item.label ?? item.id}</span>
+                  <span className="truncate text-modo-body text-modo-foreground">{item.label ?? item.id}</span>
                   {item.title !== item.label && (
-                    <span className="truncate text-caption text-muted-foreground">{item.title}</span>
+                    <span className="truncate text-modo-caption text-modo-muted-foreground">{item.title}</span>
                   )}
                 </span>
-                <span className="text-caption text-muted-foreground">v{item.version}</span>
-                <span className="text-caption text-muted-foreground">v{item.since}</span>
+                <span className="text-modo-caption text-modo-muted-foreground">v{item.version}</span>
+                <span className="text-modo-caption text-modo-muted-foreground">v{item.since}</span>
                 <CoverageMeter
                   value={coverageOf(cells.filter(cell => cell.item === item.key)).value}
                   label={`${item.title} coverage`}
-                  className="text-body"
+                  className="text-modo-body"
                 />
               </FluidHover.Item>
             ))}
@@ -127,10 +127,10 @@ export default function PackDetail({
           {changelog.map(entry => (
             <li key={entry.version} className="flex flex-col gap-0.5">
               <span className="flex items-baseline gap-2">
-                <span className="text-body weight-semibold text-foreground">v{entry.version}</span>
-                <span className="text-caption text-muted-foreground">{entry.date}</span>
+                <span className="text-modo-body weight-modo-semibold text-modo-foreground">v{entry.version}</span>
+                <span className="text-modo-caption text-modo-muted-foreground">{entry.date}</span>
               </span>
-              <p className="text-body text-foreground">{entry.notes}</p>
+              <p className="text-modo-body text-modo-foreground">{entry.notes}</p>
             </li>
           ))}
         </ol>
@@ -149,15 +149,15 @@ export default function PackDetail({
                     onClick={() => onOpenBusiness?.(business.id)}
                     className={cn(BUSINESS_COLUMNS, 'px-2')}
                   >
-                    <span className="truncate text-body text-foreground">{business.name}</span>
-                    <span className="text-caption text-muted-foreground">
+                    <span className="truncate text-modo-body text-modo-foreground">{business.name}</span>
+                    <span className="text-modo-caption text-modo-muted-foreground">
                       v{version}
                       {version < pack.version && ', pinned'}
                     </span>
                     <CoverageMeter
                       value={coverageOf(cellsOfPack(status[business.id] ?? [], pack.id)).value}
                       label={`${business.name} coverage`}
-                      className="text-body"
+                      className="text-modo-body"
                     />
                   </FluidHover.Item>
                 )
@@ -166,7 +166,7 @@ export default function PackDetail({
           </div>
         )}
         {others.length > 0 && (
-          <p className="text-caption text-muted-foreground">
+          <p className="text-modo-caption text-modo-muted-foreground">
             Not adopted by {others.map(business => business.name).join(', ')}.
           </p>
         )}

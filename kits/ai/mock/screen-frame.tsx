@@ -39,7 +39,7 @@ export function ScreenFrame({ width = 1280, height = 800, children, className }:
   return (
     <div ref={outer} className="w-full" style={{ height: height * scale }}>
       <div
-        className={cn('overflow-hidden border border-border bg-background', shape.container, className)}
+        className={cn('overflow-hidden border border-modo-border bg-modo-background', shape.container, className)}
         style={{ width, height, zoom: scale }}
       >
         {children}

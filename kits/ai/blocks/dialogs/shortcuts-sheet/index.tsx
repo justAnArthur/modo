@@ -60,9 +60,9 @@ function ShortcutsSheetPanel({ groups, query, defaultQuery = '', onQueryChange, 
     .filter(group => group.shortcuts.length > 0)
 
   return (
-    <div className={cn('@container flex min-h-0 flex-col gap-[var(--space-4)]', className)}>
-      <div className="flex items-center gap-[var(--space-3)] pr-[var(--space-6)]">
-        <h2 className="m-0 text-title text-foreground">Keyboard shortcuts</h2>
+    <div className={cn('@container flex min-h-0 flex-col gap-[var(--modo-ui-space-4)]', className)}>
+      <div className="flex items-center gap-[var(--modo-ui-space-3)] pr-[var(--modo-ui-space-6)]">
+        <h2 className="m-0 text-modo-title text-modo-foreground">Keyboard shortcuts</h2>
         <Input
           autoFocus
           variant="bordered"
@@ -75,27 +75,29 @@ function ShortcutsSheetPanel({ groups, query, defaultQuery = '', onQueryChange, 
           onValueChange={setQ}
         />
       </div>
-      <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade">
+      <ScrollArea className="min-h-0 flex-1" viewportClassName="modo-scroll-fade">
         {shown.length === 0 ? (
-          <p className="m-0 py-[var(--space-6)] text-center text-body text-muted-foreground">
+          <p className="m-0 py-[var(--modo-ui-space-6)] text-center text-modo-body text-modo-muted-foreground">
             No shortcut matches “{q.trim()}”.
           </p>
         ) : (
-          <div className="grid grid-cols-1 gap-x-[var(--space-6)] gap-y-[var(--space-5)] @lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-[var(--modo-ui-space-6)] gap-y-[var(--modo-ui-space-5)] @lg:grid-cols-2">
             {shown.map(group => (
               <section key={group.label} aria-label={group.label} className="flex flex-col">
-                <span className="pb-[var(--space-1)] text-caption text-muted-foreground">{group.label}</span>
+                <span className="pb-[var(--modo-ui-space-1)] text-modo-caption text-modo-muted-foreground">
+                  {group.label}
+                </span>
                 <dl className="m-0 flex flex-col">
                   {group.shortcuts.map(shortcut => (
                     <div
                       key={shortcut.label}
-                      className="flex h-8 items-center gap-[var(--space-3)] border-b border-border last:border-b-0"
+                      className="flex h-8 items-center gap-[var(--modo-ui-space-3)] border-b border-modo-border last:border-b-0"
                     >
-                      <dt className="min-w-0 flex-1 truncate text-body text-foreground">{shortcut.label}</dt>
-                      <dd className="m-0 flex shrink-0 items-center gap-[var(--space-1)]">
+                      <dt className="min-w-0 flex-1 truncate text-modo-body text-modo-foreground">{shortcut.label}</dt>
+                      <dd className="m-0 flex shrink-0 items-center gap-[var(--modo-ui-space-1)]">
                         {shortcut.keys.map((key, i) => (
-                          <span key={`${i}-${key}`} className="flex items-center gap-[var(--space-1)]">
-                            {i > 0 && <span className="text-caption text-muted-foreground">then</span>}
+                          <span key={`${i}-${key}`} className="flex items-center gap-[var(--modo-ui-space-1)]">
+                            {i > 0 && <span className="text-modo-caption text-modo-muted-foreground">then</span>}
                             <Kbd>{key}</Kbd>
                           </span>
                         ))}

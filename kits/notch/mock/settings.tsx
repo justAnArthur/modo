@@ -88,7 +88,7 @@ function SelectRow({
 function RemovableRow({ label, detail, onRemove }: { label: string; detail?: ReactNode; onRemove: () => void }) {
   return (
     <List.Row label={label}>
-      {detail && <span className="min-w-0 truncate text-caption text-muted-foreground">{detail}</span>}
+      {detail && <span className="min-w-0 truncate text-modo-caption text-modo-muted-foreground">{detail}</span>}
       <Button variant="ghost" size="icon" aria-label={`Remove ${label}`} onClick={onRemove}>
         <X />
       </Button>
@@ -99,10 +99,10 @@ function RemovableRow({ label, detail, onRemove }: { label: string; detail?: Rea
 /** What a setting needs from macOS and isn't granted: a line and the way to System Settings. */
 function Notice({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl bg-status-warning/16 px-4 py-3">
+    <div className="flex items-center justify-between gap-4 rounded-xl bg-modo-status-warning/16 px-4 py-3">
       <div className="flex min-w-0 flex-col">
-        <span className="text-body weight-medium text-foreground">{title}</span>
-        <span className="text-caption text-muted-foreground">{children}</span>
+        <span className="text-modo-body weight-modo-medium text-modo-foreground">{title}</span>
+        <span className="text-modo-caption text-modo-muted-foreground">{children}</span>
       </div>
       <Button className="shrink-0" variant="secondary" size="compact">
         Open Settings
@@ -238,7 +238,7 @@ function ClockSettings() {
             onRemove={() => setZones(zones.filter(z => z !== zone))}
           />
         ))}
-        <List.Row label={<span className="text-muted-foreground">Up to three beside the time</span>}>
+        <List.Row label={<span className="text-modo-muted-foreground">Up to three beside the time</span>}>
           <Button variant="ghost" size="compact" disabled={zones.length >= 3}>
             Add city
           </Button>
@@ -312,7 +312,7 @@ function ClipboardSettings() {
         {ignored.map(app => (
           <RemovableRow key={app} label={app} onRemove={() => setIgnored(ignored.filter(a => a !== app))} />
         ))}
-        <List.Row label={<span className="text-muted-foreground">Copies from these apps are never kept</span>}>
+        <List.Row label={<span className="text-modo-muted-foreground">Copies from these apps are never kept</span>}>
           <Button variant="ghost" size="compact">
             Add app
           </Button>
@@ -325,7 +325,7 @@ function ClipboardSettings() {
 function FolderRow({ label, path }: { label: string; path: string }) {
   return (
     <List.Row label={label}>
-      <span className="min-w-0 truncate text-caption text-muted-foreground">{path}</span>
+      <span className="min-w-0 truncate text-modo-caption text-modo-muted-foreground">{path}</span>
       <Button variant="ghost" size="compact">
         Change
       </Button>
@@ -452,8 +452,8 @@ export const PERMISSIONS: SettingsPermission[] = [
 /** The app's icon, made of tokens: the island hanging from a dark tile's top edge. */
 function AppIcon() {
   return (
-    <span className="dark flex size-16 justify-center rounded-2xl bg-ink ring-1 ring-border ring-inset">
-      <span className="h-3 w-8 rounded-b-lg bg-foreground" />
+    <span className="dark flex size-16 justify-center rounded-2xl bg-modo-ink ring-1 ring-modo-border ring-inset">
+      <span className="h-3 w-8 rounded-b-lg bg-modo-foreground" />
     </span>
   )
 }
@@ -474,7 +474,7 @@ export const ABOUT: AboutRow[] = [
 /** The rows under `ABOUT_HEADER`, which already says the version. */
 export const ABOUT_DETAILS = ABOUT.filter(row => row.label !== 'Version')
 
-const LIGHTS = ['bg-status-error', 'bg-status-warning', 'bg-status-success']
+const LIGHTS = ['bg-modo-status-error', 'bg-modo-status-warning', 'bg-modo-status-success']
 
 /**
  * A desktop window's frame for the docs: traffic lights and a title over the
@@ -498,17 +498,17 @@ export function MockWindow({
     <div ref={outer} className="w-full" style={{ height: height * scale }}>
       <div
         className={cn(
-          'mx-auto flex flex-col overflow-hidden border border-border bg-background shadow-surface-5',
+          'mx-auto flex flex-col overflow-hidden border border-modo-border bg-modo-background shadow-modo-surface-5',
           shape.container,
         )}
         style={{ width, height, zoom: scale }}
       >
-        <div className="relative flex h-9 shrink-0 items-center gap-2 border-b border-border px-3.5">
+        <div className="relative flex h-9 shrink-0 items-center gap-2 border-b border-modo-border px-3.5">
           {LIGHTS.map(light => (
             <span key={light} aria-hidden className={cn('size-3 rounded-full', light)} />
           ))}
           {title && (
-            <span className="pointer-events-none absolute inset-x-0 text-center text-body weight-medium text-foreground">
+            <span className="pointer-events-none absolute inset-x-0 text-center text-modo-body weight-modo-medium text-modo-foreground">
               {title}
             </span>
           )}

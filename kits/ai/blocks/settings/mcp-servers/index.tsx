@@ -88,7 +88,7 @@ function ServerCard({
   return (
     <>
       {server.status === 'needs-auth' && (
-        <p className="m-0 text-body text-foreground">
+        <p className="m-0 text-modo-body text-modo-foreground">
           Authenticate opens {server.authHost} in your browser. The token is kept in this profile's keychain entry, so
           other profiles sign in on their own.
         </p>

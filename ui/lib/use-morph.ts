@@ -9,7 +9,7 @@
  * de52f337e520e7ee37749b36eb1c32df86137bcb — MIT © 2026 Saurabh Chauhan,
  * notice: LICENSE.beui). Everything else is new: Base UI keeps behavior, and
  * the surface layers move their real box instead of a clip-path, so their
- * `shadow-surface-N` is never cut off.
+ * `shadow-modo-surface-N` is never cut off.
  */
 
 'use client'

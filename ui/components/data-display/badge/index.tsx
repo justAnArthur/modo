@@ -114,14 +114,14 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
 
     const colorStyle = isSolid
       ? color === 'gray'
-        ? { backgroundColor: 'var(--accent)', color: 'var(--foreground)' }
+        ? { backgroundColor: 'var(--modo-ui-accent)', color: 'var(--modo-ui-foreground)' }
         : {
-            color: 'var(--foreground)',
-            backgroundColor: `color-mix(in srgb, ${colorValue} 15%, var(--background))`,
+            color: 'var(--modo-ui-foreground)',
+            backgroundColor: `color-mix(in srgb, ${colorValue} 15%, var(--modo-ui-background))`,
           }
       : {}
 
-    const dotColor = color === 'gray' ? 'var(--muted-foreground)' : colorValue
+    const dotColor = color === 'gray' ? 'var(--modo-ui-muted-foreground)' : colorValue
     const label = textOf(children)
     const content = useWidthMorph(`${variant} ${size} ${label}`)
 
@@ -131,7 +131,7 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
         className={cn(
           badgeVariants({ variant, size }),
           shape.item,
-          'transition-[background-color] duration-moderate',
+          'transition-[background-color] duration-modo-moderate',
           className,
         )}
         style={{ ...colorStyle, ...style }}
@@ -144,7 +144,7 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
             {hasDot && (
               <motion.span
                 key="dot"
-                className="shrink-0 rounded-full transition-[background-color] duration-moderate"
+                className="shrink-0 rounded-full transition-[background-color] duration-modo-moderate"
                 style={{
                   width: dotSize,
                   height: dotSize,

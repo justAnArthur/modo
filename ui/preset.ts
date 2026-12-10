@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Preset } from 'unocss'
+import type { Preset, Variant } from 'unocss'
 
 /*
  * The UI theme as a UnoCSS preset: the design system's own uno.config.ts
@@ -20,107 +20,160 @@ import type { Preset } from 'unocss'
  *   contract the components are written against.
  * - Theme colors point straight at the CSS variables in tokens/colors.css and
  *   primitives/systems/surface/surface.css. wind4 applies an opacity modifier to a
- *   var() color with color-mix(), so `bg-accent/12` works on the
+ *   var() color with color-mix(), so `bg-modo-accent/12` works on the
  *   light-dark() tokens.
- * - The radius scale is wind4's default on purpose: shape-context pairs
- *   `rounded-lg` (8px) with JS pixel radii, so it must not follow `--radius`.
- * - `font.sans` / `font.mono` repeat the literals from tokens/typography.css
- *   instead of `var(--font-*)`: wind4 emits theme keys as same-named
- *   variables (`--font-sans`), and a self-reference would be a cycle.
- * - `utilities` bypass `theme` for the same reason (`--radius-box`).
+ * - Every corner follows one knob, `--modo-ui-radius` (10px): `rounded-modo-xs|sm|md|lg|xl|2xl|3xl`
+ *   are 0.2 … 2.4 times it (2, 4, 6, 8, 12, 16 and 24px by default, wind4's own steps), with
+ *   side variants (`rounded-t-modo-lg`). The value is inlined in each utility, so the knob set on
+ *   any element reaches the corners below it. `rounded-modo-button` / `rounded-modo-control` are
+ *   the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart;
+ *   `rounded-modo-box|glyph|focus-ring|shell` derive from the knob the same way (`DERIVED_RADII`).
+ *   The host's own `rounded-modo-lg` / `--radius-lg` never meet them.
+ * - Every name is modo-ui's own (since 4.0): the theme keys carry `modo-`
+ *   (`bg-modo-accent`, `shadow-modo-surface-1`, `font-modo-mono`), the
+ *   utilities too (`text-modo-title`, `rounded-modo-box`), and they read the
+ *   `--modo-ui-*` variables. A host's own `accent`, `text-title` or
+ *   `--font-sans` never meets them.
+ * - `legacyTheme` / `legacyUtilities` are the 3.x names over the 3.x
+ *   variables, for a host that keeps them (`presetModoUi({ compat: true })`
+ *   with compat.css, or tailwind-compat.css). `font.sans` / `font.mono` there
+ *   repeat the literals from tokens/typography.css instead of
+ *   `var(--font-*)`: wind4 emits theme keys as same-named variables
+ *   (`--font-sans`), and a self-reference would be a cycle.
  */
 
 const TYPE_ROLES = ['display', 'title', 'subtitle', 'body', 'caption', 'micro'] as const
 const WEIGHTS = ['normal', 'medium', 'semibold', 'bold'] as const
 const TIERS = ['fast', 'moderate', 'slow'] as const
 const RADII = ['box', 'glyph', 'pill', 'focus-ring', 'pill-focus-ring', 'shell', 'pill-shell'] as const
+/**
+ * The corners derived from the knob, as their default over `v('radius')`. tokens/radius.css leaves them unset: each
+ * utility falls back to this expression where it is used, so a `--modo-ui-radius` set on a section reaches them, and
+ * `--modo-ui-radius-<name>` still sets one apart.
+ */
+export const DERIVED_RADII: Partial<Record<(typeof RADII)[number], (v: (name: string) => string) => string>> = {
+  box: v => `calc(var(${v('radius')}) * 0.5)`,
+  glyph: v => `calc(var(${v('radius')}) * 0.3)`,
+  'focus-ring': v => `calc(var(${v('radius')}) * 0.8 + 2px)`,
+  shell: v => `calc(var(${v('radius')}) * 1.2 + var(${v('space-2')}))`,
+}
+/** `border-radius` for a named corner: its token, else the derived default. */
+const namedRadius = (radius: (typeof RADII)[number], v: (name: string) => string) => {
+  const derived = DERIVED_RADII[radius]
+  return derived ? `var(${v(`radius-${radius}`)}, ${derived(v)})` : `var(${v(`radius-${radius}`)})`
+}
+/** The corner scale as multiples of `--modo-ui-radius` (10px): wind4's 2 … 24px steps by default. */
+export const RADIUS_SCALE = { xs: 0.2, sm: 0.4, md: 0.6, lg: 0.8, xl: 1.2, '2xl': 1.6, '3xl': 2.4 } as const
+const SIDES = {
+  t: ['top-left', 'top-right'],
+  r: ['top-right', 'bottom-right'],
+  b: ['bottom-right', 'bottom-left'],
+  l: ['top-left', 'bottom-left'],
+  s: ['start-start', 'end-start'],
+  e: ['start-end', 'end-end'],
+} as const
+
+/** The scale, the button and the control corners as `[name, value]`, over the knob `v('radius')`. */
+function radiusScale(v: (name: string) => string): [string, string][] {
+  const step = (factor: number) => `calc(var(${v('radius')}) * ${factor})`
+  // inlined, never a token computed on :root: a section's own --modo-ui-radius reaches its corners
+  return [
+    ...Object.entries(RADIUS_SCALE).map(([key, factor]) => [key, step(factor)] as [string, string]),
+    ['button', `var(${v('radius-button')}, ${step(RADIUS_SCALE.lg)})`],
+    ['control', `var(${v('radius-control')}, ${step(RADIUS_SCALE.lg)})`],
+  ]
+}
+
+type Tree = string | { [key: string]: Tree }
 
 export const theme = {
   font: {
-    sans: "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
-    mono: "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace",
+    'modo-sans': 'var(--modo-ui-font-sans)',
+    'modo-mono': 'var(--modo-ui-font-mono)',
   },
   colors: {
-    background: 'var(--background)',
-    foreground: 'var(--foreground)',
-    card: { DEFAULT: 'var(--card)', foreground: 'var(--card-foreground)' },
-    muted: { DEFAULT: 'var(--muted)', foreground: 'var(--muted-foreground)' },
-    accent: {
-      DEFAULT: 'var(--accent)',
-      foreground: 'var(--accent-foreground)',
-      hover: 'var(--accent-hover)',
-    },
-    brand: { DEFAULT: 'var(--brand)', hover: 'var(--brand-hover)' },
-    // The primary Button's fill and label: the ink by default, a host's brand when re-pointed.
-    primary: {
-      DEFAULT: 'var(--primary)',
-      hover: 'var(--primary-hover)',
-      active: 'var(--primary-active)',
-      foreground: 'var(--primary-foreground)',
-    },
-    'focus-ring': 'var(--focus-ring)',
-    // The tint-direction triplet as a color, so `bg-overlay/8` is the
-    // rgb(var(--overlay) / 0.08) ramp.
-    overlay: 'rgb(var(--overlay))',
-    selected: 'var(--selected)',
-    sunken: 'var(--sunken)',
-    ink: 'var(--ink)',
-    thumb: 'var(--thumb)',
-    picker: { edge: 'var(--picker-edge)', ring: 'var(--picker-ring)' },
-    control: 'var(--control-border)',
-    scrim: 'var(--scrim)',
-    skeleton: 'var(--skeleton)',
-    status: {
-      success: 'var(--status-success)',
-      loading: 'var(--status-loading)',
-      error: 'var(--status-error)',
-      warning: 'var(--status-warning)',
-      info: 'var(--status-info)',
-      action: 'var(--status-action)',
-    },
-    border: 'var(--border)',
-    ring: 'var(--ring)',
-    input: 'var(--input)',
-    destructive: {
-      DEFAULT: 'var(--destructive)',
-      light: 'var(--destructive-light)',
-      strong: 'var(--destructive-strong)',
-      wash: {
-        DEFAULT: 'var(--destructive-wash)',
-        hover: 'var(--destructive-wash-hover)',
-        active: 'var(--destructive-wash-active)',
+    modo: {
+      background: 'var(--modo-ui-background)',
+      foreground: 'var(--modo-ui-foreground)',
+      card: { DEFAULT: 'var(--modo-ui-card)', foreground: 'var(--modo-ui-card-foreground)' },
+      muted: { DEFAULT: 'var(--modo-ui-muted)', foreground: 'var(--modo-ui-muted-foreground)' },
+      accent: {
+        DEFAULT: 'var(--modo-ui-accent)',
+        foreground: 'var(--modo-ui-accent-foreground)',
+        hover: 'var(--modo-ui-accent-hover)',
       },
-    },
-    success: {
-      strong: 'var(--success-strong)',
-      wash: {
-        DEFAULT: 'var(--success-wash)',
-        hover: 'var(--success-wash-hover)',
-        active: 'var(--success-wash-active)',
+      brand: { DEFAULT: 'var(--modo-ui-brand)', hover: 'var(--modo-ui-brand-hover)' },
+      // The primary Button's fill and label: the ink by default, a host's brand when re-pointed.
+      primary: {
+        DEFAULT: 'var(--modo-ui-primary)',
+        hover: 'var(--modo-ui-primary-hover)',
+        active: 'var(--modo-ui-primary-active)',
+        foreground: 'var(--modo-ui-primary-foreground)',
       },
-    },
-    hover: 'var(--hover)',
-    active: 'var(--active)',
-    syntax: {
-      keyword: 'var(--syntax-keyword)',
-      string: 'var(--syntax-string)',
-      class: 'var(--syntax-class)',
-      entity: 'var(--syntax-entity)',
-      property: 'var(--syntax-property)',
-      comment: 'var(--syntax-comment)',
-      identifier: 'var(--syntax-identifier)',
-      jsx: 'var(--syntax-jsx)',
-      sign: 'var(--syntax-sign)',
-    },
-    surface: {
-      1: 'var(--surface-1)',
-      2: 'var(--surface-2)',
-      3: 'var(--surface-3)',
-      4: 'var(--surface-4)',
-      5: 'var(--surface-5)',
-      6: 'var(--surface-6)',
-      7: 'var(--surface-7)',
-      8: 'var(--surface-8)',
+      'focus-ring': 'var(--modo-ui-focus-ring)',
+      // The tint-direction triplet as a color, so `bg-modo-overlay/8` is the
+      // rgb(var(--modo-ui-overlay) / 0.08) ramp.
+      overlay: 'rgb(var(--modo-ui-overlay))',
+      selected: 'var(--modo-ui-selected)',
+      sunken: 'var(--modo-ui-sunken)',
+      ink: 'var(--modo-ui-ink)',
+      thumb: 'var(--modo-ui-thumb)',
+      picker: { edge: 'var(--modo-ui-picker-edge)', ring: 'var(--modo-ui-picker-ring)' },
+      control: 'var(--modo-ui-control-border)',
+      scrim: 'var(--modo-ui-scrim)',
+      skeleton: 'var(--modo-ui-skeleton)',
+      status: {
+        success: 'var(--modo-ui-status-success)',
+        loading: 'var(--modo-ui-status-loading)',
+        error: 'var(--modo-ui-status-error)',
+        warning: 'var(--modo-ui-status-warning)',
+        info: 'var(--modo-ui-status-info)',
+        action: 'var(--modo-ui-status-action)',
+      },
+      border: 'var(--modo-ui-border)',
+      ring: 'var(--modo-ui-ring)',
+      input: 'var(--modo-ui-input)',
+      destructive: {
+        DEFAULT: 'var(--modo-ui-destructive)',
+        light: 'var(--modo-ui-destructive-light)',
+        strong: 'var(--modo-ui-destructive-strong)',
+        wash: {
+          DEFAULT: 'var(--modo-ui-destructive-wash)',
+          hover: 'var(--modo-ui-destructive-wash-hover)',
+          active: 'var(--modo-ui-destructive-wash-active)',
+        },
+      },
+      success: {
+        strong: 'var(--modo-ui-success-strong)',
+        wash: {
+          DEFAULT: 'var(--modo-ui-success-wash)',
+          hover: 'var(--modo-ui-success-wash-hover)',
+          active: 'var(--modo-ui-success-wash-active)',
+        },
+      },
+      hover: 'var(--modo-ui-hover)',
+      active: 'var(--modo-ui-active)',
+      syntax: {
+        keyword: 'var(--modo-ui-syntax-keyword)',
+        string: 'var(--modo-ui-syntax-string)',
+        class: 'var(--modo-ui-syntax-class)',
+        entity: 'var(--modo-ui-syntax-entity)',
+        property: 'var(--modo-ui-syntax-property)',
+        comment: 'var(--modo-ui-syntax-comment)',
+        identifier: 'var(--modo-ui-syntax-identifier)',
+        jsx: 'var(--modo-ui-syntax-jsx)',
+        sign: 'var(--modo-ui-syntax-sign)',
+      },
+      surface: {
+        1: 'var(--modo-ui-surface-1)',
+        2: 'var(--modo-ui-surface-2)',
+        3: 'var(--modo-ui-surface-3)',
+        4: 'var(--modo-ui-surface-4)',
+        5: 'var(--modo-ui-surface-5)',
+        6: 'var(--modo-ui-surface-6)',
+        7: 'var(--modo-ui-surface-7)',
+        8: 'var(--modo-ui-surface-8)',
+      },
     },
   },
   // Arbitrary `transition-[a,b]` only accepts properties wind4 knows; FF
@@ -132,56 +185,98 @@ export const theme = {
     'flex-grow': 'flex-grow',
   },
   shadow: {
-    'surface-1': 'var(--shadow-1)',
-    'surface-2': 'var(--shadow-2)',
-    'surface-3': 'var(--shadow-3)',
-    'surface-4': 'var(--shadow-4)',
-    'surface-5': 'var(--shadow-5)',
-    'surface-6': 'var(--shadow-6)',
-    'surface-7': 'var(--shadow-7)',
-    'surface-8': 'var(--shadow-8)',
-    thumb: 'var(--shadow-thumb)',
-    'button-ghost': 'var(--shadow-button-ghost)',
-    'button-primary': 'var(--shadow-button-primary)',
-    'button-outline': 'var(--shadow-button-outline)',
-    'button-outline-pressed': 'var(--shadow-button-outline-pressed)',
-    'picker-thumb': 'var(--shadow-picker-thumb)',
-    'picker-cursor': 'var(--shadow-picker-cursor)',
-    swatch: 'var(--shadow-swatch)',
-    'swatch-hover': 'var(--shadow-swatch-hover)',
-    'swatch-selected': 'var(--shadow-swatch-selected)',
+    'modo-surface-1': 'var(--modo-ui-shadow-1)',
+    'modo-surface-2': 'var(--modo-ui-shadow-2)',
+    'modo-surface-3': 'var(--modo-ui-shadow-3)',
+    'modo-surface-4': 'var(--modo-ui-shadow-4)',
+    'modo-surface-5': 'var(--modo-ui-shadow-5)',
+    'modo-surface-6': 'var(--modo-ui-shadow-6)',
+    'modo-surface-7': 'var(--modo-ui-shadow-7)',
+    'modo-surface-8': 'var(--modo-ui-shadow-8)',
+    'modo-thumb': 'var(--modo-ui-shadow-thumb)',
+    'modo-button-ghost': 'var(--modo-ui-shadow-button-ghost)',
+    'modo-button-primary': 'var(--modo-ui-shadow-button-primary)',
+    'modo-button-outline': 'var(--modo-ui-shadow-button-outline)',
+    'modo-button-outline-pressed': 'var(--modo-ui-shadow-button-outline-pressed)',
+    'modo-picker-thumb': 'var(--modo-ui-shadow-picker-thumb)',
+    'modo-picker-cursor': 'var(--modo-ui-shadow-picker-cursor)',
+    'modo-swatch': 'var(--modo-ui-shadow-swatch)',
+    'modo-swatch-hover': 'var(--modo-ui-shadow-swatch-hover)',
+    'modo-swatch-selected': 'var(--modo-ui-shadow-swatch-selected)',
   },
   dropShadow: {
-    'picker-cursor': 'var(--drop-shadow-picker-cursor)',
+    'modo-picker-cursor': 'var(--modo-ui-drop-shadow-picker-cursor)',
   },
 }
 
-export const utilities: Record<string, Record<string, string>> = Object.fromEntries([
-  // FF's type-scale roles (upstream `@utility text-display` …), riding the
-  // --text-* and --leading-* tokens in tokens/typography.css; `-compact` is
-  // the ladder's compact step.
-  ...TYPE_ROLES.flatMap(role =>
-    ['', '-compact'].map(step => [
-      `text-${role}${step}`,
-      { 'font-size': `var(--text-${role}${step})`, 'line-height': `var(--leading-${role})` },
+/** The token utilities over `--modo-ui-*`, named `<utility>-modo-<token>`. */
+function tokenUtilities(ns: string, v: (name: string) => string): Record<string, Record<string, string>> {
+  return Object.fromEntries([
+    // FF's type-scale roles (upstream `@utility text-display` …), riding the
+    // text and leading tokens in tokens/typography.css; `-compact` is the
+    // ladder's compact step.
+    ...TYPE_ROLES.flatMap(role =>
+      ['', '-compact'].map(step => [
+        `text-${ns}${role}${step}`,
+        { 'font-size': `var(${v(`text-${role}${step}`)})`, 'line-height': `var(${v(`leading-${role}`)})` },
+      ]),
+    ),
+    // The Inter weight ladder (font-variation-settings, not font-weight).
+    ...WEIGHTS.map(weight => [`weight-${ns}${weight}`, { 'font-variation-settings': `var(${v(`weight-${weight}`)})` }]),
+    // The motion tiers of tokens/motion.css as CSS durations and delays.
+    ...TIERS.flatMap(tier =>
+      ['', '-exit'].flatMap(step => {
+        const duration = `var(${v(`duration-${tier}${step}`)})`
+        return [
+          [`duration-${ns}${tier}${step}`, { '--un-duration': duration, 'transition-duration': duration }],
+          [`delay-${ns}${tier}${step}`, { 'transition-delay': duration }],
+        ]
+      }),
+    ),
+    ...RADII.map(radius => [`rounded-${ns}${radius}`, { 'border-radius': namedRadius(radius, v) }]),
+  ])
+}
+
+/** `rounded-modo-<step>` and `rounded-<side>-modo-<step>` (see the header). Not in the 3.x names: those were the host's own. */
+const radiusUtilities = (v: (name: string) => string): Record<string, Record<string, string>> =>
+  Object.fromEntries(
+    radiusScale(v).flatMap(([key, value]) => [
+      [`rounded-modo-${key}`, { 'border-radius': value }],
+      ...Object.entries(SIDES).map(([side, corners]) => [
+        `rounded-${side}-modo-${key}`,
+        Object.fromEntries(corners.map(corner => [`border-${corner}-radius`, value])),
+      ]),
     ]),
-  ),
-  // The Inter weight ladder (font-variation-settings, not font-weight).
-  ...WEIGHTS.map(weight => [`weight-${weight}`, { 'font-variation-settings': `var(--weight-${weight})` }]),
-  // The motion tiers of tokens/motion.css as CSS durations and delays.
-  ...TIERS.flatMap(tier =>
-    ['', '-exit'].flatMap(step => [
-      [
-        `duration-${tier}${step}`,
-        { '--un-duration': `var(--duration-${tier}${step})`, 'transition-duration': `var(--duration-${tier}${step})` },
-      ],
-      [`delay-${tier}${step}`, { 'transition-delay': `var(--duration-${tier}${step})` }],
-    ]),
-  ),
-  ...RADII.map(radius => [`rounded-${radius}`, { 'border-radius': `var(--radius-${radius})` }]),
+  )
+
+export const utilities: Record<string, Record<string, string>> = {
+  ...tokenUtilities('modo-', name => `--modo-ui-${name}`),
+  ...radiusUtilities(name => `--modo-ui-${name}`),
   // A label's box from cap height to baseline, so it centres in a fixed-height row.
-  ['text-trim', { 'text-box': 'trim-both cap alphabetic' }],
-])
+  'text-trim': { 'text-box': 'trim-both cap alphabetic' },
+}
+
+const legacyVar = (value: string) => value.replaceAll('--modo-ui-', '--')
+const unprefixed = <T>(record: Record<string, T>) =>
+  Object.fromEntries(Object.entries(record).map(([key, value]) => [key.replace(/^modo-/, ''), value]))
+const mapStrings = (tree: Tree): Tree =>
+  typeof tree === 'string'
+    ? legacyVar(tree)
+    : Object.fromEntries(Object.entries(tree).map(([k, v]) => [k, mapStrings(v)]))
+
+/** The 3.x theme: the same tokens under their 3.x names, over the 3.x variables (compat.css). */
+export const legacyTheme = {
+  font: {
+    sans: "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+    mono: "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace",
+  },
+  colors: mapStrings(theme.colors.modo) as Record<string, Tree>,
+  shadow: unprefixed(mapStrings(theme.shadow) as Record<string, string>),
+  dropShadow: unprefixed(mapStrings(theme.dropShadow) as Record<string, string>),
+}
+
+/** The 3.x token utilities (`text-title`, `weight-medium`, `rounded-box` …), over the 3.x variables. */
+export const legacyUtilities = tokenUtilities('', name => `--${name}`)
 
 // In the published package this file is dist/preset.js beside the built
 // components. A host's UnoCSS extracts their classes through
@@ -203,8 +298,40 @@ export function modoUiContent(): string {
     .join('\n')
 }
 
-export function presetModoUi(): Preset {
-  return { name: '@justanarthur/modo-ui', theme, rules: Object.entries(utilities) }
+/**
+ * `modo-dark:`, the variant the components are written with: inside a `.dark` ancestor, as upstream FF's
+ * `@custom-variant dark (&:is(.dark *))`. Its own name, so the host's `dark:` (a media query, a `[data-theme]`) is
+ * never redefined. tailwind.css declares it as `@custom-variant modo-dark`.
+ */
+export const MODO_DARK = 'modo-dark:'
+const modoDark: Variant = matcher =>
+  matcher.startsWith(MODO_DARK)
+    ? { matcher: matcher.slice(MODO_DARK.length), selector: input => `${input}:is(.dark *)` }
+    : undefined
+
+export interface PresetModoUiOptions {
+  /**
+   * Also generate the 3.x names (`bg-accent`, `text-title`, `font-sans` …)
+   * over the 3.x variables, which compat.css declares. For a host that keeps
+   * writing them; a host with a theme of its own leaves it off.
+   */
+  compat?: boolean
+}
+
+export function presetModoUi({ compat = false }: PresetModoUiOptions = {}): Preset {
+  if (!compat) return { name: '@justanarthur/modo-ui', theme, rules: Object.entries(utilities), variants: [modoDark] }
+  return {
+    name: '@justanarthur/modo-ui',
+    theme: {
+      ...theme,
+      font: { ...theme.font, ...legacyTheme.font },
+      colors: { ...theme.colors, ...legacyTheme.colors },
+      shadow: { ...theme.shadow, ...legacyTheme.shadow },
+      dropShadow: { ...theme.dropShadow, ...legacyTheme.dropShadow },
+    },
+    rules: [...Object.entries(utilities), ...Object.entries(legacyUtilities)],
+    variants: [modoDark],
+  }
 }
 
 export default presetModoUi

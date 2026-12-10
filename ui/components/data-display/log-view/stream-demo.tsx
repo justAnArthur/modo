@@ -31,8 +31,8 @@ export default function StreamDemo({ script, interval = 200 }: StreamDemoProps) 
   }, [paused, script, interval])
 
   return (
-    <div className="flex w-full flex-col gap-[var(--space-2)]">
-      <div className="flex gap-[var(--space-2)]">
+    <div className="flex w-full flex-col gap-[var(--modo-ui-space-2)]">
+      <div className="flex gap-[var(--modo-ui-space-2)]">
         <Button variant="tertiary" size="compact" onClick={() => setPaused(!paused)}>
           {paused ? 'Resume' : 'Pause'}
         </Button>

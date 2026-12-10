@@ -25,42 +25,42 @@ const SURFACED: SurfacedVariant[] = ['primary', 'secondary', 'tertiary', 'outlin
    press shrink, no loading morph. */
 const surfaceVariants: Record<SurfacedVariant, string> = {
   primary:
-    '[--btn-bg:var(--primary)] hover:[--btn-bg:var(--primary-hover)] active:[--btn-bg:var(--primary-active)] bg-[var(--btn-bg)] shadow-button-primary',
+    '[--modo-ui-btn-bg:var(--modo-ui-primary)] hover:[--modo-ui-btn-bg:var(--modo-ui-primary-hover)] active:[--modo-ui-btn-bg:var(--modo-ui-primary-active)] bg-[var(--modo-ui-btn-bg)] shadow-modo-button-primary',
   secondary:
-    '[--btn-bg:var(--accent)] hover:[--btn-bg:color-mix(in_oklab,var(--accent)_80%,var(--background))] active:[--btn-bg:var(--accent)] bg-[var(--btn-bg)]',
-  tertiary: 'shadow-[inset_0_0_0_1px_var(--border)] hover:bg-hover active:bg-active',
-  outline: 'shadow-[inset_0_0_0_1px_var(--control-border)] hover:bg-hover active:bg-active',
-  ghost: 'hover:bg-hover active:bg-active',
-  destructive: 'bg-destructive-wash hover:bg-destructive-wash-hover active:bg-destructive-wash-active',
-  success: 'bg-success-wash hover:bg-success-wash-hover active:bg-success-wash-active',
+    '[--modo-ui-btn-bg:var(--modo-ui-accent)] hover:[--modo-ui-btn-bg:color-mix(in_oklab,var(--modo-ui-accent)_80%,var(--modo-ui-background))] active:[--modo-ui-btn-bg:var(--modo-ui-accent)] bg-[var(--modo-ui-btn-bg)]',
+  tertiary: 'shadow-[inset_0_0_0_1px_var(--modo-ui-border)] hover:bg-modo-hover active:bg-modo-active',
+  outline: 'shadow-[inset_0_0_0_1px_var(--modo-ui-control-border)] hover:bg-modo-hover active:bg-modo-active',
+  ghost: 'hover:bg-modo-hover active:bg-modo-active',
+  destructive: 'bg-modo-destructive-wash hover:bg-modo-destructive-wash-hover active:bg-modo-destructive-wash-active',
+  success: 'bg-modo-success-wash hover:bg-modo-success-wash-hover active:bg-modo-success-wash-active',
 }
 
 const buttonRecipe = cva(
   [
     'group relative isolate inline-flex items-center justify-center outline-none cursor-pointer',
-    'duration-fast',
+    'duration-modo-fast',
     'disabled:opacity-50 disabled:pointer-events-none',
     // A loading Button disables through aria-disabled (it keeps focus).
     'aria-disabled:opacity-50 aria-disabled:pointer-events-none',
-    'focus-visible:ring-1 focus-visible:ring-focus-ring',
+    'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
   ],
   {
     variants: {
       variant: {
-        primary: 'text-primary-foreground',
-        secondary: 'text-foreground',
-        tertiary: 'text-foreground',
-        ghost: 'text-muted-foreground hover:text-foreground',
-        outline: 'text-foreground',
-        destructive: 'text-destructive-strong',
-        success: 'text-success-strong',
+        primary: 'text-modo-primary-foreground',
+        secondary: 'text-modo-foreground',
+        tertiary: 'text-modo-foreground',
+        ghost: 'text-modo-muted-foreground hover:text-modo-foreground',
+        outline: 'text-modo-foreground',
+        destructive: 'text-modo-destructive-strong',
+        success: 'text-modo-success-strong',
         // The underline is always drawn and fades its color in, so a hover
         // never shifts a pixel of the label.
-        link: 'text-foreground underline underline-offset-4 decoration-transparent hover:decoration-current',
+        link: 'text-modo-foreground underline underline-offset-4 decoration-transparent hover:decoration-current',
       },
       size: {
-        default: 'h-9 px-4 text-body gap-1.5',
-        compact: 'h-7 px-3 text-body-compact gap-1',
+        default: 'h-9 px-4 text-modo-body gap-1.5',
+        compact: 'h-7 px-3 text-modo-body-compact gap-1',
         icon: 'h-9 w-9 p-0 [&_svg]:h-4 [&_svg]:w-4',
         'icon-compact': 'h-7 w-7 p-0 [&_svg]:h-3.5 [&_svg]:w-3.5',
       },
@@ -68,8 +68,8 @@ const buttonRecipe = cva(
       iconRight: { true: '' },
       surface: {
         true: [
-          'rounded-box',
-          '[&_svg]:shrink-0 [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-fast hover:[&_svg]:stroke-[2]',
+          'rounded-modo-box',
+          '[&_svg]:shrink-0 [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-modo-fast hover:[&_svg]:stroke-[2]',
         ],
         false: '',
       },

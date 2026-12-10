@@ -146,8 +146,8 @@ function Page({ title, lead, children }: { title: string; lead?: ReactNode; chil
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h2 className="m-0 text-title weight-semibold text-foreground">{title}</h2>
-        {lead && <p className="m-0 text-body text-muted-foreground">{lead}</p>}
+        <h2 className="m-0 text-modo-title weight-modo-semibold text-modo-foreground">{title}</h2>
+        {lead && <p className="m-0 text-modo-body text-modo-muted-foreground">{lead}</p>}
       </div>
       {children}
     </section>
@@ -176,7 +176,7 @@ function General({ preferences, onChange }: GeneralProps) {
       </List>
       {/* Laid out as a List.Section, so its heading lines up with Startup's. */}
       <div className="flex flex-col gap-1">
-        <span className="pl-2 text-caption text-muted-foreground">Show the island on</span>
+        <span className="pl-2 text-modo-caption text-modo-muted-foreground">Show the island on</span>
         <ChoiceList
           label="Show the island on"
           value={preferences.screens}
@@ -187,12 +187,15 @@ function General({ preferences, onChange }: GeneralProps) {
             content: (
               <span className="flex min-w-0 flex-1 items-center gap-3">
                 <span className="truncate">{screen.label}</span>
-                <span className="ml-auto truncate text-caption text-muted-foreground">{screen.note}</span>
+                <span className="ml-auto truncate text-modo-caption text-modo-muted-foreground">{screen.note}</span>
                 {/* The pick says itself, not only by its fill, which reads like hover. */}
                 <Check
                   aria-hidden
                   size={14}
-                  className={cn('shrink-0', screen.value === preferences.screens ? 'text-foreground' : 'invisible')}
+                  className={cn(
+                    'shrink-0',
+                    screen.value === preferences.screens ? 'text-modo-foreground' : 'invisible',
+                  )}
                 />
               </span>
             ),
@@ -214,7 +217,7 @@ function Plugins({ plugins, enabled, onChange, onOpen }: PluginsProps) {
   return (
     <Page title="Plugins" lead="Each plugin adds activities and widgets to the island.">
       {plugins.length === 0 ? (
-        <p className="m-0 text-body text-muted-foreground">No plugins installed.</p>
+        <p className="m-0 text-modo-body text-modo-muted-foreground">No plugins installed.</p>
       ) : (
         <List>
           <List.Section title="Installed" aside={`${plugins.filter(p => enabled[p.id] ?? true).length} on`}>
@@ -225,7 +228,7 @@ function Plugins({ plugins, enabled, onChange, onOpen }: PluginsProps) {
                   key={plugin.id}
                   label={
                     <span className="flex min-w-0 items-center gap-2">
-                      <Icon size={16} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+                      <Icon size={16} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
                       <span className="truncate">{plugin.name}</span>
                       {plugin.badge}
                     </span>
@@ -267,8 +270,8 @@ function AboutRows({ rows }: { rows: AboutRow[] }) {
   return (
     <List>
       {rows.map(row => (
-        <List.Row key={row.label} label={<span className="text-muted-foreground">{row.label}</span>}>
-          <span className="min-w-0 truncate pr-3 text-body text-foreground">{row.value}</span>
+        <List.Row key={row.label} label={<span className="text-modo-muted-foreground">{row.label}</span>}>
+          <span className="min-w-0 truncate pr-3 text-modo-body text-modo-foreground">{row.value}</span>
         </List.Row>
       ))}
     </List>
@@ -287,9 +290,11 @@ function About({ header, rows }: { header?: AboutHeader; rows: AboutRow[] }) {
     <section className="flex flex-col gap-6">
       <div className="flex flex-col items-center gap-1 pt-4 text-center">
         {header.icon && <span className="mb-3 flex size-16 items-center justify-center">{header.icon}</span>}
-        <h2 className="m-0 text-title weight-semibold text-foreground">{header.name}</h2>
-        {header.version && <p className="m-0 text-body text-muted-foreground tabular-nums">{header.version}</p>}
-        {header.copyright && <p className="m-0 text-caption text-muted-foreground">{header.copyright}</p>}
+        <h2 className="m-0 text-modo-title weight-modo-semibold text-modo-foreground">{header.name}</h2>
+        {header.version && (
+          <p className="m-0 text-modo-body text-modo-muted-foreground tabular-nums">{header.version}</p>
+        )}
+        {header.copyright && <p className="m-0 text-modo-caption text-modo-muted-foreground">{header.copyright}</p>}
       </div>
       <AboutRows rows={rows} />
     </section>
@@ -415,7 +420,7 @@ export default function SettingsWindow({
         </Sidebar.Content>
       </Sidebar>
       <Sidebar.Inset className="min-h-0 min-w-0">
-        <ScrollArea key={page} className="h-full" viewportClassName="scroll-fade">
+        <ScrollArea key={page} className="h-full" viewportClassName="modo-scroll-fade">
           {/* The top inset sets a page's title on the sidebar's first row. */}
           <div className="mx-auto flex w-full max-w-160 flex-col gap-8 px-8 pt-3 pb-8">
             {page === 'general' && <General preferences={preferences} onChange={setPreferences} />}

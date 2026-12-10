@@ -193,7 +193,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
         className={cn('relative flex flex-col w-72 max-w-full select-none', className)}
         {...props}
       >
-        {selectedRect && <GooIndicator rect={selectedRect} className={cn('bg-active', shape.bg)} />}
+        {selectedRect && <GooIndicator rect={selectedRect} className={cn('bg-modo-active', shape.bg)} />}
 
         <FluidHoverHighlight hover={hover} className={shape.bg} />
 
@@ -264,8 +264,8 @@ function RadioCircle({ selected, active, compact, skipAnimation, bare }: RadioCi
     <>
       <div
         className={cn(
-          'absolute inset-0 rounded-full border-solid border-[1.5px] transition-all duration-fast',
-          selected && !bare ? 'border-transparent' : active || selected ? 'border-control' : 'border-border',
+          'absolute inset-0 rounded-full border-solid border-[1.5px] transition-all duration-modo-fast',
+          selected && !bare ? 'border-transparent' : active || selected ? 'border-modo-control' : 'border-modo-border',
         )}
       />
       <AnimatePresence>
@@ -280,7 +280,7 @@ function RadioCircle({ selected, active, compact, skipAnimation, bare }: RadioCi
             exit={{ opacity: 0, scale: 0.3, transition: { duration: 0.04 } }}
             transition={spring.fast}
           >
-            <div className={cn('rounded-full bg-foreground', compact ? 'w-[7px] h-[7px]' : 'w-[8px] h-[8px]')} />
+            <div className={cn('rounded-full bg-modo-foreground', compact ? 'w-[7px] h-[7px]' : 'w-[8px] h-[8px]')} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -381,7 +381,7 @@ const Radio = forwardRef<HTMLDivElement, RadioProps>(
           onPointerLeave={() => setHovered(false)}
           className={cn(
             'relative inline-flex shrink-0 cursor-pointer rounded-full outline-none',
-            'focus-visible:ring-1 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+            'focus-visible:ring-1 focus-visible:ring-modo-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-modo-background',
             compact ? 'size-3.5' : 'size-4',
             disabled && 'opacity-50 pointer-events-none',
             className,

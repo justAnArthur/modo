@@ -122,7 +122,7 @@ export function SaturationSquare({ h, s, v, onChange }: SaturationSquareProps) {
       onKeyDown={onKeyDown}
       className={cn(
         'relative w-full select-none touch-none cursor-none outline-none',
-        focused && 'ring-2 ring-focus-ring',
+        focused && 'ring-2 ring-modo-focus-ring',
         shape.bg,
       )}
       style={{
@@ -130,13 +130,16 @@ export function SaturationSquare({ h, s, v, onChange }: SaturationSquareProps) {
       }}
     >
       <div
-        className={cn('absolute inset-0 overflow-hidden', shape.bg === 'rounded-[20px]' ? 'rounded-2xl' : shape.bg)}
+        className={cn(
+          'absolute inset-0 overflow-hidden',
+          shape.bg === 'rounded-[20px]' ? 'rounded-modo-2xl' : shape.bg,
+        )}
         style={{
           background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${h}, 100%, 50%))`,
         }}
       />
       <motion.div
-        className="absolute pointer-events-none rounded-full border border-thumb shadow-picker-thumb"
+        className="absolute pointer-events-none rounded-full border border-modo-thumb shadow-modo-picker-thumb"
         initial={false}
         animate={{
           left: `${s * 100}%`,
@@ -152,7 +155,7 @@ export function SaturationSquare({ h, s, v, onChange }: SaturationSquareProps) {
       />
       {hovered && !dragging && cursorPos && (
         <div
-          className="absolute pointer-events-none rounded-full border-2 border-picker-ring shadow-picker-cursor"
+          className="absolute pointer-events-none rounded-full border-2 border-modo-picker-ring shadow-modo-picker-cursor"
           style={{
             left: `${cursorPos.x}%`,
             top: `${cursorPos.y}%`,

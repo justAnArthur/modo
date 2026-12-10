@@ -42,19 +42,22 @@ function SuggestionRow({ text, index, active, keyHint, optionId, registerItem, o
       onClick={onSelect}
       className={cn(
         'relative flex cursor-pointer items-center gap-2',
-        compactStep ? 'h-7 px-2 text-subtitle-compact' : 'h-8 px-2.5 text-subtitle',
-        'text-muted-foreground transition-colors duration-fast',
-        active && 'text-foreground',
-        'weight-normal',
+        compactStep ? 'h-7 px-2 text-modo-subtitle-compact' : 'h-8 px-2.5 text-modo-subtitle',
+        'text-modo-muted-foreground transition-colors duration-modo-fast',
+        active && 'text-modo-foreground',
+        'weight-modo-normal',
       )}
     >
       <span className="min-w-0 flex-1 truncate text-trim py-1 -my-1">{text}</span>
       {!active && keyHint ? (
-        <ArrowDownIcon size={13} className="shrink-0 text-muted-foreground/70 transition-opacity duration-fast" />
+        <ArrowDownIcon
+          size={13}
+          className="shrink-0 text-modo-muted-foreground/70 transition-opacity duration-modo-fast"
+        />
       ) : (
         <EnterIcon
           size={13}
-          className={cn('shrink-0 transition-opacity duration-fast', active ? 'opacity-100' : 'opacity-0')}
+          className={cn('shrink-0 transition-opacity duration-modo-fast', active ? 'opacity-100' : 'opacity-0')}
         />
       )}
     </div>

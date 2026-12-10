@@ -94,7 +94,7 @@ export function useShortcutKey(): string {
 /** Keystroke chip inside the (inverted) tooltip surface. */
 export function ShortcutKbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="-my-1 flex h-4 min-w-4 items-center justify-center rounded border border-background/30 px-1 font-sans text-micro-compact text-background/80">
+    <kbd className="-my-1 flex h-4 min-w-4 items-center justify-center rounded border border-modo-background/30 px-1 font-modo-sans text-modo-micro-compact text-modo-background/80">
       {children}
     </kbd>
   )

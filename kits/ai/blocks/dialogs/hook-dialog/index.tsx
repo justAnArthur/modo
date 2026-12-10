@@ -120,15 +120,15 @@ function HookDialogPanel({
   const valid = Boolean(hook.command.trim()) && !timeoutError
 
   return (
-    <div className={cn('flex flex-col gap-[var(--space-5)]', className)}>
-      <div className="flex flex-col gap-[var(--space-1)] pr-[var(--space-6)]">
-        <h2 className="m-0 text-title text-foreground">{editing ? 'Edit hook' : 'Add a hook'}</h2>
-        <p className="m-0 text-body text-muted-foreground">
+    <div className={cn('flex flex-col gap-[var(--modo-ui-space-5)]', className)}>
+      <div className="flex flex-col gap-[var(--modo-ui-space-1)] pr-[var(--modo-ui-space-6)]">
+        <h2 className="m-0 text-modo-title text-modo-foreground">{editing ? 'Edit hook' : 'Add a hook'}</h2>
+        <p className="m-0 text-modo-body text-modo-muted-foreground">
           A shell command the harness runs on a session event, with the event as JSON on stdin.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-[var(--space-4)] @md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-[var(--modo-ui-space-4)] @md:grid-cols-2">
         <Field label="Event" hint={event.note}>
           {id => (
             <Select
@@ -154,7 +154,7 @@ function HookDialogPanel({
             <Input
               id={id}
               variant="bordered"
-              className="font-mono"
+              className="font-modo-mono"
               value={hook.matcher}
               placeholder={event.matcher?.placeholder}
               disabled={!event.matcher}
@@ -172,7 +172,7 @@ function HookDialogPanel({
           <Textarea
             id={id}
             variant="bordered"
-            className="font-mono"
+            className="font-modo-mono"
             minRows={2}
             maxRows={6}
             value={hook.command}
@@ -182,7 +182,7 @@ function HookDialogPanel({
         )}
       </Field>
 
-      <div className="grid grid-cols-1 gap-[var(--space-4)] @md:grid-cols-[8rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-[var(--modo-ui-space-4)] @md:grid-cols-[8rem_minmax(0,1fr)]">
         <Field label="Timeout (s)" error={timeoutError}>
           {id => (
             <Input
@@ -208,7 +208,7 @@ function HookDialogPanel({
         <Code language="json">{snippet(hook)}</Code>
       </Fieldset>
 
-      <div className="flex justify-end gap-[var(--space-2)]">
+      <div className="flex justify-end gap-[var(--modo-ui-space-2)]">
         {onCancel && (
           <Button variant="ghost" onClick={onCancel}>
             Cancel

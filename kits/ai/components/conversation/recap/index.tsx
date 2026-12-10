@@ -37,12 +37,15 @@ function Recap({ recap, ask, actions = [], onAction }: RecapProps) {
   const shape = useShape()
   const Flag = useIcon('corner-down-right')
   return (
-    <section aria-label="Recap" className={cn('flex flex-col gap-3 bg-muted p-[var(--space-3)]', shape.container)}>
-      <p className="m-0 text-body text-muted-foreground">{recap}</p>
+    <section
+      aria-label="Recap"
+      className={cn('flex flex-col gap-3 bg-modo-muted p-[var(--modo-ui-space-3)]', shape.container)}
+    >
+      <p className="m-0 text-modo-body text-modo-muted-foreground">{recap}</p>
       {ask && (
         <div className="flex flex-wrap items-center gap-2">
-          <Flag size={16} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
-          <span className="min-w-0 flex-1 text-body weight-medium text-foreground">{ask}</span>
+          <Flag size={16} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
+          <span className="min-w-0 flex-1 text-modo-body weight-modo-medium text-modo-foreground">{ask}</span>
           <div className="flex shrink-0 gap-2">
             {actions.slice(0, 2).map((label, i) => (
               <Button

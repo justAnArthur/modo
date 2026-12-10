@@ -40,7 +40,7 @@ function Reasoning({ duration, children, defaultOpen = false }: ReasoningProps) 
       <Accordion.Item value="reasoning">
         <Accordion.Trigger>{duration ? `Thought for ${duration}` : 'Thought'}</Accordion.Trigger>
         <Accordion.Content>
-          <div className="flex flex-col gap-2 border-l border-border pl-[var(--space-3)] text-body text-muted-foreground">
+          <div className="flex flex-col gap-2 border-l border-modo-border pl-[var(--modo-ui-space-3)] text-modo-body text-modo-muted-foreground">
             {children}
           </div>
         </Accordion.Content>

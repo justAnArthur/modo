@@ -18,11 +18,11 @@ type SparklineTone = 'current' | 'muted' | 'info' | 'success' | 'warning' | 'err
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const TONE: Record<SparklineTone, string> = {
   current: '',
-  muted: 'text-muted-foreground',
-  info: 'text-status-info',
-  success: 'text-status-success',
-  warning: 'text-status-warning',
-  error: 'text-status-error',
+  muted: 'text-modo-muted-foreground',
+  info: 'text-modo-status-info',
+  success: 'text-modo-status-success',
+  warning: 'text-modo-status-warning',
+  error: 'text-modo-status-error',
 }
 const HEIGHT: Record<SizeVariant, string> = { default: 'h-6', compact: 'h-5' }
 
@@ -142,7 +142,7 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
             y2={H}
             strokeWidth="1.5"
             vectorEffect="non-scaling-stroke"
-            className="stroke-current text-border"
+            className="stroke-current text-modo-border"
           />
         )}
       </svg>

@@ -54,17 +54,17 @@ const CORNER_ROOM: Record<DesktopPlatform, string> = {
 // While it peeks, the folded sidebar floats over the main card, on the card's own 8px inset, instead of reflowing it.
 // The panel's side padding is that inset; it also leaves the shadow room inside the sidebar's clip.
 const PEEK_OVERLAY =
-  '[&>[data-slot=sidebar]]:absolute [&>[data-slot=sidebar]]:inset-y-0 [&>[data-slot=sidebar]]:left-0 [&>[data-slot=sidebar]]:z-10 [&>[data-slot=sidebar]>div]:px-2 [&>[data-slot=sidebar]_[data-sidebar=sidebar]]:shadow-surface-3'
+  '[&>[data-slot=sidebar]]:absolute [&>[data-slot=sidebar]]:inset-y-0 [&>[data-slot=sidebar]]:left-0 [&>[data-slot=sidebar]]:z-10 [&>[data-slot=sidebar]>div]:px-2 [&>[data-slot=sidebar]_[data-sidebar=sidebar]]:shadow-modo-surface-3'
 const PEEK_BG: Record<number, string> = {
-  4: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-surface-4',
-  5: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-surface-5',
-  6: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-surface-6',
-  7: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-surface-7',
-  8: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-surface-8',
+  4: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-modo-surface-4',
+  5: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-modo-surface-5',
+  6: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-modo-surface-6',
+  7: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-modo-surface-7',
+  8: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:bg-modo-surface-8',
 }
 const PEEK_RADIUS = {
-  rounded: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:rounded-xl',
-  pill: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:rounded-3xl',
+  rounded: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:rounded-modo-xl',
+  pill: '[&>[data-slot=sidebar]_[data-sidebar=sidebar]]:rounded-modo-3xl',
 }
 
 // The peek folds back this long after the pointer leaves, like Sidebar's open on hover.
@@ -153,9 +153,9 @@ function Toggle({
 function TrafficLights() {
   return (
     <span aria-hidden="true" className="flex items-center gap-2 pl-3">
-      <span className="size-3 rounded-full bg-status-error" />
-      <span className="size-3 rounded-full bg-status-warning" />
-      <span className="size-3 rounded-full bg-status-success" />
+      <span className="size-3 rounded-full bg-modo-status-error" />
+      <span className="size-3 rounded-full bg-modo-status-warning" />
+      <span className="size-3 rounded-full bg-modo-status-success" />
     </span>
   )
 }
@@ -248,7 +248,7 @@ function MainCard({ children }: { children: ReactNode }) {
           'relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden',
           SURFACE_BG[level],
           SURFACE_SHADOW[2],
-          shape.bgRadius >= 20 ? 'rounded-3xl' : 'rounded-xl',
+          shape.bgRadius >= 20 ? 'rounded-modo-3xl' : 'rounded-modo-xl',
         )}
       >
         {children}
@@ -400,7 +400,7 @@ export default function DesktopShell({
   )
 
   return (
-    <div ref={root} className={cn('relative flex h-full w-full flex-col bg-background', className)}>
+    <div ref={root} className={cn('relative flex h-full w-full flex-col bg-modo-background', className)}>
       <SizeProvider size={size.variant}>
         {inCard ? (
           // On the card's 8px inset, so the corner and the card's header share one centre line.
@@ -450,7 +450,7 @@ export default function DesktopShell({
         {/* Flush with an open sidebar (its rows bring their own gutter), 8px from the window edge once it folds. */}
         <div
           className={cn(
-            'flex min-h-0 min-w-0 flex-1 py-2 pl-2 transition-[padding] duration-fast',
+            'flex min-h-0 min-w-0 flex-1 py-2 pl-2 transition-[padding] duration-modo-fast',
             hasLeft && leftOpen && 'pl-0',
             (!hasRight || narrow) && 'pr-2',
           )}
@@ -466,7 +466,7 @@ export default function DesktopShell({
                   Like the sidebar's rail, its hairline shows only while it is hovered, held or focused. */}
               <Resizable.Handle
                 label={rightLabel}
-                className="w-2 opacity-0 transition-opacity duration-fast hover:opacity-100 focus-visible:opacity-100 data-[dragging]:opacity-100"
+                className="w-2 opacity-0 transition-opacity duration-modo-fast hover:opacity-100 focus-visible:opacity-100 data-[dragging]:opacity-100"
               />
               <Resizable.Panel defaultSize={defaultPaneSize} minSize={minPaneSize} maxSize={maxPaneSize} collapsible>
                 <div {...inertProps(!paneOpen)} className="flex h-full min-w-0 flex-col">

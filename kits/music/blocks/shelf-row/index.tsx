@@ -52,8 +52,8 @@ export default function ShelfRow({ shelf, onSelect, onMore, loading = false, cla
     <section aria-label={shelf.title} className={cn('flex min-w-0 flex-col gap-3', className)}>
       <header className="flex items-end justify-between gap-4 px-2">
         <div className="flex min-w-0 flex-col">
-          {shelf.strapline && <span className="text-caption text-muted-foreground">{shelf.strapline}</span>}
-          <h2 className="truncate text-title text-foreground">{shelf.title}</h2>
+          {shelf.strapline && <span className="text-modo-caption text-modo-muted-foreground">{shelf.strapline}</span>}
+          <h2 className="truncate text-modo-title text-modo-foreground">{shelf.title}</h2>
         </div>
         {onMore && (
           <Button variant="tertiary" size="compact" onClick={() => onMore(shelf)}>

@@ -44,7 +44,7 @@ function CardMedia({ logo, logoAlt, icon: Icon, size = 22, className }: CardMedi
       <span data-slot="card-media" className={cn('inline-flex items-center gap-1.5 shrink-0', wrap)}>
         {logos.map((src, i) => (
           <span key={src} className="inline-flex items-center gap-1.5">
-            {i > 0 && <span aria-hidden className="w-2 h-px bg-border" />}
+            {i > 0 && <span aria-hidden className="w-2 h-px bg-modo-border" />}
             <img
               src={src}
               alt={logoAlt ?? ''}
@@ -63,9 +63,9 @@ function CardMedia({ logo, logoAlt, icon: Icon, size = 22, className }: CardMedi
     return (
       <span
         data-slot="card-media"
-        className={cn('inline-flex items-center justify-center shrink-0 size-8 bg-hover', shape.bg, wrap)}
+        className={cn('inline-flex items-center justify-center shrink-0 size-8 bg-modo-hover', shape.bg, wrap)}
       >
-        <Icon size={compact ? 16 : 18} strokeWidth={1.5} className="text-muted-foreground" />
+        <Icon size={compact ? 16 : 18} strokeWidth={1.5} className="text-modo-muted-foreground" />
       </span>
     )
   }
@@ -90,7 +90,7 @@ function CardImage({ src, alt, className }: CardImageProps) {
       alt={alt ?? ''}
       data-slot="card-image"
       className={cn(
-        'object-cover rounded-xs',
+        'object-cover rounded-modo-xs',
         orientation === 'inline' ? 'size-40 shrink-0' : 'w-full aspect-[16/9]',
         className,
       )}
@@ -117,12 +117,17 @@ function CardFeature({ icon: Icon, title, description }: CardFeatureProps) {
   const compact = sizeClasses.variant === 'compact'
   return (
     <div data-slot="card-feature" className={cn('flex items-start', sizeClasses.gap)}>
-      {Icon && <Icon size={sizeClasses.icon} strokeWidth={1.5} className="mt-0.5 shrink-0 text-muted-foreground" />}
+      {Icon && (
+        <Icon size={sizeClasses.icon} strokeWidth={1.5} className="mt-0.5 shrink-0 text-modo-muted-foreground" />
+      )}
       <div className="flex flex-col gap-0.5 min-w-0">
-        <span className={cn('text-foreground text-trim weight-medium', sizeClasses.text)}>{title}</span>
+        <span className={cn('text-modo-foreground text-trim weight-modo-medium', sizeClasses.text)}>{title}</span>
         {description && (
           <span
-            className={cn('leading-relaxed text-muted-foreground', compact ? 'text-caption-compact' : 'text-caption')}
+            className={cn(
+              'leading-relaxed text-modo-muted-foreground',
+              compact ? 'text-modo-caption-compact' : 'text-modo-caption',
+            )}
           >
             {description}
           </span>

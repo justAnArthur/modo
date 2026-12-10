@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Code, Copy, Link, Printer, RotateCw, Save, Sciss
 Right-click anywhere in the area (long-press on touch): the menu swells out of the exact point you pressed. Rows are Dropdown's, with a shortcut at the end.
 
 <ContextMenu>
-  <ContextMenu.Trigger className="flex flex-wrap h-56 w-full max-w-lg items-center justify-center rounded-xl border border-dashed border-border text-caption text-muted-foreground">
+  <ContextMenu.Trigger className="flex flex-wrap h-56 w-full max-w-lg items-center justify-center rounded-xl border border-dashed border-modo-border text-modo-caption text-modo-muted-foreground">
     Right-click here
   </ContextMenu.Trigger>
   <ContextMenu.Content>
@@ -28,7 +28,7 @@ Right-click anywhere in the area (long-press on touch): the menu swells out of t
 `ContextMenu.Sub` nests a menu, as Dropdown's does: its `ContextMenu.SubTrigger` row opens a `ContextMenu.SubContent` beside it when the pointer rests on it, on a press or on ArrowRight, grown out of that row; ArrowLeft and Escape close one level. Submenus nest, and each runs its own selection; `keepMounted` keeps it across opens.
 
 <ContextMenu>
-  <ContextMenu.Trigger className="flex flex-wrap h-56 w-full max-w-lg items-center justify-center rounded-xl border border-dashed border-border text-caption text-muted-foreground">
+  <ContextMenu.Trigger className="flex flex-wrap h-56 w-full max-w-lg items-center justify-center rounded-xl border border-dashed border-modo-border text-modo-caption text-modo-muted-foreground">
     Right-click to share
   </ContextMenu.Trigger>
   <ContextMenu.Content keepMounted>
@@ -66,7 +66,7 @@ Right-click anywhere in the area (long-press on touch): the menu swells out of t
 `size="compact"` pins the rows to the 28px step of the size ladder, for dense surfaces.
 
 <ContextMenu size="compact">
-  <ContextMenu.Trigger className="flex flex-wrap h-40 w-full max-w-lg items-center justify-center rounded-xl border border-dashed border-border text-caption text-muted-foreground">
+  <ContextMenu.Trigger className="flex flex-wrap h-40 w-full max-w-lg items-center justify-center rounded-xl border border-dashed border-modo-border text-modo-caption text-modo-muted-foreground">
     Right-click a file
   </ContextMenu.Trigger>
   <ContextMenu.Content className="w-48">
@@ -83,7 +83,7 @@ Right-click anywhere in the area (long-press on touch): the menu swells out of t
 `effect="morph"` grows the menu out of the point as one clean surface, without the goo.
 
 <ContextMenu>
-  <ContextMenu.Trigger className="flex flex-wrap h-40 w-full max-w-lg items-center justify-center rounded-xl border border-dashed border-border text-caption text-muted-foreground">
+  <ContextMenu.Trigger className="flex flex-wrap h-40 w-full max-w-lg items-center justify-center rounded-xl border border-dashed border-modo-border text-modo-caption text-modo-muted-foreground">
     Right-click for a plain morph
   </ContextMenu.Trigger>
   <ContextMenu.Content effect="morph">
@@ -98,7 +98,7 @@ Right-click anywhere in the area (long-press on touch): the menu swells out of t
 Dropdown's selection props work here too. `defaultCheckedIndex` makes the rows radio options (`menuitemradio`): the menu moves the check itself.
 
 <ContextMenu>
-  <ContextMenu.Trigger className="flex flex-wrap h-40 w-full max-w-lg items-center justify-center rounded-xl border border-dashed border-border text-caption text-muted-foreground">
+  <ContextMenu.Trigger className="flex flex-wrap h-40 w-full max-w-lg items-center justify-center rounded-xl border border-dashed border-modo-border text-modo-caption text-modo-muted-foreground">
     Right-click to sort
   </ContextMenu.Trigger>
   <ContextMenu.Content defaultCheckedIndex={0}>

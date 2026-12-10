@@ -103,7 +103,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
       <DialogPrimitive.Portal container={portal}>
         <DialogPrimitive.Backdrop
           render={<motion.div style={{ opacity: morph.progress }} />}
-          className={cn(inset, 'inset-0 z-50 bg-scrim')}
+          className={cn(inset, 'inset-0 z-50 bg-modo-scrim')}
         />
         <DialogPrimitive.Popup
           ref={popupRef}
@@ -153,8 +153,8 @@ const DialogTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingEle
       <DialogPrimitive.Title
         ref={ref}
         className={cn(
-          compact ? 'text-title-compact' : 'text-title',
-          'weight-bold text-foreground leading-tight',
+          compact ? 'text-modo-title-compact' : 'text-modo-title',
+          'weight-modo-bold text-modo-foreground leading-tight',
           className,
         )}
         {...props}
@@ -170,7 +170,7 @@ const DialogDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLPa
     return (
       <DialogPrimitive.Description
         ref={ref}
-        className={cn(compact ? 'text-body-compact' : 'text-body', 'text-muted-foreground', className)}
+        className={cn(compact ? 'text-modo-body-compact' : 'text-modo-body', 'text-modo-muted-foreground', className)}
         {...props}
       />
     )

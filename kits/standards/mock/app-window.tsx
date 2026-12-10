@@ -70,15 +70,15 @@ export function AppWindow({
   return (
     <div ref={outer} className="w-full" style={{ height: height * scale }}>
       <div
-        className={cn('overflow-hidden border border-border', shape.container)}
+        className={cn('overflow-hidden border border-modo-border', shape.container)}
         style={{ width, height, zoom: scale }}
       >
         <DesktopShell
           showControls
-          title={<span className="truncate text-body weight-medium text-foreground">{title}</span>}
+          title={<span className="truncate text-modo-body weight-modo-medium text-modo-foreground">{title}</span>}
           trailing={
             <span className="flex items-center gap-3">
-              <span className="text-caption text-muted-foreground">Checked 40m ago</span>
+              <span className="text-modo-caption text-modo-muted-foreground">Checked 40m ago</span>
               <Button variant="tertiary" size="compact" leadingIcon={Play}>
                 Run checks
               </Button>
@@ -125,8 +125,8 @@ export function ScreenHeader({ title, lead, actions }: { title: ReactNode; lead?
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-1">
-        <h1 className="text-display text-foreground">{title}</h1>
-        {lead && <p className="text-body text-muted-foreground">{lead}</p>}
+        <h1 className="text-modo-display text-modo-foreground">{title}</h1>
+        {lead && <p className="text-modo-body text-modo-muted-foreground">{lead}</p>}
       </div>
       {actions}
     </div>

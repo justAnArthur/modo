@@ -29,7 +29,7 @@ export const POPUP_SHAPE = shapeMap.rounded
  */
 export const popupScrollAreaClass = 'min-h-0 flex-1 max-h-[inherit]'
 export const popupViewportClass =
-  '!h-auto max-h-[inherit] [&>div[style]]:!block [&>div[style]]:!min-w-0 [--scroll-fade-size:32px]'
+  '!h-auto max-h-[inherit] [&>div[style]]:!block [&>div[style]]:!min-w-0 [--modo-ui-scroll-fade-size:32px]'
 
 /** Keys that count as keyboard navigation inside a popup (earn the ring). */
 export const POPUP_NAV_KEYS = [

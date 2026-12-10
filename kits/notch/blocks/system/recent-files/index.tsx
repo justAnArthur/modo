@@ -237,7 +237,7 @@ function Thumbnail({
   return (
     <span
       className={cn(
-        'relative flex shrink-0 items-center justify-center overflow-hidden text-muted-foreground',
+        'relative flex shrink-0 items-center justify-center overflow-hidden text-modo-muted-foreground',
         file.thumbnail == null && SURFACE_BG[level],
         className,
       )}
@@ -249,7 +249,7 @@ function Thumbnail({
       )}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-border ring-inset"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-modo-border ring-inset"
       />
     </span>
   )
@@ -308,7 +308,9 @@ function Downloading({
     <div className="flex min-w-0 flex-col gap-1.5">
       <div className="flex min-w-0 items-center gap-3">
         <Widget.Title className="flex-1">{download.name}</Widget.Title>
-        <span className="shrink-0 text-caption tabular-nums text-muted-foreground">{Math.round(share * 100)}%</span>
+        <span className="shrink-0 text-modo-caption tabular-nums text-modo-muted-foreground">
+          {Math.round(share * 100)}%
+        </span>
         {onCancel && (
           <span className="-my-1 -mr-1 flex shrink-0">
             <Widget.Action icon={X} label="Cancel download" onClick={() => onCancel(download)} />
@@ -331,7 +333,11 @@ function Empty({ source, className }: { source: RecentFilesSource; className: st
   const Icon = SOURCE_ICON[source]
   return (
     <span
-      className={cn('flex shrink-0 items-center justify-center text-muted-foreground', SURFACE_BG[level], className)}
+      className={cn(
+        'flex shrink-0 items-center justify-center text-modo-muted-foreground',
+        SURFACE_BG[level],
+        className,
+      )}
     >
       <Icon size={28} strokeWidth={1.25} />
     </span>
@@ -365,7 +371,7 @@ function Rows({ files, now, onOpen, onDragStart }: ListProps) {
               trailing={<span className="tabular-nums">{`${bytes(file.size)} · ${short(now - file.addedAt)}`}</span>}
             >
               <span className="flex min-w-0 items-center gap-2">
-                <Icon size={14} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+                <Icon size={14} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
                 <span className="min-w-0 truncate">{file.name}</span>
               </span>
             </Widget.Row>
@@ -412,8 +418,8 @@ function Grid({ files, now, onOpen, onDragStart }: ListProps) {
         >
           <Thumbnail file={file} glyph={24} className="aspect-[4/3] w-full rounded-lg" />
           <span className="flex min-w-0 flex-col px-0.5">
-            <span className="truncate text-caption text-foreground">{file.name}</span>
-            <span className="truncate text-micro tabular-nums text-muted-foreground">
+            <span className="truncate text-modo-caption text-modo-foreground">{file.name}</span>
+            <span className="truncate text-modo-micro tabular-nums text-modo-muted-foreground">
               {bytes(file.size)} · {short(now - file.addedAt)}
             </span>
           </span>
@@ -457,7 +463,7 @@ function ClearButton({ files, armed, setArmed, onClear }: ClearButtonProps) {
 /** The compact island's left wing: the source's glyph: the download arrow, the camera, the shelf. */
 function RecentFilesLeading({ source = 'downloads' }: { source?: RecentFilesSource }) {
   const Icon = SOURCE_ICON[source]
-  return <Icon size={16} strokeWidth={1.5} className="text-foreground" />
+  return <Icon size={16} strokeWidth={1.5} className="text-modo-foreground" />
 }
 
 interface TrailingProps {
@@ -470,7 +476,7 @@ interface TrailingProps {
 /** The compact island's right wing: a download's progress, else the count of new files. */
 function RecentFilesTrailing({ download, count = 0 }: TrailingProps) {
   return (
-    <span className="text-caption weight-semibold tabular-nums text-foreground">
+    <span className="text-modo-caption weight-modo-semibold tabular-nums text-modo-foreground">
       {download ? `${Math.round((download.received / download.total) * 100)}%` : count}
     </span>
   )
@@ -651,7 +657,7 @@ const RecentFiles = Object.assign(
     const nothing = (
       <div className="flex min-w-0 flex-col gap-0.5">
         <Widget.Title>{EMPTY[source].title}</Widget.Title>
-        <span className="text-pretty text-caption text-muted-foreground">
+        <span className="text-pretty text-modo-caption text-modo-muted-foreground">
           {EMPTY[source].description}
           {source === 'shelf' && shelf?.expiryHours != null && ` They stay for ${shelf.expiryHours} h.`}
         </span>
@@ -711,13 +717,13 @@ const RecentFiles = Object.assign(
             {/* The short island's aside has no room for the tabs beside "Clear 4 files?": the confirm takes their row. */}
             <div className="flex h-7 min-w-0 items-center justify-between gap-2">
               {!armed && tabs}
-              <span className="ml-auto flex shrink-0 items-center gap-1.5 text-caption tabular-nums text-muted-foreground">
+              <span className="ml-auto flex shrink-0 items-center gap-1.5 text-modo-caption tabular-nums text-modo-muted-foreground">
                 {!armed && earlier.length > limit && <span>{earlier.length - limit} more</span>}
                 {clear}
               </span>
             </div>
             {empty ? null : earlier.length === 0 ? (
-              <span className="flex h-7 items-center text-body text-muted-foreground">Nothing earlier</span>
+              <span className="flex h-7 items-center text-modo-body text-modo-muted-foreground">Nothing earlier</span>
             ) : source === 'screenshots' ? (
               <Tiles files={earlier} onOpen={onOpen} onDragStart={onDragStart} />
             ) : (

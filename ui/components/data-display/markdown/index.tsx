@@ -17,16 +17,16 @@ import Table from '../table'
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const HEADING = {
-  1: 'text-title weight-semibold',
-  2: 'text-subtitle weight-semibold',
-  3: 'text-subtitle weight-semibold',
+  1: 'text-modo-title weight-modo-semibold',
+  2: 'text-modo-subtitle weight-modo-semibold',
+  3: 'text-modo-subtitle weight-modo-semibold',
 }
 
 const ALIGN = { left: 'text-left', center: 'text-center', right: 'text-right' }
 
 // Rhythm and type for the tags markdown produces; code blocks bring their own frame.
 const PROSE =
-  'flex min-w-0 flex-col gap-3 text-body text-foreground [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mt-1 [&_strong]:weight-semibold [&_:not(pre)>code]:rounded-glyph [&_:not(pre)>code]:bg-active [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-caption [&_a]:underline [&_a]:decoration-border [&_a]:underline-offset-2'
+  'flex min-w-0 flex-col gap-3 text-modo-body text-modo-foreground [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mt-1 [&_strong]:weight-modo-semibold [&_:not(pre)>code]:rounded-modo-glyph [&_:not(pre)>code]:bg-modo-active [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:font-modo-mono [&_:not(pre)>code]:text-modo-caption [&_a]:underline [&_a]:decoration-modo-border [&_a]:underline-offset-2'
 
 const FENCE = /^ {0,3}(`{3,}|~{3,})/
 const MARKER_ONLY = /^\s*([-*+]|\d+[.)]|#{1,6}|>|`{1,2}|~{1,2})?\s*$/
@@ -56,8 +56,8 @@ function TaskBox({ checked }: { checked: boolean }) {
       <span
         aria-hidden="true"
         className={cn(
-          'mr-1.5 inline-flex size-3.5 translate-y-0.5 items-center justify-center rounded-glyph border',
-          checked ? 'border-foreground bg-foreground text-background' : 'border-control',
+          'mr-1.5 inline-flex size-3.5 translate-y-0.5 items-center justify-center rounded-modo-glyph border',
+          checked ? 'border-modo-foreground bg-modo-foreground text-modo-background' : 'border-modo-control',
         )}
       >
         {checked && <Check size={10} strokeWidth={3} />}
@@ -135,7 +135,10 @@ function block(t: MarkedToken, key: number): ReactNode {
 
     case 'blockquote':
       return (
-        <blockquote key={key} className="flex flex-col gap-2 border-l-2 border-border pl-3 text-muted-foreground">
+        <blockquote
+          key={key}
+          className="flex flex-col gap-2 border-l-2 border-modo-border pl-3 text-modo-muted-foreground"
+        >
           <Blocks tokens={t.tokens} />
         </blockquote>
       )
@@ -158,7 +161,7 @@ function block(t: MarkedToken, key: number): ReactNode {
       return table(t, key)
 
     case 'hr':
-      return <hr key={key} className="h-px w-full border-0 bg-border" />
+      return <hr key={key} className="h-px w-full border-0 bg-modo-border" />
 
     case 'html':
       return <p key={key}>{t.text}</p>
@@ -197,7 +200,7 @@ function inline(t: MarkedToken, key: number): ReactNode {
 
     case 'del':
       return (
-        <del key={key} className="text-muted-foreground">
+        <del key={key} className="text-modo-muted-foreground">
           <Inlines tokens={t.tokens} />
         </del>
       )

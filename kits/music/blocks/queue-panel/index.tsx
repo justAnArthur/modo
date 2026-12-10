@@ -38,8 +38,8 @@ function TrackLine({ track }: { track: Track }) {
     <>
       <Artwork src={track.artwork} className="size-10" />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-body weight-medium text-foreground">{track.title}</span>
-        <span className="truncate text-caption text-muted-foreground">{artistNames(track.artists)}</span>
+        <span className="truncate text-modo-body weight-modo-medium text-modo-foreground">{track.title}</span>
+        <span className="truncate text-modo-caption text-modo-muted-foreground">{artistNames(track.artists)}</span>
       </span>
     </>
   )
@@ -84,15 +84,15 @@ export default function QueuePanel({
 
   return (
     <div className={cn('flex min-w-0 flex-col gap-4 p-4', className)}>
-      {title && <h2 className="text-title text-foreground">{title}</h2>}
+      {title && <h2 className="text-modo-title text-modo-foreground">{title}</h2>}
 
       {current && (
         <section aria-label="Now playing" className="flex flex-col gap-1">
-          <h3 className="text-caption text-muted-foreground">Now playing</h3>
+          <h3 className="text-modo-caption text-modo-muted-foreground">Now playing</h3>
           <div className="flex h-14 items-center gap-3 px-1">
             <TrackLine track={current} />
             <Equalizer playing={playing} label={playing ? 'Playing' : 'Paused'} />
-            <span className="w-10 shrink-0 text-right text-caption tabular-nums text-muted-foreground">
+            <span className="w-10 shrink-0 text-right text-modo-caption tabular-nums text-modo-muted-foreground">
               {formatDuration(current.duration)}
             </span>
           </div>
@@ -102,7 +102,7 @@ export default function QueuePanel({
       {upNext.length > 0 && (
         <section aria-label="Up next" className="flex flex-col gap-1">
           <div className="flex items-center justify-between">
-            <h3 className="text-caption text-muted-foreground">Up next</h3>
+            <h3 className="text-modo-caption text-modo-muted-foreground">Up next</h3>
             {onClear && (
               <Button variant="tertiary" size="compact" onClick={onClear}>
                 Clear
@@ -124,10 +124,10 @@ export default function QueuePanel({
                   <button
                     type="button"
                     onClick={() => onPlayEntry?.(entry, i)}
-                    className="flex min-w-0 flex-1 items-center gap-3 rounded-box px-1 text-left outline-none focus-visible:ring-1 focus-visible:ring-focus-ring"
+                    className="flex min-w-0 flex-1 items-center gap-3 rounded-modo-box px-1 text-left outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring"
                   >
                     <TrackLine track={entry.track} />
-                    <span className="w-10 shrink-0 text-right text-caption tabular-nums text-muted-foreground">
+                    <span className="w-10 shrink-0 text-right text-modo-caption tabular-nums text-modo-muted-foreground">
                       {formatDuration(entry.track.duration)}
                     </span>
                   </button>

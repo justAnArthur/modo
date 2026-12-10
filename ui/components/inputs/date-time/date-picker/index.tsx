@@ -361,8 +361,8 @@ function DatePicker<T extends DateValueType = 'date'>({
         <p
           role="alert"
           className={cn(
-            'mt-1 weight-medium text-destructive',
-            sizeClasses.variant === 'compact' ? 'text-caption-compact' : 'text-caption',
+            'mt-1 weight-modo-medium text-modo-destructive',
+            sizeClasses.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption',
           )}
         >
           {invalidCaption}

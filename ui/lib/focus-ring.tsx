@@ -33,7 +33,7 @@ function FocusRingBase({ rect, instant = false, className }: FocusRingProps) {
       {rect && (
         <motion.div
           aria-hidden
-          className={cn('pointer-events-none absolute z-20 border border-focus-ring', shape.focusRing, className)}
+          className={cn('pointer-events-none absolute z-20 border border-modo-focus-ring', shape.focusRing, className)}
           initial={false}
           animate={{ left: rect.left - 2, top: rect.top - 2, width: rect.width + 4, height: rect.height + 4 }}
           exit={{ opacity: 0, transition: spring.fast.exit }}

@@ -304,7 +304,7 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
         <motion.div
           ref={mergeRefs(containerRef, ref)}
           className={cn(
-            'relative w-full h-8 select-none touch-none border border-border overflow-hidden outline-offset-2',
+            'relative w-full h-8 select-none touch-none border border-modo-border overflow-hidden outline-offset-2',
             variant === 'scrubber' ? 'flex items-center gap-3 px-4 cursor-ew-resize' : 'cursor-ew-resize',
             shape.bg,
             disabled && 'opacity-50 pointer-events-none',
@@ -312,7 +312,7 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
           )}
           initial={false}
           animate={{
-            outline: isFocused ? '1px solid var(--focus-ring)' : '1px solid transparent',
+            outline: isFocused ? '1px solid var(--modo-ui-focus-ring)' : '1px solid transparent',
           }}
           transition={spring.fast}
           onPointerDown={handlePointerDown}
@@ -350,7 +350,7 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
           </SliderPrimitive.Root>
 
           <motion.div
-            className="absolute inset-y-0 bg-accent/40 pointer-events-none z-[3]"
+            className="absolute inset-y-0 bg-modo-accent/40 pointer-events-none z-[3]"
             initial={false}
             animate={{
               opacity: hoverPreview && !isPressed ? 1 : 0,
@@ -379,7 +379,7 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
                       className="rounded-full"
                       initial={false}
                       animate={{
-                        backgroundColor: isActivePip ? 'var(--foreground)' : 'var(--muted-foreground)',
+                        backgroundColor: isActivePip ? 'var(--modo-ui-foreground)' : 'var(--modo-ui-muted-foreground)',
                         opacity: isActivePip ? 1 : 0.3,
                       }}
                       transition={spring.fast}
@@ -394,9 +394,11 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
           {/* Masks the pips behind the label and value. */}
           {variant === 'pips' && (
             <div className="absolute inset-0 flex items-center px-2 z-[2] pointer-events-none" aria-hidden>
-              {label && <span className={cn('text-body px-2 text-transparent select-none', substrate)}>{label}</span>}
+              {label && (
+                <span className={cn('text-modo-body px-2 text-transparent select-none', substrate)}>{label}</span>
+              )}
               <span
-                className={cn('text-body tabular-nums ml-auto px-2 text-transparent select-none', substrate)}
+                className={cn('text-modo-body tabular-nums ml-auto px-2 text-transparent select-none', substrate)}
                 style={{ minWidth: `${String(formatValue(max)).length}ch` }}
               >
                 {formatValue(value)}
@@ -406,7 +408,7 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
 
           {variant === 'pips' && (
             <motion.div
-              className="absolute left-0 top-0 bottom-0 bg-active pointer-events-none z-[3]"
+              className="absolute left-0 top-0 bottom-0 bg-modo-active pointer-events-none z-[3]"
               style={{
                 width: pipsFillWidthStyle,
               }}
@@ -421,10 +423,10 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
                 top: isActive ? 7 : 8,
                 bottom: isActive ? 7 : 8,
                 backgroundColor: isFocused
-                  ? 'var(--foreground)'
+                  ? 'var(--modo-ui-foreground)'
                   : isHovered
-                    ? 'color-mix(in srgb, var(--foreground) 50%, transparent)'
-                    : 'color-mix(in srgb, var(--foreground) 25%, transparent)',
+                    ? 'color-mix(in srgb, var(--modo-ui-foreground) 50%, transparent)'
+                    : 'color-mix(in srgb, var(--modo-ui-foreground) 25%, transparent)',
               }}
               transition={spring.fast}
               style={{
@@ -438,18 +440,18 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
             <div className="absolute inset-0 flex items-center px-2 z-[4] pointer-events-none">
               {label && (
                 <motion.span
-                  className="text-body px-2"
+                  className="text-modo-body px-2"
                   initial={false}
-                  animate={{ color: isActive ? 'var(--foreground)' : 'var(--muted-foreground)' }}
+                  animate={{ color: isActive ? 'var(--modo-ui-foreground)' : 'var(--modo-ui-muted-foreground)' }}
                   transition={spring.fast}
                 >
                   {label}
                 </motion.span>
               )}
               <motion.span
-                className="text-body tabular-nums ml-auto px-2"
+                className="text-modo-body tabular-nums ml-auto px-2"
                 initial={false}
-                animate={{ color: isActive ? 'var(--foreground)' : 'var(--muted-foreground)' }}
+                animate={{ color: isActive ? 'var(--modo-ui-foreground)' : 'var(--modo-ui-muted-foreground)' }}
                 transition={spring.fast}
                 style={{ minWidth: `${String(formatValue(max)).length}ch`, textAlign: 'right' }}
               >
@@ -460,7 +462,7 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
 
           {variant === 'scrubber' && (
             <motion.div
-              className="absolute left-0 top-0 bottom-0 bg-active pointer-events-none"
+              className="absolute left-0 top-0 bottom-0 bg-modo-active pointer-events-none"
               style={{
                 width: fillWidthStyle,
               }}
@@ -475,10 +477,10 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
                 top: isActive ? 7 : 8,
                 bottom: isActive ? 7 : 8,
                 backgroundColor: isFocused
-                  ? 'var(--foreground)'
+                  ? 'var(--modo-ui-foreground)'
                   : isHovered
-                    ? 'color-mix(in srgb, var(--foreground) 50%, transparent)'
-                    : 'color-mix(in srgb, var(--foreground) 25%, transparent)',
+                    ? 'color-mix(in srgb, var(--modo-ui-foreground) 50%, transparent)'
+                    : 'color-mix(in srgb, var(--modo-ui-foreground) 25%, transparent)',
               }}
               transition={spring.fast}
               style={{
@@ -490,9 +492,9 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
 
           {variant === 'scrubber' && label && (
             <motion.span
-              className="text-body shrink-0 z-10"
+              className="text-modo-body shrink-0 z-10"
               initial={false}
-              animate={{ color: isActive ? 'var(--foreground)' : 'var(--muted-foreground)' }}
+              animate={{ color: isActive ? 'var(--modo-ui-foreground)' : 'var(--modo-ui-muted-foreground)' }}
               transition={spring.fast}
             >
               {label}
@@ -503,9 +505,9 @@ const ComfortableSlider = forwardRef<HTMLDivElement, ComfortableSliderProps>(
             <>
               <div className="flex-1" />
               <motion.span
-                className="text-body shrink-0 tabular-nums text-right z-10"
+                className="text-modo-body shrink-0 tabular-nums text-right z-10"
                 initial={false}
-                animate={{ color: isActive ? 'var(--foreground)' : 'var(--muted-foreground)' }}
+                animate={{ color: isActive ? 'var(--modo-ui-foreground)' : 'var(--modo-ui-muted-foreground)' }}
                 transition={spring.fast}
                 style={{ minWidth: `${String(formatValue(max)).length}ch` }}
               >

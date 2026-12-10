@@ -59,7 +59,7 @@ const NavigationMenuLink = forwardRef<HTMLAnchorElement, NavigationMenuLinkProps
         {...{ [ROW_ATTR]: 'panel' }}
         className={cn(
           'group/row relative z-10 flex min-w-0 cursor-pointer select-none no-underline outline-none',
-          'text-muted-foreground transition-[color] duration-fast data-[fluid-hover-active]:text-foreground data-[active]:text-foreground',
+          'text-modo-muted-foreground transition-[color] duration-modo-fast data-[fluid-hover-active]:text-modo-foreground data-[active]:text-modo-foreground',
           description ? 'items-start py-2' : ['items-center', size.control],
           size.itemPx,
           size.gap,
@@ -73,20 +73,20 @@ const NavigationMenuLink = forwardRef<HTMLAnchorElement, NavigationMenuLinkProps
             size={size.icon}
             strokeWidth={1.5}
             className={cn(
-              'shrink-0 transition-[stroke-width] duration-fast group-data-[fluid-hover-active]/row:stroke-[2]',
+              'shrink-0 transition-[stroke-width] duration-modo-fast group-data-[fluid-hover-active]/row:stroke-[2]',
               description && 'mt-0.5',
             )}
           />
         )}
         <span className="flex min-w-0 flex-col gap-0.5">
-          <WeightLabel emphasized={active} truncate="line" className={cn('text-foreground', size.text)}>
+          <WeightLabel emphasized={active} truncate="line" className={cn('text-modo-foreground', size.text)}>
             {children}
           </WeightLabel>
           {description && (
             <span
               className={cn(
-                'text-muted-foreground',
-                size.variant === 'compact' ? 'text-caption-compact' : 'text-caption',
+                'text-modo-muted-foreground',
+                size.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption',
               )}
             >
               {description}

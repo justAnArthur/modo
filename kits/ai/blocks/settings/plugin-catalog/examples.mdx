@@ -12,7 +12,7 @@ Press the button: the catalog grows out of it. Search, pick a category, pick a p
 
 The README and the contents (beside the list in the wider dialog); an installed plugin with a newer version offers Update.
 
-<div className="flex h-[600px] w-full rounded-xl border border-border bg-background p-6">
+<div className="flex h-[600px] w-full rounded-xl border border-modo-border bg-modo-background p-6">
   <PluginCatalog.Panel plugins={CATALOG} defaultSelected="pr-review-toolkit" className="flex-1" />
 </div>
 
@@ -20,7 +20,7 @@ The README and the contents (beside the list in the wider dialog); an installed 
 
 `pending` spins a plugin's button while the app installs it.
 
-<div className="flex h-[480px] w-full rounded-xl border border-border bg-background p-6">
+<div className="flex h-[480px] w-full rounded-xl border border-modo-border bg-modo-background p-6">
   <PluginCatalog.Panel plugins={CATALOG} defaultSelected="playwright" pending={['playwright']} className="flex-1" />
 </div>
 
@@ -28,7 +28,7 @@ The README and the contents (beside the list in the wider dialog); an installed 
 
 Nothing matches: the empty state clears the filters.
 
-<div className="flex h-[360px] w-full rounded-xl border border-border bg-background p-6">
+<div className="flex h-[360px] w-full rounded-xl border border-modo-border bg-modo-background p-6">
   <PluginCatalog.Panel plugins={CATALOG} defaultQuery="kubernetes" className="flex-1" />
 </div>
 
@@ -36,17 +36,17 @@ Nothing matches: the empty state clears the filters.
 
 In a narrow window the detail takes the list's place, with a way back.
 
-<div className="flex h-[560px] w-[420px] max-w-full rounded-xl border border-border bg-background p-6">
+<div className="flex h-[560px] w-[420px] max-w-full rounded-xl border border-modo-border bg-modo-background p-6">
   <PluginCatalog.Panel plugins={CATALOG} defaultSelected="commit-commands" className="flex-1" />
 </div>
 
 # Light and dark
 
 <div className="grid w-full gap-3 @5xl:grid-cols-2">
-  <div className="light flex h-[480px] rounded-xl border border-border bg-background p-6 text-foreground">
+  <div className="light flex h-[480px] rounded-xl border border-modo-border bg-modo-background p-6 text-modo-foreground">
     <PluginCatalog.Panel plugins={CATALOG} defaultSelected="sentry" className="flex-1" />
   </div>
-  <div className="dark flex h-[480px] rounded-xl border border-border bg-background p-6 text-foreground">
+  <div className="dark flex h-[480px] rounded-xl border border-modo-border bg-modo-background p-6 text-modo-foreground">
     <PluginCatalog.Panel plugins={CATALOG} defaultSelected="sentry" className="flex-1" />
   </div>
 </div>

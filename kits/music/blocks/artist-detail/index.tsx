@@ -82,9 +82,11 @@ export default function ArtistDetail({
       <header className="flex flex-wrap items-center gap-6">
         <Artwork src={artist.artwork} shape="circle" className="w-40" />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="text-caption text-muted-foreground">Artist</span>
-          <h1 className="text-display text-balance text-foreground">{artist.name}</h1>
-          {artist.subscribers && <p className="text-body text-muted-foreground">{artist.subscribers} subscribers</p>}
+          <span className="text-modo-caption text-modo-muted-foreground">Artist</span>
+          <h1 className="text-modo-display text-balance text-modo-foreground">{artist.name}</h1>
+          {artist.subscribers && (
+            <p className="text-modo-body text-modo-muted-foreground">{artist.subscribers} subscribers</p>
+          )}
           <div className="mt-3 flex items-center gap-2">
             <Button leadingIcon={Play} disabled={!profile.topSongs.length} onClick={onPlay}>
               Play
@@ -100,7 +102,7 @@ export default function ArtistDetail({
       </header>
       {profile.topSongs.length > 0 && (
         <section aria-label="Top songs" className="flex flex-col gap-3">
-          <h2 className="px-2 text-title text-foreground">Top songs</h2>
+          <h2 className="px-2 text-modo-title text-modo-foreground">Top songs</h2>
           <TrackList
             tracks={profile.topSongs}
             onPlay={onPlayTrack}

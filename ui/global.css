@@ -1,8 +1,10 @@
 /*
  * The docs site's stylesheet (modo.config.ts `css`): the design system's
- * theme and base styles (base.css, also shipped in the package), then the
- * docs chrome (docs/chrome.css, shipped as `@justanarthur/modo-ui/docs/chrome.css`).
+ * theme and base styles (base.css, also shipped in the package), modo's
+ * generic contract on them (docs/contract.css), then the docs chrome
+ * (docs/chrome.css, shipped as `@justanarthur/modo-ui/docs/chrome.css`).
  */
 
 @import "./base.css";
+@import "./docs/contract.css";
 @import "./docs/chrome.css";

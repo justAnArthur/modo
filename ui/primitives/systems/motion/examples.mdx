@@ -7,21 +7,21 @@ Toggle each to feel the pace grow with the size of the thing that moves.
 
 <div className="flex w-full flex-wrap items-start justify-center gap-8">
   <Motion tier="fast">
-    <div className="flex flex-wrap h-9 items-center gap-2 rounded-lg bg-hover px-3 text-body text-foreground">
+    <div className="flex flex-wrap h-9 items-center gap-2 rounded-lg bg-modo-hover px-3 text-modo-body text-modo-foreground">
       <Check size={16} /> Hover, fades
     </div>
   </Motion>
   <Motion tier="moderate">
-    <div className="flex w-40 flex-col gap-1 rounded-xl bg-surface-3 p-1 text-body text-foreground shadow-surface-3">
-      <span className="rounded-lg bg-active px-2 py-1.5">Last updated</span>
-      <span className="px-2 py-1.5 text-muted-foreground">Created</span>
-      <span className="px-2 py-1.5 text-muted-foreground">Name</span>
+    <div className="flex w-40 flex-col gap-1 rounded-xl bg-modo-surface-3 p-1 text-modo-body text-modo-foreground shadow-modo-surface-3">
+      <span className="rounded-lg bg-modo-active px-2 py-1.5">Last updated</span>
+      <span className="px-2 py-1.5 text-modo-muted-foreground">Created</span>
+      <span className="px-2 py-1.5 text-modo-muted-foreground">Name</span>
     </div>
   </Motion>
   <Motion tier="slow">
-    <div className="flex w-48 flex-col gap-2 rounded-2xl bg-surface-5 p-4 shadow-surface-5">
-      <span className="text-subtitle weight-semibold text-foreground">Create teamspace</span>
-      <span className="text-caption text-muted-foreground">Dialogs and drawers land on the slow spring.</span>
+    <div className="flex w-48 flex-col gap-2 rounded-2xl bg-modo-surface-5 p-4 shadow-modo-surface-5">
+      <span className="text-modo-subtitle weight-modo-semibold text-modo-foreground">Create teamspace</span>
+      <span className="text-modo-caption text-modo-muted-foreground">Dialogs and drawers land on the slow spring.</span>
     </div>
   </Motion>
 </div>
@@ -33,31 +33,31 @@ Both panels open on `spring.slow`; the left leaves on the same `spring.slow`, th
 <div className="flex w-full flex-wrap items-start justify-center gap-8">
   <div className="flex flex-col items-center gap-3">
     <Motion tier="slow" sameExit>
-      <div className="flex w-56 flex-col gap-2.5 rounded-xl bg-surface-5 p-4 shadow-surface-5">
-        <div className="h-3 w-1/2 rounded-full bg-foreground/10" />
-        <div className="mt-1 h-2 w-full rounded-full bg-foreground/6" />
-        <div className="h-2 w-2/5 rounded-full bg-foreground/6" />
+      <div className="flex w-56 flex-col gap-2.5 rounded-xl bg-modo-surface-5 p-4 shadow-modo-surface-5">
+        <div className="h-3 w-1/2 rounded-full bg-modo-foreground/10" />
+        <div className="mt-1 h-2 w-full rounded-full bg-modo-foreground/6" />
+        <div className="h-2 w-2/5 rounded-full bg-modo-foreground/6" />
         <div className="mt-3 flex flex-wrap justify-end gap-2">
-          <div className="h-6 w-16 rounded-md bg-foreground/10" />
-          <div className="h-6 w-16 rounded-md bg-foreground/10" />
+          <div className="h-6 w-16 rounded-md bg-modo-foreground/10" />
+          <div className="h-6 w-16 rounded-md bg-modo-foreground/10" />
         </div>
       </div>
     </Motion>
-    <span className="text-caption text-muted-foreground">Same exit time — drags on the way out</span>
+    <span className="text-modo-caption text-modo-muted-foreground">Same exit time — drags on the way out</span>
   </div>
   <div className="flex flex-col items-center gap-3">
     <Motion tier="slow">
-      <div className="flex w-56 flex-col gap-2.5 rounded-xl bg-surface-5 p-4 shadow-surface-5">
-        <div className="h-3 w-1/2 rounded-full bg-foreground/10" />
-        <div className="mt-1 h-2 w-full rounded-full bg-foreground/6" />
-        <div className="h-2 w-2/5 rounded-full bg-foreground/6" />
+      <div className="flex w-56 flex-col gap-2.5 rounded-xl bg-modo-surface-5 p-4 shadow-modo-surface-5">
+        <div className="h-3 w-1/2 rounded-full bg-modo-foreground/10" />
+        <div className="mt-1 h-2 w-full rounded-full bg-modo-foreground/6" />
+        <div className="h-2 w-2/5 rounded-full bg-modo-foreground/6" />
         <div className="mt-3 flex flex-wrap justify-end gap-2">
-          <div className="h-6 w-16 rounded-md bg-foreground/10" />
-          <div className="h-6 w-16 rounded-md bg-foreground/10" />
+          <div className="h-6 w-16 rounded-md bg-modo-foreground/10" />
+          <div className="h-6 w-16 rounded-md bg-modo-foreground/10" />
         </div>
       </div>
     </Motion>
-    <span className="text-caption text-muted-foreground">Faster exit — gone a tier quicker</span>
+    <span className="text-modo-caption text-modo-muted-foreground">Faster exit — gone a tier quicker</span>
   </div>
 </div>
 
@@ -65,7 +65,7 @@ Both panels open on `spring.slow`; the left leaves on the same `spring.slow`, th
 
 Each tier beside the components that animate with it.
 
-<div className="flex w-full flex-col divide-y divide-border">
+<div className="flex w-full flex-col divide-y divide-modo-border">
   {[
     ['fast', 'Fluid hover · Focus rings · Checkbox · Radio · Table rows · Card grid · Input copy · Slider · Tabs hover'],
     ['moderate', 'Tooltip · Select · Combobox · Dropdown · Context menu · Tabs indicator · Switch thumb · Selection merge / split · Badge · Button loading · Toast'],
@@ -73,9 +73,9 @@ Each tier beside the components that animate with it.
   ].map(([tier, uses]) => (
     <div key={tier} className="flex flex-col items-start gap-3 py-5 sm:flex-row sm:items-center sm:gap-6">
       <Motion tier={tier} className="shrink-0 sm:w-56">
-        <div className="h-8 w-40 rounded-full bg-foreground" />
+        <div className="h-8 w-40 rounded-full bg-modo-foreground" />
       </Motion>
-      <span className="text-body text-muted-foreground">{uses}</span>
+      <span className="text-modo-body text-modo-muted-foreground">{uses}</span>
     </div>
   ))}
 </div>
@@ -87,14 +87,14 @@ The right side forces reduced motion on to preview it.
 <div className="flex w-full flex-wrap items-start justify-center gap-8">
   <div className="flex flex-col items-center gap-3">
     <Motion tier="slow" reducedMotion="never">
-      <div className="h-20 w-40 rounded-xl bg-surface-5 shadow-surface-5" />
+      <div className="h-20 w-40 rounded-xl bg-modo-surface-5 shadow-modo-surface-5" />
     </Motion>
-    <span className="text-caption text-muted-foreground">Full motion</span>
+    <span className="text-modo-caption text-modo-muted-foreground">Full motion</span>
   </div>
   <div className="flex flex-col items-center gap-3">
     <Motion tier="slow" reducedMotion="always">
-      <div className="h-20 w-40 rounded-xl bg-surface-5 shadow-surface-5" />
+      <div className="h-20 w-40 rounded-xl bg-modo-surface-5 shadow-modo-surface-5" />
     </Motion>
-    <span className="text-caption text-muted-foreground">Reduced motion — opacity only</span>
+    <span className="text-modo-caption text-modo-muted-foreground">Reduced motion — opacity only</span>
   </div>
 </div>

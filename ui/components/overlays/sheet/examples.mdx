@@ -89,8 +89,8 @@ A top or bottom sheet can rest at `snapPoints`: here 40% of the window, then nea
 Wrap the page in `Sheet.Indent` under a `Sheet.Provider` and it eases back while a sheet is open.
 
 <Sheet.Provider>
-  <Sheet.Indent className="flex w-full flex-col items-center gap-3 rounded-xl bg-surface-2 p-8">
-    <span className="text-caption text-muted-foreground">The page behind the sheet</span>
+  <Sheet.Indent className="flex w-full flex-col items-center gap-3 rounded-xl bg-modo-surface-2 p-8">
+    <span className="text-modo-caption text-modo-muted-foreground">The page behind the sheet</span>
     <Sheet>
       <Sheet.Trigger render={<Button variant="secondary">Open sheet</Button>} />
       <Sheet.Content>

@@ -38,7 +38,7 @@ export default function UsagePane({ profiles }: UsagePaneProps) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2 px-2 pt-2">
-        <span className="min-w-0 flex-1 text-caption text-muted-foreground">
+        <span className="min-w-0 flex-1 text-modo-caption text-modo-muted-foreground">
           From your ai-app MCP server. The tick is where an even spend would be by now.
         </span>
         <Badge size="compact" color="violet" className="shrink-0">
@@ -52,7 +52,10 @@ export default function UsagePane({ profiles }: UsagePaneProps) {
           meta={profile.plan}
           actions={
             <span
-              className={cn('pr-1 text-caption', binding ? VERDICT_TEXT[binding.verdict] : 'text-muted-foreground')}
+              className={cn(
+                'pr-1 text-modo-caption',
+                binding ? VERDICT_TEXT[binding.verdict] : 'text-modo-muted-foreground',
+              )}
             >
               {binding ? VERDICT_WORD[binding.verdict] : NO_USAGE}
             </span>
@@ -60,9 +63,9 @@ export default function UsagePane({ profiles }: UsagePaneProps) {
         >
           {limits.map(pace => (
             <div key={pace.limit.label} className={cn('flex items-center gap-2 px-2', size.control, size.text)}>
-              <span className="min-w-0 flex-1 truncate text-foreground">{pace.limit.label}</span>
+              <span className="min-w-0 flex-1 truncate text-modo-foreground">{pace.limit.label}</span>
               <PaceBar pace={pace} className="w-16 shrink-0" />
-              <span className="w-24 shrink-0 whitespace-nowrap text-right text-caption tabular-nums text-muted-foreground">
+              <span className="w-24 shrink-0 whitespace-nowrap text-right text-modo-caption tabular-nums text-modo-muted-foreground">
                 {percent(pace.limit.value)} · {duration(pace.limit.resetsInHours)}
               </span>
             </div>

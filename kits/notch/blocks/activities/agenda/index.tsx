@@ -204,9 +204,9 @@ interface EntryProps {
 function Entry({ event, locale, onJoin }: EntryProps) {
   return (
     <div className="flex min-w-0 items-center gap-2.5 py-1.5">
-      <span className="flex w-15 shrink-0 flex-col whitespace-nowrap text-caption tabular-nums">
-        <span className="text-foreground">{time(event.start, locale)}</span>
-        <span className="text-muted-foreground">{time(event.end, locale)}</span>
+      <span className="flex w-15 shrink-0 flex-col whitespace-nowrap text-modo-caption tabular-nums">
+        <span className="text-modo-foreground">{time(event.start, locale)}</span>
+        <span className="text-modo-muted-foreground">{time(event.end, locale)}</span>
       </span>
       <span
         aria-hidden
@@ -214,7 +214,7 @@ function Entry({ event, locale, onJoin }: EntryProps) {
         style={{ backgroundColor: event.color }}
       />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-body text-foreground">{event.title}</span>
+        <span className="truncate text-modo-body text-modo-foreground">{event.title}</span>
         <Widget.Meta>
           <Widget.MetaItem icon={Clock}>{length(event.end - event.start)}</Widget.MetaItem>
           {event.meetingUrl && <Widget.MetaItem icon={Video}>Video call</Widget.MetaItem>}
@@ -257,7 +257,7 @@ function Day({ label, events, allDay = [], empty, locale, onJoin }: DayProps) {
         <Entry key={event.id} event={event} locale={locale} onJoin={onJoin} />
       ))}
       {!events.length && empty && (
-        <span className="flex h-7 items-center text-body text-muted-foreground">{empty}</span>
+        <span className="flex h-7 items-center text-modo-body text-modo-muted-foreground">{empty}</span>
       )}
     </Widget.Section>
   )
@@ -265,7 +265,9 @@ function Day({ label, events, allDay = [], empty, locale, onJoin }: DayProps) {
 
 function More({ count }: { count: number }) {
   if (count <= 0) return null
-  return <span className="flex h-6 items-center pl-17.5 text-caption text-muted-foreground">{count} more</span>
+  return (
+    <span className="flex h-6 items-center pl-17.5 text-modo-caption text-modo-muted-foreground">{count} more</span>
+  )
 }
 
 interface PartProps {
@@ -282,7 +284,7 @@ function AgendaLeading({ event }: PartProps) {
 function AgendaTrailing({ event }: PartProps) {
   const left = useUntil(event.start)
   return (
-    <span className="flex items-center gap-1 text-caption weight-semibold text-foreground tabular-nums">
+    <span className="flex items-center gap-1 text-modo-caption weight-modo-semibold text-modo-foreground tabular-nums">
       <Dot color={event.color} className="size-1.5" />
       {soon(left)}
     </span>
@@ -307,7 +309,7 @@ function AgendaMinimal({ event, lead = 10 * MINUTE }: MinimalProps) {
       viewBox="0 0 20 20"
       className="size-5.5 -rotate-90"
     >
-      <circle cx="10" cy="10" r="8" fill="none" strokeWidth="2.5" className="stroke-current text-border" />
+      <circle cx="10" cy="10" r="8" fill="none" strokeWidth="2.5" className="stroke-current text-modo-border" />
       <circle
         cx="10"
         cy="10"
@@ -551,7 +553,7 @@ const Agenda = Object.assign(
               </Widget.Section>
             )}
             {!today.length && !tomorrow.length && (
-              <span className="flex h-7 items-center text-body text-muted-foreground">
+              <span className="flex h-7 items-center text-modo-body text-modo-muted-foreground">
                 Nothing else today or tomorrow
               </span>
             )}

@@ -82,9 +82,9 @@ function StatusGlyph({ status, size }: { status: FileRowStatus | 'working'; size
             key={status}
             className={cn(
               'col-start-1 row-start-1 flex',
-              status === 'done' && 'text-status-success',
-              status === 'error' && 'text-destructive',
-              status === 'working' && 'text-muted-foreground',
+              status === 'done' && 'text-modo-status-success',
+              status === 'error' && 'text-modo-destructive',
+              status === 'working' && 'text-modo-muted-foreground',
             )}
             // Under reduced motion the glyphs only fade.
             initial={{ opacity: 0, scale: reduced ? 1 : 0.6 }}
@@ -144,7 +144,7 @@ function FileRow({
       data-status={shown}
       data-disabled={disabled || undefined}
       className={cn(
-        'flex min-w-0 items-center transition-opacity duration-fast',
+        'flex min-w-0 items-center transition-opacity duration-modo-fast',
         size.gap,
         size.itemPx,
         ROW_PAD[size.variant],
@@ -155,7 +155,7 @@ function FileRow({
     >
       <span
         className={cn(
-          'flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground',
+          'flex shrink-0 items-center justify-center overflow-hidden bg-modo-muted text-modo-muted-foreground',
           THUMB[size.variant],
           FIELD_ACTION_RADIUS[shape.variant],
         )}
@@ -168,15 +168,15 @@ function FileRow({
       </span>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className={cn('truncate text-foreground weight-normal', size.text)} title={name}>
+        <span className={cn('truncate text-modo-foreground weight-modo-normal', size.text)} title={name}>
           {name}
         </span>
         {meta != null && meta !== '' && (
           <span
             className={cn(
               'truncate',
-              size.variant === 'compact' ? 'text-caption-compact' : 'text-caption',
-              error ? 'text-destructive weight-medium' : 'text-muted-foreground weight-normal',
+              size.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption',
+              error ? 'text-modo-destructive weight-modo-medium' : 'text-modo-muted-foreground weight-modo-normal',
             )}
           >
             {meta}

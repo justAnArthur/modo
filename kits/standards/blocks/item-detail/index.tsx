@@ -119,7 +119,7 @@ export default function ItemDetail({
   return (
     <div className={cn(PANE, className)}>
       <PaneHeader title={item.title} onClose={onClose}>
-        <span className="text-caption text-muted-foreground">
+        <span className="text-modo-caption text-modo-muted-foreground">
           {item.label ?? item.id} · v{item.version} ·{' '}
           {onOpenPack ? (
             <button type="button" onClick={() => onOpenPack(pack.id)} className={TEXT_LINK}>
@@ -140,7 +140,7 @@ export default function ItemDetail({
       </PaneHeader>
 
       <PaneSection title="Why">
-        <p className="text-body text-foreground">{item.why}</p>
+        <p className="text-modo-body text-modo-foreground">{item.why}</p>
       </PaneSection>
 
       <CheckSection item={item} />
@@ -155,11 +155,13 @@ export default function ItemDetail({
         title="Where it stands"
         aside={coverage.counted ? `${coverage.passing} of ${coverage.counted} pass` : undefined}
       >
-        {having.length === 0 && <p className="text-body text-muted-foreground">No asset here it applies to.</p>}
+        {having.length === 0 && (
+          <p className="text-modo-body text-modo-muted-foreground">No asset here it applies to.</p>
+        )}
         {having.map(({ business, version, rows }) => (
           <div key={business.id} className="flex flex-col gap-1">
             {having.length > 1 && (
-              <span className="text-caption text-muted-foreground">
+              <span className="text-modo-caption text-modo-muted-foreground">
                 {business.name} · v{version}
               </span>
             )}
@@ -182,18 +184,23 @@ export default function ItemDetail({
                     />
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="flex items-baseline justify-between gap-3">
-                        <span className="truncate text-body text-foreground">{assetName(asset)}</span>
+                        <span className="truncate text-modo-body text-modo-foreground">{assetName(asset)}</span>
                         {cell.result && (
-                          <span className="shrink-0 text-caption text-muted-foreground">
+                          <span className="shrink-0 text-modo-caption text-modo-muted-foreground">
                             {ago(cell.result.checked_at, now)}
                           </span>
                         )}
                       </span>
-                      <span className={cn('truncate text-caption text-muted-foreground', line.mono && 'font-mono')}>
+                      <span
+                        className={cn(
+                          'truncate text-modo-caption text-modo-muted-foreground',
+                          line.mono && 'font-modo-mono',
+                        )}
+                      >
                         {line.text}
                       </span>
                     </span>
-                    <ChevronRight strokeWidth={1.5} className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                    <ChevronRight strokeWidth={1.5} className="mt-0.5 size-4 shrink-0 text-modo-muted-foreground" />
                   </FluidHover.Item>
                 )
               })}
@@ -201,7 +208,7 @@ export default function ItemDetail({
           </div>
         ))}
         {before.length > 0 && (
-          <p className="text-caption text-muted-foreground">
+          <p className="text-modo-caption text-modo-muted-foreground">
             {before.map(business => business.name).join(', ')} {before.length === 1 ? 'stays' : 'stay'} on {pack.title}{' '}
             before v{item.since}, which added it.
           </p>

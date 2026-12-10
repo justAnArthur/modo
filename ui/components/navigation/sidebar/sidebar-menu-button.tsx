@@ -34,12 +34,12 @@ export const sidebarMenuButtonVariants = cva(
   // rule per state, not a class per count, badge and reveal. A disabled row
   // passes pointer events through to the row (a browser sends none to a
   // disabled button), so the fluid hover still sees the moves and skips it.
-  'peer/menu-button relative z-10 flex w-full cursor-pointer select-none items-center gap-2 pl-2 text-left outline-none disabled:opacity-50 disabled:pointer-events-none transition-[padding] duration-fast pr-[var(--row-gutter)] group-hover/menu-item:pr-[var(--row-gutter-hover)] group-focus-within/menu-item:pr-[var(--row-gutter-hover)] group-hover/menu-sub-item:pr-[var(--row-gutter-hover)] group-focus-within/menu-sub-item:pr-[var(--row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-item:pr-[var(--row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-sub-item:pr-[var(--row-gutter-hover)]',
+  'peer/menu-button relative z-10 flex w-full cursor-pointer select-none items-center gap-2 pl-2 text-left outline-none disabled:opacity-50 disabled:pointer-events-none transition-[padding] duration-modo-fast pr-[var(--modo-ui-row-gutter)] group-hover/menu-item:pr-[var(--modo-ui-row-gutter-hover)] group-focus-within/menu-item:pr-[var(--modo-ui-row-gutter-hover)] group-hover/menu-sub-item:pr-[var(--modo-ui-row-gutter-hover)] group-focus-within/menu-sub-item:pr-[var(--modo-ui-row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-item:pr-[var(--modo-ui-row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-sub-item:pr-[var(--modo-ui-row-gutter-hover)]',
   {
     variants: {
       variant: {
         default: '',
-        outline: 'border border-border bg-background',
+        outline: 'border border-modo-border bg-modo-background',
       },
     },
     defaultVariants: { variant: 'default' },
@@ -123,8 +123,8 @@ const SidebarMenuButton = forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(
             size={sizeClasses.icon}
             strokeWidth={lit ? 2 : 1.5}
             className={cn(
-              'shrink-0 transition-[color,stroke-width] duration-fast',
-              lit ? 'text-foreground' : 'text-muted-foreground',
+              'shrink-0 transition-[color,stroke-width] duration-modo-fast',
+              lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
             )}
           />
         )}
@@ -135,14 +135,14 @@ const SidebarMenuButton = forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(
           >
             <span
               className={cn(
-                'size-2 rounded-full transition-colors duration-fast',
+                'size-2 rounded-full transition-colors duration-modo-fast',
                 resolvedDot === 'filled'
                   ? lit
-                    ? 'bg-foreground/60'
-                    : 'bg-muted-foreground/50'
+                    ? 'bg-modo-foreground/60'
+                    : 'bg-modo-muted-foreground/50'
                   : lit
-                    ? 'border border-foreground/60'
-                    : 'border border-muted-foreground/50',
+                    ? 'border border-modo-foreground/60'
+                    : 'border border-modo-muted-foreground/50',
               )}
             />
           </span>
@@ -157,7 +157,7 @@ const SidebarMenuButton = forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(
                 size={sizeClasses.icon}
                 strokeWidth={1.5}
                 className={cn(
-                  'text-muted-foreground transition-opacity duration-fast',
+                  'text-modo-muted-foreground transition-opacity duration-modo-fast',
                   subOpen
                     ? 'opacity-0 group-hover/parent-row:opacity-100 group-focus-within/parent-row:opacity-100'
                     : 'opacity-100',
@@ -198,7 +198,7 @@ const SidebarMenuButton = forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(
         // The chevron takes the trailing slot: a collapsible row keeps the widened gutter at rest.
         style: {
           ...gutterVars(item),
-          ...(collapsible && { '--row-gutter': 'var(--row-gutter-hover)' }),
+          ...(collapsible && { '--modo-ui-row-gutter': 'var(--modo-ui-row-gutter-hover)' }),
           ...style,
         } as CSSProperties,
       },

@@ -1,0 +1,49 @@
+/*
+ * The docs chrome's element roles (modo's type contract: `--font-size-<el>`,
+ * `--line-height-<el>`, `--font-weight-<el>`, `--color-<el>`) on modo-ui's
+ * type roles, following Fluid Functionalism's rules: headings in foreground,
+ * text muted. Imported by docs/contract.css, and part of compat.css.
+ */
+
+:root {
+  --font-size-h1: var(--modo-ui-text-display);
+  --line-height-h1: var(--modo-ui-leading-display);
+  --font-weight-h1: var(--modo-ui-font-weight-bold);
+  --color-h1: var(--modo-ui-foreground);
+
+  --font-size-h2: var(--modo-ui-text-title);
+  --line-height-h2: var(--modo-ui-leading-title);
+  --font-weight-h2: var(--modo-ui-font-weight-semibold);
+  --color-h2: var(--modo-ui-foreground);
+
+  --font-size-h3: var(--modo-ui-text-subtitle);
+  --line-height-h3: var(--modo-ui-leading-subtitle);
+  --font-weight-h3: var(--modo-ui-font-weight-semibold);
+  --color-h3: var(--modo-ui-foreground);
+
+  --font-size-h4: var(--modo-ui-text-body);
+  --line-height-h4: var(--modo-ui-leading-body);
+  --font-weight-h4: var(--modo-ui-font-weight-semibold);
+  --color-h4: var(--modo-ui-foreground);
+
+  --font-size-p: var(--modo-ui-text-body);
+  --line-height-p: var(--modo-ui-leading-body);
+  --font-weight-p: var(--modo-ui-font-weight-normal);
+  --color-p: var(--modo-ui-muted-foreground);
+
+  --font-size-lead: var(--modo-ui-text-body);
+  --line-height-lead: var(--modo-ui-leading-body);
+  --font-weight-lead: var(--modo-ui-font-weight-normal);
+  --color-lead: var(--modo-ui-muted-foreground);
+
+  --font-size-eyebrow: var(--modo-ui-text-caption);
+  --line-height-eyebrow: var(--modo-ui-leading-caption);
+  --font-weight-eyebrow: var(--modo-ui-font-weight-medium);
+  --color-eyebrow: var(--modo-ui-muted-foreground);
+
+  --font-size-sm: var(--modo-ui-text-caption);
+  --line-height-sm: var(--modo-ui-leading-caption);
+
+  --font-size-xs: var(--modo-ui-text-micro);
+  --line-height-xs: var(--modo-ui-leading-micro);
+}

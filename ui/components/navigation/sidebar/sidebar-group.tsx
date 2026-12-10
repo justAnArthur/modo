@@ -157,7 +157,7 @@ const SidebarGroupLabel = forwardRef<HTMLDivElement, SidebarGroupLabelProps>(
     ) : (
       content
     )
-    const textClass = size.variant === 'compact' ? 'text-caption-compact' : 'text-caption'
+    const textClass = size.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption'
 
     if (!group) {
       return slotElement(
@@ -167,7 +167,7 @@ const SidebarGroupLabel = forwardRef<HTMLDivElement, SidebarGroupLabelProps>(
           ref: ref as Ref<HTMLElement>,
           'data-sidebar': 'group-label',
           className: cn(
-            'flex h-8 shrink-0 items-center gap-2 px-2 text-muted-foreground/70 outline-none',
+            'flex h-8 shrink-0 items-center gap-2 px-2 text-modo-muted-foreground/70 outline-none',
             textClass,
             className,
           ),
@@ -194,13 +194,13 @@ const SidebarGroupLabel = forwardRef<HTMLDivElement, SidebarGroupLabelProps>(
         // own 8px: 28n + 6.
         style:
           group.actionsCount > 0
-            ? ({ '--group-actions-pad': `${group.actionsCount * 28 + 6}px` } as CSSProperties)
+            ? ({ '--modo-ui-group-actions-pad': `${group.actionsCount * 28 + 6}px` } as CSSProperties)
             : undefined,
         className: cn(
-          'flex h-8 w-full shrink-0 cursor-pointer select-none items-center gap-2 px-2 text-left text-muted-foreground/70 outline-none',
-          'transition-colors duration-fast hover:text-muted-foreground',
-          group.actionsCount > 0 && 'pr-[var(--group-actions-pad)]',
-          'focus-visible:ring-1 focus-visible:ring-focus-ring',
+          'flex h-8 w-full shrink-0 cursor-pointer select-none items-center gap-2 px-2 text-left text-modo-muted-foreground/70 outline-none',
+          'transition-colors duration-modo-fast hover:text-modo-muted-foreground',
+          group.actionsCount > 0 && 'pr-[var(--modo-ui-group-actions-pad)]',
+          'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           shape.item,
           textClass,
           className,
@@ -257,16 +257,16 @@ const SidebarGroupAction = forwardRef<HTMLButtonElement, SidebarGroupActionProps
         className: cn(
           // right-3.5 centres the 24px box 26px from the inner edge: the rows' badge and action axis.
           inCluster ? 'relative' : 'absolute right-3.5 top-3',
-          'flex size-6 items-center justify-center text-muted-foreground outline-none',
-          'hover:bg-hover hover:text-foreground transition-colors duration-fast',
-          'focus-visible:ring-1 focus-visible:ring-focus-ring',
+          'flex size-6 items-center justify-center text-modo-muted-foreground outline-none',
+          'hover:bg-modo-hover hover:text-modo-foreground transition-colors duration-modo-fast',
+          'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           // Bare icons at a 1.5 stroke, 2 on hover: Button's icon-only treatment.
-          '[&_svg]:size-[var(--icon-size)] [&_svg]:shrink-0 [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-fast hover:[&_svg]:stroke-[2]',
+          '[&_svg]:size-[var(--modo-ui-icon-size)] [&_svg]:shrink-0 [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-modo-fast hover:[&_svg]:stroke-[2]',
           shape.item,
           className,
         ),
         ...props,
-        style: { '--icon-size': `${size.icon}px`, ...style } as CSSProperties,
+        style: { '--modo-ui-icon-size': `${size.icon}px`, ...style } as CSSProperties,
       },
       content,
     )

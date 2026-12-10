@@ -47,7 +47,7 @@ const FilePreviewTile = forwardRef<HTMLDivElement, FilePreviewTileProps>(functio
           }}
           aria-label={`Remove ${file.name}`}
           // Pinned to the light scheme so the badge keeps one contrast over any image.
-          className="light absolute top-1 right-1 w-5 h-5 rounded-full bg-foreground text-background opacity-0 group-hover/tile:opacity-100 transition-opacity duration-fast flex items-center justify-center cursor-pointer outline-none focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-focus-ring"
+          className="light absolute top-1 right-1 w-5 h-5 rounded-full bg-modo-foreground text-modo-background opacity-0 group-hover/tile:opacity-100 transition-opacity duration-modo-fast flex items-center justify-center cursor-pointer outline-none focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-modo-focus-ring"
         >
           <XIcon size={12} strokeWidth={2.5} />
         </button>

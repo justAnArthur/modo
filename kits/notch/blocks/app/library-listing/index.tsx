@@ -113,11 +113,11 @@ function EntryIcon({ icon = Puzzle, size }: { icon?: IconComponent | string; siz
     )
 
   const Icon = icon
-  if (size === 'row') return <Icon size={16} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+  if (size === 'row') return <Icon size={16} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
   return (
     <span
       className={cn(
-        'flex size-12 shrink-0 items-center justify-center bg-muted text-muted-foreground ring-1 ring-border',
+        'flex size-12 shrink-0 items-center justify-center bg-modo-muted text-modo-muted-foreground ring-1 ring-modo-border',
         shape.container,
       )}
     >
@@ -156,8 +156,8 @@ function versionOf(entry: LibraryEntry) {
 
 /** Why the entry can't be used as it is: an incompatibility or a failure, else nothing. */
 function Problem({ state }: { state: LibraryEntryState }) {
-  if (state.status === 'incompatible') return <span className="text-status-warning">{state.reason}</span>
-  if (state.status === 'error') return <span className="text-status-error">{state.message}</span>
+  if (state.status === 'incompatible') return <span className="text-modo-status-warning">{state.reason}</span>
+  if (state.status === 'error') return <span className="text-modo-status-error">{state.message}</span>
   return null
 }
 
@@ -195,7 +195,7 @@ function EntryAction({ entry, onInstall, onUpdate, onUninstall }: LibraryActions
   if (state.status === 'installing')
     return (
       <span className="flex min-w-0 items-center gap-2 pr-3">
-        <span className="truncate text-caption text-muted-foreground">{state.phase}</span>
+        <span className="truncate text-modo-caption text-modo-muted-foreground">{state.phase}</span>
         <Progress
           className="w-20 shrink-0"
           value={state.progress}
@@ -218,7 +218,7 @@ function Chips({ entry, permissionInfo }: { entry: LibraryEntry; permissionInfo:
       {permissions.map(id => (
         <Badge key={id} variant="outline" size="compact">
           <span className="inline-flex items-center gap-1">
-            <ShieldCheck size={12} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+            <ShieldCheck size={12} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
             {permissionInfo[id]?.label ?? id}
           </span>
         </Badge>
@@ -226,7 +226,7 @@ function Chips({ entry, permissionInfo }: { entry: LibraryEntry; permissionInfo:
       {hosts.map(host => (
         <Badge key={host} variant="outline" size="compact">
           <span className="inline-flex items-center gap-1">
-            <Globe size={12} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+            <Globe size={12} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
             {host}
           </span>
         </Badge>
@@ -270,10 +270,10 @@ function LibraryDetail({
         <EntryIcon icon={entry.icon} size="hero" />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="flex min-w-0 items-center gap-2">
-            <span className="truncate text-subtitle weight-semibold text-foreground">{entry.name}</span>
+            <span className="truncate text-modo-subtitle weight-modo-semibold text-modo-foreground">{entry.name}</span>
             <StateBadge state={state} />
           </span>
-          <span className="truncate text-caption text-muted-foreground">
+          <span className="truncate text-modo-caption text-modo-muted-foreground">
             {[versionOf(entry), entry.author && `by ${entry.author}`].filter(Boolean).join(' · ')}
           </span>
         </div>
@@ -293,7 +293,7 @@ function LibraryDetail({
         <Progress label={state.phase} showValue value={state.progress} max={1} format={{ style: 'percent' }} />
       )}
       {(state.status === 'incompatible' || state.status === 'error') && (
-        <p className="m-0 text-body">
+        <p className="m-0 text-modo-body">
           <Problem state={state} />
         </p>
       )}
@@ -304,7 +304,7 @@ function LibraryDetail({
             <div
               key={i}
               className={cn(
-                'aspect-[16/10] w-64 shrink-0 snap-start overflow-hidden ring-1 ring-border [&>img]:size-full [&>img]:object-cover',
+                'aspect-[16/10] w-64 shrink-0 snap-start overflow-hidden ring-1 ring-modo-border [&>img]:size-full [&>img]:object-cover',
                 shape.container,
               )}
             >
@@ -314,7 +314,7 @@ function LibraryDetail({
         </div>
       )}
 
-      <div className="text-body text-foreground">{entry.details ?? entry.description}</div>
+      <div className="text-modo-body text-modo-foreground">{entry.details ?? entry.description}</div>
 
       <List>
         {permissions.length > 0 && (
@@ -324,7 +324,7 @@ function LibraryDetail({
                 key={id}
                 label={
                   <span className="flex min-w-0 items-center gap-2">
-                    <ShieldCheck size={16} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+                    <ShieldCheck size={16} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
                     <span className="truncate">{permissionInfo[id]?.label ?? id}</span>
                   </span>
                 }
@@ -340,7 +340,7 @@ function LibraryDetail({
                 key={host}
                 label={
                   <span className="flex min-w-0 items-center gap-2">
-                    <Globe size={16} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+                    <Globe size={16} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
                     <span className="truncate">{host}</span>
                   </span>
                 }
@@ -349,16 +349,16 @@ function LibraryDetail({
           </List.Section>
         )}
         <List.Section title="Information">
-          <List.Row label={<span className="text-muted-foreground">Version</span>}>
-            <span className="min-w-0 truncate pr-3 text-body text-foreground">{versionOf(entry)}</span>
+          <List.Row label={<span className="text-modo-muted-foreground">Version</span>}>
+            <span className="min-w-0 truncate pr-3 text-modo-body text-modo-foreground">{versionOf(entry)}</span>
           </List.Row>
           {entry.author && (
-            <List.Row label={<span className="text-muted-foreground">Author</span>}>
-              <span className="min-w-0 truncate pr-3 text-body text-foreground">{entry.author}</span>
+            <List.Row label={<span className="text-modo-muted-foreground">Author</span>}>
+              <span className="min-w-0 truncate pr-3 text-modo-body text-modo-foreground">{entry.author}</span>
             </List.Row>
           )}
           {entry.source && (
-            <List.Row label={<span className="text-muted-foreground">Source</span>}>
+            <List.Row label={<span className="text-modo-muted-foreground">Source</span>}>
               <Button
                 variant="link"
                 className="min-w-0 pr-3"
@@ -479,7 +479,7 @@ const LibraryListing = Object.assign(
                 <span className="flex min-w-0 items-center gap-2">
                   <EntryIcon icon={entry.icon} size="row" />
                   <span className="truncate">{entry.name}</span>
-                  <span className="shrink-0 text-caption text-muted-foreground">{versionOf(entry)}</span>
+                  <span className="shrink-0 text-modo-caption text-modo-muted-foreground">{versionOf(entry)}</span>
                   <StateBadge state={entry.state} />
                 </span>
               }

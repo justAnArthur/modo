@@ -40,6 +40,7 @@
     "lib/*.ts",
     "lib/*.tsx",
     "lib/cn",
+    "codemod",
     "primitives",
     "components",
     "blocks",
@@ -88,6 +89,16 @@
       "types": "./dist/lib/animate.d.ts",
       "source": "./lib/animate.ts",
       "default": "./dist/lib/animate.js"
+    },
+    "./lib/cn/config": {
+      "types": "./dist/lib/cn/config.d.ts",
+      "source": "./lib/cn/config.ts",
+      "default": "./dist/lib/cn/config.js"
+    },
+    "./lib/corner": {
+      "types": "./dist/lib/corner.d.ts",
+      "source": "./lib/corner.ts",
+      "default": "./dist/lib/corner.js"
     },
     "./lib/date-locale": {
       "types": "./dist/lib/date-locale.d.ts",
@@ -334,6 +345,8 @@
       "default": "./dist/docs/vite.js"
     },
     "./docs/chrome.css": "./docs/chrome.css",
+    "./docs/contract.css": "./docs/contract.css",
+    "./docs/elements.css": "./docs/elements.css",
     "./unocss": {
       "types": "./dist/preset.d.ts",
       "default": "./dist/preset.js"
@@ -342,6 +355,12 @@
     "./base.css": "./dist/base.css",
     "./tokens.css": "./dist/tokens.css",
     "./tailwind.css": "./dist/tailwind.css",
+    "./compat.css": "./dist/compat.css",
+    "./tailwind-compat.css": "./dist/tailwind-compat.css",
+    "./codemod/v4": {
+      "types": "./dist/codemod/v4.d.ts",
+      "default": "./dist/codemod/v4.js"
+    },
     "./tokens/*": "./tokens/*",
     "./package.json": "./package.json"
   },

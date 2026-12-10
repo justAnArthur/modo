@@ -32,9 +32,9 @@ export function ThreadPage({ section, thread }: ThreadPageProps) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h1 className="text-title weight-semibold text-foreground">{thread.label}</h1>
+        <h1 className="text-modo-title weight-modo-semibold text-modo-foreground">{thread.label}</h1>
         <div className="flex items-center gap-2">
-          <span className="text-caption text-muted-foreground">{section}</span>
+          <span className="text-modo-caption text-modo-muted-foreground">{section}</span>
           <Badge variant="dot" color={status.color} size="compact">
             {status.label}
           </Badge>
@@ -48,7 +48,7 @@ export function ThreadPage({ section, thread }: ThreadPageProps) {
               <Card.Description>{update.text}</Card.Description>
             </Card.Header>
             <Card.Footer>
-              <span className="text-caption text-muted-foreground">{update.when}</span>
+              <span className="text-modo-caption text-modo-muted-foreground">{update.when}</span>
             </Card.Footer>
           </Card>
         ))}

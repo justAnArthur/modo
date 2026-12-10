@@ -30,7 +30,7 @@ const LIFT = { popup: 2, panel: 4 } as const
 /**
  * Lifts the overlay off its substrate, re-provides that level for what is
  * inside, and renders `MorphSurface` with the level's background. Popups keep
- * a fixed `shadow-surface-3`; panels take the shadow of their level.
+ * a fixed `shadow-modo-surface-3`; panels take the shadow of their level.
  */
 export function PopupSurface({ morph, lift = 'popup', radius, className, children }: PopupSurfaceProps) {
   const shape = useShape()

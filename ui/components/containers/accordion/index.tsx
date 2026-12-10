@@ -259,7 +259,7 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
               shape.item,
               sizeClasses.px,
               sizeClasses.variant === 'compact' ? 'py-1' : 'py-2',
-              !group && 'focus-visible:ring-1 focus-visible:ring-focus-ring focus-visible:ring-offset-0',
+              !group && 'focus-visible:ring-1 focus-visible:ring-modo-focus-ring focus-visible:ring-offset-0',
               className,
             )}
             {...props}
@@ -271,9 +271,9 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
             ) : (
               <span
                 className={cn(
-                  'block min-w-0 flex-1 text-left transition-[color] duration-fast',
+                  'block min-w-0 flex-1 text-left transition-[color] duration-modo-fast',
                   sizeClasses.text,
-                  lit ? 'text-foreground' : 'text-muted-foreground',
+                  lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
                 )}
               >
                 {children}
@@ -289,8 +289,8 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
                   size={sizeClasses.icon}
                   strokeWidth={lit ? 2 : 1.5}
                   className={cn(
-                    'transition-[color,stroke-width] duration-fast',
-                    lit ? 'text-foreground' : 'text-muted-foreground',
+                    'transition-[color,stroke-width] duration-modo-fast',
+                    lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
                   )}
                 />
               </motion.span>
@@ -319,7 +319,10 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
         <AnimatePresence>
           {isOpen && highlight === 'trigger' && isHovered && (
             <motion.div
-              className={cn('absolute inset-0 bg-accent/20 dark:bg-accent/12 pointer-events-none', shape.bg)}
+              className={cn(
+                'absolute inset-0 bg-modo-accent/20 modo-dark:bg-modo-accent/12 pointer-events-none',
+                shape.bg,
+              )}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               // A state tint rides the moderate tier; the hover fill below tracks the pointer and stays fast.
@@ -331,7 +334,7 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
         <AnimatePresence>
           {isHovered && (
             <motion.div
-              className={cn('absolute inset-0 z-1 bg-hover pointer-events-none', shape.bg)}
+              className={cn('absolute inset-0 z-1 bg-modo-hover pointer-events-none', shape.bg)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: spring.fast.exit }}

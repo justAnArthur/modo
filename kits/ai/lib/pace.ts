@@ -74,7 +74,7 @@ export function percent(share: number) {
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
 export const VERDICT_TEXT: Record<Verdict, string> = {
-  free: 'text-muted-foreground',
-  watch: 'text-status-warning',
-  tight: 'text-status-error',
+  free: 'text-modo-muted-foreground',
+  watch: 'text-modo-status-warning',
+  tight: 'text-modo-status-error',
 }

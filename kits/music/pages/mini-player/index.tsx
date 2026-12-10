@@ -22,9 +22,9 @@ export default function MiniPlayerScreen() {
   const shape = useShape()
   const demo = useDemoPlayer()
   return (
-    <div className="flex w-full flex-col items-end gap-2 rounded-box bg-muted pb-8">
-      <div className="flex h-7 w-full items-center justify-end gap-4 border-b border-border px-4 text-caption text-foreground">
-        <span className="flex items-center gap-1.5 rounded-glyph bg-active px-1.5">
+    <div className="flex w-full flex-col items-end gap-2 rounded-modo-box bg-modo-muted pb-8">
+      <div className="flex h-7 w-full items-center justify-end gap-4 border-b border-modo-border px-4 text-modo-caption text-modo-foreground">
+        <span className="flex items-center gap-1.5 rounded-modo-glyph bg-modo-active px-1.5">
           <Music className="size-3.5" strokeWidth={1.5} />
           <span className="max-w-32 truncate">{demo.player.track?.title}</span>
         </span>

@@ -35,7 +35,7 @@ function HookCard({
   if (hook.lastRun) {
     facts.push([
       'Last run',
-      <span key="r" className={cn(hook.lastRun.exit !== 0 && 'text-destructive')}>
+      <span key="r" className={cn(hook.lastRun.exit !== 0 && 'text-modo-destructive')}>
         {hook.lastRun.when} · exit {hook.lastRun.exit}
       </span>,
     ])
@@ -101,7 +101,7 @@ export default function Hooks({ hooks, configDir, defaultOpen, onAdd, onRun, onE
               value={key(hook)}
               index={i}
               label={`${hook.event} · ${hook.matcher}`}
-              caption={<span className="font-mono">{hook.command}</span>}
+              caption={<span className="font-modo-mono">{hook.command}</span>}
               meta={
                 <>
                   {hook.lastRun && hook.lastRun.exit !== 0 && (
@@ -109,7 +109,7 @@ export default function Hooks({ hooks, configDir, defaultOpen, onAdd, onRun, onE
                       Failed
                     </Badge>
                   )}
-                  <span className="text-caption">{hook.scope}</span>
+                  <span className="text-modo-caption">{hook.scope}</span>
                 </>
               }
             >

@@ -18,10 +18,10 @@ import type { LucideIcon } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
-const TITLE: Record<SizeVariant, string> = { default: 'text-title', compact: 'text-title-compact' }
-const SUBTITLE: Record<SizeVariant, string> = { default: 'text-body', compact: 'text-body-compact' }
-const CAPTION: Record<SizeVariant, string> = { default: 'text-caption', compact: 'text-caption-compact' }
-const FIGURE: Record<SizeVariant, string> = { default: 'text-display', compact: 'text-display-compact' }
+const TITLE: Record<SizeVariant, string> = { default: 'text-modo-title', compact: 'text-modo-title-compact' }
+const SUBTITLE: Record<SizeVariant, string> = { default: 'text-modo-body', compact: 'text-modo-body-compact' }
+const CAPTION: Record<SizeVariant, string> = { default: 'text-modo-caption', compact: 'text-modo-caption-compact' }
+const FIGURE: Record<SizeVariant, string> = { default: 'text-modo-display', compact: 'text-modo-display-compact' }
 const GAP: Record<SizeVariant, string> = { default: 'gap-5', compact: 'gap-4' }
 const ASIDE: Record<SizeVariant, string> = { default: 'pl-5', compact: 'pl-4' }
 const META_ICON: Record<SizeVariant, number> = { default: 14, compact: 12 }
@@ -44,7 +44,11 @@ function WidgetHeader({ icon: Icon, children, trailing, className }: WidgetHeade
   const size = useSize()
   return (
     <div
-      className={cn('flex h-6 min-w-0 items-center gap-1.5 text-muted-foreground', CAPTION[size.variant], className)}
+      className={cn(
+        'flex h-6 min-w-0 items-center gap-1.5 text-modo-muted-foreground',
+        CAPTION[size.variant],
+        className,
+      )}
     >
       {Icon && <Icon size={META_ICON[size.variant]} strokeWidth={1.5} className="shrink-0" />}
       <span className="min-w-0 flex-1 truncate">{children}</span>
@@ -68,7 +72,9 @@ function WidgetTitle({ children, leading, className }: WidgetTitleProps) {
   return (
     <div className={cn('flex min-w-0 items-center gap-2', className)}>
       {leading}
-      <span className={cn('min-w-0 truncate weight-semibold text-foreground', TITLE[size.variant])}>{children}</span>
+      <span className={cn('min-w-0 truncate weight-modo-semibold text-modo-foreground', TITLE[size.variant])}>
+        {children}
+      </span>
     </div>
   )
 }
@@ -77,7 +83,7 @@ function WidgetTitle({ children, leading, className }: WidgetTitleProps) {
 function WidgetSubtitle({ children, className }: { children: ReactNode; className?: string }) {
   const size = useSize()
   return (
-    <span className={cn('block min-w-0 truncate text-muted-foreground', SUBTITLE[size.variant], className)}>
+    <span className={cn('block min-w-0 truncate text-modo-muted-foreground', SUBTITLE[size.variant], className)}>
       {children}
     </span>
   )
@@ -99,12 +105,12 @@ interface WidgetFigureProps {
 /** A widget's hero number on the display role, its unit beside it on the title role, digits tabular. */
 function WidgetFigure({ value, unit, prefix, color, className }: WidgetFigureProps) {
   const size = useSize()
-  const small = cn('weight-semibold text-muted-foreground', TITLE[size.variant])
+  const small = cn('weight-modo-semibold text-modo-muted-foreground', TITLE[size.variant])
   return (
     <span className={cn('flex min-w-0 items-baseline gap-1.5 whitespace-nowrap tabular-nums', className)}>
       {prefix && <span className={small}>{prefix}</span>}
       <span
-        className={cn('weight-bold', FIGURE[size.variant], color ? undefined : 'text-foreground')}
+        className={cn('weight-modo-bold', FIGURE[size.variant], color ? undefined : 'text-modo-foreground')}
         style={color ? { color } : undefined}
       >
         {value}
@@ -138,7 +144,7 @@ function WidgetMeta({ children, className }: { children: ReactNode; className?: 
   return (
     <div
       className={cn(
-        'flex min-w-0 items-center gap-3 overflow-hidden whitespace-nowrap text-muted-foreground tabular-nums',
+        'flex min-w-0 items-center gap-3 overflow-hidden whitespace-nowrap text-modo-muted-foreground tabular-nums',
         CAPTION[size.variant],
         className,
       )}
@@ -189,7 +195,7 @@ function WidgetAction({
         aria-label={label}
         aria-pressed={pressed}
         disabled={disabled}
-        className={cn(lit && 'text-foreground')}
+        className={cn(lit && 'text-modo-foreground')}
         style={pressed && color ? ({ color } as CSSProperties) : undefined}
         onClick={onClick}
       >
@@ -251,16 +257,16 @@ function WidgetMessage({
       <div className="flex w-full max-w-120 items-center gap-4">
         <span
           className={cn(
-            'flex size-12 shrink-0 items-center justify-center rounded-xl text-muted-foreground',
+            'flex size-12 shrink-0 items-center justify-center rounded-xl text-modo-muted-foreground',
             SURFACE_BG[level],
           )}
         >
           <Icon size={20} strokeWidth={1.5} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className={cn('weight-semibold text-foreground', SUBTITLE[size.variant])}>{title}</span>
+          <span className={cn('weight-modo-semibold text-modo-foreground', SUBTITLE[size.variant])}>{title}</span>
           {description && (
-            <span className={cn('text-pretty text-muted-foreground', CAPTION[size.variant])}>{description}</span>
+            <span className={cn('text-pretty text-modo-muted-foreground', CAPTION[size.variant])}>{description}</span>
           )}
         </div>
         {(onAction || actions) && (
@@ -294,7 +300,7 @@ function WidgetSection({ label, trailing, children, className }: WidgetSectionPr
   const size = useSize()
   return (
     <section className={cn('flex min-w-0 flex-col', className)}>
-      <div className={cn('flex h-6 min-w-0 items-center gap-2 text-muted-foreground', CAPTION[size.variant])}>
+      <div className={cn('flex h-6 min-w-0 items-center gap-2 text-modo-muted-foreground', CAPTION[size.variant])}>
         <span className="shrink-0">{label}</span>
         {trailing && <span className="flex min-w-0 flex-1 items-center justify-end gap-1.5">{trailing}</span>}
       </div>
@@ -323,15 +329,18 @@ function WidgetRow({ leading, color, children, trailing, className }: WidgetRowP
     <div className={cn('flex h-7 min-w-0 items-center gap-2.5', SUBTITLE[size.variant], className)}>
       {leading !== undefined && (
         <span
-          className={cn('w-15 shrink-0 whitespace-nowrap tabular-nums text-muted-foreground', CAPTION[size.variant])}
+          className={cn(
+            'w-15 shrink-0 whitespace-nowrap tabular-nums text-modo-muted-foreground',
+            CAPTION[size.variant],
+          )}
         >
           {leading}
         </span>
       )}
       {color && <span aria-hidden className="h-3.5 w-0.75 shrink-0 rounded-full" style={{ backgroundColor: color }} />}
-      <span className="min-w-0 flex-1 truncate text-foreground">{children}</span>
+      <span className="min-w-0 flex-1 truncate text-modo-foreground">{children}</span>
       {trailing && (
-        <span className={cn('flex shrink-0 items-center gap-1 text-muted-foreground', CAPTION[size.variant])}>
+        <span className={cn('flex shrink-0 items-center gap-1 text-modo-muted-foreground', CAPTION[size.variant])}>
           {trailing}
         </span>
       )}
@@ -352,7 +361,7 @@ function WidgetChip({ color, children }: WidgetChipProps) {
   return (
     <span
       className={cn(
-        'inline-flex h-5 min-w-0 items-center gap-1.5 rounded-full px-2 text-micro text-foreground',
+        'inline-flex h-5 min-w-0 items-center gap-1.5 rounded-full px-2 text-modo-micro text-modo-foreground',
         SURFACE_BG[level],
       )}
     >
@@ -450,7 +459,7 @@ const Widget = Object.assign(
             {aside && (
               <div
                 className={cn(
-                  'flex w-[42%] min-w-0 shrink-0 flex-col border-l border-border @max-[30rem]:hidden',
+                  'flex w-[42%] min-w-0 shrink-0 flex-col border-l border-modo-border @max-[30rem]:hidden',
                   justify,
                   ASIDE[step.variant],
                 )}

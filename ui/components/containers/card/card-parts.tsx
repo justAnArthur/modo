@@ -60,7 +60,7 @@ const CardTitle = forwardRef<HTMLSpanElement, CardTitleProps>(
         lit
         trim={orientation === 'inline'}
         truncate="inherit"
-        className={cn('leading-snug', compact ? 'text-subtitle-compact' : 'text-subtitle', className)}
+        className={cn('leading-snug', compact ? 'text-modo-subtitle-compact' : 'text-modo-subtitle', className)}
         {...props}
       >
         {children}
@@ -82,8 +82,8 @@ const CardDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLPara
         ref={ref}
         data-slot="card-description"
         className={cn(
-          'leading-normal text-muted-foreground',
-          compact ? 'text-subtitle-compact' : 'text-subtitle',
+          'leading-normal text-modo-muted-foreground',
+          compact ? 'text-modo-subtitle-compact' : 'text-modo-subtitle',
           className,
         )}
         {...props}
@@ -152,8 +152,8 @@ const CardEyebrow = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>
       ref={ref}
       data-slot="card-eyebrow"
       className={cn(
-        compact ? 'text-caption-compact' : 'text-caption',
-        'text-muted-foreground weight-semibold',
+        compact ? 'text-modo-caption-compact' : 'text-modo-caption',
+        'text-modo-muted-foreground weight-modo-semibold',
         className,
       )}
       {...props}
@@ -175,7 +175,7 @@ const CardDivider = forwardRef<HTMLDivElement, SeparatorProps>(({ className, ori
       {...props}
       orientation={vertical ? 'vertical' : 'horizontal'}
       className={cn(
-        'bg-border/60',
+        'bg-modo-border/60',
         vertical ? (compact ? 'my-2.5' : 'my-3.5') : compact ? 'mt-2.5' : 'mt-3',
         className,
       )}

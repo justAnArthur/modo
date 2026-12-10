@@ -99,7 +99,7 @@ function badged(Icon: IconComponent, count: number): IconComponent {
         <Icon {...props} />
         <span
           aria-hidden
-          className="absolute -right-2 -top-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-foreground px-1 text-micro leading-none ring-2 ring-background tabular-nums text-background"
+          className="absolute -right-2 -top-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-modo-foreground px-1 text-modo-micro leading-none ring-2 ring-modo-background tabular-nums text-modo-background"
         >
           {count}
         </span>
@@ -252,7 +252,7 @@ export default function SidePane({
               </Tooltip>
             )}
           </div>
-          <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade">
+          <ScrollArea className="min-h-0 flex-1" viewportClassName="modo-scroll-fade">
             <Tabs.Panel value={shown} className="px-2 pb-4 [contain:inline-size]">
               {CONTENT[shown](data, paneProps)}
             </Tabs.Panel>

@@ -108,7 +108,7 @@ function Highlighted({ text, query }: { text: string; query: string }) {
     <>
       {parts.map((part, i) =>
         part.match ? (
-          <mark key={i} className="rounded-glyph bg-status-warning/16 text-foreground">
+          <mark key={i} className="rounded-modo-glyph bg-modo-status-warning/16 text-modo-foreground">
             {part.text}
           </mark>
         ) : (
@@ -157,19 +157,19 @@ function HitRow({
       onPointerMove={() => onHover(index)}
       onClick={onOpen}
       className={cn(
-        'relative z-10 flex cursor-pointer gap-[var(--space-3)] px-[var(--space-2)] py-[var(--space-2)] text-caption',
+        'relative z-10 flex cursor-pointer gap-[var(--modo-ui-space-3)] px-[var(--modo-ui-space-2)] py-[var(--modo-ui-space-2)] text-modo-caption',
         shape.item,
       )}
     >
-      <span className="w-12 shrink-0 text-muted-foreground">{ROLE_LABEL[hit.message.role]}</span>
-      <span className="flex min-w-0 flex-1 flex-col font-mono">
-        {hit.before && <span className="truncate text-muted-foreground">{hit.before}</span>}
-        <span className="truncate text-foreground">
+      <span className="w-12 shrink-0 text-modo-muted-foreground">{ROLE_LABEL[hit.message.role]}</span>
+      <span className="flex min-w-0 flex-1 flex-col font-modo-mono">
+        {hit.before && <span className="truncate text-modo-muted-foreground">{hit.before}</span>}
+        <span className="truncate text-modo-foreground">
           <Highlighted text={hit.line} query={query} />
         </span>
-        {hit.after && <span className="truncate text-muted-foreground">{hit.after}</span>}
+        {hit.after && <span className="truncate text-modo-muted-foreground">{hit.after}</span>}
       </span>
-      <span className="shrink-0 tabular-nums text-muted-foreground">{hit.message.when}</span>
+      <span className="shrink-0 tabular-nums text-modo-muted-foreground">{hit.message.when}</span>
     </div>
   )
 }
@@ -254,7 +254,7 @@ function TranscriptSearchPanel({
   let index = 0
 
   return (
-    <div className={cn('flex min-h-0 flex-col gap-[var(--space-3)]', className)}>
+    <div className={cn('flex min-h-0 flex-col gap-[var(--modo-ui-space-3)]', className)}>
       <Input
         autoFocus
         variant="bordered"
@@ -273,7 +273,7 @@ function TranscriptSearchPanel({
         onKeyDown={onKeyDown}
       />
 
-      <div className="flex flex-wrap items-center gap-[var(--space-1)]">
+      <div className="flex flex-wrap items-center gap-[var(--modo-ui-space-1)]">
         <Select value={project} onValueChange={setProject} size="compact">
           <Select.Trigger variant="borderless" aria-label="Project" />
           <Select.Content>
@@ -307,7 +307,7 @@ function TranscriptSearchPanel({
         {q.trim() && (
           <span
             aria-live="polite"
-            className="ml-auto pr-[var(--space-2)] text-caption tabular-nums text-muted-foreground"
+            className="ml-auto pr-[var(--modo-ui-space-2)] text-modo-caption tabular-nums text-modo-muted-foreground"
           >
             {total === 0
               ? 'No matches'
@@ -316,23 +316,25 @@ function TranscriptSearchPanel({
         )}
       </div>
 
-      <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade">
+      <ScrollArea className="min-h-0 flex-1" viewportClassName="modo-scroll-fade">
         <div
           ref={containerRef}
           id={listId}
           role="listbox"
           aria-label="Matches"
-          className="@container relative flex flex-col gap-[var(--space-3)]"
+          className="@container relative flex flex-col gap-[var(--modo-ui-space-3)]"
         >
           <FluidHoverHighlight rect={rect} session={0} className={shape.bg} />
           {groups.map(group => (
             <section key={group.session.id} aria-label={group.session.title} className="flex flex-col">
-              <div className="flex items-baseline gap-[var(--space-2)] px-[var(--space-2)] pb-[var(--space-1)]">
-                <span className="min-w-0 truncate text-body weight-medium text-foreground">{group.session.title}</span>
-                <span className="min-w-0 truncate text-caption text-muted-foreground">
+              <div className="flex items-baseline gap-[var(--modo-ui-space-2)] px-[var(--modo-ui-space-2)] pb-[var(--modo-ui-space-1)]">
+                <span className="min-w-0 truncate text-modo-body weight-modo-medium text-modo-foreground">
+                  {group.session.title}
+                </span>
+                <span className="min-w-0 truncate text-modo-caption text-modo-muted-foreground">
                   {projectLabel(group.session.project)} · {profileLabel(group.session.profile)}
                 </span>
-                <span className="ml-auto shrink-0 text-caption tabular-nums text-muted-foreground">
+                <span className="ml-auto shrink-0 text-modo-caption tabular-nums text-modo-muted-foreground">
                   {group.hits.length > group.shown.length ? `+${group.hits.length - group.shown.length} more` : ''}
                 </span>
               </div>
@@ -355,12 +357,12 @@ function TranscriptSearchPanel({
             </section>
           ))}
           {q.trim() && total === 0 && (
-            <span className="px-[var(--space-4)] py-[var(--space-6)] text-center text-body text-muted-foreground">
+            <span className="px-[var(--modo-ui-space-4)] py-[var(--modo-ui-space-6)] text-center text-modo-body text-modo-muted-foreground">
               Nothing in {scoped.length} {scoped.length === 1 ? 'transcript' : 'transcripts'} says “{q.trim()}”.
             </span>
           )}
           {!q.trim() && (
-            <span className="px-[var(--space-4)] py-[var(--space-6)] text-center text-body text-muted-foreground">
+            <span className="px-[var(--modo-ui-space-4)] py-[var(--modo-ui-space-6)] text-center text-modo-body text-modo-muted-foreground">
               Search what you asked, what Claude answered and what the tools printed, across {scoped.length}{' '}
               {scoped.length === 1 ? 'session' : 'sessions'}.
             </span>
@@ -368,15 +370,15 @@ function TranscriptSearchPanel({
         </div>
       </ScrollArea>
 
-      <div className="flex items-center gap-[var(--space-3)] px-[var(--space-2)] text-caption text-muted-foreground">
-        <span className="flex items-center gap-[var(--space-1)]">
+      <div className="flex items-center gap-[var(--modo-ui-space-3)] px-[var(--modo-ui-space-2)] text-modo-caption text-modo-muted-foreground">
+        <span className="flex items-center gap-[var(--modo-ui-space-1)]">
           <Kbd>↑</Kbd>
           <Kbd>↓</Kbd> move
         </span>
-        <span className="flex items-center gap-[var(--space-1)]">
+        <span className="flex items-center gap-[var(--modo-ui-space-1)]">
           <Kbd>↵</Kbd> open
         </span>
-        <span className="flex items-center gap-[var(--space-1)]">
+        <span className="flex items-center gap-[var(--modo-ui-space-1)]">
           <Kbd>Esc</Kbd> close
         </span>
       </div>

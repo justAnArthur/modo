@@ -17,7 +17,7 @@ import type { PaneShell, ShellEntry } from '../../../lib/side-pane-types'
 function PromptLine({ prompt, children }: { prompt: string; children: ReactNode }) {
   return (
     <div className="flex min-w-0 gap-2">
-      <span className="shrink-0 select-none text-muted-foreground">{prompt} $</span>
+      <span className="shrink-0 select-none text-modo-muted-foreground">{prompt} $</span>
       {children}
     </div>
   )
@@ -57,7 +57,7 @@ export default function TerminalPane({ shell, onRun }: TerminalPaneProps) {
       <div
         onClick={() => inputRef.current?.focus()}
         className={cn(
-          'flex cursor-text flex-col gap-1 rounded-xl p-3 font-mono text-caption text-foreground',
+          'flex cursor-text flex-col gap-1 rounded-modo-xl p-3 font-modo-mono text-modo-caption text-modo-foreground',
           SURFACE_BG[level],
         )}
       >
@@ -86,7 +86,7 @@ export default function TerminalPane({ shell, onRun }: TerminalPaneProps) {
               setCommand('')
               onRun?.(command)
             }}
-            className="min-w-0 flex-1 border-0 bg-transparent p-0 font-mono text-caption text-foreground caret-foreground outline-none"
+            className="min-w-0 flex-1 border-0 bg-transparent p-0 font-modo-mono text-modo-caption text-modo-foreground caret-modo-foreground outline-none"
           />
         </PromptLine>
       </div>

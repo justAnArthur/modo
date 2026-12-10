@@ -53,7 +53,7 @@ export default function SignIn({
         }
       />
       {error && (
-        <p role="alert" className="text-caption text-destructive">
+        <p role="alert" className="text-modo-caption text-modo-destructive">
           {error}
         </p>
       )}

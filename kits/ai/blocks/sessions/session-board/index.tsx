@@ -124,7 +124,10 @@ function StatusDot({ status }: { status: SessionStatus }) {
   return (
     <span className="flex size-3.5 shrink-0 items-center justify-center">
       <span
-        className={cn('size-2 rounded-full', status === 'unread' ? 'bg-foreground' : 'border border-muted-foreground')}
+        className={cn(
+          'size-2 rounded-full',
+          status === 'unread' ? 'bg-modo-foreground' : 'border border-modo-muted-foreground',
+        )}
       />
     </span>
   )
@@ -132,7 +135,8 @@ function StatusDot({ status }: { status: SessionStatus }) {
 
 /** The one line that matters for the row's state. */
 function RowDetail({ session }: { session: BoardSession }) {
-  if (session.status === 'waiting') return <span className="min-w-0 truncate text-foreground">{session.waitingOn}</span>
+  if (session.status === 'waiting')
+    return <span className="min-w-0 truncate text-modo-foreground">{session.waitingOn}</span>
   if (session.status === 'running' && session.tasks) {
     return (
       <span className="flex min-w-0 items-center gap-2">
@@ -296,7 +300,7 @@ function SessionPeek({
         placeholder={session.prompt ? 'Or tell Claude what to do instead' : `Reply to ${session.title}`}
       />
       <div className="flex min-w-0 items-center gap-2">
-        <span className="min-w-0 flex-1 truncate text-caption text-muted-foreground">
+        <span className="min-w-0 flex-1 truncate text-modo-caption text-modo-muted-foreground">
           {[STATUS_LABEL[session.status], session.profile, session.branch].filter(Boolean).join(' · ')}
         </span>
         <Button variant="ghost" size="compact" trailingIcon={Open} onClick={() => onOpen?.(session.id)}>
@@ -335,7 +339,7 @@ function SessionItem({
       className={cn(
         // Open, the row lifts into a card: its header the row, its body the
         // session. Margin and padding cancel out sideways, so the row holds still.
-        'transition-[margin,padding,background-color,box-shadow] duration-moderate',
+        'transition-[margin,padding,background-color,box-shadow] duration-modo-moderate',
         open && ['-mx-1 my-3 p-1', SURFACE_BG[level], SURFACE_SHADOW[3], shape.container],
       )}
     >
@@ -349,14 +353,14 @@ function SessionItem({
                 <StatusDot status={session.status} />
                 <span className="min-w-0 truncate">{session.title}</span>
               </span>
-              <span className="hidden min-w-0 items-center gap-1.5 weight-normal text-muted-foreground @xl:flex">
+              <span className="hidden min-w-0 items-center gap-1.5 weight-modo-normal text-modo-muted-foreground @xl:flex">
                 {profile && <ProfileTile profile={profile} size="sm" />}
                 <span className="min-w-0 truncate">{session.projectLabel}</span>
               </span>
-              <span className="hidden min-w-0 weight-normal text-muted-foreground @3xl:flex">
+              <span className="hidden min-w-0 weight-modo-normal text-modo-muted-foreground @3xl:flex">
                 <RowDetail session={session} />
               </span>
-              <span className="w-8 text-right text-caption weight-normal tabular-nums text-muted-foreground">
+              <span className="w-8 text-right text-modo-caption weight-modo-normal tabular-nums text-modo-muted-foreground">
                 {session.updated}
               </span>
             </span>
@@ -378,18 +382,18 @@ function SectionHeading({ section, open, onToggle }: { section: BoardSection; op
   const Chevron = useIcon('chevron-right')
   const label = (
     <>
-      <span className="weight-medium text-foreground">{section.label}</span>
+      <span className="weight-modo-medium text-modo-foreground">{section.label}</span>
       <span className="tabular-nums">{section.sessions.length}</span>
     </>
   )
   return (
-    <div className="flex h-9 items-end gap-2 px-3 pb-1.5 text-caption text-muted-foreground">
+    <div className="flex h-9 items-end gap-2 px-3 pb-1.5 text-modo-caption text-modo-muted-foreground">
       {section.folded ? (
         <button
           type="button"
           aria-expanded={open}
           onClick={onToggle}
-          className="flex cursor-pointer items-center gap-2 rounded-glyph outline-none focus-visible:ring-1 focus-visible:ring-focus-ring"
+          className="flex cursor-pointer items-center gap-2 rounded-modo-glyph outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring"
         >
           {label}
           <motion.span className="inline-flex" animate={{ rotate: open ? 90 : 0 }} transition={spring.fast}>
@@ -525,14 +529,14 @@ export default function SessionBoard({
     <div className={cn('@container flex min-w-0 flex-col gap-2', className)}>
       <div className="flex flex-wrap items-center gap-3 px-3">
         {shown === 'all' ? (
-          <p className="m-0 min-w-0 flex-1 text-body text-muted-foreground">
+          <p className="m-0 min-w-0 flex-1 text-modo-body text-modo-muted-foreground">
             {waiting} need you · {running} running · {all.length} sessions
           </p>
         ) : (
-          <p className="m-0 flex min-w-0 flex-1 items-center gap-2 text-body text-muted-foreground">
+          <p className="m-0 flex min-w-0 flex-1 items-center gap-2 text-modo-body text-modo-muted-foreground">
             <span className="min-w-0 truncate">
-              <span className="weight-medium text-foreground">{filterLabel(shown)}</span> · {count} of {all.length}{' '}
-              sessions
+              <span className="weight-modo-medium text-modo-foreground">{filterLabel(shown)}</span> · {count} of{' '}
+              {all.length} sessions
             </span>
             <Button variant="ghost" size="compact" onClick={() => setShown('all')}>
               Show all

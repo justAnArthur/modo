@@ -98,8 +98,8 @@ export default function PlayerAside({
         <Artwork src={track?.artwork} className="w-full" />
         <div className="flex items-start gap-2">
           <div className="flex min-w-0 flex-1 flex-col">
-            <h2 className="truncate text-title text-foreground">{track?.title ?? 'Nothing playing'}</h2>
-            <p className="truncate text-body text-muted-foreground">
+            <h2 className="truncate text-modo-title text-modo-foreground">{track?.title ?? 'Nothing playing'}</h2>
+            <p className="truncate text-modo-body text-modo-muted-foreground">
               {track ? <Credits artists={track.artists} onOpenArtist={onOpenArtist} /> : 'Pick a song to start'}
             </p>
           </div>
@@ -158,7 +158,7 @@ export default function PlayerAside({
         </div>
       </div>
       {queue.upNext.length > 0 && (
-        <ScrollArea native className="min-h-0 flex-1 border-t border-border" viewportClassName="scroll-fade">
+        <ScrollArea native className="min-h-0 flex-1 border-t border-modo-border" viewportClassName="modo-scroll-fade">
           <QueuePanel
             queue={{ current: null, upNext: queue.upNext }}
             playing={player.playing}

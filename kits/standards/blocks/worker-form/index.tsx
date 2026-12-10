@@ -48,7 +48,7 @@ function row(item: ComboboxItemData, mono = false) {
   const value = typeof item === 'string' ? item : item.value
   return (
     <Combobox.Item key={value} value={value}>
-      <span className={cn(mono && 'font-mono')}>{value}</span>
+      <span className={cn(mono && 'font-modo-mono')}>{value}</span>
     </Combobox.Item>
   )
 }
@@ -149,7 +149,7 @@ export default function WorkerForm({
             value={worker.id}
             onValueChange={id => set({ id })}
             placeholder="sonnet-fixer"
-            className="font-mono"
+            className="font-modo-mono"
           />
           {errors.id ? (
             <Field.Error>{errors.id}</Field.Error>
@@ -205,7 +205,9 @@ export default function WorkerForm({
                 <Select.Item key={profile.configDir} value={profile.configDir} textValue={profile.label}>
                   <span className="flex min-w-0 items-baseline gap-2">
                     <span className="truncate">{profile.label}</span>
-                    <span className="truncate font-mono text-caption text-muted-foreground">{profile.configDir}</span>
+                    <span className="truncate font-modo-mono text-modo-caption text-modo-muted-foreground">
+                      {profile.configDir}
+                    </span>
                   </span>
                 </Select.Item>
               ))}
@@ -219,7 +221,7 @@ export default function WorkerForm({
         </Field>
 
         <div className="flex flex-col gap-2">
-          <span id={levelId} className="text-body text-muted-foreground">
+          <span id={levelId} className="text-modo-body text-modo-muted-foreground">
             Permission level
           </span>
           <Tabs
@@ -236,8 +238,10 @@ export default function WorkerForm({
           </Tabs>
           <p
             className={cn(
-              'flex items-start gap-2 text-caption',
-              worker.permission_mode === 'bypassPermissions' ? 'text-status-warning' : 'text-muted-foreground',
+              'flex items-start gap-2 text-modo-caption',
+              worker.permission_mode === 'bypassPermissions'
+                ? 'text-modo-status-warning'
+                : 'text-modo-muted-foreground',
             )}
           >
             {worker.permission_mode === 'bypassPermissions' && (
@@ -257,7 +261,7 @@ export default function WorkerForm({
             onValueChange={(allow: string[]) => set({ allow })}
             createLabel={query => `Allow “${query}”`}
           >
-            <Combobox.Chips variant="bordered" placeholder="Add a rule, like Bash(git *)" className="font-mono" />
+            <Combobox.Chips variant="bordered" placeholder="Add a rule, like Bash(git *)" className="font-modo-mono" />
             <Combobox.Content>
               <Combobox.List>{item => row(item, true)}</Combobox.List>
             </Combobox.Content>
@@ -272,7 +276,7 @@ export default function WorkerForm({
         </Field>
       </div>
 
-      <footer className="flex shrink-0 items-center gap-2 border-border border-t px-5 py-3">
+      <footer className="flex shrink-0 items-center gap-2 border-modo-border border-t px-5 py-3">
         {onDelete && (
           <AlertDialog>
             <AlertDialog.Trigger

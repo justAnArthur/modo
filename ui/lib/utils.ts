@@ -12,7 +12,7 @@ import tables from './cn/tables'
 
 /**
  * clsx-style joining plus tailwind-merge's conflict resolution, with modo's
- * own class groups (`./cn/config.ts`): `cn('text-body', 'text-muted-foreground')`
+ * own class groups (`./cn/config.ts`): `cn('text-modo-body', 'text-modo-muted-foreground')`
  * keeps both, as one is a size and the other a color. The groups are compiled
  * into `./cn/tables.js` at build time, so no config compiler ships.
  */

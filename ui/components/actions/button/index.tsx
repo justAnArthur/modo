@@ -60,30 +60,30 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    sideways but under 1px vertically). Fill colors are opaque color-mix()es
    rather than alpha so the fill and its spread ring never seam. */
 const bgVariants: Record<ButtonVariant, string> = {
-  // The `--primary*` hooks (tokens/colors.css); `--shadow-button-primary` joins the press ring.
+  // The `--modo-ui-primary*` hooks (tokens/colors.css); `--modo-ui-shadow-button-primary` joins the press ring.
   primary:
-    '[--btn-bg:var(--primary)] group-hover:[--btn-bg:var(--primary-hover)] group-active:[--btn-bg:var(--primary-active)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg),var(--shadow-button-primary)] group-active:shadow-[0_0_0_0px_var(--btn-bg),var(--shadow-button-primary)]',
+    '[--modo-ui-btn-bg:var(--modo-ui-primary)] group-hover:[--modo-ui-btn-bg:var(--modo-ui-primary-hover)] group-active:[--modo-ui-btn-bg:var(--modo-ui-primary-active)] bg-[var(--modo-ui-btn-bg)] shadow-[0_0_0_1px_var(--modo-ui-btn-bg),var(--modo-ui-shadow-button-primary)] group-active:shadow-[0_0_0_0px_var(--modo-ui-btn-bg),var(--modo-ui-shadow-button-primary)]',
   secondary:
-    '[--btn-bg:var(--accent)] group-hover:[--btn-bg:color-mix(in_oklab,var(--accent)_80%,var(--background))] group-active:[--btn-bg:var(--accent)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]',
+    '[--modo-ui-btn-bg:var(--modo-ui-accent)] group-hover:[--modo-ui-btn-bg:color-mix(in_oklab,var(--modo-ui-accent)_80%,var(--modo-ui-background))] group-active:[--modo-ui-btn-bg:var(--modo-ui-accent)] bg-[var(--modo-ui-btn-bg)] shadow-[0_0_0_1px_var(--modo-ui-btn-bg)] group-active:shadow-[0_0_0_0px_var(--modo-ui-btn-bg)]',
   // The border ring is an outer 1px shadow at rest that hands off to an
   // inset 1px shadow when pressed, so the ring moves inward with the
   // surface. The translucent fill only ever reaches the ring's inner edge
   // (exactly the surface box), so it needs no spread of its own.
   tertiary:
-    'bg-transparent shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-hover:bg-hover group-active:bg-active group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]',
+    'bg-transparent shadow-[0_0_0_1px_var(--modo-ui-border),inset_0_0_0_0px_var(--modo-ui-border)] group-hover:bg-modo-hover group-active:bg-modo-active group-active:shadow-[0_0_0_0px_var(--modo-ui-border),inset_0_0_0_1px_var(--modo-ui-border)]',
   // Translucent fill + same-color spread never double up: outer shadows
   // render only outside the surface box.
   ghost:
-    'bg-transparent shadow-button-ghost group-hover:bg-hover group-hover:shadow-[0_0_0_1px_var(--hover)] group-active:bg-active group-active:shadow-[0_0_0_0px_var(--active)]',
+    'bg-transparent shadow-modo-button-ghost group-hover:bg-modo-hover group-hover:shadow-[0_0_0_1px_var(--modo-ui-hover)] group-active:bg-modo-active group-active:shadow-[0_0_0_0px_var(--modo-ui-active)]',
   // Tertiary's hand-off on the control border.
   outline:
-    'bg-transparent shadow-button-outline group-hover:bg-hover group-active:bg-active group-active:shadow-button-outline-pressed',
+    'bg-transparent shadow-modo-button-outline group-hover:bg-modo-hover group-active:bg-modo-active group-active:shadow-modo-button-outline-pressed',
   // A status as an action: a wash of its hue (the ghost recipe, a 1px ring
   // of the same wash as the spread), deepening on hover and press.
   destructive:
-    'bg-destructive-wash ring-1 ring-destructive-wash group-hover:bg-destructive-wash-hover group-hover:ring-destructive-wash-hover group-active:bg-destructive-wash-active group-active:ring-destructive-wash-active group-active:ring-0',
+    'bg-modo-destructive-wash ring-1 ring-modo-destructive-wash group-hover:bg-modo-destructive-wash-hover group-hover:ring-modo-destructive-wash-hover group-active:bg-modo-destructive-wash-active group-active:ring-modo-destructive-wash-active group-active:ring-0',
   success:
-    'bg-success-wash ring-1 ring-success-wash group-hover:bg-success-wash-hover group-hover:ring-success-wash-hover group-active:bg-success-wash-active group-active:ring-success-wash-active group-active:ring-0',
+    'bg-modo-success-wash ring-1 ring-modo-success-wash group-hover:bg-modo-success-wash-hover group-hover:ring-modo-success-wash-hover group-active:bg-modo-success-wash-active group-active:ring-modo-success-wash-active group-active:ring-0',
   link: 'bg-transparent',
 }
 
@@ -91,15 +91,16 @@ const bgVariants: Record<ButtonVariant, string> = {
    geometric press-collapse still reacts on top. */
 const activeBgVariants: Record<ButtonVariant, string> = {
   primary:
-    '[--btn-bg:var(--primary-active)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg),var(--shadow-button-primary)] group-active:shadow-[0_0_0_0px_var(--btn-bg),var(--shadow-button-primary)]',
+    '[--modo-ui-btn-bg:var(--modo-ui-primary-active)] bg-[var(--modo-ui-btn-bg)] shadow-[0_0_0_1px_var(--modo-ui-btn-bg),var(--modo-ui-shadow-button-primary)] group-active:shadow-[0_0_0_0px_var(--modo-ui-btn-bg),var(--modo-ui-shadow-button-primary)]',
   secondary:
-    '[--btn-bg:var(--accent)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]',
+    '[--modo-ui-btn-bg:var(--modo-ui-accent)] bg-[var(--modo-ui-btn-bg)] shadow-[0_0_0_1px_var(--modo-ui-btn-bg)] group-active:shadow-[0_0_0_0px_var(--modo-ui-btn-bg)]',
   tertiary:
-    'bg-active shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]',
-  ghost: 'bg-active shadow-[0_0_0_1px_var(--active)] group-active:shadow-[0_0_0_0px_var(--active)]',
-  outline: 'bg-active shadow-button-outline group-active:shadow-button-outline-pressed',
-  destructive: 'bg-destructive-wash-active ring-1 ring-destructive-wash-active group-active:ring-0',
-  success: 'bg-success-wash-active ring-1 ring-success-wash-active group-active:ring-0',
+    'bg-modo-active shadow-[0_0_0_1px_var(--modo-ui-border),inset_0_0_0_0px_var(--modo-ui-border)] group-active:shadow-[0_0_0_0px_var(--modo-ui-border),inset_0_0_0_1px_var(--modo-ui-border)]',
+  ghost:
+    'bg-modo-active shadow-[0_0_0_1px_var(--modo-ui-active)] group-active:shadow-[0_0_0_0px_var(--modo-ui-active)]',
+  outline: 'bg-modo-active shadow-modo-button-outline group-active:shadow-modo-button-outline-pressed',
+  destructive: 'bg-modo-destructive-wash-active ring-1 ring-modo-destructive-wash-active group-active:ring-0',
+  success: 'bg-modo-success-wash-active ring-1 ring-modo-success-wash-active group-active:ring-0',
   link: 'bg-transparent',
 }
 
@@ -215,7 +216,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           ref={surface}
           aria-hidden
           className={cn(
-            'absolute inset-px rounded-[inherit] transition-[box-shadow,background-color] [transition-duration:var(--duration-moderate),var(--duration-fast)] [transition-timing-function:cubic-bezier(0.23,1,0.32,1),ease] group-active:duration-fast',
+            'absolute inset-px rounded-[inherit] transition-[box-shadow,background-color] [transition-duration:var(--modo-ui-duration-moderate),var(--modo-ui-duration-fast)] [transition-timing-function:cubic-bezier(0.23,1,0.32,1),ease] group-active:duration-modo-fast',
             bgClass,
           )}
         />
@@ -227,7 +228,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           transition={loading ? spring.fast.exit : enter}
         >
           {isIconOnly ? (
-            <span className="[&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-fast group-hover:[&_svg]:stroke-[2]">
+            <span className="[&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-modo-fast group-hover:[&_svg]:stroke-[2]">
               {label}
             </span>
           ) : (
@@ -236,7 +237,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                 <LeadingIcon
                   size={iconSize}
                   strokeWidth={1.5}
-                  className="transition-[stroke-width] duration-fast group-hover:stroke-[2]"
+                  className="transition-[stroke-width] duration-modo-fast group-hover:stroke-[2]"
                 />
               )}
               {/* text-box needs a block container: the flex item, not the root. */}
@@ -245,7 +246,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                 <TrailingIcon
                   size={iconSize}
                   strokeWidth={1.5}
-                  className="transition-[stroke-width] duration-fast group-hover:stroke-[2]"
+                  className="transition-[stroke-width] duration-modo-fast group-hover:stroke-[2]"
                 />
               )}
             </>

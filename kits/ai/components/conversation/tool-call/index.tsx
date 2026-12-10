@@ -50,9 +50,9 @@ function ToolStatusMark({ status }: ToolStatusMarkProps) {
   if (status === 'running') return <Spinner className="size-3.5" />
   if (status === 'waiting') return <Waiting size={14} />
   if (status === 'error')
-    return <Failed size={14} strokeWidth={1.5} aria-label="Failed" className="shrink-0 text-status-error" />
+    return <Failed size={14} strokeWidth={1.5} aria-label="Failed" className="shrink-0 text-modo-status-error" />
   if (status === 'denied')
-    return <Denied size={14} strokeWidth={1.5} aria-label="Denied" className="shrink-0 text-muted-foreground" />
+    return <Denied size={14} strokeWidth={1.5} aria-label="Denied" className="shrink-0 text-modo-muted-foreground" />
   return null
 }
 
@@ -138,11 +138,13 @@ const ToolCall = Object.assign(
           <span className="flex min-w-0 items-center gap-2">
             <Icon size={14} strokeWidth={1.5} className="shrink-0" />
             <span className="shrink-0">{tool}</span>
-            <span className="min-w-0 truncate font-mono text-caption-compact weight-normal text-muted-foreground">
+            <span className="min-w-0 truncate font-modo-mono text-modo-caption-compact weight-modo-normal text-modo-muted-foreground">
               {summary}
             </span>
             {meta && (
-              <span className="ml-auto shrink-0 text-caption-compact weight-normal text-muted-foreground">{meta}</span>
+              <span className="ml-auto shrink-0 text-modo-caption-compact weight-modo-normal text-modo-muted-foreground">
+                {meta}
+              </span>
             )}
             <ToolStatusMark status={status} />
           </span>

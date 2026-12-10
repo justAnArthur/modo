@@ -55,7 +55,7 @@ const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuContentPr
             onKeyDownCapture?.(e)
           }}
           className={cn(
-            'relative w-max p-1 transition duration-moderate data-[ending-style]:duration-moderate-exit data-[starting-style]:opacity-0 data-[ending-style]:opacity-0',
+            'relative w-max p-1 transition duration-modo-moderate data-[ending-style]:duration-modo-moderate-exit data-[starting-style]:opacity-0 data-[ending-style]:opacity-0',
             !reduceMotion && SLIDE,
             className,
           )}

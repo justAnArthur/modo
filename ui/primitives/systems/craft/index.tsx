@@ -23,13 +23,15 @@ function Pane({ verdict, note, children }: PaneProps) {
 
   return (
     // A subgrid, so both panes share the stage and caption rows and their stages line up.
-    <figure className={cn('row-span-2 m-0 grid min-w-0 grid-rows-subgrid gap-0 ring-1 ring-border', shape.container)}>
+    <figure
+      className={cn('row-span-2 m-0 grid min-w-0 grid-rows-subgrid gap-0 ring-1 ring-modo-border', shape.container)}
+    >
       <div className="flex min-h-40 items-center justify-center p-4">{children}</div>
-      <figcaption className="flex items-start gap-2 border-t border-border px-4 py-3">
+      <figcaption className="flex items-start gap-2 border-t border-modo-border px-4 py-3">
         <Badge variant="dot" size="compact" color={verdict === 'bad' ? 'red' : 'green'}>
           {verdict === 'bad' ? 'Bad' : 'Good'}
         </Badge>
-        {note && <span className="text-caption text-muted-foreground">{note}</span>}
+        {note && <span className="text-modo-caption text-modo-muted-foreground">{note}</span>}
       </figcaption>
     </figure>
   )

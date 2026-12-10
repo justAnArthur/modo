@@ -61,7 +61,7 @@ const SortableItemContext = createContext<ItemState | null>(null)
 
 const MOVE = springEnter(spring.moderate)
 const STILL = { duration: 0 }
-const FOCUS_RING = 'outline-none focus-visible:ring-1 focus-visible:ring-focus-ring'
+const FOCUS_RING = 'outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring'
 
 interface SortableHandleProps {
   /** Accessible name of the handle. Defaults to `'Reorder'` followed by the item's label. */
@@ -92,7 +92,7 @@ function SortableHandle({ label, className }: SortableHandleProps) {
       type="button"
       {...handleProps}
       className={cn(
-        'flex shrink-0 cursor-grab touch-none items-center justify-center rounded-glyph text-muted-foreground transition-[color] duration-fast hover:text-foreground active:cursor-grabbing',
+        'flex shrink-0 cursor-grab touch-none items-center justify-center rounded-modo-glyph text-modo-muted-foreground transition-[color] duration-modo-fast hover:text-modo-foreground active:cursor-grabbing',
         FOCUS_RING,
         className,
       )}
@@ -339,7 +339,7 @@ function Row({
       // here, or, with `handle`, none (the handle takes focus).
       {...(handle ? { tabIndex: undefined } : focusProps)}
       className={cn(
-        'relative transition-[background-color,box-shadow] duration-fast',
+        'relative transition-[background-color,box-shadow] duration-modo-fast',
         shape.item,
         !handle && cn('cursor-grab touch-none select-none active:cursor-grabbing', FOCUS_RING),
         raised && cn('z-10', SURFACE_BG[level], SURFACE_SHADOW[3]),

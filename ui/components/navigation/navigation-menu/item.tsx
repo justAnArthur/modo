@@ -33,13 +33,13 @@ NavigationMenuItem.displayName = 'NavigationMenuItem'
 function stripItemClasses(size: SizeClasses, shape: ShapeClasses, lit: boolean) {
   return cn(
     'group/strip relative z-10 flex cursor-pointer select-none items-center border-none bg-transparent no-underline outline-none',
-    'transition-[color] duration-fast data-[fluid-hover-active]:text-foreground',
+    'transition-[color] duration-modo-fast data-[fluid-hover-active]:text-modo-foreground',
     size.control,
     size.px,
     size.gap,
     size.text,
     shape.button,
-    lit ? 'text-foreground' : 'text-muted-foreground',
+    lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
   )
 }
 

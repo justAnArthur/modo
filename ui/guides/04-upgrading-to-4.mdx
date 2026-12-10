@@ -1,0 +1,94 @@
+---
+title: Upgrading to 4.0
+description: modo-ui 4 puts its tokens under names of its own, so a host's Tailwind theme and modo-ui's never overwrite each other. Keep the 3.x names with one import, or move to the new ones with the codemod.
+---
+
+## What changed
+
+In 3.x, modo-ui declared generic names on the page: `--accent`, `--muted`, `--border`, `--text-title`, `--font-sans`, `--font-weight-medium` and the rest, unlayered on `:root`, plus Tailwind utilities over them (`bg-accent`, `text-title`, `font-mono`). A host with a theme of its own lost to them: its `text-title` took modo-ui's 16px and 22px line height, its font became Inter, and whichever `accent` came last coloured both the host's buttons and modo-ui's menus.
+
+In 4.0 every name is modo-ui's own:
+
+| | 3.x | 4.0 |
+| --- | --- | --- |
+| Variables | `--accent`, `--text-title`, `--font-sans`, `--radius-box`, `--surface-3` … | `--modo-ui-accent`, `--modo-ui-text-title`, `--modo-ui-font-sans`, `--modo-ui-radius-box`, `--modo-ui-surface-3` … |
+| Colors | `bg-accent`, `text-muted-foreground`, `border-border`, `ring-focus-ring` … | `bg-modo-accent`, `text-modo-muted-foreground`, `border-modo-border`, `ring-modo-focus-ring` … |
+| Shadows | `shadow-surface-3`, `shadow-button-primary` | `shadow-modo-surface-3`, `shadow-modo-button-primary` |
+| Type, weight, motion, radius | `text-title`, `weight-medium`, `duration-fast`, `delay-fast`, `rounded-box` | `text-modo-title`, `weight-modo-medium`, `duration-modo-fast`, `delay-modo-fast`, `rounded-modo-box` |
+| Fonts | `font-sans`, `font-mono` (over modo-ui's `--font-*`) | `font-modo-sans`, `font-modo-mono` |
+| Where the tokens sit | unlayered | the `theme` cascade layer |
+
+The components look and behave exactly as in 3.1: only the names moved. `text-trim` and the docs chrome's look are unchanged.
+
+### Corners and helper classes
+
+Every corner follows `--modo-ui-radius` (10px). The scale `rounded-modo-xs` … `rounded-modo-3xl` is 0.2 … 2.4 times it, so 2, 4, 6, 8, 12, 16 and 24px by default: the corners the components had. Buttons draw `rounded-modo-button` and fields `rounded-modo-control`, the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart. The value sits in the utility, so the knob set on any element (`.promo { --modo-ui-radius: 1rem }`) reaches the corners below it. `rounded-modo-box`, `-glyph`, `-focus-ring` and `-shell` derive from it the same way (5, 3, 10 and 20px by default). Their tokens, `--modo-ui-radius-box` and the rest, are no longer declared on `:root`: set one to take that corner apart, and a CSS that read `var(--radius-box)` gives a fallback or reads the utility. In 3.x the components drew Tailwind's `rounded-lg`, so a host's `--radius-lg` changed them; it no longer does: set `--modo-ui-radius`.
+
+The components' dark-only classes use a variant of their own, `modo-dark:` (a `.dark` ancestor, as before). `tailwind.css` no longer declares `@custom-variant dark`, so a host's `dark:` keeps its own meaning (a media query, a `[data-theme]`); `tailwind-compat.css` still declares it for a 3.x host that relied on it.
+
+A few variables an element sets for itself carry the prefix now too: `--modo-ui-skeleton-pulse-low`, `--modo-ui-scroll-divider-size`, `--modo-ui-scroll-divider-inset`, the sidebar's `--modo-ui-sf-scroller` timeline and `--modo-ui-sidebar-width`, the Button's `--modo-ui-btn-bg`, and the sidebar rows' `--modo-ui-icon-size`, `--modo-ui-row-gutter*`, `--modo-ui-group-actions-pad` and `--modo-ui-rail-fade-*`.
+
+A theme switcher that adds `.transitioning` to `<html>` for the cross-fade adds `.modo-transitioning` now (the codemod moves `classList` calls and selectors); compat.css keeps the 3.x class. The codemod moves them.
+
+The helper classes and keyframes base.css draws are `modo-*` too: `.modo-scroll-fade`, `.modo-scroll-fade-x`, `.modo-scrollbar-hide`, `.modo-scroll-divider`. compat.css keeps `.scroll-fade`, `.scroll-fade-x` and `.scrollbar-hide`; the codemod moves all four.
+
+## Pick one
+
+### Keep the 3.x names
+
+For a host that writes `bg-accent`, `text-muted-foreground` or `var(--primary)` in its own code, or re-points 3.x tokens. One import brings every 3.x name back, with its 3.x value; each `--modo-ui-*` reads its 3.x name, so re-pointing `--primary` still restyles the primary Button:
+
+```css
+/* Tailwind CSS v4 */
+@import "tailwindcss";
+@import "@justanarthur/modo-ui/tailwind.css";
+@import "@justanarthur/modo-ui/tailwind-compat.css";
+```
+
+```ts
+// UnoCSS: presetModoUi({ compat: true }) in uno.config.ts, then
+import 'virtual:uno.css'
+import '@justanarthur/modo-ui/base.css'
+import '@justanarthur/modo-ui/compat.css'
+```
+
+```ts
+// Prebuilt: the 3.x variables (styles.css holds the components' own utilities only, as in 3.x)
+import '@justanarthur/modo-ui/styles.css'
+import '@justanarthur/modo-ui/compat.css'
+```
+
+The page then looks as it did on 3.1. `cn` knows both names (`cn('text-body', 'text-muted-foreground')` keeps both, as before).
+
+The 3.x names are wired on `:root`, `.light` and `.dark`, where modo-ui declares its tokens: a 3.x token set there (by the page, or on a `.dark` scope) reaches the components. One set on any other element (`.promo { --primary: red }`) no longer does; set `--modo-ui-primary` there instead.
+
+### Move to the new names
+
+The codemod rewrites the 3.x class names and variables in your sources (`.ts`, `.tsx`, `.js`, `.css`, `.mdx`, `.md`, `.html` …), skipping `node_modules` and build output. It only touches whole names, and running it twice changes nothing:
+
+```bash
+node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js src app
+```
+
+Review the diff: a dynamic name (`` `bg-surface-${level}` ``) is left as it is. Names your own Tailwind theme declares (`@theme { --font-sans: …; --radius-lg: … }`) keep their names, and `font-sans` / `font-mono` stay as written: they are your fonts now (modo-ui's are `font-modo-sans` / `font-modo-mono`). A declaration outside `@theme` is renamed (`:root { --primary: … }` becomes `--modo-ui-primary`), which is what re-themes modo-ui; if the name was your own theme's too (a shadcn `--background` your `bg-background` reads), keep a copy under the old name. Without compat.css, the generic names are the host's: `font-medium` follows your Tailwind theme (500, not modo-ui's 450), and `var(--background)` is whatever you declare.
+
+### A host with a theme of its own
+
+Import `tailwind.css` (or `base.css`, or `tokens.css` to leave `html` and `body` alone) and nothing else: your theme keeps its names. Point modo-ui's variables at your brand where the components should follow it:
+
+```css
+:root,
+.light,
+.dark {
+  --modo-ui-primary: var(--color-brand);
+  --modo-ui-focus-ring: var(--color-brand);
+  --modo-ui-font-sans: var(--font-sans);
+}
+```
+
+## Also
+
+- **Cascade layers.** The tokens are in `@layer theme`. An unlayered override wins in any order, and so does one in a later layer (`@layer base { :root { --modo-ui-primary: … } }`), which 3.x's unlayered tokens beat. The `.light.light` / `.dark.dark` scheme switches stay unlayered.
+- **modo docs sites.** modo's chrome reads the generic contract (`--border`, `--muted-foreground`, `--space-*`, `--font-sans`, the element roles …), which modo-ui no longer declares. A docs site on modo-ui imports `@justanarthur/modo-ui/docs/contract.css` before `docs/chrome.css`; a site on compat.css already has the names and imports chrome.css alone. Never both: contract.css points the 3.x names at the new ones and compat.css the new ones at the 3.x names, so together every token is a cycle and resolves to nothing.
+- **Scroll-fade progress.** The registered properties a scroll fade animates are `--modo-ui-sf-start`, `--modo-ui-sf-end` and `--modo-ui-scroll-fade-size`. compat.css has no alias for them (they are animated on the scrolling element, not set on the root): CSS that reads `var(--sf-end)` to extend a fade moves to the new name (the codemod does it).
+- **Kits.** modo-ui-ai 0.9, modo-ui-notch 0.11, modo-ui-standards 0.8 and modo-ui-music 0.4 take modo-ui ^4 and use the new names.

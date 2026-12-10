@@ -19,7 +19,7 @@ import { SHELVES } from '../../mock/data'
 export default function PlayerFolded() {
   return (
     <AppWindow current="home" playerOpen={false}>
-      <h1 className="px-2 text-display text-foreground">Home</h1>
+      <h1 className="px-2 text-modo-display text-modo-foreground">Home</h1>
       {SHELVES.map(shelf => (
         <ShelfRow key={shelf.title} shelf={shelf} onSelect={() => {}} />
       ))}

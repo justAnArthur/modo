@@ -77,7 +77,7 @@ function PageButton({ page, index, current, lit, disabled, register, onSelect }:
       disabled={disabled}
       onClick={() => onSelect(page)}
       className={cn(
-        'relative z-10 flex cursor-pointer items-center justify-center px-2 tabular-nums outline-none transition-[opacity] duration-fast focus-visible:ring-1 focus-visible:ring-focus-ring disabled:pointer-events-none disabled:opacity-50',
+        'relative z-10 flex cursor-pointer items-center justify-center px-2 tabular-nums outline-none transition-[opacity] duration-modo-fast focus-visible:ring-1 focus-visible:ring-modo-focus-ring disabled:pointer-events-none disabled:opacity-50',
         size.control,
         SQUARE[size.variant],
         shape.button,
@@ -116,7 +116,7 @@ function PageStrip({ current, total, siblings, disabled, onSelect }: PageStripPr
   return (
     <div ref={containerRef} {...hover.handlers} className="relative flex items-center gap-1">
       {lastRect.current && (
-        <GooIndicator rect={lastRect.current} className={cn('bg-accent', shape.bg)} opacity={disabled ? 0.5 : 1} />
+        <GooIndicator rect={lastRect.current} className={cn('bg-modo-accent', shape.bg)} opacity={disabled ? 0.5 : 1} />
       )}
       <FluidHoverHighlight hover={hover} hidden={disabled} className={shape.bg} />
       {list.map((slot, i) =>
@@ -125,7 +125,7 @@ function PageStrip({ current, total, siblings, disabled, onSelect }: PageStripPr
             key={`gap-${i}`}
             aria-hidden="true"
             className={cn(
-              'flex items-center justify-center text-muted-foreground',
+              'flex items-center justify-center text-modo-muted-foreground',
               size.control,
               SQUARE[size.variant],
               size.text,
@@ -189,7 +189,7 @@ function PageField({ current, total, disabled, label, onSelect }: PageFieldProps
         disabled={disabled || total <= 1}
         className={cn('tabular-nums', FIELD[size.variant])}
       />
-      <span className={cn('whitespace-nowrap tabular-nums text-muted-foreground', size.text)}>/ {total}</span>
+      <span className={cn('whitespace-nowrap tabular-nums text-modo-muted-foreground', size.text)}>/ {total}</span>
     </div>
   )
 }

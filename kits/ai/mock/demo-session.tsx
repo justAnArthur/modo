@@ -65,7 +65,7 @@ export function DemoReading() {
             <Transcript.Tool index={3} value="glob-blocks" tool="Glob" summary="ui/blocks/**/index.tsx" meta="1 file" />
           </Transcript.Tools>
           <Transcript.Agent agent="Explore" description="How the pages tier renders" meta="14 tool uses · 38s">
-            <p className="m-0 text-body text-muted-foreground">
+            <p className="m-0 text-modo-body text-modo-muted-foreground">
               Pages are discovered like blocks: a sidebar section, an overview card and an item page whose examples
               render at screen size.
             </p>

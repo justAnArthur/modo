@@ -91,7 +91,7 @@ function AssetCard({ asset, errors, onChange, onRemove, onClone, cloning }: Asse
   // An emptied field leaves the asset, so the YAML doesn't carry `url: ''`.
   const text = (field: 'url' | 'repo' | 'path' | 'stack') => (value: string) => set({ [field]: value || undefined })
   return (
-    <li className={cn('grid grid-cols-2 gap-3 border border-border p-4', shape.container)}>
+    <li className={cn('grid grid-cols-2 gap-3 border border-modo-border p-4', shape.container)}>
       <AssetField label="Kind">
         <Select value={asset.kind} onValueChange={kind => set({ kind: KINDS.find(k => k === kind) ?? asset.kind })}>
           <Select.Trigger variant="bordered" />
@@ -106,7 +106,7 @@ function AssetCard({ asset, errors, onChange, onRemove, onClone, cloning }: Asse
       </AssetField>
       <div className="flex items-end gap-1">
         <AssetField label="Id" error={errors.id} className="min-w-0 flex-1">
-          <Input variant="bordered" value={asset.id} onValueChange={id => set({ id })} className="font-mono" />
+          <Input variant="bordered" value={asset.id} onValueChange={id => set({ id })} className="font-modo-mono" />
         </AssetField>
         <Button variant="ghost" size="icon-compact" aria-label={`Remove ${asset.id}`} onClick={onRemove}>
           <Trash2 />
@@ -126,7 +126,7 @@ function AssetCard({ asset, errors, onChange, onRemove, onClone, cloning }: Asse
           value={asset.repo ?? ''}
           onValueChange={text('repo')}
           placeholder="owner/name"
-          className="font-mono"
+          className="font-modo-mono"
         />
       </AssetField>
       <AssetField label="Stack" error={errors.stack}>
@@ -139,7 +139,7 @@ function AssetCard({ asset, errors, onChange, onRemove, onClone, cloning }: Asse
             value={asset.path ?? ''}
             onValueChange={text('path')}
             placeholder={asset.repo ? `~/Projects/${asset.repo}` : '~/Projects/owner/name'}
-            className="font-mono"
+            className="font-modo-mono"
           />
         </AssetField>
         {asset.repo && !asset.path && (
@@ -264,7 +264,7 @@ export default function BusinessForm({
                 set({ id })
               }}
               placeholder="camasys"
-              className="font-mono"
+              className="font-modo-mono"
             />
             {errors.id ? (
               <Field.Error>{errors.id}</Field.Error>
@@ -309,7 +309,7 @@ export default function BusinessForm({
               const on = followed.has(pack.id)
               const pinned = followed.get(pack.id)
               return (
-                <li key={pack.id} className="flex items-center gap-3 border-border border-b last:border-b-0">
+                <li key={pack.id} className="flex items-center gap-3 border-modo-border border-b last:border-b-0">
                   <Checkbox
                     label={pack.title}
                     checked={on}
@@ -336,11 +336,11 @@ export default function BusinessForm({
               )
             })}
           </ul>
-          {errors.packs && <p className="text-caption weight-medium text-destructive">{errors.packs}</p>}
+          {errors.packs && <p className="text-modo-caption weight-modo-medium text-modo-destructive">{errors.packs}</p>}
         </Section>
       </div>
 
-      <footer className="flex shrink-0 items-center gap-2 border-border border-t px-5 py-3">
+      <footer className="flex shrink-0 items-center gap-2 border-modo-border border-t px-5 py-3">
         {onDelete && (
           <AlertDialog>
             <AlertDialog.Trigger

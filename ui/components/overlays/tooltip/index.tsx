@@ -292,12 +292,12 @@ const TooltipContentBody = forwardRef<HTMLDivElement, TooltipContentProps>(
           >
             <MorphSurface
               morph={morph}
-              bg="bg-foreground"
+              bg="bg-modo-foreground"
               radius={shape.bg}
               className={cn(
                 // The padding bump only applies where text-box trims, so
                 // both keep the same height (~26px).
-                'text-background text-caption weight-medium px-2 py-1 text-trim supports-[text-box:trim-both]:py-2',
+                'text-modo-background text-modo-caption weight-modo-medium px-2 py-1 text-trim supports-[text-box:trim-both]:py-2',
                 className,
               )}
             >

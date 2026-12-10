@@ -55,7 +55,7 @@ export function ControlledSettings() {
         outputStyle={outputStyle}
         onOutputStyleChange={setOutputStyle}
       />
-      <code className="font-mono text-caption text-muted-foreground">
+      <code className="font-modo-mono text-modo-caption text-modo-muted-foreground">
         {profile} · {project}{worktree ? ` (worktree from ${baseBranch})` : ''} · --model "{model}" --effort "{effort}"
         --permission-mode "{permissionMode}"{fast ? ' · fast' : ''} · {outputStyle}
       </code>

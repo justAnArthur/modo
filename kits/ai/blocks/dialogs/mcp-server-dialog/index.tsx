@@ -94,29 +94,29 @@ function TestResult({ test }: { test: McpConnectionTest }) {
     idle: { icon: null, title: 'Not tested yet' },
     testing: { icon: <Spinner className="size-4" />, title: 'Connecting…' },
     ok: {
-      icon: <CircleCheck size={16} strokeWidth={1.5} className="text-status-success" />,
+      icon: <CircleCheck size={16} strokeWidth={1.5} className="text-modo-status-success" />,
       title: `Connected · ${test.tools?.length ?? 0} tools`,
     },
     failed: {
-      icon: <CircleX size={16} strokeWidth={1.5} className="text-status-error" />,
+      icon: <CircleX size={16} strokeWidth={1.5} className="text-modo-status-error" />,
       title: 'Could not connect',
     },
   }
   const { icon, title } = head[test.state]
 
   return (
-    <div aria-live="polite" className="flex min-w-0 flex-col gap-[var(--space-2)]">
+    <div aria-live="polite" className="flex min-w-0 flex-col gap-[var(--modo-ui-space-2)]">
       <span
         className={cn(
-          'flex items-center gap-[var(--space-2)] text-body',
-          test.state === 'idle' ? 'text-muted-foreground' : 'text-foreground',
+          'flex items-center gap-[var(--modo-ui-space-2)] text-modo-body',
+          test.state === 'idle' ? 'text-modo-muted-foreground' : 'text-modo-foreground',
         )}
       >
         {icon}
         {title}
       </span>
       {test.state === 'ok' && test.tools && test.tools.length > 0 && (
-        <span className="font-mono text-caption text-muted-foreground">{test.tools.join(', ')}</span>
+        <span className="font-modo-mono text-modo-caption text-modo-muted-foreground">{test.tools.join(', ')}</span>
       )}
       {test.state === 'failed' && test.error && <Code language="txt">{test.error}</Code>}
     </div>
@@ -168,17 +168,17 @@ function McpServerDialogPanel({
   const result = { ...server, args: args.split(/\s+/).filter(Boolean) }
 
   return (
-    <div className={cn('flex flex-col gap-[var(--space-5)]', className)}>
-      <div className="flex flex-col gap-[var(--space-1)] pr-[var(--space-6)]">
-        <h2 className="m-0 text-title text-foreground">
+    <div className={cn('flex flex-col gap-[var(--modo-ui-space-5)]', className)}>
+      <div className="flex flex-col gap-[var(--modo-ui-space-1)] pr-[var(--modo-ui-space-6)]">
+        <h2 className="m-0 text-modo-title text-modo-foreground">
           {editing ? `Edit ${defaultServer?.name}` : 'Add an MCP server'}
         </h2>
-        <p className="m-0 text-body text-muted-foreground">
+        <p className="m-0 text-modo-body text-modo-muted-foreground">
           Tools the sessions can call. A stdio server runs as a child process; http and sse servers answer on a URL.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-[var(--space-4)] @md:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="grid grid-cols-1 gap-[var(--modo-ui-space-4)] @md:grid-cols-[minmax(0,1fr)_auto]">
         <Field label="Name" error={issues.name} hint="How tools are named: mcp__<name>__<tool>.">
           {id => (
             <Input
@@ -203,13 +203,13 @@ function McpServerDialogPanel({
 
       {stdio ? (
         <>
-          <div className="grid grid-cols-1 gap-[var(--space-4)] @md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-[var(--modo-ui-space-4)] @md:grid-cols-2">
             <Field label="Command">
               {id => (
                 <Input
                   id={id}
                   variant="bordered"
-                  className="font-mono"
+                  className="font-modo-mono"
                   value={server.command}
                   placeholder="npx"
                   onValueChange={command => set({ command })}
@@ -221,7 +221,7 @@ function McpServerDialogPanel({
                 <Input
                   id={id}
                   variant="bordered"
-                  className="font-mono"
+                  className="font-modo-mono"
                   value={args}
                   placeholder="-y @modelcontextprotocol/server-postgres"
                   onValueChange={setArgs}
@@ -248,7 +248,7 @@ function McpServerDialogPanel({
               <Input
                 id={id}
                 variant="bordered"
-                className="font-mono"
+                className="font-modo-mono"
                 value={server.url}
                 placeholder={server.transport === 'sse' ? 'https://mcp.example.com/sse' : 'https://mcp.example.com/mcp'}
                 invalid={Boolean(issues.url)}
@@ -278,7 +278,7 @@ function McpServerDialogPanel({
           legend="Profiles"
           hint="Sessions under the profiles you check load it; none checked means every profile."
         >
-          <div className="-mx-[var(--space-2)]">
+          <div className="-mx-[var(--modo-ui-space-2)]">
             <Checkbox.Group
               aria-label="Profiles"
               checkedIndices={new Set(profiles.flatMap((p, i) => (server.profiles.includes(p.id) ? [i] : [])))}
@@ -294,7 +294,7 @@ function McpServerDialogPanel({
         </Fieldset>
       )}
 
-      <div className="flex flex-wrap items-start gap-[var(--space-3)] border-t border-border pt-[var(--space-4)]">
+      <div className="flex flex-wrap items-start gap-[var(--modo-ui-space-3)] border-t border-modo-border pt-[var(--modo-ui-space-4)]">
         <div className="min-w-0 flex-1">
           <TestResult test={test} />
         </div>
@@ -310,13 +310,18 @@ function McpServerDialogPanel({
         </Button>
       </div>
 
-      <div className="flex items-center gap-[var(--space-2)]">
+      <div className="flex items-center gap-[var(--modo-ui-space-2)]">
         {editing && onDelete && (
-          <Button variant="ghost" leadingIcon={Trash} className="text-destructive" onClick={() => onDelete(result)}>
+          <Button
+            variant="ghost"
+            leadingIcon={Trash}
+            className="text-modo-destructive"
+            onClick={() => onDelete(result)}
+          >
             Delete
           </Button>
         )}
-        <div className="ml-auto flex gap-[var(--space-2)]">
+        <div className="ml-auto flex gap-[var(--modo-ui-space-2)]">
           {onCancel && (
             <Button variant="ghost" onClick={onCancel}>
               Cancel

@@ -73,7 +73,7 @@ export default function Memory({
             index={0}
             label="MEMORY.md"
             caption="The index, loaded into every session"
-            meta={<span className="text-caption tabular-nums">{files.length} entries</span>}
+            meta={<span className="text-modo-caption tabular-nums">{files.length} entries</span>}
           >
             <CardCode language="md">{index}</CardCode>
             <Footer source={dir}>
@@ -89,7 +89,7 @@ export default function Memory({
               index={i + 1}
               label={`${memory.name}.md`}
               caption={memory.description}
-              meta={<span className="text-caption">{memory.type}</span>}
+              meta={<span className="text-modo-caption">{memory.type}</span>}
             >
               <CardCode language="md">{frontmatter(memory)}</CardCode>
               <Footer source={dir}>

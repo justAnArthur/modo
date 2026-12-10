@@ -29,7 +29,7 @@ import { cn } from './utils'
 interface MorphSurfaceProps {
   /** The engine, from `useMorph`. */
   morph: Morph
-  /** Background class of the surface: `SURFACE_BG[level]`, or `bg-foreground` for an inverted tooltip. */
+  /** Background class of the surface: `SURFACE_BG[level]`, or `bg-modo-foreground` for an inverted tooltip. */
   bg?: string
   /** Shadow class (`SURFACE_SHADOW[level]`); leave out for a flat surface. */
   shadow?: string
@@ -46,7 +46,7 @@ interface GooFilterProps {
   /** Blur radius; leave out when `blurRef` sets it per morph. */
   blur?: number
   blurRef?: Ref<SVGFEGaussianBlurElement>
-  /** Outlines the melted shape with the surface shadow's 1px ring (`--shadow-color`), so a surface the color of the page still shows its neck; the ref's `flood-opacity` fades it. */
+  /** Outlines the melted shape with the surface shadow's 1px ring (`--modo-ui-shadow-color`), so a surface the color of the page still shows its neck; the ref's `flood-opacity` fades it. */
   outlineRef?: Ref<SVGFEFloodElement>
 }
 
@@ -61,7 +61,7 @@ export function GooFilter({ id, blur, blurRef, outlineRef }: GooFilterProps) {
         {outlineRef && (
           <>
             <feMorphology in="goo" operator="dilate" radius={1} result="grown" />
-            <feFlood ref={outlineRef} className="[flood-color:var(--shadow-color)]" />
+            <feFlood ref={outlineRef} className="[flood-color:var(--modo-ui-shadow-color)]" />
             <feComposite in2="grown" operator="in" result="outline" />
             <feMerge>
               <feMergeNode in="outline" />

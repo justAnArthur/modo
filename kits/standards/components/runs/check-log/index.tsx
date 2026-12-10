@@ -18,15 +18,20 @@ const statusColor = (status: number) => (status < 300 ? 'green' : status < 400 ?
 
 function Assertion({ target, expected, actual, pass }: AssertionLog) {
   return (
-    <li className={cn('flex gap-2 rounded-lg px-2 py-1.5', !pass && 'bg-destructive-wash')}>
+    <li className={cn('flex gap-2 rounded-modo-lg px-2 py-1.5', !pass && 'bg-modo-destructive-wash')}>
       <StateCell.Glyph state={pass ? 'pass' : 'fail'} size="small" className="mt-0.5" />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="break-words font-mono text-caption text-foreground">{target}</span>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-caption">
-          <dt className="text-muted-foreground">expected</dt>
-          <dd className="m-0 min-w-0 break-words font-mono text-foreground">{expected}</dd>
-          <dt className="text-muted-foreground">found</dt>
-          <dd className={cn('m-0 min-w-0 break-words font-mono', actual ? 'text-foreground' : 'text-muted-foreground')}>
+        <span className="break-words font-modo-mono text-modo-caption text-modo-foreground">{target}</span>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-modo-caption">
+          <dt className="text-modo-muted-foreground">expected</dt>
+          <dd className="m-0 min-w-0 break-words font-modo-mono text-modo-foreground">{expected}</dd>
+          <dt className="text-modo-muted-foreground">found</dt>
+          <dd
+            className={cn(
+              'm-0 min-w-0 break-words font-modo-mono',
+              actual ? 'text-modo-foreground' : 'text-modo-muted-foreground',
+            )}
+          >
             {actual ?? 'nothing'}
           </dd>
         </dl>
@@ -52,10 +57,12 @@ function Request({ url, final_url, status, ms, assertions }: HttpRequestLog) {
         <Badge size="compact" color={statusColor(status)}>
           {status}
         </Badge>
-        <span className="min-w-0 flex-1 truncate font-mono text-caption text-foreground">GET {url}</span>
-        <span className="shrink-0 text-caption text-muted-foreground tabular-nums">{duration(ms)}</span>
+        <span className="min-w-0 flex-1 truncate font-modo-mono text-modo-caption text-modo-foreground">GET {url}</span>
+        <span className="shrink-0 text-modo-caption text-modo-muted-foreground tabular-nums">{duration(ms)}</span>
       </div>
-      {final_url && <span className="truncate pl-2 font-mono text-caption text-muted-foreground">→ {final_url}</span>}
+      {final_url && (
+        <span className="truncate pl-2 font-modo-mono text-modo-caption text-modo-muted-foreground">→ {final_url}</span>
+      )}
       <Assertions assertions={assertions} />
     </section>
   )
@@ -87,7 +94,7 @@ export default function CheckLog({ log, className }: CheckLogProps) {
   if (log.kind === 'script')
     return (
       <div className={cn('flex flex-col gap-2', className)}>
-        <span className="font-mono text-caption text-muted-foreground">{log.file}</span>
+        <span className="font-modo-mono text-modo-caption text-modo-muted-foreground">{log.file}</span>
         <LogView lines={log.lines} wrap label={`Output of ${log.file}`} />
       </div>
     )
@@ -101,7 +108,7 @@ export default function CheckLog({ log, className }: CheckLogProps) {
     )
   return (
     <div className={cn('flex flex-col gap-2', className)}>
-      <span className="truncate font-mono text-caption text-muted-foreground">{log.source}</span>
+      <span className="truncate font-modo-mono text-modo-caption text-modo-muted-foreground">{log.source}</span>
       <Assertions assertions={log.assertions} />
     </div>
   )

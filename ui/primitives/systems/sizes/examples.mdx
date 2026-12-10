@@ -13,7 +13,7 @@ steps from 8px to 4px.
 <div className="flex w-full flex-col gap-8">
   <SizeProvider size="default">
     <div className="flex flex-col items-start gap-3">
-      <span className="text-caption text-muted-foreground select-none">Default · 36px</span>
+      <span className="text-modo-caption text-modo-muted-foreground select-none">Default · 36px</span>
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="tertiary" trailingIcon={ChevronDown}>Last updated</Button>
         <Button variant="tertiary" size="icon" aria-label="Filter">
@@ -25,7 +25,7 @@ steps from 8px to 4px.
   </SizeProvider>
   <SizeProvider size="compact">
     <div className="flex flex-col items-start gap-3">
-      <span className="text-caption text-muted-foreground select-none">Compact · 28px</span>
+      <span className="text-modo-caption text-modo-muted-foreground select-none">Compact · 28px</span>
       <div className="flex flex-wrap items-center gap-1">
         <Button variant="tertiary" trailingIcon={ChevronDown}>Last updated</Button>
         <Button variant="tertiary" size="icon-compact" aria-label="Filter">
@@ -74,24 +74,24 @@ is told its size.
 # Typography scale
 
 Each role at both steps (`useTypeScale()`). The default column is also the
-`text-<role>` utilities, the compact one `text-<role>-compact`
+`text-modo-<role>` utilities, the compact one `text-modo-<role>-compact`
 (tokens/typography.css).
 
 <div className="grid w-full gap-8 sm:grid-cols-2">
   {[['Default', 0], ['Compact', 1]].map(([step, col]) => (
     <div key={step} className="flex min-w-0 flex-col gap-2">
-      <span className="text-body weight-semibold text-foreground">{step}</span>
+      <span className="text-modo-body weight-modo-semibold text-modo-foreground">{step}</span>
       {[
-        { role: 'display', px: [28, 24], size: ['text-display', 'text-display-compact'], weight: 'weight-bold', sample: 'Fluid Functionalism' },
-        { role: 'title', px: [16, 15], size: ['text-title', 'text-title-compact'], weight: 'weight-semibold', sample: 'Create teamspace' },
-        { role: 'subtitle', px: [14, 13], size: ['text-subtitle', 'text-subtitle-compact'], weight: 'weight-medium', sample: 'Weekly design review' },
-        { role: 'body', px: [13, 12], size: ['text-body', 'text-body-compact'], weight: 'weight-normal', sample: 'The quick brown fox jumps over the lazy dog' },
-        { role: 'caption', px: [12, 11], size: ['text-caption', 'text-caption-compact'], weight: 'weight-normal text-muted-foreground', sample: 'Last updated 4 minutes ago' },
+        { role: 'display', px: [28, 24], size: ['text-modo-display', 'text-modo-display-compact'], weight: 'weight-modo-bold', sample: 'Fluid Functionalism' },
+        { role: 'title', px: [16, 15], size: ['text-modo-title', 'text-modo-title-compact'], weight: 'weight-modo-semibold', sample: 'Create teamspace' },
+        { role: 'subtitle', px: [14, 13], size: ['text-modo-subtitle', 'text-modo-subtitle-compact'], weight: 'weight-modo-medium', sample: 'Weekly design review' },
+        { role: 'body', px: [13, 12], size: ['text-modo-body', 'text-modo-body-compact'], weight: 'weight-modo-normal', sample: 'The quick brown fox jumps over the lazy dog' },
+        { role: 'caption', px: [12, 11], size: ['text-modo-caption', 'text-modo-caption-compact'], weight: 'weight-modo-normal text-modo-muted-foreground', sample: 'Last updated 4 minutes ago' },
       ].map(({ role, px, size, weight, sample }) => (
-        <div key={role} className="flex flex-wrap items-baseline gap-3 border-b border-border/50 py-2.5">
-          <span className="w-9 shrink-0 text-body tabular-nums text-muted-foreground">{px[col]}px</span>
-          <span className={`min-w-0 flex-1 truncate leading-snug text-foreground ${size[col]} ${weight}`}>{sample}</span>
-          <code className="shrink-0 text-caption">{role}</code>
+        <div key={role} className="flex flex-wrap items-baseline gap-3 border-b border-modo-border/50 py-2.5">
+          <span className="w-9 shrink-0 text-modo-body tabular-nums text-modo-muted-foreground">{px[col]}px</span>
+          <span className={`min-w-0 flex-1 truncate leading-snug text-modo-foreground ${size[col]} ${weight}`}>{sample}</span>
+          <code className="shrink-0 text-modo-caption">{role}</code>
         </div>
       ))}
     </div>
@@ -108,7 +108,7 @@ The page stays at the default step; only its filter bar goes compact.
     <Button variant="tertiary">Share</Button>
   </div>
   <SizeProvider size="compact">
-    <div className="flex flex-wrap items-center gap-1 rounded-xl border border-border p-1">
+    <div className="flex flex-wrap items-center gap-1 rounded-xl border border-modo-border p-1">
       <Button variant="tertiary" active trailingIcon={ChevronDown}>Last updated</Button>
       <Button variant="tertiary" size="icon-compact" aria-label="Filter">
         <ListFilter />
@@ -138,11 +138,11 @@ region.
 What `useSize()` returns for the active step: classes, and `icon` in px.
 
 <div className="w-full overflow-x-auto">
-  <table className="w-full min-w-[560px] border-collapse text-body">
+  <table className="w-full min-w-[560px] border-collapse text-modo-body">
     <thead>
-      <tr className="border-b border-border">
+      <tr className="border-b border-modo-border">
         {['Token', 'Applies to', 'Default', 'Compact'].map((h) => (
-          <th key={h} className="px-3 py-2 text-left weight-semibold text-foreground first:pl-0">{h}</th>
+          <th key={h} className="px-3 py-2 text-left weight-modo-semibold text-modo-foreground first:pl-0">{h}</th>
         ))}
       </tr>
     </thead>
@@ -155,11 +155,11 @@ What `useSize()` returns for the active step: classes, and `icon` in px.
         ['px / itemPx', 'Control / row horizontal padding', '12px / 8px', '10px / 6px'],
         ['gap', 'Icon-to-label and control-to-control gap', '8px', '4px'],
       ].map(([token, applies, def, compact]) => (
-        <tr key={token} className="border-b border-border/50">
-          <td className="px-3 py-2 first:pl-0"><code className="text-caption">{token}</code></td>
-          <td className="px-3 py-2 text-muted-foreground">{applies}</td>
-          <td className="whitespace-nowrap px-3 py-2 text-foreground">{def}</td>
-          <td className="whitespace-nowrap px-3 py-2 text-foreground">{compact}</td>
+        <tr key={token} className="border-b border-modo-border/50">
+          <td className="px-3 py-2 first:pl-0"><code className="text-modo-caption">{token}</code></td>
+          <td className="px-3 py-2 text-modo-muted-foreground">{applies}</td>
+          <td className="whitespace-nowrap px-3 py-2 text-modo-foreground">{def}</td>
+          <td className="whitespace-nowrap px-3 py-2 text-modo-foreground">{compact}</td>
         </tr>
       ))}
     </tbody>

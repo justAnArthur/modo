@@ -1,4 +1,4 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["index.ts", "preset.ts", "lib", "primitives", "components", "blocks", "docs"]
+  "include": ["index.ts", "preset.ts", "codemod", "lib", "primitives", "components", "blocks", "docs"]
 }

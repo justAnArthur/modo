@@ -30,15 +30,15 @@ export function Section({
   children: ReactNode
 }) {
   return (
-    <section className="flex flex-col gap-[var(--space-5)]">
-      <div className="flex items-start gap-[var(--space-3)]">
-        <div className="flex min-w-0 flex-1 flex-col gap-[var(--space-1)]">
-          <h1 className="m-0 text-title text-foreground">{title}</h1>
-          <p className="m-0 max-w-2xl text-body text-muted-foreground">{lead}</p>
+    <section className="flex flex-col gap-[var(--modo-ui-space-5)]">
+      <div className="flex items-start gap-[var(--modo-ui-space-3)]">
+        <div className="flex min-w-0 flex-1 flex-col gap-[var(--modo-ui-space-1)]">
+          <h1 className="m-0 text-modo-title text-modo-foreground">{title}</h1>
+          <p className="m-0 max-w-2xl text-modo-body text-modo-muted-foreground">{lead}</p>
         </div>
-        {actions && <div className="flex shrink-0 gap-[var(--space-2)]">{actions}</div>}
+        {actions && <div className="flex shrink-0 gap-[var(--modo-ui-space-2)]">{actions}</div>}
       </div>
-      <div className="flex flex-col gap-[var(--space-5)]">{children}</div>
+      <div className="flex flex-col gap-[var(--modo-ui-space-5)]">{children}</div>
     </section>
   )
 }
@@ -46,8 +46,8 @@ export function Section({
 /** A captioned run of rows inside a section. */
 export function Group({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
   return (
-    <section aria-label={title} className="flex flex-col gap-[var(--space-1)]">
-      <div className="flex items-baseline justify-between gap-[var(--space-2)] text-caption text-muted-foreground">
+    <section aria-label={title} className="flex flex-col gap-[var(--modo-ui-space-1)]">
+      <div className="flex items-baseline justify-between gap-[var(--modo-ui-space-2)] text-modo-caption text-modo-muted-foreground">
         <span>{title}</span>
         {aside}
       </div>
@@ -115,7 +115,7 @@ export function Details({
 
 /** Visible on hover or focus of its row, always on touch. */
 export const ON_HOVER =
-  'opacity-0 transition-opacity duration-fast group-hover/row:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100'
+  'opacity-0 transition-opacity duration-modo-fast group-hover/row:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100'
 
 export function Row({
   value,
@@ -149,8 +149,8 @@ export function Row({
       index={index}
       className={cn(
         // Open, the row lifts into a card; margin and padding cancel out sideways, so the row holds still.
-        'group/row transition-[margin,padding,background-color,box-shadow] duration-moderate',
-        open && ['-mx-1 my-[var(--space-2)] p-1', SURFACE_BG[level], SURFACE_SHADOW[3], shape.container],
+        'group/row transition-[margin,padding,background-color,box-shadow] duration-modo-moderate',
+        open && ['-mx-1 my-[var(--modo-ui-space-2)] p-1', SURFACE_BG[level], SURFACE_SHADOW[3], shape.container],
       )}
     >
       <SurfaceProvider value={open ? level : substrate}>
@@ -161,15 +161,17 @@ export function Row({
               slot && ACTION_SLOTS[slot].room,
             )}
           >
-            <span className="flex min-w-0 items-center gap-[var(--space-3)]">
+            <span className="flex min-w-0 items-center gap-[var(--modo-ui-space-3)]">
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="truncate weight-medium text-foreground">{label}</span>
+                <span className="truncate weight-modo-medium text-modo-foreground">{label}</span>
                 {caption && (
-                  <span className="truncate text-caption weight-normal text-muted-foreground">{caption}</span>
+                  <span className="truncate text-modo-caption weight-modo-normal text-modo-muted-foreground">
+                    {caption}
+                  </span>
                 )}
               </span>
               {meta && (
-                <span className="flex shrink-0 items-center gap-[var(--space-3)] weight-normal text-muted-foreground">
+                <span className="flex shrink-0 items-center gap-[var(--modo-ui-space-3)] weight-modo-normal text-modo-muted-foreground">
                   {meta}
                 </span>
               )}
@@ -185,7 +187,7 @@ export function Row({
           )}
         </div>
         <Accordion.Content>
-          <div className="flex flex-col gap-[var(--space-3)] px-1 pt-[var(--space-1)]">{children}</div>
+          <div className="flex flex-col gap-[var(--modo-ui-space-3)] px-1 pt-[var(--modo-ui-space-1)]">{children}</div>
         </Accordion.Content>
       </SurfaceProvider>
     </Accordion.Item>
@@ -195,11 +197,11 @@ export function Row({
 /** An open row's config: a caption label on the left, its value on the right. */
 export function Facts({ items }: { items: [string, ReactNode][] }) {
   return (
-    <dl className="m-0 grid grid-cols-[minmax(0,6rem)_minmax(0,1fr)] items-baseline gap-x-[var(--space-4)] gap-y-[var(--space-2)] text-body">
+    <dl className="m-0 grid grid-cols-[minmax(0,6rem)_minmax(0,1fr)] items-baseline gap-x-[var(--modo-ui-space-4)] gap-y-[var(--modo-ui-space-2)] text-modo-body">
       {items.map(([term, value]) => (
         <div key={term} className="contents">
-          <dt className="text-caption text-muted-foreground">{term}</dt>
-          <dd className="m-0 min-w-0 break-words text-foreground">{value}</dd>
+          <dt className="text-modo-caption text-modo-muted-foreground">{term}</dt>
+          <dd className="m-0 min-w-0 break-words text-modo-foreground">{value}</dd>
         </div>
       ))}
     </dl>
@@ -209,24 +211,24 @@ export function Facts({ items }: { items: [string, ReactNode][] }) {
 /** Code inside an open row's card: a sunken well, since in light every surface from the card up is white. */
 export function CardCode({ language, children }: { language: string; children: string }) {
   return (
-    <Code language={language} className="bg-sunken">
+    <Code language={language} className="bg-modo-sunken">
       {children}
     </Code>
   )
 }
 
 export function Mono({ children }: { children: ReactNode }) {
-  return <span className="font-mono text-caption">{children}</span>
+  return <span className="font-modo-mono text-modo-caption">{children}</span>
 }
 
 /** The card's last line: where the setting lives, and what you can do to it. */
 export function Footer({ source, children }: { source: string; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-[var(--space-2)]">
-      <span className="min-w-0 flex-1 truncate text-caption text-muted-foreground">
-        In <span className="font-mono">{source}</span>
+    <div className="flex min-w-0 flex-wrap items-center gap-[var(--modo-ui-space-2)]">
+      <span className="min-w-0 flex-1 truncate text-modo-caption text-modo-muted-foreground">
+        In <span className="font-modo-mono">{source}</span>
       </span>
-      <div className="flex shrink-0 gap-[var(--space-1)]">{children}</div>
+      <div className="flex shrink-0 gap-[var(--modo-ui-space-1)]">{children}</div>
     </div>
   )
 }

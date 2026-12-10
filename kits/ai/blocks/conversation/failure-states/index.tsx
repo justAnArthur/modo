@@ -23,10 +23,10 @@ import type { Profile } from '../../../lib/types'
 export type FailureKind = 'cli-crashed' | 'reconnecting' | 'rate-limited' | 'offline' | 'auth-expired'
 
 const ICON: Record<Exclude<FailureKind, 'reconnecting'>, { icon: IconName; tone: string }> = {
-  'cli-crashed': { icon: 'circle-x', tone: 'text-status-error' },
-  'rate-limited': { icon: 'gauge', tone: 'text-status-warning' },
-  offline: { icon: 'cloud', tone: 'text-muted-foreground' },
-  'auth-expired': { icon: 'key', tone: 'text-status-warning' },
+  'cli-crashed': { icon: 'circle-x', tone: 'text-modo-status-error' },
+  'rate-limited': { icon: 'gauge', tone: 'text-modo-status-warning' },
+  offline: { icon: 'cloud', tone: 'text-modo-muted-foreground' },
+  'auth-expired': { icon: 'key', tone: 'text-modo-status-warning' },
 }
 
 interface FailureStateProps {
@@ -199,19 +199,19 @@ export default function FailureState({
       <div
         role={kind === 'reconnecting' ? 'status' : 'alert'}
         className={cn(
-          'flex h-full w-full flex-col items-center justify-center gap-[var(--space-4)] p-[var(--space-6)]',
+          'flex h-full w-full flex-col items-center justify-center gap-[var(--modo-ui-space-4)] p-[var(--modo-ui-space-6)]',
           className,
         )}
       >
-        <div className="flex max-w-md flex-col items-center gap-[var(--space-2)] text-center">
+        <div className="flex max-w-md flex-col items-center gap-[var(--modo-ui-space-2)] text-center">
           {icon}
-          <h2 className="m-0 text-title text-foreground">{copy[kind].title}</h2>
-          <p className="m-0 text-body text-muted-foreground">{copy[kind].detail}</p>
+          <h2 className="m-0 text-modo-title text-modo-foreground">{copy[kind].title}</h2>
+          <p className="m-0 text-modo-body text-modo-muted-foreground">{copy[kind].detail}</p>
           {kind === 'rate-limited' && profile && <LimitMeters profile={profile} />}
           {progress}
         </div>
         {log && <div className="flex w-full max-w-xl">{log}</div>}
-        <div className="flex flex-wrap items-center justify-center gap-[var(--space-2)]">{actions}</div>
+        <div className="flex flex-wrap items-center justify-center gap-[var(--modo-ui-space-2)]">{actions}</div>
       </div>
     )
 
@@ -220,7 +220,7 @@ export default function FailureState({
       <div
         role={kind === 'reconnecting' ? 'status' : 'alert'}
         className={cn(
-          'flex flex-col gap-[var(--space-2)] border border-border p-[var(--space-2)] pl-[var(--space-3)]',
+          'flex flex-col gap-[var(--modo-ui-space-2)] border border-modo-border p-[var(--modo-ui-space-2)] pl-[var(--modo-ui-space-3)]',
           SURFACE_BG[level],
           shape.container,
           className,
@@ -229,11 +229,11 @@ export default function FailureState({
         <div className="flex items-center gap-3">
           <span className="flex shrink-0">{icon}</span>
           <div className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate text-body weight-medium text-foreground">{copy[kind].title}</span>
-            <span className="text-caption text-muted-foreground">{copy[kind].detail}</span>
+            <span className="truncate text-modo-body weight-modo-medium text-modo-foreground">{copy[kind].title}</span>
+            <span className="text-modo-caption text-modo-muted-foreground">{copy[kind].detail}</span>
           </div>
           {progress}
-          <div className="flex shrink-0 items-center gap-[var(--space-1)]">
+          <div className="flex shrink-0 items-center gap-[var(--modo-ui-space-1)]">
             {actions}
             {onDismiss && (
               <Button variant="ghost" size="icon-compact" aria-label="Dismiss" onClick={onDismiss}>
@@ -255,12 +255,12 @@ function Glyph({ icon, className, size }: { icon: IconName; className: string; s
 
 function LimitMeters({ profile }: { profile: Profile }) {
   return (
-    <div className="flex w-64 flex-col gap-[var(--space-1)] pt-[var(--space-2)]">
+    <div className="flex w-64 flex-col gap-[var(--modo-ui-space-1)] pt-[var(--modo-ui-space-2)]">
       {profile.limits.map(limit => (
-        <div key={limit.label} className="flex items-center gap-[var(--space-2)] text-caption">
-          <span className="w-32 shrink-0 truncate text-left text-muted-foreground">{limit.label}</span>
+        <div key={limit.label} className="flex items-center gap-[var(--modo-ui-space-2)] text-modo-caption">
+          <span className="w-32 shrink-0 truncate text-left text-modo-muted-foreground">{limit.label}</span>
           <Meter variant="line" label={limit.label} value={limit.value} className="flex-1" />
-          <span className="w-10 shrink-0 text-right tabular-nums text-muted-foreground">
+          <span className="w-10 shrink-0 text-right tabular-nums text-modo-muted-foreground">
             {Math.round(limit.value * 100)}%
           </span>
         </div>

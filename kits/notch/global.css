@@ -1,3 +1,4 @@
-/* ui's tokens, base styles and item CSS (the package build), then its docs chrome. */
+/* ui's tokens, base styles and item CSS (the package build), modo's contract on them, then its docs chrome. */
 @import "@justanarthur/modo-ui/base.css";
+@import "@justanarthur/modo-ui/docs/contract.css";
 @import "@justanarthur/modo-ui/docs/chrome.css";

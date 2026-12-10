@@ -11,11 +11,11 @@ type IslandFlashTone = 'default' | 'success' | 'warning' | 'error' | 'info'
 
 // Literal table: UnoCSS only generates the classes it can read whole.
 const TONE: Record<IslandFlashTone, string> = {
-  default: 'text-foreground',
-  success: 'text-status-success',
-  warning: 'text-status-warning',
-  error: 'text-status-error',
-  info: 'text-status-info',
+  default: 'text-modo-foreground',
+  success: 'text-modo-status-success',
+  warning: 'text-modo-status-warning',
+  error: 'text-modo-status-error',
+  info: 'text-modo-status-info',
 }
 
 interface IslandFlashProps {
@@ -63,11 +63,11 @@ export default function IslandFlash({
     <div className={cn('flex min-w-0 items-center gap-3', className)}>
       {icon && <span className={cn('flex size-8 shrink-0 items-center justify-center', TONE[tone])}>{icon}</span>}
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-body weight-semibold text-foreground">{title}</span>
-        {caption && <span className="truncate text-caption text-muted-foreground">{caption}</span>}
+        <span className="truncate text-modo-body weight-modo-semibold text-modo-foreground">{title}</span>
+        {caption && <span className="truncate text-modo-caption text-modo-muted-foreground">{caption}</span>}
       </div>
       {value !== undefined && (
-        <span className={cn('shrink-0 text-subtitle weight-semibold tabular-nums', TONE[tone])}>{value}</span>
+        <span className={cn('shrink-0 text-modo-subtitle weight-modo-semibold tabular-nums', TONE[tone])}>{value}</span>
       )}
       {trailing}
       {action && <span className="flex shrink-0 items-center">{action}</span>}

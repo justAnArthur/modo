@@ -111,8 +111,8 @@ export default function PromptCard({
     >
       <div className="flex min-w-0 items-start gap-2">
         {/* Centered on the title's first line (20px), however many it wraps to. */}
-        <Icon size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-muted-foreground" />
-        <span className="min-w-0 text-body weight-medium text-foreground">{title}</span>
+        <Icon size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-modo-muted-foreground" />
+        <span className="min-w-0 text-modo-body weight-modo-medium text-modo-foreground">{title}</span>
         {tag && (
           <Badge size="compact" color="gray" className="shrink-0">
             {tag}
@@ -122,7 +122,7 @@ export default function PromptCard({
       {children && <div className="flex min-h-0 min-w-0 flex-col gap-2">{children}</div>}
       {(actions || hint) && (
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          {hint && <span className="min-w-0 flex-1 truncate text-caption text-muted-foreground">{hint}</span>}
+          {hint && <span className="min-w-0 flex-1 truncate text-modo-caption text-modo-muted-foreground">{hint}</span>}
           {/* Shrinks to the row so its answers wrap in a narrow card, rather than run past its edge. */}
           <div className="ml-auto flex min-w-0 flex-wrap justify-end gap-2">{actions}</div>
         </div>

@@ -17,7 +17,7 @@ Press the button: the dialog grows out of it. Pick a kind, name it, and Continue
 
 A Claude account in a config dir of its own, or a provider that speaks Anthropic's API.
 
-<div className="w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <ProfileOnboarding.Panel />
 </div>
 
@@ -25,7 +25,7 @@ A Claude account in a config dir of its own, or a provider that speaks Anthropic
 
 The base URL, the env var that holds the key, and which model each Claude tier maps to.
 
-<div className="w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <ProfileOnboarding.Panel
     defaultStep="details"
     defaultDraft={{ kind: 'compatible', name: 'glm', baseUrl: 'https://api.z.ai/api/anthropic', apiKeyEnv: 'ZAI_API_KEY', models: { opus: 'GLM-4.6', sonnet: 'GLM-4.6', haiku: 'GLM-4.5-Air' } }}
@@ -36,7 +36,7 @@ The base URL, the env var that holds the key, and which model each Claude tier m
 
 `claude login` runs under the new config dir. One row holds the link, to copy or open again; with `onSubmitCode`, a field takes the code the page shows when its browser can't reach the CLI. The CLI's own output folds behind "Show output".
 
-<div className="w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <ProfileOnboarding.Panel
     defaultStep="sign-in"
     defaultDraft={{ name: 'research' }}
@@ -49,7 +49,7 @@ The base URL, the env var that holds the key, and which model each Claude tier m
 
 Continue lights once the sign-in succeeds; the account and plan replace the link, and the output goes.
 
-<div className="w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <ProfileOnboarding.Panel defaultStep="sign-in" defaultDraft={{ name: 'research' }} signIn={SIGN_IN_SUCCESS} />
 </div>
 
@@ -57,7 +57,7 @@ Continue lights once the sign-in succeeds; the account and plan replace the link
 
 The error and a retry; the CLI's last words are under "Show output".
 
-<div className="w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <ProfileOnboarding.Panel defaultStep="sign-in" defaultDraft={{ name: 'research' }} signIn={SIGN_IN_FAILED} />
 </div>
 
@@ -65,7 +65,7 @@ The error and a retry; the CLI's last words are under "Show output".
 
 `mode="sign-in"` signs an existing profile in again: the sign-in step alone, without the stepper or Back, titled after the profile. Done waits for the sign-in, then hands the profile to `onComplete`.
 
-<div className="w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <ProfileOnboarding.Panel
     mode="sign-in"
     defaultDraft={{ name: 'work', configDir: '~/.claude-work' }}
@@ -78,7 +78,7 @@ The error and a retry; the CLI's last words are under "Show output".
 
 What the profile will be, before it is added.
 
-<div className="w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <ProfileOnboarding.Panel
     defaultStep="done"
     defaultDraft={{ kind: 'compatible', name: 'glm', baseUrl: 'https://api.z.ai/api/anthropic', apiKeyEnv: 'ZAI_API_KEY', models: { opus: 'GLM-4.6', sonnet: 'GLM-4.6', haiku: 'GLM-4.5-Air' } }}
@@ -89,10 +89,10 @@ What the profile will be, before it is added.
 # Light and dark
 
 <div className="grid w-full gap-3 @3xl:grid-cols-2">
-  <div className="light rounded-xl border border-border bg-background p-6 text-foreground">
+  <div className="light rounded-xl border border-modo-border bg-modo-background p-6 text-modo-foreground">
     <ProfileOnboarding.Panel defaultStep="sign-in" defaultDraft={{ name: 'research' }} signIn={SIGN_IN_WAITING} />
   </div>
-  <div className="dark rounded-xl border border-border bg-background p-6 text-foreground">
+  <div className="dark rounded-xl border border-modo-border bg-modo-background p-6 text-modo-foreground">
     <ProfileOnboarding.Panel defaultStep="sign-in" defaultDraft={{ name: 'research' }} signIn={SIGN_IN_SUCCESS} />
   </div>
 </div>

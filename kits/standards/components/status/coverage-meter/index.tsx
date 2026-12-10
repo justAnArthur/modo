@@ -41,7 +41,7 @@ export default function CoverageMeter({ value, label = 'Coverage', lowAt = 0.5, 
         tone={value !== null && value < lowAt ? 'error' : 'default'}
         className="w-8 shrink-0"
       />
-      <span className="w-9 shrink-0 text-right tabular-nums text-foreground">
+      <span className="w-9 shrink-0 text-right tabular-nums text-modo-foreground">
         {value === null ? '—' : `${Math.round(value * 100)}%`}
       </span>
     </span>

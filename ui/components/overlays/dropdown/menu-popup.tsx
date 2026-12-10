@@ -22,6 +22,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { useCornerPx } from '../../../lib/corner'
 import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { GooIndicator } from '../../../lib/goo-indicator'
 import { useMergeRefs } from '../../../lib/merge-refs'
@@ -222,7 +223,11 @@ const MenuPopupBody = forwardRef<HTMLDivElement, MenuPopupProps>(
     const checkedRect =
       isMeasured && !multiple && selection.checkedIndex != null ? (itemRects[selection.checkedIndex] ?? null) : null
     const runs = useSelectionRuns(useCheckedRows(selection.checkedIndices, valueChecked))
-    const blocks = useMergeSplitBlocks(runs, open ? itemRects : NO_RECTS, POPUP_SHAPE.bgRadius)
+    const blocks = useMergeSplitBlocks(
+      runs,
+      open ? itemRects : NO_RECTS,
+      useCornerPx(POPUP_SHAPE.bg, POPUP_SHAPE.bgRadius),
+    )
 
     const panel = useMemo(
       () => ({
@@ -296,7 +301,7 @@ const MenuPopupBody = forwardRef<HTMLDivElement, MenuPopupProps>(
                     >
                       <ScrollArea
                         className={popupScrollAreaClass}
-                        viewportClassName={cn(popupViewportClass, !search.searchMounted && 'scroll-fade')}
+                        viewportClassName={cn(popupViewportClass, !search.searchMounted && 'modo-scroll-fade')}
                       >
                         <div ref={containerRef} className="relative flex flex-col p-1">
                           <SelectionBackgrounds blocks={blocks} />
@@ -304,7 +309,7 @@ const MenuPopupBody = forwardRef<HTMLDivElement, MenuPopupProps>(
                             <GooIndicator
                               rect={checkedRect}
                               opacity={open ? 1 : 0}
-                              className={cn('bg-active', POPUP_SHAPE.bg)}
+                              className={cn('bg-modo-active', POPUP_SHAPE.bg)}
                             />
                           )}
                           <FluidHoverHighlight

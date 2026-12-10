@@ -40,11 +40,11 @@ export default function JumpDemo({ count }: JumpDemoProps) {
         label="Rows"
         count={count}
         itemHeight={36}
-        className="h-72 rounded-xl border border-border"
+        className="h-72 rounded-modo-xl border border-modo-border"
         renderItem={i => (
-          <div className="flex h-full items-center gap-3 px-3 text-body">
-            <span className="w-12 tabular-nums text-muted-foreground">{i + 1}</span>
-            <span className="truncate text-foreground">Row {i + 1}</span>
+          <div className="flex h-full items-center gap-3 px-3 text-modo-body">
+            <span className="w-12 tabular-nums text-modo-muted-foreground">{i + 1}</span>
+            <span className="truncate text-modo-foreground">Row {i + 1}</span>
           </div>
         )}
       />

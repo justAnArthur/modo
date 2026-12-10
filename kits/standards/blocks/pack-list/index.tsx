@@ -16,7 +16,7 @@ import { adoptedVersion, cellsOfPack, coverageOf } from '../../lib/cells'
 import type { Business, CellStatus, LoadedPack } from '../../lib/types'
 
 // The heads of the kit's other tables (BusinessesOverview, BusinessGrid): a muted caption on a 36px row.
-const HEAD = 'h-9 text-caption weight-normal text-muted-foreground'
+const HEAD = 'h-9 text-modo-caption weight-modo-normal text-modo-muted-foreground'
 
 interface PackListProps {
   /** The loaded packs, in the order to show them. */
@@ -78,18 +78,20 @@ export default function PackList({ packs, businesses, status, onOpenPack, active
               <Table.Row
                 key={pack.id}
                 onClick={() => onOpenPack?.(pack.id)}
-                className={cn('cursor-pointer last:border-b-0', activePack === pack.id && 'bg-active')}
+                className={cn('cursor-pointer last:border-b-0', activePack === pack.id && 'bg-modo-active')}
               >
                 <Table.Cell className="max-w-0 w-full py-2 pl-4">
                   {/* Keyboard access: Enter on the title fires a click that reaches the row. */}
                   <button
                     type="button"
                     aria-current={activePack === pack.id || undefined}
-                    className="flex min-w-0 max-w-full cursor-pointer flex-col rounded-glyph text-left outline-none focus-visible:ring-1 focus-visible:ring-focus-ring"
+                    className="flex min-w-0 max-w-full cursor-pointer flex-col rounded-modo-glyph text-left outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring"
                   >
-                    <span className="truncate text-foreground">{pack.title}</span>
+                    <span className="truncate text-modo-foreground">{pack.title}</span>
                     {pack.description && (
-                      <span className="max-w-full truncate text-caption text-muted-foreground">{pack.description}</span>
+                      <span className="max-w-full truncate text-modo-caption text-modo-muted-foreground">
+                        {pack.description}
+                      </span>
                     )}
                   </button>
                 </Table.Cell>
@@ -97,7 +99,9 @@ export default function PackList({ packs, businesses, status, onOpenPack, active
                 <Table.Cell className="tabular-nums">{pack.entries.length}</Table.Cell>
                 <Table.Cell className="whitespace-nowrap">
                   {versions.length} of {businesses.length}
-                  {pinned > 0 && <span className="text-caption text-muted-foreground"> · {pinned} on older</span>}
+                  {pinned > 0 && (
+                    <span className="text-modo-caption text-modo-muted-foreground"> · {pinned} on older</span>
+                  )}
                 </Table.Cell>
                 <Table.Cell className="pr-4">
                   <CoverageMeter

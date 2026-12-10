@@ -64,7 +64,7 @@ const NavigationMenuTrigger = forwardRef<HTMLButtonElement, NavigationMenuTrigge
           <Chevron
             size={size.icon}
             strokeWidth={open ? 2 : 1.5}
-            className="transition-[stroke-width] duration-fast group-data-[fluid-hover-active]/strip:stroke-[2]"
+            className="transition-[stroke-width] duration-modo-fast group-data-[fluid-hover-active]/strip:stroke-[2]"
           />
         </motion.span>
       </NavigationMenuPrimitive.Trigger>

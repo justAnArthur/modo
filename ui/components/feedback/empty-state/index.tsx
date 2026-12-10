@@ -24,13 +24,13 @@ const TILE: Record<SizeVariant, string> = {
 }
 
 const TITLE: Record<SizeVariant, string> = {
-  default: 'text-title',
-  compact: 'text-body',
+  default: 'text-modo-title',
+  compact: 'text-modo-body',
 }
 
 const DESCRIPTION: Record<SizeVariant, string> = {
-  default: 'text-body',
-  compact: 'text-caption',
+  default: 'text-modo-body',
+  compact: 'text-modo-caption',
 }
 
 interface EmptyStateProps {
@@ -69,7 +69,7 @@ function EmptyState({ icon: Icon, title, description, actions, size: sizeProp, c
       {Icon && (
         <div
           className={cn(
-            'flex items-center justify-center bg-muted text-muted-foreground ring-1 ring-border',
+            'flex items-center justify-center bg-modo-muted text-modo-muted-foreground ring-1 ring-modo-border',
             shape.container,
             TILE[step],
           )}
@@ -78,8 +78,10 @@ function EmptyState({ icon: Icon, title, description, actions, size: sizeProp, c
         </div>
       )}
       <div className="flex max-w-sm flex-col items-center gap-1">
-        <p className={cn('text-balance weight-semibold text-foreground', TITLE[step])}>{title}</p>
-        {description && <p className={cn('text-pretty text-muted-foreground', DESCRIPTION[step])}>{description}</p>}
+        <p className={cn('text-balance weight-modo-semibold text-modo-foreground', TITLE[step])}>{title}</p>
+        {description && (
+          <p className={cn('text-pretty text-modo-muted-foreground', DESCRIPTION[step])}>{description}</p>
+        )}
       </div>
       {actions && (
         <SizeProvider size={step}>

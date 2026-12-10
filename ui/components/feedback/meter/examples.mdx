@@ -56,10 +56,10 @@ A size class scales the ring past the inline glyph; its stroke scales with it.
 Children sit in the ring's centre, and a string child is what screen readers hear as the value. `animate={false}` lets a value that ticks every second step without a spring between ticks. A ring of time left passes `tone`, so a full ring isn't read as a spent budget.
 
 <div className="flex items-center gap-4">
-  <Meter variant="ring" label="Focus timer" value={299} max={1500} tone="default" animate={false} className="size-16 text-caption">
+  <Meter variant="ring" label="Focus timer" value={299} max={1500} tone="default" animate={false} className="size-16 text-modo-caption">
     04:59
   </Meter>
-  <Meter variant="ring" label="Break" value={50} max={300} tone="warning" animate={false} className="size-12 text-micro">
+  <Meter variant="ring" label="Break" value={50} max={300} tone="warning" animate={false} className="size-12 text-modo-micro">
     0:50
   </Meter>
   <TimerDemo />

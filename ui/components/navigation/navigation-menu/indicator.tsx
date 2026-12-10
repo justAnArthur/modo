@@ -13,7 +13,7 @@ import { cn } from '../../../lib/utils'
 import { ListMarkerContext } from './context'
 
 interface NavigationMenuIndicatorProps {
-  /** Classes for the marker: its fill. Defaults to the `bg-active` overlay. */
+  /** Classes for the marker: its fill. Defaults to the `bg-modo-active` overlay. */
   className?: string
 }
 
@@ -29,7 +29,7 @@ function NavigationMenuIndicator({ className }: NavigationMenuIndicatorProps) {
   // A list item, so the strip stays valid markup.
   return (
     <li aria-hidden className="contents">
-      {rect && <GooIndicator rect={rect} className={cn('bg-active', shape.bg, className)} />}
+      {rect && <GooIndicator rect={rect} className={cn('bg-modo-active', shape.bg, className)} />}
     </li>
   )
 }

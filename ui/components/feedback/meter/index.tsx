@@ -21,17 +21,17 @@ type MeterTone = 'default' | 'warning' | 'error'
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const BAR_FILL: Record<MeterTone, string> = {
-  default: 'bg-muted-foreground',
-  warning: 'bg-status-warning',
-  error: 'bg-status-error',
+  default: 'bg-modo-muted-foreground',
+  warning: 'bg-modo-status-warning',
+  error: 'bg-modo-status-error',
 }
 const RING_FILL: Record<MeterTone, string> = {
-  default: 'text-muted-foreground',
-  warning: 'text-status-warning',
-  error: 'text-status-error',
+  default: 'text-modo-muted-foreground',
+  warning: 'text-modo-status-warning',
+  error: 'text-modo-status-error',
 }
 const RING_SIZE: Record<SizeVariant, string> = { default: 'size-4', compact: 'size-3.5' }
-const CAPTION: Record<SizeVariant, string> = { default: 'text-caption', compact: 'text-caption-compact' }
+const CAPTION: Record<SizeVariant, string> = { default: 'text-modo-caption', compact: 'text-modo-caption-compact' }
 
 const enter = springEnter(spring.moderate)
 
@@ -126,7 +126,7 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
           className={cn('relative inline-grid shrink-0 place-items-center', RING_SIZE[size.variant], className)}
         >
           <svg viewBox="0 0 20 20" aria-hidden="true" className="absolute inset-0 size-full -rotate-90">
-            <circle cx="10" cy="10" r="7" fill="none" strokeWidth="2.5" className="stroke-current text-border" />
+            <circle cx="10" cy="10" r="7" fill="none" strokeWidth="2.5" className="stroke-current text-modo-border" />
             <motion.circle
               cx="10"
               cy="10"
@@ -134,7 +134,7 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
               fill="none"
               strokeWidth="2.5"
               strokeLinecap="round"
-              className={cn('stroke-current transition-[color] duration-fast', RING_FILL[tone])}
+              className={cn('stroke-current transition-[color] duration-modo-fast', RING_FILL[tone])}
               initial={false}
               animate={{ pathLength: share }}
               transition={transition}
@@ -147,9 +147,12 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
 
     const track = (
       <div className="relative h-1 overflow-x-clip">
-        <MeterPrimitive.Track className="relative block h-full overflow-hidden rounded-full bg-active">
+        <MeterPrimitive.Track className="relative block h-full overflow-hidden rounded-full bg-modo-active">
           <motion.span
-            className={cn('absolute inset-0 rounded-full transition-[background-color] duration-fast', BAR_FILL[tone])}
+            className={cn(
+              'absolute inset-0 rounded-full transition-[background-color] duration-modo-fast',
+              BAR_FILL[tone],
+            )}
             initial={false}
             animate={{ x: `${(share - 1) * 100}%` }}
             transition={transition}
@@ -164,7 +167,7 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
             animate={{ x: `${Math.min(Math.max(marker, 0), 1) * 100}%` }}
             transition={transition}
           >
-            <span className="absolute -inset-y-0.5 left-0 w-0.5 -translate-x-1/2 rounded-full bg-foreground" />
+            <span className="absolute -inset-y-0.5 left-0 w-0.5 -translate-x-1/2 rounded-full bg-modo-foreground" />
           </motion.div>
         )}
       </div>
@@ -181,8 +184,10 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
     return (
       <MeterPrimitive.Root {...root} className={cn('flex min-w-0 flex-col gap-1.5', className)}>
         <div className={cn('flex items-baseline justify-between gap-2', CAPTION[size.variant])}>
-          <span className="truncate text-foreground">{label}</span>
-          <span className="shrink-0 tabular-nums text-muted-foreground">{detail ?? `${Math.round(share * 100)}%`}</span>
+          <span className="truncate text-modo-foreground">{label}</span>
+          <span className="shrink-0 tabular-nums text-modo-muted-foreground">
+            {detail ?? `${Math.round(share * 100)}%`}
+          </span>
         </div>
         {track}
       </MeterPrimitive.Root>

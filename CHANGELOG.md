@@ -2,6 +2,29 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 4.0.0
+
+### @justanarthur/modo-ui 4.0.0
+
+Breaking: every name modo-ui puts on the page is its own, so a host with a Tailwind theme of its own keeps it. The variables are `--modo-ui-*` (`--accent` → `--modo-ui-accent`, `--text-title` → `--modo-ui-text-title`, `--font-sans` → `--modo-ui-font-sans`) in the `theme` cascade layer, and the utilities carry `modo-` (`bg-modo-accent`, `text-modo-title`, `shadow-modo-surface-3`, `rounded-modo-box`, `font-modo-mono`). The components look as in 3.1. See [Upgrading to 4.0](ui/guides/04-upgrading-to-4.mdx).
+
+- `compat.css` and `tailwind-compat.css` bring the 3.x names back with their 3.x values; `presetModoUi({ compat: true })` does the same for UnoCSS. `cn` knows both names.
+- The codemod `dist/codemod/v4.js` (also `@justanarthur/modo-ui/codemod/v4`) moves sources to the new names.
+- `docs/contract.css` wires modo's generic docs contract (`--border`, `--space-*`, the element roles …) onto the new tokens; docs sites import it before `docs/chrome.css`.
+- The variables an element sets for itself are prefixed too: `--modo-ui-skeleton-pulse-low`, `--modo-ui-scroll-divider-size`, `--modo-ui-scroll-divider-inset`, the `--modo-ui-sf-scroller` timeline, the Button's `--modo-ui-btn-bg`, the sidebar's `--modo-ui-sidebar-width`, `--modo-ui-sidebar-width-mobile`, `--modo-ui-icon-size`, `--modo-ui-row-gutter`, `--modo-ui-row-gutter-hover`, `--modo-ui-group-actions-pad` and `--modo-ui-rail-fade-start|end`. The codemod moves them.
+- `html.transitioning`, the class a theme switcher adds for the cross-fade, is `html.modo-transitioning`; ShapeProvider adds the new name, and compat.css keeps `.transitioning` working.
+- The components' dark-only classes use `modo-dark:` (a `.dark` ancestor); `tailwind.css` no longer redefines the host's `dark:` variant (`tailwind-compat.css` keeps 3.x's). UnoCSS: `presetModoUi()` adds the variant.
+- `cn` groups modo's shadows as sizes (`shadow-modo-button-primary shadow-black/10` keeps both) and knows `rounded-modo-pill|focus-ring|pill-focus-ring`.
+- `@justanarthur/modo-ui/lib/corner` (`cornerPx`, `useCornerPx`): a corner class's radius in px, for corners drawn in JS.
+- The registered properties behind the scroll fades are `--modo-ui-sf-start`, `--modo-ui-sf-end` and `--modo-ui-scroll-fade-size`.
+- The kits take modo-ui ^4 and use the new names.
+- Every corner follows one knob, `--modo-ui-radius` (10px): the components draw `rounded-modo-xs|sm|md|lg|xl|2xl|3xl` (0.2 … 2.4 times the knob: 2, 4, 6, 8, 12, 16, 24px, the corners they had) with side variants (`rounded-t-modo-lg`), and buttons and fields `rounded-modo-button` / `rounded-modo-control`, the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart. `rounded-modo-box|glyph|focus-ring|shell` derive from it where they are used, so their tokens (`--modo-ui-radius-box` …) are no longer declared on `:root`: each is an optional override. Set on any element, the knob reaches the corners below it. A host's `rounded-lg` or `--radius-lg` no longer reaches the components (in 3.x it did).
+- The helper classes and keyframes are `modo-*`: `.modo-scroll-fade`, `.modo-scroll-fade-x`, `.modo-scrollbar-hide`, `.modo-scroll-divider`, `.modo-spinner-glyph`, `.modo-skeleton-pulse` …; compat.css keeps `.scroll-fade`, `.scroll-fade-x` and `.scrollbar-hide`, and the codemod moves them.
+
+### @justanarthur/modo
+
+- The token pages read a namespaced token set (`--modo-ui-text-title`): the theme columns, the colour families, the type scale with its leadings and the element roles (from the page when a docs stylesheet sets them) show as they do for unprefixed names.
+
 ## 2026-11-17 — modo-ui 2.2.0
 
 ### @justanarthur/modo-ui 2.2.0

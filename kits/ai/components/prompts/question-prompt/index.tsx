@@ -42,8 +42,8 @@ interface QuestionPromptProps {
 function OptionContent({ option }: { option: QuestionOption }) {
   return (
     <span className="flex min-w-0 flex-col">
-      <span className="text-body text-foreground">{option.label}</span>
-      {option.description && <span className="text-caption text-muted-foreground">{option.description}</span>}
+      <span className="text-modo-body text-modo-foreground">{option.label}</span>
+      {option.description && <span className="text-modo-caption text-modo-muted-foreground">{option.description}</span>}
     </span>
   )
 }
@@ -159,7 +159,7 @@ export default function QuestionPrompt({
           <div
             data-autofocus
             className={cn(
-              'flex min-w-0 flex-col gap-1 transition-opacity duration-fast',
+              'flex min-w-0 flex-col gap-1 transition-opacity duration-modo-fast',
               multiSelect ? '-mx-3' : '-mx-2',
               own && !multiSelect && 'opacity-50',
             )}
@@ -168,7 +168,7 @@ export default function QuestionPrompt({
           </div>
           {hasPreviews && (
             <div className="flex min-w-0 flex-col gap-1.5">
-              <span className="text-caption text-muted-foreground">Preview</span>
+              <span className="text-modo-caption text-modo-muted-foreground">Preview</span>
               <Code language="plaintext">{preview ?? 'No preview for this option.'}</Code>
             </div>
           )}

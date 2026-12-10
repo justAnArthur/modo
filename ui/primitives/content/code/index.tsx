@@ -10,17 +10,17 @@ import { cn } from '../../../lib/utils'
 import ScrollArea from '../../layout/scroll-area'
 
 // Literal class names so UnoCSS's extractor sees every one (same reason as
-// SURFACE_BG); colors are the --syntax-* tokens in tokens/colors.css.
+// SURFACE_BG); colors are the --modo-ui-syntax-* tokens in tokens/colors.css.
 const TOKEN_CLASS: Record<TokenType, string> = {
-  keyword: 'text-syntax-keyword',
-  string: 'text-syntax-string',
-  class: 'text-syntax-class',
-  entity: 'text-syntax-entity',
-  property: 'text-syntax-property',
-  comment: 'text-syntax-comment italic',
-  identifier: 'text-syntax-identifier',
-  jsxliterals: 'text-syntax-jsx',
-  sign: 'text-syntax-sign',
+  keyword: 'text-modo-syntax-keyword',
+  string: 'text-modo-syntax-string',
+  class: 'text-modo-syntax-class',
+  entity: 'text-modo-syntax-entity',
+  property: 'text-modo-syntax-property',
+  comment: 'text-modo-syntax-comment italic',
+  identifier: 'text-modo-syntax-identifier',
+  jsxliterals: 'text-modo-syntax-jsx',
+  sign: 'text-modo-syntax-sign',
   break: '',
   space: '',
 }
@@ -43,7 +43,7 @@ function highlight(source: string, language: Language['id']) {
  * Source code in the theme's syntax colors, one surface step above whatever
  * it sits on.
  *
- * sugar-high tokenizes; each token type takes a `--syntax-*` token from
+ * sugar-high tokenizes; each token type takes a `--modo-ui-syntax-*` token from
  * tokens/colors.css, so code follows light and dark like everything else.
  * Long lines scroll sideways under a fading edge instead of wrapping, on the
  * platform's own scrollbar (ScrollArea's `native`), so hundreds of blocks
@@ -76,10 +76,12 @@ export default function Code({
     <ScrollArea
       native
       orientation="horizontal"
-      viewportClassName="scroll-fade-x"
-      className={cn('rounded-xl', SURFACE_BG[level], className)}
+      viewportClassName="modo-scroll-fade-x"
+      className={cn('rounded-modo-xl', SURFACE_BG[level], className)}
     >
-      <pre className="m-0 w-max min-w-full p-4 font-mono text-caption leading-relaxed text-foreground">{code}</pre>
+      <pre className="m-0 w-max min-w-full p-4 font-modo-mono text-modo-caption leading-relaxed text-modo-foreground">
+        {code}
+      </pre>
     </ScrollArea>
   )
 }

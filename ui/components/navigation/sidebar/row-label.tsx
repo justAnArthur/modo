@@ -40,8 +40,8 @@ export function MenuRowLabel({
     return (
       <span
         className={cn(
-          'flex min-w-0 flex-1 items-center gap-2 transition-colors duration-fast',
-          lit ? 'text-foreground' : 'text-muted-foreground',
+          'flex min-w-0 flex-1 items-center gap-2 transition-colors duration-modo-fast',
+          lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
           textClass,
         )}
       >

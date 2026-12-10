@@ -37,7 +37,7 @@ export function SceneDesk({ scenes, value, onValueChange, island, height = 520, 
     <div className="flex w-full min-w-0 flex-col items-center gap-4">
       <MockDesktop height={height} app={app} island={island} />
       {picker && (
-        <div className="scroll-fade-x w-full overflow-x-auto scrollbar-hide">
+        <div className="modo-scroll-fade-x w-full overflow-x-auto modo-scrollbar-hide">
           <Tabs variant="subtle" value={value} onValueChange={onValueChange} className="mx-auto w-max">
             <Tabs.List>
               {scenes.map(scene => (

@@ -25,6 +25,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { useCornerPx } from '../../../lib/corner'
 import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { FocusRing } from '../../../lib/focus-ring'
 import { useIcon } from '../../../lib/icon-context'
@@ -111,7 +112,8 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
     const rowGroup = useRowGroup(hover)
     const shape = useShape()
 
-    const blocks = useMergeSplitBlocks(checkedGroups, itemRects, shape.mergedRadius)
+    const mergedRadius = useCornerPx(shape.mergedBg, shape.mergedRadius, containerRef)
+    const blocks = useMergeSplitBlocks(checkedGroups, itemRects, mergedRadius)
 
     return (
       <SizeScope size={size}>
@@ -207,9 +209,9 @@ function CheckboxBox({ checked, indeterminate, active, compact, skipAnimation, b
     <>
       <div
         className={cn(
-          'absolute inset-0 border-solid border-[1.5px] transition-all duration-fast',
-          compact ? 'rounded-sm' : 'rounded-box',
-          marked && !bare ? 'border-transparent' : active || marked ? 'border-control' : 'border-border',
+          'absolute inset-0 border-solid border-[1.5px] transition-all duration-modo-fast',
+          compact ? 'rounded-modo-sm' : 'rounded-modo-box',
+          marked && !bare ? 'border-transparent' : active || marked ? 'border-modo-control' : 'border-modo-border',
         )}
       />
       <AnimatePresence>
@@ -238,7 +240,7 @@ function CheckboxBox({ checked, indeterminate, active, compact, skipAnimation, b
                   strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground"
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-modo-foreground"
                   initial={{ opacity: 1 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 1 }}
@@ -264,7 +266,7 @@ function CheckboxBox({ checked, indeterminate, active, compact, skipAnimation, b
       {/* The dash blurs in where the check retracts, and back. */}
       <motion.span
         aria-hidden
-        className="pointer-events-none absolute inset-0 flex items-center justify-center text-foreground"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center text-modo-foreground"
         initial={false}
         animate={indeterminate ? SHOWN : reduced ? { opacity: 0 } : HIDDEN}
         transition={indeterminate ? swapEnter : swapLeave}
@@ -413,8 +415,8 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
           {...hover}
           className={cn(
             'relative inline-flex shrink-0 cursor-pointer outline-none',
-            'focus-visible:ring-1 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-            compact ? 'size-3.5 rounded-sm' : 'size-4 rounded-box',
+            'focus-visible:ring-1 focus-visible:ring-modo-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-modo-background',
+            compact ? 'size-3.5 rounded-modo-sm' : 'size-4 rounded-modo-box',
             disabled && 'opacity-50 pointer-events-none',
             className,
           )}
@@ -453,7 +455,7 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
             ? `grid grid-cols-[auto_minmax(0,1fr)] items-center gap-y-0 ${compact ? 'pb-1.5' : 'pb-2'}`
             : `flex ${sizeClasses.control} items-center`,
           // The group draws one travelling focus ring; alone, the row rings itself.
-          !group && 'focus-visible:ring-1 focus-visible:ring-focus-ring',
+          !group && 'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           disabled && 'opacity-50 pointer-events-none',
           className,
         )}
@@ -488,8 +490,8 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
           <span
             id={descriptionId}
             className={cn(
-              'col-start-2 leading-relaxed text-muted-foreground',
-              compact ? 'text-caption-compact' : 'text-caption',
+              'col-start-2 leading-relaxed text-modo-muted-foreground',
+              compact ? 'text-modo-caption-compact' : 'text-modo-caption',
             )}
           >
             {description}

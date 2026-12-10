@@ -99,7 +99,7 @@ export default function SettingsWindow({
   const shown = sections.filter(s => `${s.label} ${s.keywords}`.toLowerCase().includes(needle))
 
   return (
-    <div className="flex h-full min-h-[640px] w-full bg-background">
+    <div className="flex h-full min-h-[640px] w-full bg-modo-background">
       <Sidebar.Provider className="h-full min-h-0" persist={false} mobileBreakpoint={0} defaultOpen={sidebar}>
         <Sidebar variant="inset" className="h-full" value={current} onValueChange={value => setCurrent(value)}>
           <Sidebar.Header>
@@ -133,7 +133,9 @@ export default function SettingsWindow({
                   ))}
                 </Sidebar.Menu>
               ) : (
-                <p className="m-0 px-2 text-caption text-muted-foreground">No settings match “{query.trim()}”</p>
+                <p className="m-0 px-2 text-modo-caption text-modo-muted-foreground">
+                  No settings match “{query.trim()}”
+                </p>
               )}
             </Sidebar.Group>
           </Sidebar.Content>
@@ -150,11 +152,11 @@ export default function SettingsWindow({
         <Sidebar.Inset className="@container min-h-0 min-w-0 overflow-auto">
           <header className="flex h-12 shrink-0 items-center gap-2 px-1.5">
             <Sidebar.Trigger />
-            <span className="text-body weight-medium text-foreground">Settings</span>
+            <span className="text-modo-body weight-modo-medium text-modo-foreground">Settings</span>
             {scoped && (
               <div className="ml-auto flex min-w-0 items-center gap-2">
-                <span className="hidden min-w-0 truncate text-caption text-muted-foreground @2xl:inline">
-                  Editing <span className="font-mono">{configDir}</span>
+                <span className="hidden min-w-0 truncate text-modo-caption text-modo-muted-foreground @2xl:inline">
+                  Editing <span className="font-modo-mono">{configDir}</span>
                 </span>
                 <Select value={scopeId} onValueChange={setScopeId} size="compact">
                   <Select.Trigger variant="borderless" icon={Folder} aria-label="Config dir" />

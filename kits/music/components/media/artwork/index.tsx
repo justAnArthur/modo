@@ -28,7 +28,7 @@ interface ArtworkProps {
  * it, so the same tile serves a provider whose guidelines ask for unaltered
  * artwork. Without a `src` it shows a muted tile with a note, and it keeps its
  * square while the image loads. Size it with `className`; a square's radius
- * defaults to `rounded-box`.
+ * defaults to `rounded-modo-box`.
  *
  * @example {@include ./examples.mdx}
  */
@@ -36,15 +36,15 @@ export default function Artwork({ src, alt = '', shape = 'square', className }: 
   return (
     <span
       className={cn(
-        'relative block aspect-square shrink-0 overflow-hidden bg-muted',
-        shape === 'circle' ? 'rounded-full' : 'rounded-box',
+        'relative block aspect-square shrink-0 overflow-hidden bg-modo-muted',
+        shape === 'circle' ? 'rounded-full' : 'rounded-modo-box',
         className,
       )}
     >
       {src ? (
         <img src={src} alt={alt} loading="lazy" decoding="async" className="size-full object-cover" />
       ) : (
-        <span aria-hidden className="flex size-full items-center justify-center text-muted-foreground">
+        <span aria-hidden className="flex size-full items-center justify-center text-modo-muted-foreground">
           <Music className="size-2/5 max-h-12 max-w-12" strokeWidth={1.5} />
         </span>
       )}

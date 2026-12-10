@@ -42,9 +42,9 @@ interface TabsListProps extends ComponentPropsWithoutRef<typeof TabsPrimitive.Li
 // -m-1 p-1 leaves the 2px-outset focus ring room; its max-width adds the
 // margins back, since a fit-content parent sizes against the margin box.
 const segmentedClass =
-  'relative inline-flex max-w-full items-center overflow-x-auto scrollbar-hide select-none bg-muted'
+  'relative inline-flex max-w-full items-center overflow-x-auto modo-scrollbar-hide select-none bg-modo-muted'
 const subtleClass =
-  'relative flex items-center select-none overflow-x-auto max-w-[calc(100%_+_8px)] scrollbar-hide -mx-1 px-1 -my-1 py-1'
+  'relative flex items-center select-none overflow-x-auto max-w-[calc(100%_+_8px)] modo-scrollbar-hide -mx-1 px-1 -my-1 py-1'
 
 const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
   ({ children, className, activateOnFocus, ...props }, ref) => {
@@ -111,7 +111,7 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
           {selectedRect && (
             <GooIndicator
               rect={selectedRect}
-              className={cn(subtle ? 'bg-active' : SURFACE_BG[lift], shape.bg)}
+              className={cn(subtle ? 'bg-modo-active' : SURFACE_BG[lift], shape.bg)}
               shadow={subtle ? undefined : SURFACE_SHADOW[lift]}
               opacity={hovering ? (subtle ? 0.8 : 0.85) : 1}
             />
@@ -120,7 +120,7 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
           {selectedRect && (
             <GooIndicator
               rect={hovering && hoverRect ? hoverRect : selectedRect}
-              className={cn(subtle ? 'bg-active' : 'bg-hover', shape.bg)}
+              className={cn(subtle ? 'bg-modo-active' : 'bg-modo-hover', shape.bg)}
               transition={spring.fast}
               opacity={hovering ? 0.4 : 0}
             />

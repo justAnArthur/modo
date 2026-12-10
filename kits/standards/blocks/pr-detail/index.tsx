@@ -74,8 +74,9 @@ function blocker(pr: PullRequest, failing: number) {
 /** `+12 −3`, each side in its hue. */
 function Lines({ additions, deletions }: { additions: number; deletions: number }) {
   return (
-    <span className="shrink-0 font-mono text-caption tabular-nums">
-      <span className="text-status-success">+{additions}</span> <span className="text-status-error">−{deletions}</span>
+    <span className="shrink-0 font-modo-mono text-modo-caption tabular-nums">
+      <span className="text-modo-status-success">+{additions}</span>{' '}
+      <span className="text-modo-status-error">−{deletions}</span>
     </span>
   )
 }
@@ -170,7 +171,7 @@ export default function PrDetail({
           <Badge size="compact" color={state.color}>
             {state.label}
           </Badge>
-          <span className="text-caption text-muted-foreground">
+          <span className="text-modo-caption text-modo-muted-foreground">
             {[`#${pr.number}`, REVIEW[pr.reviewDecision]].filter(Boolean).join(' · ')}
           </span>
         </div>
@@ -217,13 +218,13 @@ export default function PrDetail({
           </Tooltip>
         </div>
         {pr.state === 'OPEN' && reason && (
-          <p className="flex items-start gap-2 text-caption text-muted-foreground">
-            <CircleAlert size={14} strokeWidth={1.5} className="mt-px shrink-0 text-status-warning" />
+          <p className="flex items-start gap-2 text-modo-caption text-modo-muted-foreground">
+            <CircleAlert size={14} strokeWidth={1.5} className="mt-px shrink-0 text-modo-status-warning" />
             {reason}
           </p>
         )}
         {pr.state === 'MERGED' && (
-          <p className="flex items-start gap-2 text-body text-foreground">
+          <p className="flex items-start gap-2 text-modo-body text-modo-foreground">
             <StatusDot status="success" className="mt-0.5" />
             Merged. The run's worktree is removed and its branch deleted.
           </p>
@@ -236,24 +237,30 @@ export default function PrDetail({
             {pr.checks.map((check, index) => {
               const shown = CHECK[verdicts[index]!]
               return (
-                <li key={check.name} className="flex h-8 items-center gap-2 border-border border-b last:border-b-0">
+                <li
+                  key={check.name}
+                  className="flex h-8 items-center gap-2 border-modo-border border-b last:border-b-0"
+                >
                   <StatusDot status={shown.status} label={shown.label} />
-                  <span className="min-w-0 flex-1 truncate text-body text-foreground">{check.name}</span>
-                  <span className="shrink-0 text-caption text-muted-foreground">{shown.label}</span>
+                  <span className="min-w-0 flex-1 truncate text-modo-body text-modo-foreground">{check.name}</span>
+                  <span className="shrink-0 text-modo-caption text-modo-muted-foreground">{shown.label}</span>
                 </li>
               )
             })}
           </ul>
         ) : (
-          <p className="text-body text-muted-foreground">No checks on this PR.</p>
+          <p className="text-modo-body text-modo-muted-foreground">No checks on this PR.</p>
         )}
       </Section>
 
       <Section title="Changes" aside={<Lines additions={pr.additions} deletions={pr.deletions} />}>
         <ul className="m-0 flex list-none flex-col p-0">
           {pr.files.map(file => (
-            <li key={file.path} className="flex h-8 items-center gap-3 border-border border-b last:border-b-0">
-              <span className="min-w-0 flex-1 truncate font-mono text-caption text-foreground" title={file.path}>
+            <li key={file.path} className="flex h-8 items-center gap-3 border-modo-border border-b last:border-b-0">
+              <span
+                className="min-w-0 flex-1 truncate font-modo-mono text-modo-caption text-modo-foreground"
+                title={file.path}
+              >
                 {file.path}
               </span>
               <Lines additions={file.additions} deletions={file.deletions} />
@@ -261,7 +268,7 @@ export default function PrDetail({
           ))}
         </ul>
         {pr.changedFiles > pr.files.length && (
-          <p className="text-caption text-muted-foreground">
+          <p className="text-modo-caption text-modo-muted-foreground">
             {plural(pr.changedFiles - pr.files.length, 'more file')} on GitHub.
           </p>
         )}
@@ -271,7 +278,7 @@ export default function PrDetail({
         {pr.body.trim() ? (
           <Markdown>{pr.body}</Markdown>
         ) : (
-          <p className="text-body text-muted-foreground">No description.</p>
+          <p className="text-modo-body text-modo-muted-foreground">No description.</p>
         )}
       </Section>
     </div>

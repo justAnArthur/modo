@@ -48,12 +48,12 @@ Upstream's craft, docs and snippets assume a shadcn + Tailwind + Next app. Read 
 |---|---|
 | `npx shadcn add @fluid/<x>` | Already in the repo. Import relatively: `../../../lib/springs`, `../../button`. |
 | Radix or `base/` flavor | Base UI only, `@base-ui/react` pinned at 1.4.1 (styling relies on its `--anchor-width`, `--available-height`, `data-side`). |
-| Tailwind v4, `@theme`, `@utility` | UnoCSS `presetWind4` (`uno.config.ts`): `theme` for colors/shadows, custom `rules` for `text-<role>`, `weight-*`, `duration-<tier>`, `rounded-box\|glyph\|pill\|focus-ring\|pill-focus-ring`. |
-| clsx + tailwind-merge | `cn` from `lib/utils.ts`; its class groups already know the local utilities, so `cn('text-body', 'text-muted-foreground')` keeps both. |
+| Tailwind v4, `@theme`, `@utility` | UnoCSS `presetWind4` (`uno.config.ts`): `theme` for colors/shadows, custom `rules` for `text-modo-<role>`, `weight-modo-*`, `duration-modo-<tier>`, `rounded-modo-box\|glyph\|pill\|focus-ring\|pill-focus-ring`. |
+| clsx + tailwind-merge | `cn` from `lib/utils.ts`; its class groups already know the local utilities, so `cn('text-modo-body', 'text-modo-muted-foreground')` keeps both. |
 | `framer-motion` | `motion/react` (motion 15): `motion` elements through `lib/motion`, `animate` through `lib/animate`; only the light names (`AnimatePresence`, `MotionConfig`, `useMotionValue`) straight from `motion/react`. |
-| `typeClass(role)`, `useSize().type.<role>`, `--fs-*` / `--lh-*` | `text-<role>` / `text-<role>-compact` utilities over `--text-*` / `--leading-*`. Compact keeps the role's leading. |
-| `fontWeights.semibold` + inline `fontVariationSettings` | `weight-normal\|medium\|semibold\|bold` utilities. |
-| `duration-80\|160\|240`, a hex focus ring | `duration-fast\|moderate\|slow[-exit]`; `ring-focus-ring` / `border-focus-ring`. |
+| `typeClass(role)`, `useSize().type.<role>`, `--fs-*` / `--lh-*` | `text-modo-<role>` / `text-modo-<role>-compact` utilities over `--modo-ui-text-*` / `--modo-ui-leading-*`. Compact keeps the role's leading. |
+| `fontWeights.semibold` + inline `fontVariationSettings` | `weight-modo-normal\|medium\|semibold\|bold` utilities. |
+| `duration-80\|160\|240`, a hex focus ring | `duration-modo-fast\|moderate\|slow[-exit]`; `ring-modo-focus-ring` / `border-modo-focus-ring`. |
 | `@/hooks/use-fluid-hover`, `@/components/fluid-hover-highlight` | `lib/use-fluid-hover.ts`, `lib/fluid-hover-highlight.tsx` (re-exported by `primitives/systems/fluid-hover`). The fill is a `GooIndicator`: it melts from row to row. |
 | `@/lib/elevated` (`Elevated`) | `primitives/systems/surface`; tables in `lib/surface-classes.ts`, context in `lib/surface-context.tsx`. |
 | `SizeProvider` from `@/lib/size-context` | `primitives/systems/sizes`; the hooks stay in `lib/size-context.tsx`. |
@@ -100,15 +100,15 @@ Paths below are relative to `ui/`.
 
 | Visual | Use | Never |
 |---|---|---|
-| Text color | `text-foreground`, `text-muted-foreground`, `text-background` (on ink), `text-destructive`, `text-status-*` | `text-foreground/60`, a third grey, `text-[#…]` |
-| Fills | `bg-surface-N` via `SURFACE_BG[level]`, `bg-muted`, `bg-accent`, `bg-hover`, `bg-active`, `bg-brand`, `bg-status-*/16`, `bg-scrim` | `bg-white`, `bg-neutral-100`, a hard-coded surface |
-| Lines | `border-border`, `ring-border`, 1px | thicker borders, colored borders |
-| Type | `text-display\|title\|subtitle\|body\|caption\|micro[-compact]` | `text-sm`, `text-[13px]`, `leading-*` on a role (it ships its own) |
-| Weight | `weight-normal\|medium\|semibold\|bold` | `font-medium`, `font-semibold`, `fontWeight` |
+| Text color | `text-modo-foreground`, `text-modo-muted-foreground`, `text-modo-background` (on ink), `text-modo-destructive`, `text-modo-status-*` | `text-modo-foreground/60`, a third grey, `text-[#…]` |
+| Fills | `bg-modo-surface-N` via `SURFACE_BG[level]`, `bg-modo-muted`, `bg-modo-accent`, `bg-modo-hover`, `bg-modo-active`, `bg-modo-brand`, `bg-modo-status-*/16`, `bg-modo-scrim` | `bg-white`, `bg-neutral-100`, a hard-coded surface |
+| Lines | `border-modo-border`, `ring-modo-border`, 1px | thicker borders, colored borders |
+| Type | `text-modo-display\|title\|subtitle\|body\|caption\|micro[-compact]` | `text-sm`, `text-[13px]`, `leading-*` on a role (it ships its own) |
+| Weight | `weight-modo-normal\|medium\|semibold\|bold` | `font-medium`, `font-semibold`, `fontWeight` |
 | Elevation | `SURFACE_BG[level]` + `SURFACE_SHADOW[n]` from `lib/surface-classes`, or `<Elevated offset>` | `shadow-md`, `shadow-[…]`, template strings `bg-surface-${n}` |
-| Radius | `useShape()` slots; `rounded-box` / `rounded-glyph` / `rounded-full` for small boxes | `rounded-[10px]`, a radius that ignores pill mode |
-| Motion | `spring.*` from `lib/springs`; `duration-<tier>` / `delay-<tier>` in CSS | `duration: 0.2`, `ease-in-out`, `duration-[200ms]` |
-| Focus | `outline-none focus-visible:ring-1 focus-visible:ring-focus-ring` | `ring-2`, `ring-blue-*`, an outline offset of your own |
+| Radius | `useShape()` slots; `rounded-modo-box` / `rounded-modo-glyph` / `rounded-full` for small boxes | `rounded-[10px]`, a radius that ignores pill mode |
+| Motion | `spring.*` from `lib/springs`; `duration-modo-<tier>` / `delay-modo-<tier>` in CSS | `duration: 0.2`, `ease-in-out`, `duration-[200ms]` |
+| Focus | `outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring` | `ring-2`, `ring-blue-*`, an outline offset of your own |
 
 A step the scale lacks gets a token first: the var in `tokens/<group>.css` (or `surface.css`), its
 mapping in `uno.config.ts` (`theme` for a color or shadow, a `rule` for a new utility family), and a
@@ -120,9 +120,9 @@ Biome already rejects arbitrary token values and literal colors (`biome/*.grit`)
 ```tsx
 const size = useSize(sizeProp) // explicit prop > surrounding SizeProvider > 'default'
 size.control      // 'h-9' | 'h-7' — bounded controls AND list rows
-size.text         // 'text-body' | 'text-body-compact'
+size.text         // 'text-modo-body' | 'text-modo-body-compact'
 size.px / size.itemPx / size.gap / size.icon / size.segmentItem / size.segmentPad
-size.variant      // 'default' | 'compact' — for `compact ? 'text-caption-compact' : 'text-caption'`
+size.variant      // 'default' | 'compact' — for `compact ? 'text-modo-caption-compact' : 'text-modo-caption'`
 ```
 
 A compound that takes `size` wraps its subtree in `<SizeScope size={size}>` (`primitives/systems/sizes`: a
@@ -200,7 +200,7 @@ Shared parts between trigger and panel are `MorphPart`s. Recipe and the copyable
 
 ### Focus and keyboard
 
-Controls: `outline-none focus-visible:ring-1 focus-visible:ring-focus-ring`. Text fields signal focus
+Controls: `outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring`. Text fields signal focus
 by the field ladder's fill alone; button fields (a Select trigger, a picker) also take the ring. Lists
 and popups: one `<FocusRing rect>` (`lib/focus-ring.tsx`, 2px outside the row) that springs between
 rows on `spring.fast`, shown only for keyboard focus (`useRowFocus` / `useRowGroup` from
@@ -212,7 +212,7 @@ none. Natively focusable things nothing styles get the global fallback ring from
 Items take icons as `IconComponent` props or read `useIcon('<name>')` (Lucide by default, swappable via
 `IconProvider`). A name the set lacks gets added to `IconName` and `defaultIcons` rather than imported
 from `lucide-react` inside an item (examples may import Lucide directly). Size from `size.icon`;
-`strokeWidth` 1.5 at rest, 2 when hovered or active, with `transition-[color,stroke-width] duration-fast`.
+`strokeWidth` 1.5 at rest, 2 when hovered or active, with `transition-[color,stroke-width] duration-modo-fast`.
 Icon-only controls need an `aria-label`.
 
 ## The quality bar
@@ -268,7 +268,7 @@ tokens), the good side is the shipped item used in `examples.mdx`, and each side
 ## Review checklist
 
 Biome covers arbitrary token values and literal colors. This grep covers the rest of the language;
-every hit is a question, not a verdict (a `hover:bg-hover` on a standalone control is fine, on a row
+every hit is a question, not a verdict (a `hover:bg-modo-hover` on a standalone control is fine, on a row
 of a fluid-hover list it's a bug; `transition-colors` is fine unless the weight changes too):
 
 ```bash

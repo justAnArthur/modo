@@ -182,7 +182,10 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>((props, r
                     {expandedRects.map(([index, rect]) => (
                       <motion.div
                         key={`expanded-${index}`}
-                        className={cn('absolute bg-accent/20 dark:bg-accent/12 pointer-events-none', shape.bg)}
+                        className={cn(
+                          'absolute bg-modo-accent/20 modo-dark:bg-modo-accent/12 pointer-events-none',
+                          shape.bg,
+                        )}
                         // Fades in at the row's rect; the geometry snaps so the fill hugs a moving row.
                         initial={{ ...rect, opacity: 0 }}
                         animate={{ ...rect, opacity: dimOpen ? 0.7 : 1 }}

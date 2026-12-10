@@ -84,7 +84,7 @@ function LightboxTrigger({ index, children, label, className }: LightboxTriggerP
       aria-haspopup="dialog"
       onClick={e => lightbox.open(index, e.currentTarget, e.nativeEvent)}
       className={cn(
-        'relative block size-16 shrink-0 cursor-zoom-in overflow-hidden bg-muted outline-none focus-visible:ring-1 focus-visible:ring-focus-ring',
+        'relative block size-16 shrink-0 cursor-zoom-in overflow-hidden bg-modo-muted outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
         shape.item,
         className,
       )}
@@ -206,7 +206,7 @@ function Viewer({ items, current, origin, zoom, onValueChange, onExited }: Viewe
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop
         render={<motion.div style={{ opacity: morph.progress }} />}
-        className="fixed inset-0 z-50 bg-scrim"
+        className="fixed inset-0 z-50 bg-modo-scrim"
       />
       <DialogPrimitive.Popup
         ref={outer}
@@ -214,7 +214,7 @@ function Viewer({ items, current, origin, zoom, onValueChange, onExited }: Viewe
         finalFocus={() => origin.current.trigger ?? true}
         onKeyDown={onKeyDown}
         onClick={e => e.target === e.currentTarget && onValueChange(null)}
-        className="fixed inset-0 z-50 flex items-center justify-center p-[var(--space-6)] outline-none"
+        className="fixed inset-0 z-50 flex items-center justify-center p-[var(--modo-ui-space-6)] outline-none"
       >
         <SurfaceProvider value={level}>
           <div ref={morph.popupRef} className="relative">
@@ -250,7 +250,7 @@ function Viewer({ items, current, origin, zoom, onValueChange, onExited }: Viewe
             </MorphSurface>
           </div>
 
-          <motion.div {...chrome} className="absolute top-[var(--space-4)] right-[var(--space-4)]">
+          <motion.div {...chrome} className="absolute top-[var(--modo-ui-space-4)] right-[var(--modo-ui-space-4)]">
             <DialogPrimitive.Close
               render={
                 <Button variant="secondary" size="icon" aria-label="Close">
@@ -262,12 +262,12 @@ function Viewer({ items, current, origin, zoom, onValueChange, onExited }: Viewe
 
           {many && (
             <>
-              <motion.div {...chrome} className="absolute top-1/2 left-[var(--space-4)] -translate-y-1/2">
+              <motion.div {...chrome} className="absolute top-1/2 left-[var(--modo-ui-space-4)] -translate-y-1/2">
                 <Button variant="secondary" size="icon" aria-label="Previous image" onClick={() => step(-1)}>
                   <ArrowLeft />
                 </Button>
               </motion.div>
-              <motion.div {...chrome} className="absolute top-1/2 right-[var(--space-4)] -translate-y-1/2">
+              <motion.div {...chrome} className="absolute top-1/2 right-[var(--modo-ui-space-4)] -translate-y-1/2">
                 <Button variant="secondary" size="icon" aria-label="Next image" onClick={() => step(1)}>
                   <ArrowRight />
                 </Button>
@@ -280,16 +280,16 @@ function Viewer({ items, current, origin, zoom, onValueChange, onExited }: Viewe
               {...chrome}
               aria-live="polite"
               className={cn(
-                'absolute bottom-[var(--space-4)] left-1/2 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 px-3 py-1.5 text-caption',
+                'absolute bottom-[var(--modo-ui-space-4)] left-1/2 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 px-3 py-1.5 text-modo-caption',
                 SURFACE_BG[level],
                 SURFACE_SHADOW[3],
                 shape.button,
               )}
             >
               {many && (
-                <span className="shrink-0 tabular-nums text-muted-foreground">{`${shown + 1} / ${items.length}`}</span>
+                <span className="shrink-0 tabular-nums text-modo-muted-foreground">{`${shown + 1} / ${items.length}`}</span>
               )}
-              {item?.caption && <span className="truncate text-foreground">{item.caption}</span>}
+              {item?.caption && <span className="truncate text-modo-foreground">{item.caption}</span>}
             </motion.div>
           )}
         </SurfaceProvider>

@@ -22,13 +22,15 @@ const SidebarInset = forwardRef<HTMLElement, SidebarInsetProps>(({ className, ..
       ref={ref}
       data-slot="sidebar-inset"
       className={cn(
-        'relative flex min-h-0 w-full min-w-0 flex-1 flex-col bg-background',
+        'relative flex min-h-0 w-full min-w-0 flex-1 flex-col bg-modo-background',
         'peer-data-[variant=inset]:m-2 peer-data-[variant=inset]:peer-data-[side=left]:ml-0 peer-data-[variant=inset]:peer-data-[side=right]:mr-0',
         // Collapsed away, the sidebar side gets its margin back: symmetric insets.
         'peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=left]:ml-2 peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=right]:mr-2',
-        'transition-[margin] duration-fast',
-        shape.bgRadius >= 20 ? 'peer-data-[variant=inset]:rounded-3xl' : 'peer-data-[variant=inset]:rounded-xl',
-        'peer-data-[variant=inset]:bg-surface-2 peer-data-[variant=inset]:shadow-surface-2',
+        'transition-[margin] duration-modo-fast',
+        shape.bgRadius >= 20
+          ? 'peer-data-[variant=inset]:rounded-modo-3xl'
+          : 'peer-data-[variant=inset]:rounded-modo-xl',
+        'peer-data-[variant=inset]:bg-modo-surface-2 peer-data-[variant=inset]:shadow-modo-surface-2',
         className,
       )}
       {...props}
@@ -48,8 +50,8 @@ const SidebarInput = forwardRef<HTMLInputElement, SidebarInputProps>(({ classNam
       data-sidebar="input"
       className={cn(
         fieldVariants(),
-        'w-full px-3 text-foreground placeholder:text-muted-foreground outline-none',
-        'focus-visible:ring-focus-ring',
+        'w-full px-3 text-modo-foreground placeholder:text-modo-muted-foreground outline-none',
+        'focus-visible:ring-modo-focus-ring',
         size.variant === 'compact' ? 'h-7' : 'h-8',
         size.text,
         shape.input,
@@ -85,7 +87,7 @@ const SidebarSeparator = forwardRef<HTMLDivElement, SidebarSectionProps>(({ clas
     data-sidebar="separator"
     role="separator"
     aria-orientation="horizontal"
-    className={cn('mx-2 h-px shrink-0 bg-border', className)}
+    className={cn('mx-2 h-px shrink-0 bg-modo-border', className)}
     {...props}
   />
 ))

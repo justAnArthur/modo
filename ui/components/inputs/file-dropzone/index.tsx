@@ -237,12 +237,12 @@ const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(
           data-readonly={field.readOnly || undefined}
           className={cn(
             'group/zone relative flex cursor-pointer flex-col items-center justify-center text-center',
-            'border border-dashed border-border transition-[background-color,border-color,opacity] duration-fast',
-            'hover:bg-muted/50 has-[:focus-visible]:ring-1 has-[:focus-visible]:ring-focus-ring',
-            'data-[dragging=accept]:border-solid data-[dragging=accept]:!bg-muted',
-            'data-[dragging=partial]:border-solid data-[dragging=partial]:!bg-muted',
-            'data-[invalid]:border-destructive/50 data-[invalid]:hover:bg-destructive-light/60',
-            'data-[dragging=reject]:border-solid data-[dragging=reject]:!border-destructive/50 data-[dragging=reject]:!bg-destructive-light/60',
+            'border border-dashed border-modo-border transition-[background-color,border-color,opacity] duration-modo-fast',
+            'hover:bg-modo-muted/50 has-[:focus-visible]:ring-1 has-[:focus-visible]:ring-modo-focus-ring',
+            'data-[dragging=accept]:border-solid data-[dragging=accept]:!bg-modo-muted',
+            'data-[dragging=partial]:border-solid data-[dragging=partial]:!bg-modo-muted',
+            'data-[invalid]:border-modo-destructive/50 data-[invalid]:hover:bg-modo-destructive-light/60',
+            'data-[dragging=reject]:border-solid data-[dragging=reject]:!border-modo-destructive/50 data-[dragging=reject]:!bg-modo-destructive-light/60',
             'data-[readonly]:cursor-default data-[readonly]:hover:!bg-transparent',
             'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
             size.gap,
@@ -278,8 +278,8 @@ const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(
             <>
               <motion.span
                 className={cn(
-                  'flex text-muted-foreground transition-[color] duration-fast group-hover/zone:text-foreground group-data-[dragging]/zone:text-foreground',
-                  drag === 'reject' && 'text-destructive group-data-[dragging]/zone:text-destructive',
+                  'flex text-modo-muted-foreground transition-[color] duration-modo-fast group-hover/zone:text-modo-foreground group-data-[dragging]/zone:text-modo-foreground',
+                  drag === 'reject' && 'text-modo-destructive group-data-[dragging]/zone:text-modo-destructive',
                 )}
                 initial={false}
                 // The glyph rises to meet the files; with reduced motion it only darkens.
@@ -289,20 +289,24 @@ const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(
                 <Glyph
                   size={size.icon}
                   strokeWidth={1.5}
-                  className="transition-[stroke-width] duration-fast group-hover/zone:stroke-[2] group-data-[dragging]/zone:stroke-[2]"
+                  className="transition-[stroke-width] duration-modo-fast group-hover/zone:stroke-[2] group-data-[dragging]/zone:stroke-[2]"
                 />
               </motion.span>
               <span className="flex flex-col">
                 <span
-                  className={cn('weight-normal', size.text, drag === 'reject' ? 'text-destructive' : 'text-foreground')}
+                  className={cn(
+                    'weight-modo-normal',
+                    size.text,
+                    drag === 'reject' ? 'text-modo-destructive' : 'text-modo-foreground',
+                  )}
                 >
                   {line}
                 </span>
                 {description != null && (
                   <span
                     className={cn(
-                      'text-muted-foreground weight-normal',
-                      size.variant === 'compact' ? 'text-caption-compact' : 'text-caption',
+                      'text-modo-muted-foreground weight-modo-normal',
+                      size.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption',
                     )}
                   >
                     {description}

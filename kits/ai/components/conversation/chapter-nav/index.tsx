@@ -34,8 +34,8 @@ interface ChapterBreakProps {
 function ChapterBreak({ title, id }: ChapterBreakProps) {
   return (
     <div id={id} className="flex scroll-mt-4 items-center gap-3 pt-2">
-      <span className="shrink-0 text-caption weight-medium text-muted-foreground">{title}</span>
-      <span aria-hidden="true" className="h-px flex-1 bg-border" />
+      <span className="shrink-0 text-modo-caption weight-modo-medium text-modo-muted-foreground">{title}</span>
+      <span aria-hidden="true" className="h-px flex-1 bg-modo-border" />
     </div>
   )
 }
@@ -119,13 +119,13 @@ const ChapterNav = Object.assign(
                 label: chapter.title,
                 content: (
                   <span className="flex min-w-0 flex-1 gap-2">
-                    <span className="w-4 shrink-0 text-right text-caption tabular-nums text-muted-foreground">
+                    <span className="w-4 shrink-0 text-right text-modo-caption tabular-nums text-modo-muted-foreground">
                       {i + 1}
                     </span>
                     <span className="flex min-w-0 flex-col">
-                      <span className="truncate text-body text-foreground">{chapter.title}</span>
+                      <span className="truncate text-modo-body text-modo-foreground">{chapter.title}</span>
                       {chapter.detail && (
-                        <span className="truncate text-caption text-muted-foreground">{chapter.detail}</span>
+                        <span className="truncate text-modo-caption text-modo-muted-foreground">{chapter.detail}</span>
                       )}
                     </span>
                   </span>

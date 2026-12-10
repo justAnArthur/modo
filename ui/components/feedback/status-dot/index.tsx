@@ -18,11 +18,11 @@ const STATUSES: StatusDotStatus[] = ['running', 'waiting', 'unread', 'idle', 'su
 
 // Literal table: UnoCSS only generates the classes it can read whole.
 const HUE: Record<Exclude<StatusDotStatus, 'running'>, string> = {
-  waiting: 'text-status-warning',
-  unread: 'text-foreground',
-  idle: 'text-muted-foreground',
-  success: 'text-status-success',
-  error: 'text-status-error',
+  waiting: 'text-modo-status-warning',
+  unread: 'text-modo-foreground',
+  idle: 'text-modo-muted-foreground',
+  success: 'text-modo-status-success',
+  error: 'text-modo-status-error',
 }
 
 interface GlyphProps extends IconComponentProps {

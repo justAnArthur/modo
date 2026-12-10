@@ -369,43 +369,43 @@ fun; the only overshoot in the system is the slow tier's 0.12 and the goo's 0.15
 
 Two text colors, a greyscale ground, one blue.
 
-- **Foreground (`text-foreground`)** — near-black ink in light, near-white in dark. Headings, labels,
+- **Foreground (`text-modo-foreground`)** — near-black ink in light, near-white in dark. Headings, labels,
   values, selected items, the primary button's fill.
-- **Muted foreground (`text-muted-foreground`)** — the only secondary text color: descriptions, captions,
-  placeholders, idle icons, idle tab labels. Never an opacity step of foreground (`text-foreground/60`
+- **Muted foreground (`text-modo-muted-foreground`)** — the only secondary text color: descriptions, captions,
+  placeholders, idle icons, idle tab labels. Never an opacity step of foreground (`text-modo-foreground/60`
   is wrong); a third text tone does not exist.
-- **Background (`bg-background`)** — the page, equal to surface 1. Also the text color on the primary
-  button and the tooltip (`text-background`).
-- **Surfaces (`bg-surface-1` … `bg-surface-8`)** — the elevation ladder (see Elevation & Depth). Prefer a
+- **Background (`bg-modo-background`)** — the page, equal to surface 1. Also the text color on the primary
+  button and the tooltip (`text-modo-background`).
+- **Surfaces (`bg-modo-surface-1` … `bg-modo-surface-8`)** — the elevation ladder (see Elevation & Depth). Prefer a
   surface level over `card`/`background` for anything that floats or nests.
-- **Muted (`bg-muted`)** — a recessed track: the segmented tabs' well, a sunken field at rest.
-- **Sunken (`bg-sunken`)** — a tray set into the page, below surface 1 in both schemes (greyer in light,
+- **Muted (`bg-modo-muted`)** — a recessed track: the segmented tabs' well, a sunken field at rest.
+- **Sunken (`bg-modo-sunken`)** — a tray set into the page, below surface 1 in both schemes (greyer in light,
   darker in dark), so a card resting in it lifts out: ShellCard's shell.
-- **Ink (`bg-ink`, `fill-ink`, `text-ink`, `border-ink`)** — true black in both schemes, for a surface
+- **Ink (`bg-modo-ink`, `fill-modo-ink`, `text-modo-ink`, `border-modo-ink`)** — true black in both schemes, for a surface
   that has to match the device rather than the theme (a display notch, a bezel). Never a dark-mode
   background or page text: those stay the surfaces and foreground.
-- **Accent (`bg-accent`)** — the secondary button and the switch's off track. `selected` is a firmer
+- **Accent (`bg-modo-accent`)** — the secondary button and the switch's off track. `selected` is a firmer
   grey for persistent selection fills.
-- **Hover / Active (`bg-hover`, `bg-active`)** — translucent overlays (black 4% / 7% in light, white 6% /
+- **Hover / Active (`bg-modo-hover`, `bg-modo-active`)** — translucent overlays (black 4% / 7% in light, white 6% /
   10% in dark) so they read on any surface level. Every hover and press fill uses them; never an ad-hoc
-  grey. The raw tint direction is `--overlay` (`bg-overlay/8` → `rgb(var(--overlay) / 0.08)`).
-- **Border (`border-border`, `ring-border`)** — 12% of foreground, so it tracks the scheme and nested
+  grey. The raw tint direction is `--modo-ui-overlay` (`bg-modo-overlay/8` → `rgb(var(--modo-ui-overlay) / 0.08)`).
+- **Border (`border-modo-border`, `ring-modo-border`)** — 12% of foreground, so it tracks the scheme and nested
   forced scopes. Hairlines only, 1px.
-- **Brand (`bg-brand`, `ring-focus-ring`)** — `focus-ring` is `brand`: every keyboard ring is a 1px blue
+- **Brand (`bg-modo-brand`, `ring-modo-focus-ring`)** — `focus-ring` is `brand`: every keyboard ring is a 1px blue
   ring 2px outside the element. The single theming point for focus.
-- **Destructive (`text-destructive`, `bg-destructive-light`)** — errors and destructive confirms only.
-- **Status (`text-status-*`, `bg-status-*/16`)** — success, loading, error, warning, info, action. A
+- **Destructive (`text-modo-destructive`, `bg-modo-destructive-light`)** — errors and destructive confirms only.
+- **Status (`text-modo-status-*`, `bg-modo-status-*/16`)** — success, loading, error, warning, info, action. A
   status shows as tinted text on a 16% wash of itself, never as a solid fill behind text.
-- **Strong and wash (`text-destructive-strong`, `bg-destructive-wash`, `text-success-strong`,
-  `bg-success-wash`)** — the destructive and success buttons: the hue's `-strong` step (darker in light,
+- **Strong and wash (`text-modo-destructive-strong`, `bg-modo-destructive-wash`, `text-modo-success-strong`,
+  `bg-modo-success-wash`)** — the destructive and success buttons: the hue's `-strong` step (darker in light,
   lighter in dark) on a 16 / 20 / 24% wash of itself at rest, hover and press, so a 13px label holds AA
   on every surface level.
-- **Skeleton (`bg-skeleton`)** — 8% of foreground: the loading placeholder, quieter than any border.
-- **Scrim (`bg-scrim`)** — behind a modal dialog; it fades with the morph's progress.
-- **Syntax (`text-syntax-*`)** — low-chroma hues for code, so code reads as text first.
+- **Skeleton (`bg-modo-skeleton`)** — 8% of foreground: the loading placeholder, quieter than any border.
+- **Scrim (`bg-modo-scrim`)** — behind a modal dialog; it fades with the morph's progress.
+- **Syntax (`text-modo-syntax-*`)** — low-chroma hues for code, so code reads as text first.
 
 Every color is one `light-dark(light, dark)` token; the scheme comes from `color-scheme` on `<html>`
-(`.light` / `.dark` pin it, also on any subtree). Shadows cannot ride `light-dark()`, so `--shadow-N` is
+(`.light` / `.dark` pin it, also on any subtree). Shadows cannot ride `light-dark()`, so `--modo-ui-shadow-N` is
 re-pointed per scheme in `surface.css`.
 
 ## Typography
@@ -414,39 +414,39 @@ re-pointed per scheme in `surface.css`.
 not optional: every weight is paired with an optical size so a label keeps its width when it gets
 heavier.
 
-Six roles, each a size and a whole-pixel line height, as utilities `text-<role>` (and
-`text-<role>-compact` for the compact step, which keeps the role's leading):
+Six roles, each a size and a whole-pixel line height, as utilities `text-modo-<role>` (and
+`text-modo-<role>-compact` for the compact step, which keeps the role's leading):
 
 | Role | Default | Compact | Use |
 |---|---|---|---|
-| `text-display` | 28/34 | 24 | The page title. The only bold text. |
-| `text-title` | 16/22 | 15 | Section headings, dialog titles. |
-| `text-subtitle` | 14/20 | 13 | Card and popover titles, emphasized rows. |
-| `text-body` | 13/20 | 12 | Control labels, rows, body copy. The default. |
-| `text-caption` | 12/16 | 11 | Descriptions, meta, errors, group labels, tooltips, badges. |
-| `text-micro` | 11/14 | 10 | Keycaps, counters, tiny chips. Single line only. |
+| `text-modo-display` | 28/34 | 24 | The page title. The only bold text. |
+| `text-modo-title` | 16/22 | 15 | Section headings, dialog titles. |
+| `text-modo-subtitle` | 14/20 | 13 | Card and popover titles, emphasized rows. |
+| `text-modo-body` | 13/20 | 12 | Control labels, rows, body copy. The default. |
+| `text-modo-caption` | 12/16 | 11 | Descriptions, meta, errors, group labels, tooltips, badges. |
+| `text-modo-micro` | 11/14 | 10 | Keycaps, counters, tiny chips. Single line only. |
 
 Body's 20px leading is what puts a padded row on the ladder: 8 + 20 + 8 = 36px.
 
-Weights come from `font-variation-settings`, through the `weight-*` utilities, never `font-*`:
+Weights come from `font-variation-settings`, through the `weight-modo-*` utilities, never `font-*`:
 
-- `weight-normal` (400, opsz 14) — all running text and idle labels.
-- `weight-medium` (450, opsz 15) — small labels that need to hold on a fill: tooltips, badges, errors.
-- `weight-semibold` (550, opsz 18) — headings and anything selected, active or open.
-- `weight-bold` (700, opsz 25) — the display role only.
+- `weight-modo-normal` (400, opsz 14) — all running text and idle labels.
+- `weight-modo-medium` (450, opsz 15) — small labels that need to hold on a fill: tooltips, badges, errors.
+- `weight-modo-semibold` (550, opsz 18) — headings and anything selected, active or open.
+- `weight-modo-bold` (700, opsz 25) — the display role only.
 
 A label that changes weight with state (a tab, a selected card title, an open accordion row) renders
-twice in one grid cell: an invisible `weight-semibold` copy reserves the width, the visible copy tweens
-`transition-[color,font-variation-settings] duration-fast`. Neighbours never move.
+twice in one grid cell: an invisible `weight-modo-semibold` copy reserves the width, the visible copy tweens
+`transition-[color,font-variation-settings] duration-modo-fast`. Neighbours never move.
 
 No uppercase, no letter-spacing, no eyebrows above titles in new UI (`Card.Eyebrow` is the one vendored
 exception). Sentence case everywhere; the docs chrome capitalizes in content, not with CSS. Fixed-height
 labels trim their box (`[text-box:trim-both_cap_alphabetic]`) so the cap height sits optically centered.
-`h1–h3` balance, `p` wraps pretty. Code is `font-mono` at caption size.
+`h1–h3` balance, `p` wraps pretty. Code is `font-modo-mono` at caption size.
 
 ## Layout
 
-A 4px grid. Spacing tokens `--space-1…6` = 4, 8, 12, 16, 24, 32px (the docs chrome reads them);
+A 4px grid. Spacing tokens `--modo-ui-space-1…6` = 4, 8, 12, 16, 24, 32px (the docs chrome reads them);
 component code uses the matching utilities (`gap-1`, `p-4`, …), which sit on the same 4px grid.
 
 **The size ladder** is the layout system. Two steps only, and everything steps down together:
@@ -455,7 +455,7 @@ component code uses the matching utilities (`gap-1`, `p-4`, …), which sit on t
 |---|---|---|
 | `control` (buttons, inputs, select triggers, **and** list/menu rows) | 36px `h-9` | 28px `h-7` |
 | `segmentItem` + `segmentPad` (segmented tabs) | 28 + 4 | 24 + 2 |
-| `text` | `text-body` | `text-body-compact` |
+| `text` | `text-modo-body` | `text-modo-body-compact` |
 | `px` (bounded controls) | 12px | 10px |
 | `itemPx` (rows inside a padded popup) | 8px | 6px |
 | `gap` (icon ↔ label, control ↔ control) | 8px | 4px |
@@ -467,16 +467,16 @@ A component's own `size` prop wins over the provider.
 
 Other fixed measures: popovers cap at `min(92vw, 20rem)`; dialogs are 400 / 540 / 880px wide (`width`
 `sm`, `lg`, `xl`), one notch narrower in compact regions; popup lists cap at `min(300px,
-var(--available-height))` and scroll inside `ScrollArea` with a scroll-aware `scroll-fade`; reading
+var(--available-height))` and scroll inside `ScrollArea` with a scroll-aware `modo-scroll-fade`; reading
 columns cap at `--modo-measure` (45rem). Native scrollbars are thin and low-contrast (overlay 8% → 12% on
 hover → 16% while dragging), matching the `ScrollArea` thumb.
 
 ## Elevation & Depth
 
-Eight surface levels that nest. Each `bg-surface-N` pairs 1:1 with a `shadow-surface-N`.
+Eight surface levels that nest. Each `bg-modo-surface-N` pairs 1:1 with a `shadow-modo-surface-N`.
 
 - **Light:** only two color steps (floor 0.985, sunken 0.991), then flat white from surface 3 up.
-  Elevation is carried by shadow alone: a 1px `--shadow-color` hairline (black 6%) plus stacked drops
+  Elevation is carried by shadow alone: a 1px `--modo-ui-shadow-color` hairline (black 6%) plus stacked drops
   whose offsets double per level (1, 3, 6, 12, 24, 48, 96px).
 - **Dark:** an additive ladder from 0.205 to 0.402 in even steps, each with an inset top highlight, an
   inset ring and black drops.
@@ -488,13 +488,13 @@ above the dialog without any prop:
 | Surface | Offset | Shadow |
 |---|---|---|
 | Code block | +1 | none |
-| Popover, dropdown, select, combobox, context menu, preview card, toast, search suggestions | +2 | fixed `shadow-surface-3` |
+| Popover, dropdown, select, combobox, context menu, preview card, toast, search suggestions | +2 | fixed `shadow-modo-surface-3` |
 | Tabs' active indicator | +3 | matches level |
 | Dialog, alert dialog, sheet | +4 | matches level |
-| Tooltip | inverted: `bg-foreground`, no shadow | — |
+| Tooltip | inverted: `bg-modo-foreground`, no shadow | — |
 
-Menus keep a fixed `shadow-surface-3` whatever their depth, so a menu still reads as a menu three layers
-down. Hover and pressed states are overlays (`bg-hover`, `bg-active`), not levels, so they work at any
+Menus keep a fixed `shadow-modo-surface-3` whatever their depth, so a menu still reads as a menu three layers
+down. Hover and pressed states are overlays (`bg-modo-hover`, `bg-modo-active`), not levels, so they work at any
 elevation. Use `useLift(offset)` with `SurfaceProvider`, `Elevated offset={n}` or `PopupSurface` (or
 `surfaceClasses(level)` / `SURFACE_BG[level]`) for anything new that floats; never hard-code a surface.
 
@@ -505,15 +505,15 @@ everything renders without a provider:
 
 | Slot | Rounded | Pill |
 |---|---|---|
-| `item`, `bg`, `button`, `input` | 8px `rounded-lg` | 20px `rounded-pill` |
-| `focusRing` (2px outside the element) | 10px `rounded-focus-ring` | 22px `rounded-pill-focus-ring` |
+| `item`, `bg`, `button`, `input` | 8px `rounded-lg` | 20px `rounded-modo-pill` |
+| `focusRing` (2px outside the element) | 10px `rounded-modo-focus-ring` | 22px `rounded-modo-pill-focus-ring` |
 | `container` (popups, cards, dialogs, segmented tracks) | 12px `rounded-xl` | 24px |
 | `mergedBg` (merged selection runs) | 8px | 16px |
 
 A rounded surface nested close inside another uses concentric corners: inner = outer − inset − border.
-The shipped pair (12 → 8) assumes a 4px inset. Small boxes use `rounded-box` (5px: checkbox squares,
-keycaps) and `rounded-glyph` (3px). A shell one spacing step around a container (ShellCard) takes
-`rounded-shell` / `rounded-pill-shell` (the container's corner + `--space-2`). Thumbs, dots and the loading button are circles (`rounded-full`).
+The shipped pair (12 → 8) assumes a 4px inset. Small boxes use `rounded-modo-box` (5px: checkbox squares,
+keycaps) and `rounded-modo-glyph` (3px). A shell one spacing step around a container (ShellCard) takes
+`rounded-modo-shell` / `rounded-modo-pill-shell` (the container's corner + `--modo-ui-space-2`). Thumbs, dots and the loading button are circles (`rounded-full`).
 Never write a radius: read `shape.*` so the pill mode follows.
 
 ## Motion
@@ -528,7 +528,7 @@ hand-written duration; never a fourth speed.
 | `spring.slow` | 240ms spring, bounce 0.12 | 160ms | Large surfaces: plain morphs, the search field's growth, shared parts |
 | `spring.goo` | 250ms visual, bounce 0.15 | 200ms spring back | Every goo morph, so the liquid neck is on screen long enough to read |
 
-CSS consumers use `duration-fast|moderate|slow[-exit]` and `delay-*`. `--duration-loop` (2s) is the
+CSS consumers use `duration-modo-fast|moderate|slow[-exit]` and `delay-modo-*`. `--modo-ui-duration-loop` (2s) is the
 period of pending-state loops (the skeleton's pulse, the spinner, the indeterminate progress bar); they
 never land, so it is not a spring tier. Under reduced motion the spinner breathes in place and the
 skeleton dips half as far. Animate `transform` and `opacity`;
@@ -536,7 +536,7 @@ a measured geometry engine (the morph layer, `GooIndicator`) is the only thing t
 
 The signature behaviors:
 
-- **Fluid hover.** One `bg-hover` highlight per list, on the item nearest the cursor (inside wins, else
+- **Fluid hover.** One `bg-modo-hover` highlight per list, on the item nearest the cursor (inside wins, else
   nearest center), so it never blinks off in a gap. It travels on `spring.fast` and melts between rows.
   A fresh pointer entry fades in where it is instead of sliding across. A click in a gap goes to the lit
   row: what is lit is what a click hits.
@@ -573,9 +573,9 @@ shared systems above (look and motion). Ready-made patterns to reach for before 
   height: outer corners round, inner edges square, filled segments parted by a hairline of the
   substrate, framed ones sharing one frame; the split button attaches a chevron segment that opens
   a menu.
-- **Inputs** — transparent and ringless at rest, a `bg-muted/50` wash plus a `ring-border` ring on
-  hover, `bg-card` plus the ring on focus; the label sits above in muted body text. Errors: destructive caption at
-  `weight-medium`, a `destructive-light` wash. A text field signals focus by its fill alone; a button
+- **Inputs** — transparent and ringless at rest, a `bg-modo-muted/50` wash plus a `ring-modo-border` ring on
+  hover, `bg-modo-card` plus the ring on focus; the label sits above in muted body text. Errors: destructive caption at
+  `weight-modo-medium`, a `destructive-light` wash. A text field signals focus by its fill alone; a button
   field (Select's trigger, the date and time pickers, ColorPicker.Popover's trigger) takes the same
   fill and also the brand ring on `:focus-visible`, since a keyboard user has no caret to follow.
   A read-only field shows the ring when lit or focused but never lifts its fill. Icon buttons inside a
@@ -599,10 +599,10 @@ shared systems above (look and motion). Ready-made patterns to reach for before 
     label trims and truncates.
 - **Selection** — checkbox and radio rows melt their selected backgrounds into one run; tabs and
   subtle tabs carry an elevated (+3) or translucent indicator that melts between items; the selected
-  label goes `weight-semibold`.
-- **Overlays** — popup surfaces at +2 with `shadow-surface-3`, dialogs at +4, `rounded-xl` containers,
+  label goes `weight-modo-semibold`.
+- **Overlays** — popup surfaces at +2 with `shadow-modo-surface-3`, dialogs at +4, `rounded-xl` containers,
   a 12px goo neck between trigger and panel (6px for lists), content padding 16px (popover) or 24px (dialog).
-- **Tooltips** — inverted (`bg-foreground` / `text-background`), caption at `weight-medium`, morph from
+- **Tooltips** — inverted (`bg-modo-foreground` / `text-modo-background`), caption at `weight-modo-medium`, morph from
   the trigger, a hand-off between grouped tooltips is instant.
 - **Badges** — 24px (20px compact), caption medium, a 15% wash of the color into the background with
   foreground text; dot variant keeps a neutral outline.
@@ -610,9 +610,9 @@ shared systems above (look and motion). Ready-made patterns to reach for before 
 - **Cards** — transparent and borderless, inheriting the substrate; hairline dividers and the fluid
   hover do the framing; only clickable cards join the hover.
 - **Separator** — the one hairline, `border`, never thicker or colored.
-- **Skeleton** — `bg-skeleton` blocks on the item radius, rows on the control height.
+- **Skeleton** — `bg-modo-skeleton` blocks on the item radius, rows on the control height.
 - **Progress** — a full-width fill slid in on `spring.moderate` (never scaled, so its rounded end
-  keeps its shape); unknown progress sweeps a segment on `--duration-loop`; the spinner is the loading
+  keeps its shape); unknown progress sweeps a segment on `--modo-ui-duration-loop`; the spinner is the loading
   button's glyph.
 - **Meter** — a read-only share of a budget as a bar, a bare line or a ring; the bar slides like
   Progress's, ink at rest, the warning and error status hues as the budget runs out; a thin ink tick
@@ -654,8 +654,8 @@ shared systems above (look and motion). Ready-made patterns to reach for before 
 ## Do's and Don'ts
 
 - Do compose from an existing item before writing a new one; wrap rather than fork vendored code.
-- Do read every visual from a token utility: `text-<role>`, `weight-*`, `bg-surface-N`,
-  `shadow-surface-N`, `bg-hover`, `shape.*`, `duration-<tier>`, `spring.*`.
+- Do read every visual from a token utility: `text-modo-<role>`, `weight-modo-*`, `bg-modo-surface-N`,
+  `shadow-modo-surface-N`, `bg-modo-hover`, `shape.*`, `duration-modo-<tier>`, `spring.*`.
 - Do lift floating surfaces relative to the substrate (`useLift(offset)`) and re-provide the level.
 - Do size controls from `useSize()` and let regions choose density with `SizeProvider`.
 - Do give every list exactly one fluid hover highlight, and every traveling indicator a `GooIndicator`.

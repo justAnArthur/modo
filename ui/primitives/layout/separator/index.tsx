@@ -41,7 +41,7 @@ const Separator = forwardRef<HTMLDivElement, SeparatorProps>(
       ref={ref}
       {...props}
       orientation={orientation}
-      className={cn('shrink-0 bg-border', ORIENTATION[orientation], className)}
+      className={cn('shrink-0 bg-modo-border', ORIENTATION[orientation], className)}
     />
   ),
 )

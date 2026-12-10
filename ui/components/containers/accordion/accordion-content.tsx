@@ -11,6 +11,7 @@ import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
 import { useMotionValue, useTransform } from 'motion/react'
 import { forwardRef, type HTMLAttributes, type ReactNode, useContext, useId, useRef, useState } from 'react'
 import { animate } from '../../../lib/animate'
+import { cornerPx } from '../../../lib/corner'
 import { useMergeRefs } from '../../../lib/merge-refs'
 import { GooFilter } from '../../../lib/morph-layers'
 import { motion } from '../../../lib/motion'
@@ -33,7 +34,7 @@ interface AccordionContentProps extends HTMLAttributes<HTMLDivElement> {
   tier?: 'moderate' | 'slow'
   /** Hides the panel with `hidden="until-found"` while closed, so the browser's find in page (or a link to text inside) can reach it and opens the item, at once. Overrides the root's `hiddenUntilFound`. In server-rendered HTML React still writes `hidden=""` (facebook/react#24740), so the panel is searchable once the page has hydrated. */
   hiddenUntilFound?: boolean
-  /** Classes for the inner row that holds the children, merged over its defaults (the row inset, the top and bottom padding, the muted body text), so `px-0 text-foreground` takes the content flush and full-strength. `className` sets the panel around it. */
+  /** Classes for the inner row that holds the children, merged over its defaults (the row inset, the top and bottom padding, the muted body text), so `px-0 text-modo-foreground` takes the content flush and full-strength. `className` sets the panel around it. */
   contentClassName?: string
 }
 
@@ -78,7 +79,7 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
       const { x, width, row, body } = geometry.current
       const rect = grow(
         { x, y: row / 2, w: 0, h: 0, r: width },
-        { x: 0, y: 0, w: width, h: row + body, r: shape.bgRadius },
+        { x: 0, y: 0, w: width, h: row + body, r: cornerPx(shape.bg, refs.panel.current) ?? shape.bgRadius },
         p,
       )
       const reach = rect.y + rect.h - row
@@ -208,16 +209,16 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
                   >
                     <motion.div className="absolute inset-0" style={{ opacity: tint }}>
                       {/* Solid shapes, so the goo threshold sees full alpha; the strength fades as one layer. */}
-                      <div className="absolute inset-0 opacity-20 dark:opacity-12">
-                        <div ref={refs.rest} className={cn('absolute inset-0 bg-accent', shape.bg)} />
+                      <div className="absolute inset-0 opacity-20 modo-dark:opacity-12">
+                        <div ref={refs.rest} className={cn('absolute inset-0 bg-modo-accent', shape.bg)} />
                         {effect === 'goo' && <GooFilter id={gooId} blur={shape.bgRadius * GOO_BLUR_RATIO} />}
                         <div
                           ref={refs.goo}
                           className="absolute inset-0 hidden"
                           style={effect === 'goo' ? { filter: `url(#${gooId})` } : undefined}
                         >
-                          <div ref={refs.row} className={cn('absolute inset-x-0 top-0 bg-accent', shape.bg)} />
-                          <div ref={refs.shape} className="absolute bg-accent" />
+                          <div ref={refs.row} className={cn('absolute inset-x-0 top-0 bg-modo-accent', shape.bg)} />
+                          <div ref={refs.shape} className="absolute bg-modo-accent" />
                         </div>
                       </div>
                     </motion.div>
@@ -226,7 +227,7 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
                 <div
                   ref={refs.content}
                   className={cn(
-                    'relative pt-1 text-muted-foreground',
+                    'relative pt-1 text-modo-muted-foreground',
                     sizeClasses.px,
                     sizeClasses.text,
                     sizeClasses.variant === 'compact' ? 'pb-2.5' : 'pb-3',

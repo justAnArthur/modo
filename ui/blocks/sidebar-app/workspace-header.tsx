@@ -50,7 +50,9 @@ export function SidebarWorkspaceHeader({
       {tile}
     </span>
   )
-  const nameSpan = <span className="min-w-0 truncate text-body weight-semibold text-foreground">{name}</span>
+  const nameSpan = (
+    <span className="min-w-0 truncate text-modo-body weight-modo-semibold text-modo-foreground">{name}</span>
+  )
 
   if (!menu) {
     // Not interactive: outside SidebarMenu, so the hover never lands on it.
@@ -72,7 +74,7 @@ export function SidebarWorkspaceHeader({
                 {tileSlot}
                 {nameSpan}
                 <span className="ml-auto inline-flex @max-[7rem]:hidden">
-                  <ChevronDown size={iconSize} strokeWidth={1.5} className="text-muted-foreground" />
+                  <ChevronDown size={iconSize} strokeWidth={1.5} className="text-modo-muted-foreground" />
                 </span>
               </SidebarMenuButton>
             }
@@ -99,8 +101,8 @@ export function WorkspaceTile({ children, className }: { children: ReactNode; cl
   return (
     <span
       className={cn(
-        'flex size-5 shrink-0 items-center justify-center bg-foreground text-micro-compact weight-semibold text-background',
-        shape.bgRadius >= 20 ? 'rounded-full' : 'rounded-md',
+        'flex size-5 shrink-0 items-center justify-center bg-modo-foreground text-modo-micro-compact weight-modo-semibold text-modo-background',
+        shape.bgRadius >= 20 ? 'rounded-full' : 'rounded-modo-md',
         className,
       )}
     >

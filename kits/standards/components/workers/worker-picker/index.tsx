@@ -107,7 +107,7 @@ export default function WorkerPicker({
         <Dropdown.Label>Workers</Dropdown.Label>
         {workers.map(worker => (
           <Dropdown.Item key={worker.id} label={worker.id} textValue={worker.id}>
-            <span className="ml-auto pl-3 text-caption text-muted-foreground">{workerSummary(worker)}</span>
+            <span className="ml-auto pl-3 text-modo-caption text-modo-muted-foreground">{workerSummary(worker)}</span>
           </Dropdown.Item>
         ))}
       </ButtonGroup.Menu>
@@ -122,7 +122,7 @@ export default function WorkerPicker({
         // biome-ignore lint/a11y/noNoninteractiveTabindex: disabled buttons take no pointer or focus, so the wrapper carries the reason
         tabIndex={0}
         className={cn(
-          'inline-flex outline-none focus-visible:ring-1 focus-visible:ring-focus-ring',
+          'inline-flex outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           shape.button,
           className,
         )}

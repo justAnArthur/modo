@@ -54,7 +54,7 @@ function centre(list: HTMLElement, item: HTMLElement, behavior: ScrollBehavior) 
 }
 
 /** For a row of columns: a hairline between neighbours. */
-const dividedColumns = 'flex [&>*+*]:border-s [&>*]:border-border'
+const dividedColumns = 'flex [&>*+*]:border-s [&>*]:border-modo-border'
 
 const STEP: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
 
@@ -138,10 +138,10 @@ function ScrollColumn<T extends number | string>({
         pointerInside.current = false
       }}
       className={cn(
-        'scrollbar-hide [--scroll-fade-size:24px]',
+        'modo-scrollbar-hide [--modo-ui-scroll-fade-size:24px]',
         horizontal
-          ? 'overflow-x-auto overflow-y-hidden scroll-fade-x'
-          : 'overflow-y-auto overflow-x-hidden scroll-fade',
+          ? 'overflow-x-auto overflow-y-hidden modo-scroll-fade-x'
+          : 'overflow-y-auto overflow-x-hidden modo-scroll-fade',
         className,
       )}
     >
@@ -220,18 +220,22 @@ function ScrollColumnItem<T extends number | string>({
       onClick={onSelect}
       className={cn(
         'relative z-[1] flex shrink-0 items-center justify-center px-2 tabular-nums whitespace-nowrap outline-none',
-        'transition-[color,background-color] duration-fast focus-visible:ring-1 focus-visible:ring-focus-ring',
+        'transition-[color,background-color] duration-modo-fast focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
         'disabled:opacity-50 disabled:pointer-events-none',
         sizeClasses.segmentItem,
         sizeClasses.text,
         shape.item,
         // FF's tint for a passive region (Accordion's open row); the pick is Select's checked row.
-        band && !selected && 'bg-accent/20 dark:bg-accent/12',
-        selected && 'bg-active',
+        band && !selected && 'bg-modo-accent/20 modo-dark:bg-modo-accent/12',
+        selected && 'bg-modo-active',
         band && band !== 'single' && 'rounded-none',
-        band === 'start' && (horizontal ? 'rounded-s-lg' : 'rounded-t-lg'),
-        band === 'end' && (horizontal ? 'rounded-e-lg' : 'rounded-b-lg'),
-        selected ? 'text-foreground weight-semibold' : band ? 'text-foreground' : 'text-muted-foreground',
+        band === 'start' && (horizontal ? 'rounded-s-modo-lg' : 'rounded-t-modo-lg'),
+        band === 'end' && (horizontal ? 'rounded-e-modo-lg' : 'rounded-b-modo-lg'),
+        selected
+          ? 'text-modo-foreground weight-modo-semibold'
+          : band
+            ? 'text-modo-foreground'
+            : 'text-modo-muted-foreground',
       )}
     >
       {selected && (

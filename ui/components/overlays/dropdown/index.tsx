@@ -17,6 +17,7 @@ import {
   useMemo,
   useRef,
 } from 'react'
+import { useCornerPx } from '../../../lib/corner'
 import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { FocusRing } from '../../../lib/focus-ring'
 import { GooIndicator } from '../../../lib/goo-indicator'
@@ -232,7 +233,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
     const { multiple } = selection
     const checkedRect = !multiple && selection.checkedIndex != null ? (itemRects[selection.checkedIndex] ?? null) : null
     const runs = useSelectionRuns(useCheckedRows(selection.checkedIndices, valueChecked))
-    const blocks = useMergeSplitBlocks(runs, itemRects, POPUP_SHAPE.bgRadius)
+    const blocks = useMergeSplitBlocks(runs, itemRects, useCornerPx(POPUP_SHAPE.bg, POPUP_SHAPE.bgRadius))
     const panel = useMemo(
       () => ({
         registerItem,
@@ -275,7 +276,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
                 {...props}
               >
                 <SelectionBackgrounds blocks={blocks} />
-                {checkedRect && <GooIndicator rect={checkedRect} className={cn('bg-active', POPUP_SHAPE.bg)} />}
+                {checkedRect && <GooIndicator rect={checkedRect} className={cn('bg-modo-active', POPUP_SHAPE.bg)} />}
                 <FluidHoverHighlight hover={hover} from={checkedRect} className={POPUP_SHAPE.bg} />
                 <FocusRing rect={focus.focusRect} className={POPUP_SHAPE.focusRing} />
                 {rows.content}

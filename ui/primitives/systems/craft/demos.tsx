@@ -37,7 +37,7 @@ export function BoldTabs({ labels }: { labels: string[] }) {
             size.control,
             size.text,
             shape.bg,
-            i === active ? 'bg-hover font-bold text-foreground' : 'text-muted-foreground',
+            i === active ? 'bg-modo-hover font-bold text-modo-foreground' : 'text-modo-muted-foreground',
           )}
         >
           {label}
@@ -59,7 +59,7 @@ export function RowHover({ items }: { items: string[] }) {
           key={item}
           type="button"
           className={cn(
-            'flex cursor-pointer items-center text-left text-foreground outline-none hover:bg-hover',
+            'flex cursor-pointer items-center text-left text-modo-foreground outline-none hover:bg-modo-hover',
             size.control,
             size.itemPx,
             size.text,
@@ -78,7 +78,7 @@ export function ScalePress() {
   const size = useSize()
   const shape = useShape()
   const button = cn(
-    'flex cursor-pointer items-center justify-center bg-foreground px-4 text-background outline-none',
+    'flex cursor-pointer items-center justify-center bg-modo-foreground px-4 text-modo-background outline-none',
     size.control,
     size.text,
     shape.button,
@@ -111,8 +111,8 @@ export function IconCopy({ value }: { value: string }) {
   }
 
   return (
-    <div className={cn('flex w-64 items-center gap-1 pr-1 pl-2.5 ring-1 ring-border', size.control, shape.input)}>
-      <span className={cn('min-w-0 flex-1 truncate font-mono text-foreground', size.text)}>{value}</span>
+    <div className={cn('flex w-64 items-center gap-1 pr-1 pl-2.5 ring-1 ring-modo-border', size.control, shape.input)}>
+      <span className={cn('min-w-0 flex-1 truncate font-modo-mono text-modo-foreground', size.text)}>{value}</span>
       <Button variant="ghost" size="icon-compact" aria-label="Copy" onClick={copy}>
         {copied ? <CheckIcon /> : <CopyIcon />}
       </Button>
@@ -134,11 +134,14 @@ export function SnapSwitch({ label }: { label: string }) {
       className="flex cursor-pointer items-center gap-2.5 outline-none"
     >
       <span
-        className={cn('flex h-5 w-[34px] rounded-full p-0.5', on ? 'justify-end bg-brand' : 'justify-start bg-accent')}
+        className={cn(
+          'flex h-5 w-[34px] rounded-full p-0.5',
+          on ? 'justify-end bg-modo-brand' : 'justify-start bg-modo-accent',
+        )}
       >
-        <span className="size-4 rounded-full bg-thumb shadow-thumb" />
+        <span className="size-4 rounded-full bg-modo-thumb shadow-modo-thumb" />
       </span>
-      <span className={cn(size.text, on ? 'text-foreground' : 'text-muted-foreground')}>{label}</span>
+      <span className={cn(size.text, on ? 'text-modo-foreground' : 'text-modo-muted-foreground')}>{label}</span>
     </button>
   )
 }
@@ -161,10 +164,10 @@ export function PlainPopover({ label, title, description }: { label: string; tit
               shape.container,
             )}
           >
-            <PopoverPrimitive.Title className="text-subtitle weight-semibold text-foreground">
+            <PopoverPrimitive.Title className="text-modo-subtitle weight-modo-semibold text-modo-foreground">
               {title}
             </PopoverPrimitive.Title>
-            <PopoverPrimitive.Description className="text-caption text-muted-foreground">
+            <PopoverPrimitive.Description className="text-modo-caption text-modo-muted-foreground">
               {description}
             </PopoverPrimitive.Description>
           </PopoverPrimitive.Popup>

@@ -207,7 +207,7 @@ function Search({
     'aria-label': placeholder,
     onKeyDown,
     className: cn(
-      'h-full min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden',
+      'h-full min-w-0 flex-1 bg-transparent text-modo-foreground outline-none placeholder:text-modo-muted-foreground [&::-webkit-search-cancel-button]:hidden',
       size.text,
     ),
   }
@@ -233,7 +233,7 @@ function Search({
           aria-label={placeholder}
           onClick={expand}
           className={cn(
-            'relative z-[1] flex items-center outline-none focus-visible:ring-1 focus-visible:ring-focus-ring',
+            'relative z-[1] flex items-center outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
             size.control,
             size.gap,
             size.text,
@@ -247,21 +247,21 @@ function Search({
           <SearchIcon
             size={size.icon}
             strokeWidth={1.5}
-            className="shrink-0 text-muted-foreground transition-colors duration-fast group-hover/search:text-foreground"
+            className="shrink-0 text-modo-muted-foreground transition-colors duration-modo-fast group-hover/search:text-modo-foreground"
           />
-          {variant === 'pill' && <span className="text-muted-foreground">{placeholder}</span>}
+          {variant === 'pill' && <span className="text-modo-muted-foreground">{placeholder}</span>}
           {variant === 'pill' && shortcut && <CommandShortcut className="pl-4">{shortcut}</CommandShortcut>}
         </button>
         {rest > 0 && (
           <motion.div
             ref={field}
             className={cn(
-              'absolute top-0 h-full overflow-hidden ring-1 transition-[box-shadow] duration-moderate',
+              'absolute top-0 h-full overflow-hidden ring-1 transition-[box-shadow] duration-modo-moderate',
               align === 'end' ? 'right-0' : 'left-0',
               shape.input,
               lifted
                 ? cn('z-10 ring-transparent', SURFACE_BG[level], SURFACE_SHADOW[3])
-                : 'ring-border group-hover/search:bg-muted/50',
+                : 'ring-modo-border group-hover/search:bg-modo-muted/50',
             )}
             initial={false}
             animate={{ width: isExpanded ? width : rest }}
@@ -273,7 +273,7 @@ function Search({
               // place while the box grows over them, and while it shrinks back
               // over the button's identical icon and placeholder.
               <div className={cn('flex h-full items-center pr-1.5', size.gap, INSET[size.variant])} style={{ width }}>
-                <SearchIcon size={size.icon} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+                <SearchIcon size={size.icon} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
                 {suggestions ? (
                   <Autocomplete.Input {...inputProps} />
                 ) : (
@@ -288,7 +288,7 @@ function Search({
                       setQuery('')
                       input.current?.focus()
                     }}
-                    className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-[color,background-color] duration-fast hover:bg-hover hover:text-foreground active:bg-active focus-visible:ring-1 focus-visible:ring-focus-ring"
+                    className="flex size-6 shrink-0 items-center justify-center rounded-modo-md text-modo-muted-foreground outline-none transition-[color,background-color] duration-modo-fast hover:bg-modo-hover hover:text-modo-foreground active:bg-modo-active focus-visible:ring-1 focus-visible:ring-modo-focus-ring"
                   >
                     <XIcon size={size.icon - 2} strokeWidth={1.5} />
                   </button>

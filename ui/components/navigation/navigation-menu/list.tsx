@@ -80,7 +80,7 @@ const NavigationMenuList = forwardRef<HTMLUListElement, NavigationMenuListProps>
         >
           {/* A list item, so the strip stays valid markup. */}
           <li aria-hidden className="contents">
-            {markedRect && !claimed && <GooIndicator rect={markedRect} className={cn('bg-active', shape.bg)} />}
+            {markedRect && !claimed && <GooIndicator rect={markedRect} className={cn('bg-modo-active', shape.bg)} />}
             <FluidHoverHighlight hover={hover} className={shape.bg} />
             <FocusRing rect={focus.focusRect} className={shape.focusRing} />
           </li>
