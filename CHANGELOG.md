@@ -2,6 +2,15 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 4.0.2
+
+### @justanarthur/modo-ui 4.0.2
+
+- New bin `modo-ui-codemod-v4`: `npx modo-ui-codemod-v4 src` (or `bunx`, `pnpm exec`, `yarn`) runs the v4 codemod.
+- The codemod runs through a symlinked path. Under a Bun or pnpm install, `node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js` exited without changing or printing anything; it also runs as `node …/dist/codemod/v4` (no `.js`), and importing `migrate` from a script never trips over the check.
+- Corners no longer follow the root font size: `--modo-ui-radius` defaults to `10px` instead of `0.625rem`. At a 16px root nothing changes. On a host with another root size (Payload's admin is 13px) the corners are 3.x's px values, and they match the radii the components compute in JS. A host that sets `--modo-ui-radius` still sets every corner.
+- 3.x's scale steps (`rounded-lg` and the rest) were rem, so they did shrink: on a 13px root, 3.x's `lg` corners (buttons, fields, items) were 6.5px and are now 8px, like `xs` 1.625 → 2px and `xl` 9.75 → 12px. 3.x's `--radius-box`, `-glyph`, `-focus-ring`, `-pill` and `-shell` corners were px and are unchanged.
+
 ## Unreleased — modo-ui 4.0.0
 
 ### @justanarthur/modo-ui 4.0.0

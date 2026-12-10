@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -473,9 +473,17 @@ function main(paths: string[]) {
   console.log(`modo-ui v4 codemod: ${changed} file(s) changed`)
 }
 
-/** Whether this module is the script being run. Bun and pnpm link the package into node_modules and npm links the bin, so the path it was run by and this module's path are compared as real paths. */
+/**
+ * Whether this module is the script being run. Bun and pnpm link the package into node_modules and npm links the bin,
+ * so the path it was run by and this module's path are compared as real paths. Node runs `node …/codemod/v4` as
+ * `v4.js` but keeps the path as typed, so a path that is not on disk is tried with this module's extension; one that
+ * is not there either is not this module.
+ */
 export function isMain(argv1: string | undefined, moduleUrl: string): boolean {
-  return argv1 !== undefined && realpathSync(argv1) === realpathSync(fileURLToPath(moduleUrl))
+  if (argv1 === undefined) return false
+  const module = fileURLToPath(moduleUrl)
+  const script = [argv1, argv1 + extname(module)].find(path => existsSync(path))
+  return script !== undefined && realpathSync(script) === realpathSync(module)
 }
 
 if (isMain(process.argv[1], import.meta.url)) main(process.argv.slice(2))

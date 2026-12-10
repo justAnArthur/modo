@@ -168,6 +168,24 @@ describe('codemod v4 run through a symlink', () => {
       expect(isMain(real, pathToFileURL(real).href)).toBe(true)
       expect(isMain(join(ROOT, 'preset.ts'), pathToFileURL(real).href)).toBe(false)
       expect(isMain(undefined, pathToFileURL(real).href)).toBe(false)
+      expect(isMain(join(ROOT, 'codemod/v4'), pathToFileURL(real).href)).toBe(true)
+      expect(isMain(join(ROOT, 'codemod/v3'), pathToFileURL(real).href)).toBe(false)
+      expect(isMain(join(dir, 'missing'), pathToFileURL(real).href)).toBe(false)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  test('an extensionless script that imports it runs, and the codemod stays quiet', () => {
+    const dir = project()
+    try {
+      writeFileSync(
+        join(dir, 'migrate-one'),
+        "import('@justanarthur/modo-ui/codemod/v4').then(({ migrate }) => console.log(migrate('bg-accent')))\n",
+      )
+      const run = spawnSync('node', ['migrate-one'], { cwd: dir, encoding: 'utf8' })
+      expect(run.stderr).toBe('')
+      expect(run.stdout).toBe('bg-modo-accent\n')
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
@@ -176,6 +194,7 @@ describe('codemod v4 run through a symlink', () => {
   const runs: [string, string[]][] = [
     ['node, the documented dist path', ['node', 'node_modules/@justanarthur/modo-ui/dist/codemod/v4.js']],
     ['node, the bin npx and bunx run', ['node', 'node_modules/.bin/modo-ui-codemod-v4']],
+    ['node, the dist path without .js', ['node', 'node_modules/@justanarthur/modo-ui/dist/codemod/v4']],
     ['bun, the source', ['bun', 'node_modules/@justanarthur/modo-ui/codemod/v4.ts']],
   ]
   for (const [name, [runtime, script]] of runs) {
