@@ -2,6 +2,12 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 4.1.1
+
+### @justanarthur/modo-ui 4.1.1
+
+- `docs/contract.css` and `docs/elements.css` no longer reach every docs site that uses modo-ui's chrome slots. modo loads every stylesheet beside a slot's module, and since 4.0 the two sat beside `docs/index.ts`, so a host on its own theme (one that feeds `--modo-ui-*` from its `--background`, `--border` …) or on compat.css got a token cycle: the chrome lost its page colour and borders. They live in `docs/theme/` now; import them by their package paths (`@justanarthur/modo-ui/docs/contract.css`), which are unchanged. A docs site that relied on the accidental load imports `docs/contract.css` before `docs/chrome.css`, as [Upgrading to 4.0](ui/guides/04-upgrading-to-4.mdx) says. A stylesheet tool that ignores the package `exports` map (an old postcss-import) must point at `docs/theme/contract.css`.
+
 ## Unreleased — modo-ui 4.1.0
 
 ### @justanarthur/modo-ui 4.1.0

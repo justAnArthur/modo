@@ -1,20 +1,21 @@
 import { expect, test } from 'bun:test'
-import { readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
-import pkg from '../package.json'
+import { discoverCssForFile } from '../../lib/src/node/discover'
 
 const DOCS = resolve(import.meta.dir, '../docs')
 
-// modo loads every stylesheet beside a shell slot's module (`@justanarthur/modo-ui/docs#Button` …) into the
-// docs site. chrome.css is meant for every site on the chrome; the generic contract is opt-in (a site on its own
-// theme, or on compat.css, would get a token cycle), so it must not sit beside the slots.
-test('the docs slots folder holds chrome.css as its only stylesheet', () => {
-  expect(readdirSync(DOCS).filter(file => file.endsWith('.css'))).toEqual(['chrome.css'])
+// modo loads every stylesheet its discovery finds beside a shell slot's module (`@justanarthur/modo-ui/docs#Button`
+// …) into the docs site. chrome.css is meant for every site on the chrome; the generic contract is opt-in (a site on its
+// own theme, or on compat.css, would get a token cycle), so discovery must not find it.
+test('modo loads chrome.css alone beside the docs slots', () => {
+  expect(discoverCssForFile(resolve(DOCS, 'index.ts'))).toEqual([resolve(DOCS, 'chrome.css')])
 })
 
-test('the contract and element roles keep their export paths', () => {
-  const exports = pkg.exports as Record<string, unknown>
-  expect(exports['./docs/contract.css']).toBe('./docs/theme/contract.css')
-  expect(exports['./docs/elements.css']).toBe('./docs/theme/elements.css')
-  for (const file of ['contract.css', 'elements.css']) expect(readdirSync(resolve(DOCS, 'theme'))).toContain(file)
+test('the contract and element roles resolve by their package paths', () => {
+  expect(import.meta.resolve('@justanarthur/modo-ui/docs/contract.css')).toBe(
+    Bun.pathToFileURL(resolve(DOCS, 'theme/contract.css')).href,
+  )
+  expect(import.meta.resolve('@justanarthur/modo-ui/docs/elements.css')).toBe(
+    Bun.pathToFileURL(resolve(DOCS, 'theme/elements.css')).href,
+  )
 })
