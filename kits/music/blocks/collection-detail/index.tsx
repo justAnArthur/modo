@@ -71,7 +71,7 @@ export default function CollectionDetail({
     return (
       <div aria-hidden className={cn('flex min-w-0 flex-col gap-6', className)}>
         <div className="flex items-end gap-6">
-          <Skeleton className="size-48 rounded-box" />
+          <Skeleton className="size-48 rounded-modo-box" />
           <div className="flex flex-1 flex-col gap-3">
             <Skeleton className="h-3 w-16 rounded-full" />
             <Skeleton className="h-8 w-2/3 rounded-full" />
@@ -91,11 +91,11 @@ export default function CollectionDetail({
       <header className="flex flex-wrap items-end gap-6">
         <Artwork src={collection.artwork} className="w-48" />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="text-caption text-muted-foreground">{kindLabel(collection)}</span>
-          <h1 className="text-display text-balance text-foreground">{collection.title}</h1>
-          <p className="text-body text-muted-foreground">
+          <span className="text-modo-caption text-modo-muted-foreground">{kindLabel(collection)}</span>
+          <h1 className="text-modo-display text-balance text-modo-foreground">{collection.title}</h1>
+          <p className="text-modo-body text-modo-muted-foreground">
             {album ? (
-              <Credits artists={collection.artists} onOpenArtist={onOpenArtist} className="text-foreground" />
+              <Credits artists={collection.artists} onOpenArtist={onOpenArtist} className="text-modo-foreground" />
             ) : (
               collection.author
             )}
@@ -103,7 +103,7 @@ export default function CollectionDetail({
             {` · ${countLine(count, seconds)}`}
           </p>
           {!album && collection.description && (
-            <p className="max-w-prose text-caption text-muted-foreground">{collection.description}</p>
+            <p className="max-w-prose text-modo-caption text-modo-muted-foreground">{collection.description}</p>
           )}
           <div className="mt-3 flex items-center gap-2">
             <Button leadingIcon={playing ? Pause : Play} disabled={!tracks.length} onClick={onPlay}>

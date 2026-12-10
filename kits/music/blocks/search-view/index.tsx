@@ -46,12 +46,12 @@ function TopResult({ item, onSelect }: { item: MediaItem; onSelect?: (item: Medi
     <button
       type="button"
       onClick={() => onSelect?.(item)}
-      className="flex w-full max-w-md items-center gap-4 rounded-box bg-muted p-4 text-left outline-none transition-[background-color] duration-fast hover:bg-hover focus-visible:ring-1 focus-visible:ring-focus-ring"
+      className="flex w-full max-w-md items-center gap-4 rounded-modo-box bg-modo-muted p-4 text-left outline-none transition-[background-color] duration-modo-fast hover:bg-modo-hover focus-visible:ring-1 focus-visible:ring-modo-focus-ring"
     >
       <Artwork src={item.artwork} shape={item.kind === 'artist' ? 'circle' : 'square'} className="size-24" />
       <span className="flex min-w-0 flex-col gap-1">
-        <span className="truncate text-title text-foreground">{itemTitle(item)}</span>
-        <span className="truncate text-caption text-muted-foreground">{itemSubtitle(item)}</span>
+        <span className="truncate text-modo-title text-modo-foreground">{itemTitle(item)}</span>
+        <span className="truncate text-modo-caption text-modo-muted-foreground">{itemSubtitle(item)}</span>
       </span>
     </button>
   )
@@ -60,7 +60,7 @@ function TopResult({ item, onSelect }: { item: MediaItem; onSelect?: (item: Medi
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section aria-label={title} className="flex min-w-0 flex-col gap-3">
-      <h2 className="px-2 text-title text-foreground">{title}</h2>
+      <h2 className="px-2 text-modo-title text-modo-foreground">{title}</h2>
       {children}
     </section>
   )
@@ -117,7 +117,7 @@ export default function SearchView({
 
       {loading && (
         <div aria-hidden className="flex flex-col gap-8">
-          <Skeleton className="mx-2 h-32 w-full max-w-md rounded-box" />
+          <Skeleton className="mx-2 h-32 w-full max-w-md rounded-modo-box" />
           <TrackList tracks={[]} loading skeletonRows={4} />
           <ShelfRow shelf={{ title: '', items: [] }} loading />
         </div>

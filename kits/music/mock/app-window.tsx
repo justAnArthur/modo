@@ -98,7 +98,7 @@ export function AppWindow({
   return (
     <div ref={outer} className="w-full" style={{ height: height * scale }}>
       <div
-        className={cn('overflow-hidden border border-border', shape.container)}
+        className={cn('overflow-hidden border border-modo-border', shape.container)}
         style={{ width, height, zoom: scale }}
       >
         <MusicShell

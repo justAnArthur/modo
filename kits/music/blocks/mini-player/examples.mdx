@@ -5,7 +5,7 @@ import { PLAYER } from '../../mock/data'
 
 The menu-bar popover's content, here on a raised card.
 
-<div className="rounded-shell bg-surface-2 shadow-surface-3">
+<div className="rounded-modo-shell bg-modo-surface-2 shadow-modo-surface-3">
   <MiniPlayer player={PLAYER} onOpenApp={() => {}} />
 </div>
 
@@ -13,18 +13,18 @@ The menu-bar popover's content, here on a raised card.
 
 `artwork="large"` puts the picture across the card; shuffle and repeat show with their handlers.
 
-<div className="rounded-shell bg-surface-2 shadow-surface-3">
+<div className="rounded-modo-shell bg-modo-surface-2 shadow-modo-surface-3">
   <MiniPlayer player={PLAYER} artwork="large" onShuffleChange={() => {}} onRepeatChange={() => {}} onOpenApp={() => {}} openLabel="Open Now Playing" />
 </div>
 
 # Paused
 
-<div className="rounded-shell bg-surface-2 shadow-surface-3">
+<div className="rounded-modo-shell bg-modo-surface-2 shadow-modo-surface-3">
   <MiniPlayer player={{ ...PLAYER, playing: false }} onOpenApp={() => {}} />
 </div>
 
 # Nothing playing
 
-<div className="rounded-shell bg-surface-2 shadow-surface-3">
+<div className="rounded-modo-shell bg-modo-surface-2 shadow-modo-surface-3">
   <MiniPlayer player={{ ...PLAYER, track: null, playing: false, position: 0, duration: 0 }} />
 </div>

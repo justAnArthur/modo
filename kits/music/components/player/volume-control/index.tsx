@@ -61,7 +61,7 @@ export default function VolumeControl({
           <Glyph />
         </Button>
       ) : (
-        <Glyph aria-hidden className="mx-1.5 size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+        <Glyph aria-hidden className="mx-1.5 size-4 shrink-0 text-modo-muted-foreground" strokeWidth={1.5} />
       )}
       <Slider
         className="mb-0 min-w-0 flex-1"

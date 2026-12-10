@@ -50,7 +50,7 @@ function SkeletonRows({ count, lead, showAlbum }: { count: number; lead: TrackLi
     <div aria-hidden className="flex flex-col gap-1">
       {Array.from({ length: count }, (_, i) => (
         <span key={i} className="flex h-14 items-center gap-3 px-3">
-          {lead === 'artwork' && <Skeleton className="size-10 rounded-box" />}
+          {lead === 'artwork' && <Skeleton className="size-10 rounded-modo-box" />}
           {lead === 'number' && <Skeleton className="h-3 w-4 rounded-full" />}
           <span className="flex min-w-0 flex-1 flex-col gap-1.5">
             <Skeleton className="h-3.5 w-2/5 rounded-full" />
@@ -123,35 +123,37 @@ export default function TrackList({
               className="h-14 justify-start gap-3 px-3 text-left"
             >
               {lead === 'number' && (
-                <span className="flex w-5 shrink-0 justify-center text-caption tabular-nums text-muted-foreground">
+                <span className="flex w-5 shrink-0 justify-center text-modo-caption tabular-nums text-modo-muted-foreground">
                   {current ? bars : i + 1}
                 </span>
               )}
               {lead === 'artwork' && <Artwork src={track.artwork} className="size-10" />}
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="flex min-w-0 items-center gap-1.5">
-                  <span className="truncate text-body weight-medium text-foreground">{track.title}</span>
+                  <span className="truncate text-modo-body weight-modo-medium text-modo-foreground">{track.title}</span>
                   {track.explicit && (
                     <span
                       role="img"
                       aria-label="Explicit"
-                      className="shrink-0 rounded-glyph bg-active px-1 text-micro text-muted-foreground"
+                      className="shrink-0 rounded-modo-glyph bg-modo-active px-1 text-modo-micro text-modo-muted-foreground"
                     >
                       E
                     </span>
                   )}
                 </span>
                 {showArtists && (
-                  <span className="truncate text-caption text-muted-foreground">{artistNames(track.artists)}</span>
+                  <span className="truncate text-modo-caption text-modo-muted-foreground">
+                    {artistNames(track.artists)}
+                  </span>
                 )}
               </span>
               {showAlbum && (
-                <span className="hidden w-1/4 min-w-0 truncate text-caption text-muted-foreground @2xl:block">
+                <span className="hidden w-1/4 min-w-0 truncate text-modo-caption text-modo-muted-foreground @2xl:block">
                   {track.album?.title}
                 </span>
               )}
               {current && lead !== 'number' && bars}
-              <span className="w-11 shrink-0 text-right text-caption tabular-nums text-muted-foreground">
+              <span className="w-11 shrink-0 text-right text-modo-caption tabular-nums text-modo-muted-foreground">
                 {formatDuration(track.duration)}
               </span>
             </FluidHover.Item>

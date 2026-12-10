@@ -34,7 +34,7 @@ interface HomeProps {
 export default function Home({ loading = false }: HomeProps) {
   return (
     <AppWindow current="home">
-      <h1 className="px-2 text-display text-foreground">Home</h1>
+      <h1 className="px-2 text-modo-display text-modo-foreground">Home</h1>
       {loading
         ? SHELVES.map(shelf => <ShelfRow key={shelf.title} shelf={shelf} loading />)
         : SHELVES.map(shelf => <ShelfRow key={shelf.title} shelf={shelf} onSelect={() => {}} onMore={() => {}} />)}

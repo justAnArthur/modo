@@ -103,7 +103,7 @@ export default function Library({
 }: LibraryProps) {
   return (
     <div className={cn('flex min-w-0 flex-col gap-4', className)}>
-      <h1 className="px-2 text-display text-foreground">Library</h1>
+      <h1 className="px-2 text-modo-display text-modo-foreground">Library</h1>
       <Tabs value={value} defaultValue={defaultValue} onValueChange={tab => onValueChange?.(tab as LibraryTab)}>
         <Tabs.List>
           <Tabs.Item value="playlists" label="Playlists" />

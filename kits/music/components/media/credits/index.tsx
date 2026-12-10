@@ -36,9 +36,9 @@ export default function Credits({ artists, onOpenArtist, className }: CreditsPro
               type="button"
               onClick={() => onOpenArtist(artist)}
               className={cn(
-                'rounded-glyph underline decoration-transparent underline-offset-4 outline-none',
-                'transition-[text-decoration-color] duration-fast hover:decoration-current',
-                'focus-visible:ring-1 focus-visible:ring-focus-ring',
+                'rounded-modo-glyph underline decoration-transparent underline-offset-4 outline-none',
+                'transition-[text-decoration-color] duration-modo-fast hover:decoration-current',
+                'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
               )}
             >
               {artist.name}

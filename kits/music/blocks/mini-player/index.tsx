@@ -78,8 +78,10 @@ export default function MiniPlayer({
       <div className="flex items-center gap-3">
         {!large && <Artwork src={track?.artwork} className="size-14" />}
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-body weight-medium text-foreground">{track?.title ?? 'Nothing playing'}</span>
-          <span className="truncate text-caption text-muted-foreground">
+          <span className="truncate text-modo-body weight-modo-medium text-modo-foreground">
+            {track?.title ?? 'Nothing playing'}
+          </span>
+          <span className="truncate text-modo-caption text-modo-muted-foreground">
             {track ? artistNames(track.artists) : 'Pick a song in the app'}
           </span>
         </span>
