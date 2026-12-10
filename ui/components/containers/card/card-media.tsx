@@ -7,10 +7,11 @@
 
 'use client'
 
-import { forwardRef, type ReactNode, useContext } from 'react'
+import { forwardRef, type ReactElement, type ReactNode, useContext } from 'react'
 import { type IconComponent, type IconComponentProps, useIcon } from '../../../lib/icon-context'
 import { useShape } from '../../../lib/shape-context'
 import { useSize } from '../../../lib/size-context'
+import { resolveSlotTemplate, slotElement } from '../../../lib/slot'
 import { cn } from '../../../lib/utils'
 import Button, { type ButtonProps } from '../../actions/button'
 import { CardContext } from './card-group'
@@ -79,23 +80,55 @@ interface CardImageProps {
   alt?: string
   /** Classes for the image. */
   className?: string
+  render?: never
+  asChild?: never
+  children?: never
 }
 
-/** The prominent image: a 16:9 banner when stacked, a full-height leading image when inline. */
-function CardImage({ src, alt, className }: CardImageProps) {
+interface CardImageRenderProps {
+  /**
+   * The element that becomes the image, e.g. `<Image src={…} alt="…" width={…} height={…} />` from `next/image`: it gets
+   * the image's classes and `data-slot`; its own props, `className` included, win. It brings its own `alt`. With
+   * `next/image`'s `fill`, put a positioned box of yours around the card image.
+   */
+  render: ReactElement
+  /** Classes for the image. */
+  className?: string
+  src?: never
+  alt?: never
+  asChild?: false
+  children?: never
+}
+
+interface CardImageAsChildProps {
+  /** Compose the image onto the single child element instead (Radix's `asChild`). */
+  asChild: true
+  /** The one element that becomes the image; it brings its own `alt`. */
+  children: ReactElement
+  /** Classes for the image. */
+  className?: string
+  src?: never
+  alt?: never
+  render?: never
+}
+
+/**
+ * The prominent image: a 16:9 banner when stacked, a full-height leading image when inline. A plain `<img>` from
+ * `src`, or any image element through `render` / `asChild` (an optimized `next/image`), which takes the same classes.
+ */
+function CardImage(props: CardImageProps | CardImageRenderProps | CardImageAsChildProps) {
+  const { src, alt, className, render, asChild, children } = props
   const { orientation } = useContext(CardContext)
-  return (
-    <img
-      src={src}
-      alt={alt ?? ''}
-      data-slot="card-image"
-      className={cn(
-        'object-cover rounded-modo-xs',
-        orientation === 'inline' ? 'size-40 shrink-0' : 'w-full aspect-[16/9]',
-        className,
-      )}
-    />
+  const classes = cn(
+    'object-cover rounded-modo-xs',
+    orientation === 'inline' ? 'size-40 shrink-0' : 'w-full aspect-[16/9]',
+    className,
   )
+  if (render === undefined && !asChild)
+    return <img src={src} alt={alt ?? ''} data-slot="card-image" className={classes} />
+  const { template } = resolveSlotTemplate(render, asChild, children)
+  if (!template) throw new Error('Card.Image: `render` or `asChild` needs one image element to become the image.')
+  return slotElement(template, 'img', { 'data-slot': 'card-image', className: classes }, undefined)
 }
 
 // The Card finds its image child by this name too, which survives the module
@@ -208,5 +241,13 @@ const CardButton = forwardRef<HTMLButtonElement, CardButtonProps>(
 
 CardButton.displayName = 'CardButton'
 
-export type { CardButtonProps, CardFeatureProps, CardImageProps, CardLogo, CardMediaProps }
+export type {
+  CardButtonProps,
+  CardFeatureProps,
+  CardImageAsChildProps,
+  CardImageProps,
+  CardImageRenderProps,
+  CardLogo,
+  CardMediaProps,
+}
 export { CardButton, CardFeature, CardImage, CardMedia }

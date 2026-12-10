@@ -361,7 +361,15 @@ Object.assign(Card, {
 })
 
 export type { CardBorder, CardGroupProps, CardOrientation } from './card-group'
-export type { CardButtonProps, CardFeatureProps, CardImageProps, CardLogo, CardMediaProps } from './card-media'
+export type {
+  CardButtonProps,
+  CardFeatureProps,
+  CardImageAsChildProps,
+  CardImageProps,
+  CardImageRenderProps,
+  CardLogo,
+  CardMediaProps,
+} from './card-media'
 export type { CardTitleProps, CardTitleTag } from './card-parts'
 export type { CardProps }
 export {

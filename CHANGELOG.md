@@ -2,6 +2,12 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 4.1.0
+
+### @justanarthur/modo-ui 4.1.0
+
+- `Card.Image` takes an image element of your own: `render={<Image … />}` (e.g. `next/image`) or `asChild` with one child. The element gets the image's classes (`object-cover`, the corner, the 16:9 banner or the inline tile) and `data-slot="card-image"`; its own props win (it brings its own `alt`), and a class of its own wins over the card's (`rounded-none`). With `next/image`'s `fill`, put a positioned box around it. `src` still draws the plain `<img>`, unchanged, and `CardImageProps` is still that form's interface (`src` required); the slot forms are `CardImageRenderProps` and `CardImageAsChildProps`. A `render` / `asChild` that holds no element throws instead of drawing an empty image.
+
 ## Unreleased — modo-ui 4.0.2
 
 ### @justanarthur/modo-ui 4.0.2
