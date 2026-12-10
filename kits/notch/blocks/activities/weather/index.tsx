@@ -245,20 +245,18 @@ const hourOf = (ms: number, locale?: Intl.LocalesArgument) =>
   new Date(ms).toLocaleTimeString(locale, { hour: 'numeric' })
 
 /**
- * The strips' labels: `Now`, then each hour's number with its AM/PM only where the period starts
- * (`Now 10 AM 11 12 PM 1 2`), so six hours fit the short island's aside without running together.
+ * The strips' labels: `Now`, then each hour's number with its AM/PM only where the period changes from
+ * the hour before, `Now` included (`Now 11 12 PM 1 2`): two neighbours never both carry it, so six hours
+ * fit the short island's aside without running together.
  */
 function hourLabels(hours: WeatherHour[], locale?: Intl.LocalesArgument) {
   const format = new Intl.DateTimeFormat(locale, { hour: 'numeric' })
-  let shown: string | undefined
+  const periodOf = (ms: number) => format.formatToParts(ms).find(part => part.type === 'dayPeriod')?.value
   return hours.map((hour, i) => {
     if (i === 0) return 'Now'
-    const parts = format.formatToParts(hour.time)
-    const number = parts.find(part => part.type === 'hour')?.value ?? format.format(hour.time)
-    const period = parts.find(part => part.type === 'dayPeriod')?.value
-    const label = period && period !== shown ? `${number} ${period}` : number
-    shown = period
-    return label
+    const number = format.formatToParts(hour.time).find(part => part.type === 'hour')?.value ?? format.format(hour.time)
+    const period = periodOf(hour.time)
+    return period && period !== periodOf(hours[i - 1]!.time) ? `${number} ${period}` : number
   })
 }
 
