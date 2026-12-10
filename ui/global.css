@@ -6,5 +6,5 @@
  */
 
 @import "./base.css";
-@import "./docs/contract.css";
+@import "./docs/theme/contract.css";
 @import "./docs/chrome.css";

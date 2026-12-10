@@ -353,8 +353,8 @@
       "default": "./dist/docs/vite.js"
     },
     "./docs/chrome.css": "./docs/chrome.css",
-    "./docs/contract.css": "./docs/contract.css",
-    "./docs/elements.css": "./docs/elements.css",
+    "./docs/contract.css": "./docs/theme/contract.css",
+    "./docs/elements.css": "./docs/theme/elements.css",
     "./unocss": {
       "types": "./dist/preset.d.ts",
       "default": "./dist/preset.js"
