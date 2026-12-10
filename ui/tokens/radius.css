@@ -4,8 +4,10 @@
        corner follows: the `rounded-modo-xs … 3xl` scale is 0.2 … 2.4 times it (2 … 24px, see
        preset.ts), buttons and fields the `lg` step (8px) unless --modo-ui-radius-button /
        --modo-ui-radius-control set them apart, and the steps below scale with it. The pill
-       steps are the pill shape's own and stay. */
-    --modo-ui-radius: 0.625rem;
+       steps are the pill shape's own and stay. In px, not upstream's 0.625rem: the corners are
+       the same on a host whose root font size is not 16px (Payload's admin is 13px), as 3.x's
+       were, and shape-context's numeric radii stay true. */
+    --modo-ui-radius: 10px;
 
     /* Not declared here, so they follow the knob where they are used (a value computed on :root
        would not follow a section's own --modo-ui-radius): set one to take it apart.
