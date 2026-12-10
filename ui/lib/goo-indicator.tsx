@@ -107,7 +107,7 @@ interface GooLayerProps {
 export function GooLayer({ active, blur, box, fill, children }: GooLayerProps) {
   const id = `goo-${useId().replace(/:/g, '')}`
   const flood = useRef<SVGFEFloodElement>(null)
-  const probe = useRef<HTMLDivElement>(null)
+  const probe = useRef<HTMLSpanElement>(null)
   const layer = box ? pad(box, blur * 3) : { left: 0, top: 0, width: 0, height: 0 }
 
   // Resolved each time the goo starts, so it follows the scheme.
@@ -127,17 +127,17 @@ export function GooLayer({ active, blur, box, fill, children }: GooLayerProps) {
           <feComposite in2="goo" operator="in" />
         </filter>
       </svg>
-      <div
+      <span
         aria-hidden
         className="pointer-events-none absolute"
         // Geometry is the shapes' own; the filter is the effect itself, melting their token fill.
         style={{ ...layer, filter: active ? `url(#${id})` : undefined }}
       >
         {/* Zero-sized, so it paints nothing: it carries the fill token for the flood and maps the shapes back to the container's coordinates. */}
-        <div ref={probe} className={cn(fill, 'absolute')} style={{ left: -layer.left, top: -layer.top }}>
+        <span ref={probe} className={cn(fill, 'absolute')} style={{ left: -layer.left, top: -layer.top }}>
           {children}
-        </div>
-      </div>
+        </span>
+      </span>
     </>
   )
 }
@@ -177,7 +177,7 @@ function GooIndicatorBase({
   const y = useMotionValue(start.top)
   const width = useMotionValue(start.width)
   const height = useMotionValue(start.height)
-  const lead = useRef<HTMLDivElement>(null)
+  const lead = useRef<HTMLSpanElement>(null)
   const [trails, setTrails] = useState<Trail[]>([])
   const [blur, setBlur] = useState(0)
   const ids = useRef(0)
@@ -216,7 +216,7 @@ function GooIndicatorBase({
   const drop = (trail: Trail) => setTrails(list => list.filter(t => t.id !== trail.id))
 
   return (
-    <motion.div
+    <motion.span
       aria-hidden
       className="pointer-events-none absolute top-0 left-0"
       initial={false}
@@ -227,7 +227,7 @@ function GooIndicatorBase({
         <>
           {/* Fading as it shrinks: the goo lets a sliver vanish, a crisp shadow would not. */}
           {trails.map(trail => (
-            <motion.div
+            <motion.span
               key={trail.id}
               className={cn(shape, shadow)}
               initial={{ ...toTarget(trail.from), opacity: 1 }}
@@ -235,12 +235,12 @@ function GooIndicatorBase({
               transition={linger}
             />
           ))}
-          <motion.div className={cn(shape, shadow, !melting && 'invisible')} style={{ x, y, width, height }} />
+          <motion.span className={cn(shape, shadow, !melting && 'invisible')} style={{ x, y, width, height }} />
         </>
       )}
       <GooLayer active={melting} blur={blur} box={box} fill={className ?? ''}>
         {trails.map(trail => (
-          <motion.div
+          <motion.span
             key={trail.id}
             className={shape}
             initial={toTarget(trail.from)}
@@ -250,9 +250,9 @@ function GooIndicatorBase({
           />
         ))}
         {/* At rest it wears its own shadow; melting, a shadow would count as coverage and swell the goo. */}
-        <motion.div ref={lead} className={cn(shape, !melting && shadow)} style={{ x, y, width, height }} />
+        <motion.span ref={lead} className={cn(shape, !melting && shadow)} style={{ x, y, width, height }} />
       </GooLayer>
-    </motion.div>
+    </motion.span>
   )
 }
 
@@ -260,7 +260,9 @@ function GooIndicatorBase({
  * An indicator that travels between items with a liquid neck. Render it in the
  * items' `relative` container, beneath them: the items' text stays above it,
  * unfiltered. Its list re-renders on every hover; an indicator whose box did
- * not move skips the render (rects are fresh objects each time).
+ * not move skips the render (rects are fresh objects each time). It is built
+ * of absolutely positioned spans, so it is valid HTML inside phrasing content
+ * too (a Switch's thumb is a `<span>`, where a `<div>` is not allowed).
  */
 export const GooIndicator = memo(
   GooIndicatorBase,
