@@ -379,6 +379,14 @@ for (const [name, file] of Object.entries<string>(pkg.bin ?? {})) {
 }
 console.log(`${Object.keys(pkg.bin ?? {}).length} bin entries ship with a node shebang and run`)
 
+// The prebuilt stylesheet ships every corner utility, whether a component draws it or not (scripts/build-css.ts).
+const { utilities } = await import('../preset')
+const styles = read('dist/styles.css')
+const corners = Object.keys(utilities).filter(name => /^rounded-([trblse]-)?modo-/.test(name))
+for (const name of corners)
+  if (!new RegExp(`\\.${name}(?![\\w-])`).test(styles)) failures.push(`styles.css: no .${name}`)
+console.log(`styles.css ships all ${corners.length} corner utilities`)
+
 if (failures.length) {
   console.error(failures.join('\n'))
   process.exit(1)

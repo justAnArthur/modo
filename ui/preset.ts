@@ -63,28 +63,31 @@ type Role = keyof typeof ROLE_RADII
 const step = (v: (name: string) => string, key: keyof typeof RADIUS_SCALE) =>
   `var(${v(`radius-${key}`)}, calc(var(${v('radius')}) * ${RADIUS_SCALE[key]}))`
 /** The item or container corner: its token, else its step of the scale. modo-ui's own names only (3.x had none). */
-const roleRadius = (role: Role, v: (name: string) => string) => `var(${v(`radius-${role}`)}, ${step(v, ROLE_RADII[role])})`
-/**
- * The corners derived from the knob, as their default over `v('radius')`. tokens/radius.css leaves them unset: each
- * utility falls back to this expression where it is used, so a `--modo-ui-radius` set on a section reaches them, and
- * `--modo-ui-radius-<name>` still sets one apart. `role` is the item or container corner the focus ring and the shell
- * sit around, as a term of a `calc()`.
- */
-export const DERIVED_RADII: Partial<
-  Record<(typeof RADII)[number], (v: (name: string) => string, role: (role: Role) => string) => string>
-> = {
-  box: v => `calc(var(${v('radius')}) * 0.5)`,
-  glyph: v => `calc(var(${v('radius')}) * 0.3)`,
-  'focus-ring': (_, role) => `calc(${role('item')} + 2px)`,
-  shell: (v, role) => `calc(${role('container')} + var(${v('space-2')}))`,
-}
+const roleRadius = (role: Role, v: (name: string) => string) =>
+  `var(${v(`radius-${role}`)}, ${step(v, ROLE_RADII[role])})`
 /**
  * The role corners as `calc()` terms: their tokens for modo-ui's names. The 3.x names never had them: there the focus
  * ring sits around the `lg` step and the shell around the knob, as in 4.2.
  */
-const roleTerm = (v: (name: string) => string, legacy: boolean) => (role: Role) => {
-  if (!legacy) return roleRadius(role, v)
-  return role === 'item' ? step(v, 'lg') : `var(${v('radius')}) * ${RADIUS_SCALE.xl}`
+const roleTerm =
+  (v: (name: string) => string, legacy = false) =>
+  (role: Role) => {
+    if (!legacy) return roleRadius(role, v)
+    return role === 'item' ? step(v, 'lg') : `var(${v('radius')}) * ${RADIUS_SCALE.xl}`
+  }
+/**
+ * The corners derived from the knob, as their default over `v('radius')`. tokens/radius.css leaves them unset: each
+ * utility falls back to this expression where it is used, so a `--modo-ui-radius` set on a section reaches them, and
+ * `--modo-ui-radius-<name>` still sets one apart. `role` is the item or container corner the focus ring and the shell
+ * sit around, as a term of a `calc()`; left out (4.1's one-argument call), it is modo-ui's own, over its tokens.
+ */
+export const DERIVED_RADII: Partial<
+  Record<(typeof RADII)[number], (v: (name: string) => string, role?: (role: Role) => string) => string>
+> = {
+  box: v => `calc(var(${v('radius')}) * 0.5)`,
+  glyph: v => `calc(var(${v('radius')}) * 0.3)`,
+  'focus-ring': (v, role = roleTerm(v)) => `calc(${role('item')} + 2px)`,
+  shell: (v, role = roleTerm(v)) => `calc(${role('container')} + var(${v('space-2')}))`,
 }
 /** `border-radius` for a named corner: its token, else the derived default. */
 const namedRadius = (radius: (typeof RADII)[number], v: (name: string) => string, legacy: boolean) => {

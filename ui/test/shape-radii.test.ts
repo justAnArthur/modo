@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { createGenerator } from 'unocss'
 import { shapeMap } from '../lib/shape-classes'
-import { legacyUtilities, RADIUS_SCALE } from '../preset'
+import { DERIVED_RADII, legacyUtilities, RADIUS_SCALE } from '../preset'
 import config from '../uno.config'
 
 const uno = await createGenerator(config)
@@ -192,6 +192,16 @@ describe('the corner scale', () => {
       expect(await px('rounded-modo-shell', steps)).toBe(26)
       expect(await px('rounded-modo-item', { ...steps, '--modo-ui-radius-item': '6px' })).toBe(6)
       expect(await px('rounded-modo-container', { ...steps, '--modo-ui-radius-container': '4px' })).toBe(4)
+    })
+
+    test("DERIVED_RADII still takes 4.1's one argument, and gives the utilities' own defaults", async () => {
+      const v = (name: string) => `--modo-ui-${name}`
+      for (const [name, derive] of Object.entries(DERIVED_RADII)) {
+        const { css } = await uno.generate(`rounded-modo-${name}`, { preflights: false })
+        expect(css, name).toContain(`border-radius:var(--modo-ui-radius-${name}, ${derive!(v)});`)
+      }
+      expect(evaluate(DERIVED_RADII['focus-ring']!(v), tokens)).toBe(10)
+      expect(evaluate(DERIVED_RADII.shell!(v), { ...tokens, '--modo-ui-space-2': '8px' })).toBe(20)
     })
 
     test('are modo-ui names only: the 3.x utilities never read them', () => {
