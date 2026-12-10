@@ -6,15 +6,15 @@
 
 @keyframes modo-skeleton-pulse {
   50% {
-    opacity: var(--skeleton-pulse-low);
+    opacity: var(--modo-ui-skeleton-pulse-low);
   }
 }
 
 .modo-skeleton-pulse {
-  --skeleton-pulse-low: 0.5;
+  --modo-ui-skeleton-pulse-low: 0.5;
   animation: modo-skeleton-pulse var(--modo-ui-duration-loop) ease-in-out infinite;
 }
 
 .modo-skeleton-pulse[data-reduced] {
-  --skeleton-pulse-low: 0.75;
+  --modo-ui-skeleton-pulse-low: 0.75;
 }

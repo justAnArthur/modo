@@ -326,7 +326,7 @@ const SidebarContent = forwardRef<HTMLDivElement, SidebarContentProps>(
     // would erase it, so the region is wrapped as ScrollArea wraps its viewport.
     if (isMobile) {
       return (
-        <div className="modo-scroll-divider [--scroll-divider-inset:8px] flex min-h-0 w-full flex-1 flex-col">
+        <div className="modo-scroll-divider [--modo-ui-scroll-divider-inset:8px] flex min-h-0 w-full flex-1 flex-col">
           <div
             ref={ref}
             data-sidebar="content"

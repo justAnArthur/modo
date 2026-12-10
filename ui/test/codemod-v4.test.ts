@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { globSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { LEGACY_VARS, migrate } from '../codemod/v4'
-import { legacyTheme, legacyUtilities, theme, utilities } from '../preset'
+import { DERIVED_RADII, legacyTheme, legacyUtilities, theme, utilities } from '../preset'
 
 const ROOT = join(import.meta.dirname, '..')
 const shipped = ['tokens/*.css', 'base.css', '{primitives,components,blocks}/**/*.css']
@@ -34,10 +34,21 @@ describe('codemod v4', () => {
   })
 
   test('LEGACY_VARS is every global variable the package declares', () => {
-    const declared = new Set(
-      [...shipped.matchAll(/(--modo-ui-[\w-]+)\s*:/g)].map(([, name]) => name!.slice('--modo-ui-'.length)),
-    )
+    const declared = new Set([
+      ...[...shipped.matchAll(/(--modo-ui-[\w-]+)\s*:/g)].map(([, name]) => name!.slice('--modo-ui-'.length)),
+      // a scroll timeline's name, and the derived corners, which are read but left unset
+      ...[...shipped.matchAll(/scroll-timeline-name:\s*--modo-ui-([\w-]+)/g)].map(([, name]) => name!),
+      ...Object.keys(DERIVED_RADII).map(name => `radius-${name}`),
+      'scroll-divider-inset', // a knob the sidebar reads, unset by default
+    ])
     expect([...declared].sort()).toEqual([...LEGACY_VARS].sort())
+  })
+
+  test("every custom property and timeline the shipped stylesheets name is --modo-ui-* (or Tailwind's --tw-*)", () => {
+    const css = shipped.replace(/\/\*[\s\S]*?\*\//g, '')
+    const names = [...new Set([...css.matchAll(/(?<![\w-])(--[a-zA-Z][\w-]*)/g)].map(([, name]) => name!))]
+    // Base UI's ScrollArea sets --scroll-area-overflow-* on its viewport
+    expect(names.filter(name => !/^--(modo-ui|tw|scroll-area-overflow)-/.test(name))).toEqual([])
   })
 
   test('no shipped stylesheet declares a name outside --modo-ui-* on the root', () => {

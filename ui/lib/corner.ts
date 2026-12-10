@@ -5,6 +5,8 @@
 // read where the shape sits instead of being written down.
 // ---------------------------------------------------------------------------
 
+'use client'
+
 import { type RefObject, useState } from 'react'
 import { useIsoLayoutEffect } from './use-iso-layout-effect'
 

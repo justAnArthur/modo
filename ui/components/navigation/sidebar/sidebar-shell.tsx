@@ -107,7 +107,7 @@ const SidebarShell = forwardRef<HTMLDivElement, SidebarShellProps>(
           // Flex order decides the side, so Sidebar can precede the inset either way.
           side === 'right' && 'order-last',
           // The inset rail has no card edge: its scroll hairline hugs the rows' gutter.
-          variant === 'inset' && '[--scroll-divider-inset:8px]',
+          variant === 'inset' && '[--modo-ui-scroll-divider-inset:8px]',
           BREAKPOINT_FADE_BASE,
           BREAKPOINT_HIDDEN[mobileBreakpoint],
           // Another breakpoint has no literal utility: JS hides the shell (no fade).

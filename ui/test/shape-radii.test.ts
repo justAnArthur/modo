@@ -6,7 +6,10 @@ import { RADIUS_SCALE } from '../preset'
 import config from '../uno.config'
 
 const uno = await createGenerator(config)
-const radiusCss = readFileSync(new URL('../tokens/radius.css', import.meta.url), 'utf8')
+const radiusCss = readFileSync(new URL('../tokens/radius.css', import.meta.url), 'utf8').replace(
+  /\/\*[\s\S]*?\*\//g,
+  '',
+)
 const tokens: Record<string, string> = Object.fromEntries(
   [...radiusCss.matchAll(/(--modo-ui-radius[\w-]*):\s*([^;]+);/g)].map(([, name, value]) => [name, value!.trim()]),
 )
@@ -57,6 +60,33 @@ describe('shapeMap', () => {
 })
 
 describe('the corner scale', () => {
+  test('derives where it is used: no token on :root reads the knob', async () => {
+    // a value computed on :root would not follow a section's own --modo-ui-radius
+    expect(
+      Object.entries(tokens).filter(
+        ([name, value]) => name !== '--modo-ui-radius' && value.includes('--modo-ui-radius'),
+      ),
+    ).toEqual([])
+    for (const name of ['box', 'glyph', 'focus-ring', 'shell', 'lg', 'button', 'control']) {
+      const { css } = await uno.generate(`rounded-modo-${name}`, { preflights: false })
+      expect(css, name).toContain('var(--modo-ui-radius)')
+    }
+  })
+
+  test('derived corners keep their 3.x defaults, and each token sets one apart', async () => {
+    const defaults = {
+      box: 5,
+      glyph: 3,
+      'focus-ring': 10,
+      shell: 20,
+      pill: 20,
+      'pill-focus-ring': 22,
+      'pill-shell': 32,
+    }
+    for (const [name, value] of Object.entries(defaults)) expect(await px(`rounded-modo-${name}`), name).toBe(value)
+    expect(await px('rounded-modo-box', { ...tokens, '--modo-ui-radius-box': '7px' })).toBe(7)
+  })
+
   test("is wind4's steps at the default --modo-ui-radius", async () => {
     const steps = { xs: 2, sm: 4, md: 6, lg: 8, xl: 12, '2xl': 16, '3xl': 24, button: 8, control: 8 }
     for (const [step, value] of Object.entries(steps)) expect(await px(`rounded-modo-${step}`), step).toBe(value)

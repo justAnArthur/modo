@@ -90,6 +90,11 @@
       "source": "./lib/animate.ts",
       "default": "./dist/lib/animate.js"
     },
+    "./lib/corner": {
+      "types": "./dist/lib/corner.d.ts",
+      "source": "./lib/corner.ts",
+      "default": "./dist/lib/corner.js"
+    },
     "./lib/date-locale": {
       "types": "./dist/lib/date-locale.d.ts",
       "source": "./lib/date-locale.ts",

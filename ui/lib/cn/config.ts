@@ -3,7 +3,21 @@ import type { ConfigExtension } from 'cn/config'
 const TYPE_ROLES = ['display', 'title', 'subtitle', 'body', 'caption', 'micro']
 const WEIGHTS = ['normal', 'medium', 'semibold', 'bold']
 const TIERS = ['fast', 'fast-exit', 'moderate', 'moderate-exit', 'slow', 'slow-exit']
-const RADII = ['box', 'glyph', 'shell', 'pill-shell']
+const RADII = ['box', 'glyph', 'pill', 'focus-ring', 'pill-focus-ring', 'shell', 'pill-shell']
+// The shadow theme keys (preset.ts `shadow`): sizes, so `shadow-modo-button-primary shadow-black/10` keeps both.
+const SHADOWS = [
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map(step => `surface-${step}`),
+  'thumb',
+  'button-ghost',
+  'button-primary',
+  'button-outline',
+  'button-outline-pressed',
+  'picker-thumb',
+  'picker-cursor',
+  'swatch',
+  'swatch-hover',
+  'swatch-selected',
+]
 // The corner scale over --modo-ui-radius (preset.ts): modo-ui's own names only, the 3.x ones were the host's.
 const SCALE = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', 'button', 'control'].map(step => `modo-${step}`)
 const SIDES = ['t', 'r', 'b', 'l', 's', 'e']
@@ -30,6 +44,8 @@ export const cnConfig = {
       delay: [{ delay: both(TIERS) }],
       rounded: [{ rounded: [...both(RADII), ...SCALE] }],
       ...Object.fromEntries(SIDES.map(side => [`rounded-${side}`, [{ [`rounded-${side}`]: SCALE }]])),
+      shadow: [{ shadow: both(SHADOWS) }],
+      'drop-shadow': [{ 'drop-shadow': both(['picker-cursor']) }],
       'text-box': ['text-trim'],
     },
   },

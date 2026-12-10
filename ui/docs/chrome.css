@@ -192,7 +192,7 @@
 }
 
 [data-modo="site-menu"] {
-  border-radius: var(--modo-ui-radius-shell);
+  border-radius: var(--modo-ui-radius-shell, calc(var(--modo-ui-radius) * 1.2 + var(--modo-ui-space-2)));
 }
 
 [data-modo="site-menu-page"] {
