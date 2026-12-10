@@ -5,6 +5,12 @@ import { LEGACY_VARS, migrate } from '../codemod/v4'
 import { DERIVED_RADII, legacyTheme, legacyUtilities, theme, utilities } from '../preset'
 
 const ROOT = join(import.meta.dirname, '..')
+/** The components' sources: a variable an element sets on itself (`[--modo-ui-btn-bg:…]`, `style={{ '--modo-ui-x': … }}`). */
+const sources = ['{primitives,components,blocks,lib}/**/*.{ts,tsx}']
+  .flatMap(pattern => globSync(pattern, { cwd: ROOT }))
+  .filter(file => !file.endsWith('.test.ts'))
+  .map(file => readFileSync(join(ROOT, file), 'utf8'))
+  .join('\n')
 const shipped = ['tokens/*.css', 'base.css', '{primitives,components,blocks}/**/*.css']
   .flatMap(pattern => globSync(pattern, { cwd: ROOT }))
   .map(file => readFileSync(join(ROOT, file), 'utf8'))
@@ -40,8 +46,19 @@ describe('codemod v4', () => {
       ...[...shipped.matchAll(/scroll-timeline-name:\s*--modo-ui-([\w-]+)/g)].map(([, name]) => name!),
       ...Object.keys(DERIVED_RADII).map(name => `radius-${name}`),
       'scroll-divider-inset', // a knob the sidebar reads, unset by default
+      ...[...sources.matchAll(/[[{,'"\s](--modo-ui-[\w-]+)['"]?\s*:/g)].map(([, name]) =>
+        name!.slice('--modo-ui-'.length),
+      ),
     ])
     expect([...declared].sort()).toEqual([...LEGACY_VARS].sort())
+  })
+
+  test("every variable the components set or read is --modo-ui-* (or Base UI's, or Tailwind's)", () => {
+    const code = sources.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+    const names = [...new Set([...code.matchAll(/(?<![\w-])--([a-zA-Z][\w-]*)/g)].map(([, name]) => name!))]
+    // Base UI sets these on its parts; `git` is a diff's `--git` header line
+    const baseUi = /^(anchor|available|popup|positioner)-(width|height)$|^(drawer|toast)-[\w-]+$|^scroll-area-[\w-]*$|^git$/
+    expect(names.filter(name => !/^(modo-ui|tw)-/.test(name) && !baseUi.test(name))).toEqual([])
   })
 
   test("every custom property and timeline the shipped stylesheets name is --modo-ui-* (or Tailwind's --tw-*)", () => {

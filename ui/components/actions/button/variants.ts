@@ -25,9 +25,9 @@ const SURFACED: SurfacedVariant[] = ['primary', 'secondary', 'tertiary', 'outlin
    press shrink, no loading morph. */
 const surfaceVariants: Record<SurfacedVariant, string> = {
   primary:
-    '[--btn-bg:var(--modo-ui-primary)] hover:[--btn-bg:var(--modo-ui-primary-hover)] active:[--btn-bg:var(--modo-ui-primary-active)] bg-[var(--btn-bg)] shadow-modo-button-primary',
+    '[--modo-ui-btn-bg:var(--modo-ui-primary)] hover:[--modo-ui-btn-bg:var(--modo-ui-primary-hover)] active:[--modo-ui-btn-bg:var(--modo-ui-primary-active)] bg-[var(--modo-ui-btn-bg)] shadow-modo-button-primary',
   secondary:
-    '[--btn-bg:var(--modo-ui-accent)] hover:[--btn-bg:color-mix(in_oklab,var(--modo-ui-accent)_80%,var(--modo-ui-background))] active:[--btn-bg:var(--modo-ui-accent)] bg-[var(--btn-bg)]',
+    '[--modo-ui-btn-bg:var(--modo-ui-accent)] hover:[--modo-ui-btn-bg:color-mix(in_oklab,var(--modo-ui-accent)_80%,var(--modo-ui-background))] active:[--modo-ui-btn-bg:var(--modo-ui-accent)] bg-[var(--modo-ui-btn-bg)]',
   tertiary: 'shadow-[inset_0_0_0_1px_var(--modo-ui-border)] hover:bg-modo-hover active:bg-modo-active',
   outline: 'shadow-[inset_0_0_0_1px_var(--modo-ui-control-border)] hover:bg-modo-hover active:bg-modo-active',
   ghost: 'hover:bg-modo-hover active:bg-modo-active',

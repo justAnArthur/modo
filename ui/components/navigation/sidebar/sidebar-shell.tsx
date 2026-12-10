@@ -162,11 +162,11 @@ const SidebarShell = forwardRef<HTMLDivElement, SidebarShellProps>(
                   (side === 'left' ? 'right-1 after:right-[3.5px]' : 'left-1 after:left-[3.5px]'),
                 // A rounded card's hairline fades in past the corner radius.
                 variant !== 'sidebar' &&
-                  'after:inset-y-2 after:[mask-image:linear-gradient(to_bottom,transparent_var(--rail-fade-start),black_var(--rail-fade-end),black_calc(100%-var(--rail-fade-end)),transparent_calc(100%-var(--rail-fade-start)))]',
+                  'after:inset-y-2 after:[mask-image:linear-gradient(to_bottom,transparent_var(--modo-ui-rail-fade-start),black_var(--modo-ui-rail-fade-end),black_calc(100%-var(--modo-ui-rail-fade-end)),transparent_calc(100%-var(--modo-ui-rail-fade-start)))]',
               )}
               style={
                 variant !== 'sidebar'
-                  ? ({ '--rail-fade-start': `${fade}px`, '--rail-fade-end': `${fade + 24}px` } as CSSProperties)
+                  ? ({ '--modo-ui-rail-fade-start': `${fade}px`, '--modo-ui-rail-fade-end': `${fade + 24}px` } as CSSProperties)
                   : undefined
               }
             />

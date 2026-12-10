@@ -34,7 +34,7 @@ export const sidebarMenuButtonVariants = cva(
   // rule per state, not a class per count, badge and reveal. A disabled row
   // passes pointer events through to the row (a browser sends none to a
   // disabled button), so the fluid hover still sees the moves and skips it.
-  'peer/menu-button relative z-10 flex w-full cursor-pointer select-none items-center gap-2 pl-2 text-left outline-none disabled:opacity-50 disabled:pointer-events-none transition-[padding] duration-modo-fast pr-[var(--row-gutter)] group-hover/menu-item:pr-[var(--row-gutter-hover)] group-focus-within/menu-item:pr-[var(--row-gutter-hover)] group-hover/menu-sub-item:pr-[var(--row-gutter-hover)] group-focus-within/menu-sub-item:pr-[var(--row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-item:pr-[var(--row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-sub-item:pr-[var(--row-gutter-hover)]',
+  'peer/menu-button relative z-10 flex w-full cursor-pointer select-none items-center gap-2 pl-2 text-left outline-none disabled:opacity-50 disabled:pointer-events-none transition-[padding] duration-modo-fast pr-[var(--modo-ui-row-gutter)] group-hover/menu-item:pr-[var(--modo-ui-row-gutter-hover)] group-focus-within/menu-item:pr-[var(--modo-ui-row-gutter-hover)] group-hover/menu-sub-item:pr-[var(--modo-ui-row-gutter-hover)] group-focus-within/menu-sub-item:pr-[var(--modo-ui-row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-item:pr-[var(--modo-ui-row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-sub-item:pr-[var(--modo-ui-row-gutter-hover)]',
   {
     variants: {
       variant: {
@@ -198,7 +198,7 @@ const SidebarMenuButton = forwardRef<HTMLButtonElement, SidebarMenuButtonProps>(
         // The chevron takes the trailing slot: a collapsible row keeps the widened gutter at rest.
         style: {
           ...gutterVars(item),
-          ...(collapsible && { '--row-gutter': 'var(--row-gutter-hover)' }),
+          ...(collapsible && { '--modo-ui-row-gutter': 'var(--modo-ui-row-gutter-hover)' }),
           ...style,
         } as CSSProperties,
       },

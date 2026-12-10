@@ -188,11 +188,11 @@ export function rowGutter(actionCount: number, hasBadge: boolean) {
   return (hasBadge ? ROW_BADGE_INSET : ROW_ACTION_INSET) + runWidth + ROW_GAP
 }
 
-/** `--row-gutter` at rest and `--row-gutter-hover` once hover-revealed actions show. */
+/** `--modo-ui-row-gutter` at rest and `--modo-ui-row-gutter-hover` once hover-revealed actions show. */
 export function gutterVars(item: MenuItemContextValue | null) {
   const hover = rowGutter(item?.actionCount ?? 0, item?.hasBadge ?? false)
   const rest = item?.actionsShowOnHover ? rowGutter(0, item.hasBadge) : hover
-  return { '--row-gutter': `${rest}px`, '--row-gutter-hover': `${hover}px` }
+  return { '--modo-ui-row-gutter': `${rest}px`, '--modo-ui-row-gutter-hover': `${hover}px` }
 }
 
 interface ActiveBackground {

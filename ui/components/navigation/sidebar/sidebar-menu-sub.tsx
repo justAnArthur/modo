@@ -148,7 +148,7 @@ const SidebarMenuSubButton = forwardRef<HTMLAnchorElement, SidebarMenuSubButtonP
         tabIndex: isActive ? 0 : -1,
         className: cn(
           'relative z-10 flex w-full cursor-pointer select-none items-center gap-2 pl-2 text-left outline-none',
-          'transition-[padding] duration-modo-fast pr-[var(--row-gutter)] group-hover/menu-sub-item:pr-[var(--row-gutter-hover)] group-focus-within/menu-sub-item:pr-[var(--row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-sub-item:pr-[var(--row-gutter-hover)]',
+          'transition-[padding] duration-modo-fast pr-[var(--modo-ui-row-gutter)] group-hover/menu-sub-item:pr-[var(--modo-ui-row-gutter-hover)] group-focus-within/menu-sub-item:pr-[var(--modo-ui-row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-sub-item:pr-[var(--modo-ui-row-gutter-hover)]',
           sizeClasses.variant === 'compact' ? 'h-6' : 'h-7',
           shape.item,
           className,

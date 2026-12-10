@@ -194,12 +194,12 @@ const SidebarGroupLabel = forwardRef<HTMLDivElement, SidebarGroupLabelProps>(
         // own 8px: 28n + 6.
         style:
           group.actionsCount > 0
-            ? ({ '--group-actions-pad': `${group.actionsCount * 28 + 6}px` } as CSSProperties)
+            ? ({ '--modo-ui-group-actions-pad': `${group.actionsCount * 28 + 6}px` } as CSSProperties)
             : undefined,
         className: cn(
           'flex h-8 w-full shrink-0 cursor-pointer select-none items-center gap-2 px-2 text-left text-modo-muted-foreground/70 outline-none',
           'transition-colors duration-modo-fast hover:text-modo-muted-foreground',
-          group.actionsCount > 0 && 'pr-[var(--group-actions-pad)]',
+          group.actionsCount > 0 && 'pr-[var(--modo-ui-group-actions-pad)]',
           'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           shape.item,
           textClass,
@@ -261,12 +261,12 @@ const SidebarGroupAction = forwardRef<HTMLButtonElement, SidebarGroupActionProps
           'hover:bg-modo-hover hover:text-modo-foreground transition-colors duration-modo-fast',
           'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           // Bare icons at a 1.5 stroke, 2 on hover: Button's icon-only treatment.
-          '[&_svg]:size-[var(--icon-size)] [&_svg]:shrink-0 [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-modo-fast hover:[&_svg]:stroke-[2]',
+          '[&_svg]:size-[var(--modo-ui-icon-size)] [&_svg]:shrink-0 [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-modo-fast hover:[&_svg]:stroke-[2]',
           shape.item,
           className,
         ),
         ...props,
-        style: { '--icon-size': `${size.icon}px`, ...style } as CSSProperties,
+        style: { '--modo-ui-icon-size': `${size.icon}px`, ...style } as CSSProperties,
       },
       content,
     )

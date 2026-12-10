@@ -234,7 +234,7 @@ const SidebarProvider = forwardRef<HTMLDivElement, SidebarProviderProps>(
           ref={wrapper}
           data-slot="sidebar-wrapper"
           className={cn('group/sidebar-wrapper relative flex min-h-svh w-full', className)}
-          style={{ '--sidebar-width': width, '--sidebar-width-mobile': widthMobile, ...style } as CSSProperties}
+          style={{ '--modo-ui-sidebar-width': width, '--modo-ui-sidebar-width-mobile': widthMobile, ...style } as CSSProperties}
           {...props}
         >
           {children}

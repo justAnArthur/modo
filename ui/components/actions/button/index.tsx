@@ -62,9 +62,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const bgVariants: Record<ButtonVariant, string> = {
   // The `--modo-ui-primary*` hooks (tokens/colors.css); `--modo-ui-shadow-button-primary` joins the press ring.
   primary:
-    '[--btn-bg:var(--modo-ui-primary)] group-hover:[--btn-bg:var(--modo-ui-primary-hover)] group-active:[--btn-bg:var(--modo-ui-primary-active)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg),var(--modo-ui-shadow-button-primary)] group-active:shadow-[0_0_0_0px_var(--btn-bg),var(--modo-ui-shadow-button-primary)]',
+    '[--modo-ui-btn-bg:var(--modo-ui-primary)] group-hover:[--modo-ui-btn-bg:var(--modo-ui-primary-hover)] group-active:[--modo-ui-btn-bg:var(--modo-ui-primary-active)] bg-[var(--modo-ui-btn-bg)] shadow-[0_0_0_1px_var(--modo-ui-btn-bg),var(--modo-ui-shadow-button-primary)] group-active:shadow-[0_0_0_0px_var(--modo-ui-btn-bg),var(--modo-ui-shadow-button-primary)]',
   secondary:
-    '[--btn-bg:var(--modo-ui-accent)] group-hover:[--btn-bg:color-mix(in_oklab,var(--modo-ui-accent)_80%,var(--modo-ui-background))] group-active:[--btn-bg:var(--modo-ui-accent)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]',
+    '[--modo-ui-btn-bg:var(--modo-ui-accent)] group-hover:[--modo-ui-btn-bg:color-mix(in_oklab,var(--modo-ui-accent)_80%,var(--modo-ui-background))] group-active:[--modo-ui-btn-bg:var(--modo-ui-accent)] bg-[var(--modo-ui-btn-bg)] shadow-[0_0_0_1px_var(--modo-ui-btn-bg)] group-active:shadow-[0_0_0_0px_var(--modo-ui-btn-bg)]',
   // The border ring is an outer 1px shadow at rest that hands off to an
   // inset 1px shadow when pressed, so the ring moves inward with the
   // surface. The translucent fill only ever reaches the ring's inner edge
@@ -91,9 +91,9 @@ const bgVariants: Record<ButtonVariant, string> = {
    geometric press-collapse still reacts on top. */
 const activeBgVariants: Record<ButtonVariant, string> = {
   primary:
-    '[--btn-bg:var(--modo-ui-primary-active)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg),var(--modo-ui-shadow-button-primary)] group-active:shadow-[0_0_0_0px_var(--btn-bg),var(--modo-ui-shadow-button-primary)]',
+    '[--modo-ui-btn-bg:var(--modo-ui-primary-active)] bg-[var(--modo-ui-btn-bg)] shadow-[0_0_0_1px_var(--modo-ui-btn-bg),var(--modo-ui-shadow-button-primary)] group-active:shadow-[0_0_0_0px_var(--modo-ui-btn-bg),var(--modo-ui-shadow-button-primary)]',
   secondary:
-    '[--btn-bg:var(--modo-ui-accent)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]',
+    '[--modo-ui-btn-bg:var(--modo-ui-accent)] bg-[var(--modo-ui-btn-bg)] shadow-[0_0_0_1px_var(--modo-ui-btn-bg)] group-active:shadow-[0_0_0_0px_var(--modo-ui-btn-bg)]',
   tertiary:
     'bg-modo-active shadow-[0_0_0_1px_var(--modo-ui-border),inset_0_0_0_0px_var(--modo-ui-border)] group-active:shadow-[0_0_0_0px_var(--modo-ui-border),inset_0_0_0_1px_var(--modo-ui-border)]',
   ghost:

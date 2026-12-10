@@ -72,7 +72,7 @@ const SidebarMenuAction = forwardRef<HTMLButtonElement, SidebarMenuActionProps>(
           'hover:bg-modo-hover hover:text-modo-foreground transition-[color,background-color,opacity] duration-modo-fast',
           'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           // Bare icons at the leading icons' size and a 1.5 stroke, 2 on hover.
-          '[&_svg]:size-[var(--icon-size)] [&_svg]:shrink-0 [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-modo-fast hover:[&_svg]:stroke-[2]',
+          '[&_svg]:size-[var(--modo-ui-icon-size)] [&_svg]:shrink-0 [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-modo-fast hover:[&_svg]:stroke-[2]',
           shape.item,
           // Reveal on the own row only: a sub action's nearest menu-item group
           // is the parent `<li>`, and a parent row's `<li>` also wraps its
@@ -90,7 +90,7 @@ const SidebarMenuAction = forwardRef<HTMLButtonElement, SidebarMenuActionProps>(
           onClick?.(event)
         },
         ...props,
-        style: { '--icon-size': `${size.icon}px`, ...style } as CSSProperties,
+        style: { '--modo-ui-icon-size': `${size.icon}px`, ...style } as CSSProperties,
       },
       content,
     )

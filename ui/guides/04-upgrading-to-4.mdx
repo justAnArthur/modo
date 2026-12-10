@@ -26,7 +26,7 @@ Every corner follows `--modo-ui-radius` (10px). The scale `rounded-modo-xs` … 
 
 The components' dark-only classes use a variant of their own, `modo-dark:` (a `.dark` ancestor, as before). `tailwind.css` no longer declares `@custom-variant dark`, so a host's `dark:` keeps its own meaning (a media query, a `[data-theme]`); `tailwind-compat.css` still declares it for a 3.x host that relied on it.
 
-A few variables an element sets for itself carry the prefix now too: `--modo-ui-skeleton-pulse-low`, `--modo-ui-scroll-divider-size`, `--modo-ui-scroll-divider-inset` and the sidebar's `--modo-ui-sf-scroller` timeline. The codemod moves them.
+A few variables an element sets for itself carry the prefix now too: `--modo-ui-skeleton-pulse-low`, `--modo-ui-scroll-divider-size`, `--modo-ui-scroll-divider-inset`, the sidebar's `--modo-ui-sf-scroller` timeline and `--modo-ui-sidebar-width`, the Button's `--modo-ui-btn-bg`, and the sidebar rows' `--modo-ui-icon-size`, `--modo-ui-row-gutter*`, `--modo-ui-group-actions-pad` and `--modo-ui-rail-fade-*`. The codemod moves them.
 
 The helper classes and keyframes base.css draws are `modo-*` too: `.modo-scroll-fade`, `.modo-scroll-fade-x`, `.modo-scrollbar-hide`, `.modo-scroll-divider`. compat.css keeps `.scroll-fade`, `.scroll-fade-x` and `.scrollbar-hide`; the codemod moves all four.
 
