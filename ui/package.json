@@ -295,6 +295,11 @@
       "source": "./lib/use-fluid-hover.ts",
       "default": "./dist/lib/use-fluid-hover.js"
     },
+    "./lib/use-hydrated": {
+      "types": "./dist/lib/use-hydrated.d.ts",
+      "source": "./lib/use-hydrated.ts",
+      "default": "./dist/lib/use-hydrated.js"
+    },
     "./lib/use-is-mobile": {
       "types": "./dist/lib/use-is-mobile.d.ts",
       "source": "./lib/use-is-mobile.ts",

@@ -12,6 +12,7 @@ import { useMotionValue, useTransform } from 'motion/react'
 import { forwardRef, type HTMLAttributes, type ReactNode, useContext, useId, useRef, useState } from 'react'
 import { animate } from '../../../lib/animate'
 import { cornerPx } from '../../../lib/corner'
+import { inertProps } from '../../../lib/inert'
 import { useMergeRefs } from '../../../lib/merge-refs'
 import { GooFilter } from '../../../lib/morph-layers'
 import { motion } from '../../../lib/motion'
@@ -20,6 +21,7 @@ import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'
 import { useSize } from '../../../lib/size-context'
 import { spring, springEnter } from '../../../lib/springs'
+import { useHydrated } from '../../../lib/use-hydrated'
 import { useIsoLayoutEffect } from '../../../lib/use-iso-layout-effect'
 import { GOO_BLUR_RATIO } from '../../../lib/use-morph'
 import { cn } from '../../../lib/utils'
@@ -32,11 +34,17 @@ interface AccordionContentProps extends HTMLAttributes<HTMLDivElement> {
   effect?: 'goo' | 'morph'
   /** Spring tier the panel opens on; it closes on the tier's faster exit tween. Defaults to `'slow'`. */
   tier?: 'moderate' | 'slow'
-  /** Hides the panel with `hidden="until-found"` while closed, so the browser's find in page (or a link to text inside) can reach it and opens the item, at once. Overrides the root's `hiddenUntilFound`. In server-rendered HTML React still writes `hidden=""` (facebook/react#24740), so the panel is searchable once the page has hydrated. */
+  /** Hides the panel with `hidden="until-found"` while closed, so the browser's find in page (or a link to text inside) can reach it and opens the item, at once. Overrides the root's `hiddenUntilFound`. Server-rendered HTML serves its text unhidden, the panel collapsed and inert, and the panel is searchable once the page has hydrated. */
   hiddenUntilFound?: boolean
   /** Classes for the inner row that holds the children, merged over its defaults (the row inset, the top and bottom padding, the muted body text), so `px-0 text-modo-foreground` takes the content flush and full-strength. `className` sets the panel around it. */
   contentClassName?: string
 }
+
+// A closed `hiddenUntilFound` panel before hydration: `hidden="until-found"`'s
+// own rendering (content-visibility, with a zero height where that's missing),
+// and `inert` for what `hidden` would do, out of the Tab order and the
+// accessibility tree.
+const COLLAPSED = { contentVisibility: 'hidden', height: 0, overflow: 'hidden' } as const
 
 // `t` stops at 1: the slow tier's bounce would push the rows below past their place and back.
 const grow = (a: Rect, b: Rect, t: number) => clampRect(lerpRect(a, b, Math.min(1, t)))
@@ -118,11 +126,18 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
     const found = useRef(false)
     const hidden = !isOpen && exitComplete
 
-    // React writes `hidden` as a boolean; `until-found` goes on by hand.
+    // React writes `hidden` as a boolean, so `hidden="until-found"` can't be
+    // server-rendered (facebook/react#24740): until hydration a closed panel
+    // is collapsed and inert instead, its text served unhidden for crawlers,
+    // and from then on the attribute is ours, set by hand.
+    const hydrated = useHydrated()
+    const collapsed = untilFound && hidden && !hydrated
     useIsoLayoutEffect(() => {
       const el = refs.panel.current?.parentElement
-      if (el && hidden && untilFound) el.setAttribute('hidden', 'until-found')
-    }, [hidden, untilFound])
+      if (!el || !untilFound || !hydrated) return
+      if (hidden) el.setAttribute('hidden', 'until-found')
+      else el.removeAttribute('hidden')
+    }, [hidden, untilFound, hydrated])
 
     useIsoLayoutEffect(() => {
       const el = refs.panel.current?.parentElement
@@ -196,7 +211,12 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
             hidden?: boolean
           }
           return (
-            <div {...panel} hidden={hidden}>
+            <div
+              {...panel}
+              hidden={untilFound ? undefined : hidden}
+              style={collapsed ? COLLAPSED : undefined}
+              {...inertProps(collapsed)}
+            >
               {/* Neither this nor the panel is positioned, so the tint covers the whole item (row + panel). */}
               <div ref={panelRef} className={className} {...props}>
                 {highlight === 'item' && (
