@@ -23,7 +23,7 @@ const IDS = [
 ]
 
 async function createDocsService(opts: Parameters<typeof create>[0]): Promise<DocsService> {
-  const service = await create(opts)
+  const { service } = await create(opts)
   if (!service) throw new Error('typescript is a devDependency of the lib')
   return service
 }
@@ -385,5 +385,43 @@ describe('bundle', () => {
       true,
       false,
     ])
+  })
+})
+
+describe('without the compiler API', () => {
+  test('TypeScript 7 has no compiler API: no service, and the reason names its version and the range', async () => {
+    // What `import('typescript')` yields from typescript@7: its main is lib/version.cjs.
+    const ts7 = { default: { version: '7.0.2', versionMajorMinor: '7.0' }, version: '7.0.2', versionMajorMinor: '7.0' }
+    const result = await create({ root: HOST }, async () => ts7)
+    expect(result).toEqual({
+      service: null,
+      reason:
+        'typescript 7.0.2 has no JavaScript compiler API (TypeScript 7 dropped it; modo needs typescript >=5 <7 for it)',
+    })
+  })
+
+  test('typescript not installed: no service', async () => {
+    const missing = Object.assign(new Error("Cannot find package 'typescript'"), { code: 'ERR_MODULE_NOT_FOUND' })
+    const result = await create({ root: HOST }, () => Promise.reject(missing))
+    expect(result).toEqual({ service: null, reason: 'typescript (>=5 <7) is not installed' })
+  })
+
+  test('a typescript that fails to load: no service, and the reason carries the error', async () => {
+    const result = await create({ root: HOST }, () => Promise.reject(new SyntaxError('Unexpected token')))
+    expect(result).toEqual({ service: null, reason: 'typescript could not be loaded (Unexpected token)' })
+  })
+
+  test('a module without the API and without a version is not blamed on TypeScript 7', async () => {
+    const result = await create({ root: HOST }, async () => ({ default: {} }))
+    expect(result).toEqual({
+      service: null,
+      reason: 'typescript has no JavaScript compiler API (modo needs typescript >=5 <7 for it)',
+    })
+  })
+
+  test('a later run with the compiler API still gets a service', async () => {
+    await create({ root: HOST }, async () => ({ default: { version: '7.0.2' } }))
+    const { service } = await create({ root: HOST })
+    expect(service?.parse(item('wrapper')).errors).toEqual([])
   })
 })

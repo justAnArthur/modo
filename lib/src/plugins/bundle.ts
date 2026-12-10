@@ -91,13 +91,13 @@ export function createBundler(opts: { userRoot: string; configPath: string }): B
     })
     const root = itemsRootOf(userRoot, config)
     if (!existsSync(root)) errors.push(`root "${config?.root}" not found (resolved to ${root})`)
-    const service = await docs
-    const { items: sources, errors: itemErrors, warnings } = parseItems(userRoot, root, service)
+    const docsResult = await docs
+    const { items: sources, errors: itemErrors, warnings } = parseItems(userRoot, root, docsResult.service)
     errors.push(...itemErrors)
-    if (!service && !warnedNoTypeScript) {
+    if (docsResult.service === null && !warnedNoTypeScript) {
       warnedNoTypeScript = true
       warnings.push(
-        'typescript (>=5) is not installed: items are read by the plain parser, without re-exported items, {@inheritDoc} or props declared in other types',
+        `${docsResult.reason}: items are read by the plain parser, without re-exported items, {@inheritDoc} or props declared in other types`,
       )
     }
     const parsed = sources.map(it => ({ ...it, key: `items/${it.tier}/${it.id}` }))
