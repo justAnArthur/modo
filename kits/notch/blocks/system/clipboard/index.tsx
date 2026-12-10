@@ -760,7 +760,6 @@ const ClipboardHistory = Object.assign(
       <div className={cn('flex min-h-0 flex-col', className)} onKeyDown={onKeyDown}>
         <Widget
           size={size}
-          align="start"
           className="flex-1"
           aside={
             <div className="flex min-w-0 flex-col gap-1">
