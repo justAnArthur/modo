@@ -23,9 +23,11 @@ export const TEST_TIMEOUT = 15_000
  * install; CI's runner ships one), for what only a browser does: focus, keys,
  * `hidden="until-found"`. Registers the file's build and browser hooks, and
  * returns `withPage(reset, run)`: a fresh page, closed once `run` is done,
- * with the host sites' reduced-motion reset when `reset`.
+ * with the host sites' reduced-motion reset when `reset`. `html` is server
+ * HTML to serve in `#root` for the fixture to hydrate; `{ script: false }`
+ * serves it alone, as a visitor (or a crawler) gets it before hydration.
  */
-export function domPage(name: string, ready: (page: Page) => Promise<unknown>) {
+export function domPage(name: string, ready: (page: Page) => Promise<unknown>, html = '') {
   let out: string
   let css: string
   let browser: Browser | undefined
@@ -58,7 +60,11 @@ export function domPage(name: string, ready: (page: Page) => Promise<unknown>) {
     rmSync(out, { recursive: true, force: true })
   }, SETUP_TIMEOUT)
 
-  return async function withPage(reset: boolean, run: (page: Page) => Promise<void>) {
+  return async function withPage(
+    reset: boolean,
+    run: (page: Page) => Promise<void>,
+    { script = true }: { script?: boolean } = {},
+  ) {
     const page = await browser!.newPage({ reducedMotion: reset ? 'reduce' : 'no-preference' })
     try {
       await page.route(`${ORIGIN}/**`, route => {
@@ -67,7 +73,7 @@ export function domPage(name: string, ready: (page: Page) => Promise<unknown>) {
           const style = `<style>${css}</style>${reset ? `<style>${RESET}</style>` : ''}`
           return route.fulfill({
             contentType: 'text/html',
-            body: `<!doctype html>${style}<div id="root"></div><script type="module" src="/${name}.js"></script>`,
+            body: `<!doctype html>${style}<div id="root">${html}</div>${script ? `<script type="module" src="/${name}.js"></script>` : ''}`,
           })
         }
         return route.fulfill({ contentType: 'text/javascript', body: readFileSync(join(out, path)) })

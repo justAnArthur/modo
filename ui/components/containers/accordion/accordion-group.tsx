@@ -46,7 +46,7 @@ type AccordionGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> 
   children: ReactNode
   size?: SizeVariant
   highlight?: AccordionHighlight
-  /** Hides closed panels with `hidden="until-found"`, so the browser's find in page (and a link to an anchor inside) can reach their text and opens the item it lands in. In server-rendered HTML React still writes `hidden=""` (facebook/react#24740), so closed panels are searchable once the page has hydrated. Defaults to `false`. */
+  /** Hides closed panels with `hidden="until-found"`, so the browser's find in page (and a link to an anchor inside) can reach their text and opens the item it lands in. React can't server-render `hidden="until-found"` (facebook/react#24740), so server HTML serves a closed panel's text unhidden, the panel collapsed and inert (not seen, focused or read out), and closed panels are searchable once the page has hydrated. Defaults to `false`. */
   hiddenUntilFound?: boolean
 } & AccordionValueProps
 
