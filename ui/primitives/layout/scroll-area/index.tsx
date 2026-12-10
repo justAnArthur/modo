@@ -166,8 +166,8 @@ const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
               data-scroll-edges=""
               className={cn(
                 'size-full rounded-[inherit]',
-                orientation === 'vertical' && 'overflow-y-auto',
-                orientation === 'horizontal' && 'overflow-x-auto',
+                orientation === 'vertical' && 'overflow-x-hidden overflow-y-auto',
+                orientation === 'horizontal' && 'overflow-x-auto overflow-y-hidden',
                 orientation === 'both' && 'overflow-auto',
                 viewportClassName,
               )}
@@ -187,7 +187,14 @@ const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
             <ScrollAreaPrimitive.Viewport
               data-slot="scroll-area-viewport"
               data-scroll-edges=""
-              className={cn('size-full rounded-[inherit]', viewportClassName)}
+              className={cn(
+                'size-full rounded-[inherit]',
+                // Base UI writes an inline `overflow: scroll`; the axis the
+                // orientation leaves out must not scroll (a 1px overflow would).
+                orientation === 'vertical' && '!overflow-x-hidden',
+                orientation === 'horizontal' && '!overflow-y-hidden',
+                viewportClassName,
+              )}
             >
               {/* An intrinsic size to measure horizontal overflow against. */}
               <ScrollAreaPrimitive.Content>{children}</ScrollAreaPrimitive.Content>
