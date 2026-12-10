@@ -367,7 +367,6 @@ export type {
   CardImageAsChildProps,
   CardImageProps,
   CardImageRenderProps,
-  CardImageSrcProps,
   CardLogo,
   CardMediaProps,
 } from './card-media'

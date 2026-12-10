@@ -73,57 +73,62 @@ function CardMedia({ logo, logoAlt, icon: Icon, size = 22, className }: CardMedi
   return null
 }
 
-interface CardImageBaseProps {
-  /** Classes for the image. */
-  className?: string
-}
-
-interface CardImageSrcProps extends CardImageBaseProps {
+interface CardImageProps {
   /** The image URL. */
   src: string
   /** Alt text. Defaults to `""` (decorative). */
   alt?: string
+  /** Classes for the image. */
+  className?: string
   render?: never
   asChild?: never
   children?: never
 }
 
-interface CardImageRenderProps extends CardImageBaseProps {
-  /** The element that becomes the image, e.g. `<Image src={…} alt="…" />` from `next/image`: it gets the image's classes and `data-slot`; its own props, `className` included, win. */
+interface CardImageRenderProps {
+  /**
+   * The element that becomes the image, e.g. `<Image src={…} alt="…" width={…} height={…} />` from `next/image`: it gets
+   * the image's classes and `data-slot`; its own props, `className` included, win. It brings its own `alt`. With
+   * `next/image`'s `fill`, put a positioned box of yours around the card image.
+   */
   render: ReactElement
+  /** Classes for the image. */
+  className?: string
   src?: never
   alt?: never
   asChild?: false
   children?: never
 }
 
-interface CardImageAsChildProps extends CardImageBaseProps {
+interface CardImageAsChildProps {
   /** Compose the image onto the single child element instead (Radix's `asChild`). */
   asChild: true
-  /** The one element that becomes the image. */
+  /** The one element that becomes the image; it brings its own `alt`. */
   children: ReactElement
+  /** Classes for the image. */
+  className?: string
   src?: never
   alt?: never
   render?: never
 }
 
-/** A URL (`src`), or an element of your own that becomes the image (`render`, or `asChild` with one child). */
-type CardImageProps = CardImageSrcProps | CardImageRenderProps | CardImageAsChildProps
-
 /**
  * The prominent image: a 16:9 banner when stacked, a full-height leading image when inline. A plain `<img>` from
  * `src`, or any image element through `render` / `asChild` (an optimized `next/image`), which takes the same classes.
  */
-function CardImage({ src, alt, className, render, asChild, children }: CardImageProps) {
+function CardImage(props: CardImageProps | CardImageRenderProps | CardImageAsChildProps) {
+  const { src, alt, className, render, asChild, children } = props
   const { orientation } = useContext(CardContext)
   const classes = cn(
     'object-cover rounded-modo-xs',
     orientation === 'inline' ? 'size-40 shrink-0' : 'w-full aspect-[16/9]',
     className,
   )
+  if (render === undefined && !asChild)
+    return <img src={src} alt={alt ?? ''} data-slot="card-image" className={classes} />
   const { template } = resolveSlotTemplate(render, asChild, children)
-  if (template) return slotElement(template, 'img', { 'data-slot': 'card-image', className: classes }, undefined)
-  return <img src={src} alt={alt ?? ''} data-slot="card-image" className={classes} />
+  if (!template) throw new Error('Card.Image: `render` or `asChild` needs one image element to become the image.')
+  return slotElement(template, 'img', { 'data-slot': 'card-image', className: classes }, undefined)
 }
 
 // The Card finds its image child by this name too, which survives the module
@@ -242,7 +247,6 @@ export type {
   CardImageAsChildProps,
   CardImageProps,
   CardImageRenderProps,
-  CardImageSrcProps,
   CardLogo,
   CardMediaProps,
 }

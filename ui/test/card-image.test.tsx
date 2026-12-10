@@ -45,3 +45,4 @@ describe('Card.Image', () => {
     expect(html).toContain('class="object-cover rounded-modo-xs size-40 shrink-0"')
   })
 })
+
