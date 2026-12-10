@@ -23,9 +23,16 @@ describe('codemod v4', () => {
     // Top-level selectors only: a class inside :where(.dark) / .light is the theme's scope, not a helper.
     const classes = [...css.matchAll(/(?:^|[}\s,])\.([a-z][\w-]*)(?=[^{};]*\{)/g)]
       .map(([, name]) => name!)
-      .filter(name => !['light', 'dark', 'transitioning'].includes(name))
+      .filter(name => !['light', 'dark'].includes(name))
     expect(keyframes.filter(name => !name.startsWith('modo-'))).toEqual([])
     expect([...new Set(classes.filter(name => !name.startsWith('modo-')))]).toEqual([])
+  })
+
+  test("moves a theme switcher's .transitioning only where it is a class", () => {
+    expect(migrate("root.classList.add('transitioning'); html.transitioning * { }")).toBe(
+      "root.classList.add('modo-transitioning'); html.modo-transitioning * { }",
+    )
+    expect(migrate('// while transitioning, colours tween')).toBe('// while transitioning, colours tween')
   })
 
   test('moves the helper classes to modo-*, and leaves paths and variables alone', () => {
@@ -57,7 +64,8 @@ describe('codemod v4', () => {
     const code = sources.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
     const names = [...new Set([...code.matchAll(/(?<![\w-])--([a-zA-Z][\w-]*)/g)].map(([, name]) => name!))]
     // Base UI sets these on its parts; `git` is a diff's `--git` header line
-    const baseUi = /^(anchor|available|popup|positioner)-(width|height)$|^(drawer|toast)-[\w-]+$|^scroll-area-[\w-]*$|^git$/
+    const baseUi =
+      /^(anchor|available|popup|positioner)-(width|height)$|^(drawer|toast)-[\w-]+$|^scroll-area-[\w-]*$|^git$/
     expect(names.filter(name => !/^(modo-ui|tw)-/.test(name) && !baseUi.test(name))).toEqual([])
   })
 
@@ -121,4 +129,10 @@ describe('codemod v4', () => {
     for (const name of legacy.map(migrate)) expect(utilities[name]).toBeDefined()
     expect(Object.keys(legacyTheme.colors).sort()).toEqual(Object.keys(theme.colors.modo).sort())
   })
+})
+
+// A 3.x theme switcher that adds `.transitioning` keeps its cross-fade through compat.css, every selector of it.
+test('compat.css draws the cross-fade under .transitioning too', () => {
+  const compat = readFileSync(join(ROOT, 'dist/compat.css'), 'utf8')
+  for (const part of ['*', '*::before', '*::after']) expect(compat).toContain(`html.transitioning ${part}`)
 })

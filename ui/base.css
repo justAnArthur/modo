@@ -18,7 +18,7 @@
  *   `@utility text-*` → tokens/typography.css (`--modo-ui-text-*`) + preset.ts
  *   `utilities`.
  * - §4–6 → below: html/body base, `@layer base` (text wrap, inline code chip,
- *   :focus-visible fallback), html.transitioning, native scrollbars,
+ *   :focus-visible fallback), html.modo-transitioning, native scrollbars,
  *   .modo-scrollbar-hide, spinner keyframes, .modo-scroll-fade(-x). The shimmer
  *   keyframes and `.shimmer-text` left with ThinkingIndicator (the ai kit's
  *   Message.Working keeps its goo look only).
@@ -131,11 +131,11 @@ body {
 }
 
 /* Theme-toggle cross-fade: ShapeProvider (and any theme switcher) adds
-   `.transitioning` around a class swap so colors and corners tween instead of
+   `.modo-transitioning` (3.x: `.transitioning`, kept by compat.css) around a class swap so colors and corners tween instead of
    snapping. */
-html.transitioning *,
-html.transitioning *::before,
-html.transitioning *::after {
+html.modo-transitioning *,
+html.modo-transitioning *::before,
+html.modo-transitioning *::after {
   transition:
     border-radius 180ms ease-in-out,
     background-color 180ms ease-in-out,

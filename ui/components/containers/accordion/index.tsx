@@ -319,7 +319,10 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
         <AnimatePresence>
           {isOpen && highlight === 'trigger' && isHovered && (
             <motion.div
-              className={cn('absolute inset-0 bg-modo-accent/20 modo-dark:bg-modo-accent/12 pointer-events-none', shape.bg)}
+              className={cn(
+                'absolute inset-0 bg-modo-accent/20 modo-dark:bg-modo-accent/12 pointer-events-none',
+                shape.bg,
+              )}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               // A state tint rides the moderate tier; the hover fill below tracks the pointer and stays fast.

@@ -121,9 +121,14 @@ function legacyBlocks(css: string): string[] {
   return out
 }
 
-/** The helper classes hosts were documented to write (`scroll-fade`, `scrollbar-hide`), kept under their 3.x names. */
-const LEGACY_HELPERS = ['scroll-fade', 'scroll-fade-x', 'scrollbar-hide']
+/**
+ * The helper classes hosts were documented to write (`scroll-fade`, `scrollbar-hide`, a theme switcher's
+ * `transitioning`), kept under their 3.x names.
+ */
+const LEGACY_HELPERS = ['scroll-fade', 'scroll-fade-x', 'scrollbar-hide', 'transitioning']
 const HELPER = new RegExp(`\\.modo-(${LEGACY_HELPERS.join('|')})(?![\\w-])`, 'g')
+/** The same pattern without `g`, so `.test` keeps no position from one selector to the next. */
+const NAMES_HELPER = new RegExp(HELPER.source)
 
 /** Every rule of `css` that names a helper, under the helper's 3.x name, inside the same at-rules. */
 function legacyHelperRules(css: string): string[] {
@@ -148,10 +153,8 @@ function legacyHelperRules(css: string): string[] {
     if (/^@(layer|media|supports)\b/.test(prelude)) {
       const inner = legacyHelperRules(body)
       if (inner.length) out.push(`${prelude} {\n${inner.join('\n').replace(/^/gm, '  ')}\n}`)
-    } else if (!prelude.startsWith('@') && HELPER.test(prelude)) {
-      HELPER.lastIndex = 0
-      const selectors = prelude.split(/,(?![^(]*\))/).filter(selector => HELPER.test(selector.trim()))
-      HELPER.lastIndex = 0
+    } else if (!prelude.startsWith('@') && NAMES_HELPER.test(prelude)) {
+      const selectors = prelude.split(/,(?![^(]*\))/).filter(selector => NAMES_HELPER.test(selector))
       out.push(`${selectors.map(selector => selector.trim().replace(HELPER, '.$1')).join(',\n')} {${body}}`)
     }
   }

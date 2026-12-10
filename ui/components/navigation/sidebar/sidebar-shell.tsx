@@ -166,7 +166,10 @@ const SidebarShell = forwardRef<HTMLDivElement, SidebarShellProps>(
               )}
               style={
                 variant !== 'sidebar'
-                  ? ({ '--modo-ui-rail-fade-start': `${fade}px`, '--modo-ui-rail-fade-end': `${fade + 24}px` } as CSSProperties)
+                  ? ({
+                      '--modo-ui-rail-fade-start': `${fade}px`,
+                      '--modo-ui-rail-fade-end': `${fade + 24}px`,
+                    } as CSSProperties)
                   : undefined
               }
             />

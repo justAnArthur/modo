@@ -386,11 +386,14 @@ const UTILITY = new RegExp(
 
 const COLOR_NAMES = new Set<string>(LEGACY_COLORS)
 // A class name: not inside a longer name, a path (`./scroll-fade`) or a variable (`--modo-ui-scroll-fade-size`).
+// A theme switcher's cross-fade class, only where it is one: a classList call or a CSS selector (the word is common).
+const TRANSITIONING = /(classList\.(?:add|remove|toggle|contains)\(\s*['"`]|\.)transitioning(?![\w-])/g
 const HELPER = new RegExp(`(?<![\\w/-])(${alternation(LEGACY_HELPERS)})(?![\\w-])`, 'g')
 
 function migrateNames(text: string): string {
   return text
     .replace(HELPER, (_, name: string) => `modo-${name}`)
+    .replace(TRANSITIONING, '$1modo-transitioning')
     .replace(VAR, (_, name: string) => `${VAR_PREFIX}${name}`)
     .replace(UTILITY, (match: string, ...groups: unknown[]) => {
       const [utility, value] = groups.filter((g): g is string => typeof g === 'string')

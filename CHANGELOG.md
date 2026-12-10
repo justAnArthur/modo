@@ -12,6 +12,7 @@ Breaking: every name modo-ui puts on the page is its own, so a host with a Tailw
 - The codemod `dist/codemod/v4.js` (also `@justanarthur/modo-ui/codemod/v4`) moves sources to the new names.
 - `docs/contract.css` wires modo's generic docs contract (`--border`, `--space-*`, the element roles …) onto the new tokens; docs sites import it before `docs/chrome.css`.
 - The variables an element sets for itself are prefixed too: `--modo-ui-skeleton-pulse-low`, `--modo-ui-scroll-divider-size`, `--modo-ui-scroll-divider-inset`, the `--modo-ui-sf-scroller` timeline, the Button's `--modo-ui-btn-bg`, the sidebar's `--modo-ui-sidebar-width`, `--modo-ui-sidebar-width-mobile`, `--modo-ui-icon-size`, `--modo-ui-row-gutter`, `--modo-ui-row-gutter-hover`, `--modo-ui-group-actions-pad` and `--modo-ui-rail-fade-start|end`. The codemod moves them.
+- `html.transitioning`, the class a theme switcher adds for the cross-fade, is `html.modo-transitioning`; ShapeProvider adds the new name, and compat.css keeps `.transitioning` working.
 - The components' dark-only classes use `modo-dark:` (a `.dark` ancestor); `tailwind.css` no longer redefines the host's `dark:` variant (`tailwind-compat.css` keeps 3.x's). UnoCSS: `presetModoUi()` adds the variant.
 - `cn` groups modo's shadows as sizes (`shadow-modo-button-primary shadow-black/10` keeps both) and knows `rounded-modo-pill|focus-ring|pill-focus-ring`.
 - `@justanarthur/modo-ui/lib/corner` (`cornerPx`, `useCornerPx`): a corner class's radius in px, for corners drawn in JS.
