@@ -48,7 +48,7 @@ import '@justanarthur/modo-ui/compat.css'
 
 The page then looks as it did on 3.1. `cn` knows both names (`cn('text-body', 'text-muted-foreground')` keeps both, as before).
 
-With compat.css, the 3.x names are the ones to set: every element reads each `--modo-ui-*` from its 3.x name, so a 3.x token set on the page or on any element (`.promo { --primary: red }`, `style={{ '--button-outline': … }}`) reaches the components inside, as in 3.x. A `--modo-ui-*` name set below the root is read again from the 3.x name by the elements under it: move to the new names (below) to set those. Re-reading every token on every element costs some style work on large pages, one more reason not to keep compat.css longer than the move takes.
+The 3.x names are wired on `:root`, `.light` and `.dark`, where modo-ui declares its tokens: a 3.x token set there (by the page, or on a `.dark` scope) reaches the components. One set on any other element (`.promo { --primary: red }`) no longer does; set `--modo-ui-primary` there instead.
 
 ### Move to the new names
 
