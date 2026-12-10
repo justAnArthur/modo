@@ -157,20 +157,20 @@ function TaskCard({ text }: { text: string }) {
   const shape = useShape()
   const [first] = lines(text)
   return (
-    <Accordion type="single" collapsible className={cn('w-full max-w-none border border-border', shape.container)}>
+    <Accordion type="single" collapsible className={cn('w-full max-w-none border border-modo-border', shape.container)}>
       <Accordion.Item value="task">
         <Accordion.Trigger className="px-3 [&>span:first-child]:min-w-0 [&>span:first-child]:grid-cols-[minmax(0,1fr)]">
           <span className="flex min-w-0 items-center gap-2">
-            <ClipboardList size={16} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+            <ClipboardList size={16} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
             <span className="shrink-0">Task</span>
             {/* Open, the prompt shows whole below. */}
-            <span className="min-w-0 truncate weight-normal text-muted-foreground [[aria-expanded=true]_&]:hidden">
+            <span className="min-w-0 truncate weight-modo-normal text-modo-muted-foreground [[aria-expanded=true]_&]:hidden">
               {first}
             </span>
           </span>
         </Accordion.Trigger>
         <Accordion.Content>
-          <p className="m-0 whitespace-pre-wrap break-words pb-3 text-body text-foreground">{text}</p>
+          <p className="m-0 whitespace-pre-wrap break-words pb-3 text-modo-body text-modo-foreground">{text}</p>
         </Accordion.Content>
       </Accordion.Item>
     </Accordion>
@@ -180,7 +180,7 @@ function TaskCard({ text }: { text: string }) {
 /** The one live line while the session runs and no turn's work row says so. */
 function Working() {
   return (
-    <div role="status" className="flex items-center gap-2 text-body-compact text-muted-foreground">
+    <div role="status" className="flex items-center gap-2 text-modo-body-compact text-modo-muted-foreground">
       <Spinner className="size-3.5" />
       Working…
     </div>

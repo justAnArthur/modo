@@ -21,7 +21,7 @@ Hover a cell for its card. Fail is the only red; a check that couldn't run is a 
   ].map((cell, index) => (
     <div key={index} className="contents">
       <StateCell cell={cell} now={NOW} />
-      <span className="text-body text-muted-foreground">{cell.title}</span>
+      <span className="text-modo-body text-modo-muted-foreground">{cell.title}</span>
     </div>
   ))}
 </div>
@@ -32,7 +32,7 @@ Hover a cell for its card. Fail is the only red; a check that couldn't run is a 
 
 <div className="flex flex-wrap items-center gap-4">
   {SHOWN_STATES.map(state => (
-    <span key={state} className="flex items-center gap-2 text-caption text-muted-foreground">
+    <span key={state} className="flex items-center gap-2 text-modo-caption text-modo-muted-foreground">
       <StateCell.Glyph state={state} size="small" worker="sonnet-fixer" />
       {STATE_LABEL[state]}
     </span>

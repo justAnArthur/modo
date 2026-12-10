@@ -102,14 +102,16 @@ export default function RunTimeline({ checks, fixes = [], now = Date.now(), onOp
           <StateCell.Glyph state={entry.glyph} worker={entry.worker} size="small" className="mt-0.5" />
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="flex items-baseline justify-between gap-3">
-              <span className="truncate text-body text-foreground">{entry.title}</span>
-              <span className="shrink-0 text-caption text-muted-foreground">{ago(entry.at, now)}</span>
+              <span className="truncate text-modo-body text-modo-foreground">{entry.title}</span>
+              <span className="shrink-0 text-modo-caption text-modo-muted-foreground">{ago(entry.at, now)}</span>
             </span>
-            <span className={cn('truncate text-caption text-muted-foreground', entry.mono && 'font-mono')}>
+            <span
+              className={cn('truncate text-modo-caption text-modo-muted-foreground', entry.mono && 'font-modo-mono')}
+            >
               {entry.line}
             </span>
           </span>
-          <ChevronRight strokeWidth={1.5} className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+          <ChevronRight strokeWidth={1.5} className="mt-0.5 size-4 shrink-0 text-modo-muted-foreground" />
         </FluidHover.Item>
       ))}
     </FluidHover>

@@ -59,7 +59,7 @@ export default function PackCoverageCell({
     return (
       <span
         className={cn(
-          'inline-flex h-6 items-center border border-dashed border-border px-2 text-caption text-muted-foreground',
+          'inline-flex h-6 items-center border border-dashed border-modo-border px-2 text-modo-caption text-modo-muted-foreground',
           shape.item,
           className,
         )}
@@ -71,15 +71,15 @@ export default function PackCoverageCell({
   const content = (
     <>
       <CoverageMeter value={value} label={`${label} coverage`} />
-      <span className="w-6 shrink-0 text-left text-caption tabular-nums text-destructive">
+      <span className="w-6 shrink-0 text-left text-modo-caption tabular-nums text-modo-destructive">
         {fails > 0 && `×${fails}`}
       </span>
-      {pinned !== undefined && <span className="text-caption text-muted-foreground">v{pinned}</span>}
-      {checking > 0 && <StatusDot status="running" size="compact" className="text-muted-foreground" />}
+      {pinned !== undefined && <span className="text-modo-caption text-modo-muted-foreground">v{pinned}</span>}
+      {checking > 0 && <StatusDot status="running" size="compact" className="text-modo-muted-foreground" />}
     </>
   )
 
-  if (!onClick) return <span className={cn('inline-flex items-center gap-1 text-body', className)}>{content}</span>
+  if (!onClick) return <span className={cn('inline-flex items-center gap-1 text-modo-body', className)}>{content}</span>
 
   return (
     <button
@@ -87,7 +87,7 @@ export default function PackCoverageCell({
       aria-label={`${label}: ${value === null ? 'nothing counted' : `${Math.round(value * 100)}%`}${fails ? `, ${fails} failing` : ''}${checking ? `, ${checking} being checked` : ''}`}
       onClick={onClick}
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center gap-1 px-1.5 text-body outline-none transition-[box-shadow] duration-fast hover:ring-1 hover:ring-border focus-visible:ring-1 focus-visible:ring-focus-ring',
+        'inline-flex h-7 cursor-pointer items-center gap-1 px-1.5 text-modo-body outline-none transition-[box-shadow] duration-modo-fast hover:ring-1 hover:ring-modo-border focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
         shape.item,
         className,
       )}

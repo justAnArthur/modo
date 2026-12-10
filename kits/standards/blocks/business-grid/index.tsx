@@ -34,7 +34,7 @@ function groupByKind(assets: Asset[]) {
 }
 
 const HEAD_BUTTON =
-  'cursor-pointer select-none rounded-lg outline-none transition-colors duration-fast hover:bg-hover hover:text-foreground focus-visible:ring-1 focus-visible:ring-focus-ring'
+  'cursor-pointer select-none rounded-lg outline-none transition-colors duration-modo-fast hover:bg-modo-hover hover:text-modo-foreground focus-visible:ring-1 focus-visible:ring-modo-focus-ring'
 
 interface HeadProps extends HTMLAttributes<HTMLElement> {
   /** Opens what the head names; without it the head is plain text. */
@@ -59,7 +59,7 @@ const Head = forwardRef<HTMLElement, HeadProps>(
         aria-label={label}
         aria-current={active || undefined}
         onClick={onOpen}
-        className={cn(className, HEAD_BUTTON, buttonClassName, active && 'bg-active text-foreground')}
+        className={cn(className, HEAD_BUTTON, buttonClassName, active && 'bg-modo-active text-modo-foreground')}
       />
     )
   },
@@ -82,14 +82,14 @@ function Legend() {
         <Popover.Title>Legend</Popover.Title>
         <ul className="flex flex-col gap-2">
           {SHOWN_STATES.map(state => (
-            <li key={state} className="flex items-center gap-2 text-caption text-foreground">
+            <li key={state} className="flex items-center gap-2 text-modo-caption text-modo-foreground">
               <StateCell.Glyph state={state} size="small" worker="sonnet-fixer" />
               {STATE_LABEL[state]}
             </li>
           ))}
-          <li className="flex items-center gap-2 text-caption text-foreground">
+          <li className="flex items-center gap-2 text-modo-caption text-modo-foreground">
             <span className="flex size-4 items-center justify-center">
-              <span className="size-1 rounded-full bg-border" />
+              <span className="size-1 rounded-full bg-modo-border" />
             </span>
             Doesn't apply
           </li>
@@ -208,7 +208,7 @@ export default function BusinessGrid({
     setPicked(picked.includes(key) ? picked.filter(k => k !== key) : [...picked, key])
   }
 
-  const sticky = cn('sticky border-border', surface)
+  const sticky = cn('sticky border-modo-border', surface)
   // A pack's items sit inset from its dividers; every pack after the first opens with one.
   const itemEdge = (pack: number, index: number, count: number) =>
     cn(index === 0 && 'pl-2.5', index === 0 && pack > 0 && 'border-l', index === count - 1 && 'pr-2.5')
@@ -216,15 +216,15 @@ export default function BusinessGrid({
   return (
     <div className={cn('flex min-h-0 min-w-0 flex-col gap-3', className)}>
       <div className="flex min-h-9 shrink-0 flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="text-subtitle text-foreground">Assets × pack items</span>
-        <span className="text-caption text-muted-foreground">
+        <span className="text-modo-subtitle text-modo-foreground">Assets × pack items</span>
+        <span className="text-modo-caption text-modo-muted-foreground">
           {itemCount} items from {columns.length} {columns.length === 1 ? 'pack' : 'packs'} over{' '}
           {business.assets.length} {business.assets.length === 1 ? 'asset' : 'assets'}
         </span>
         <Legend />
         {pickedCells.length > 0 && pickedAsset && (
           <span className="ml-auto flex items-center gap-3">
-            <span className="text-body text-foreground">
+            <span className="text-modo-body text-modo-foreground">
               {pickedCells.length} failing on {assetName(pickedAsset)}
             </span>
             <WorkerPicker
@@ -253,7 +253,7 @@ export default function BusinessGrid({
                   rowSpan={2}
                   className={cn(
                     sticky,
-                    'top-0 left-0 z-30 min-w-52 border-r border-b pr-3 pl-4 text-left align-bottom text-caption weight-normal text-muted-foreground',
+                    'top-0 left-0 z-30 min-w-52 border-r border-b pr-3 pl-4 text-left align-bottom text-modo-caption weight-modo-normal text-modo-muted-foreground',
                   )}
                 >
                   <span className="flex h-9 items-center">Asset</span>
@@ -267,7 +267,7 @@ export default function BusinessGrid({
                       colSpan={items.length}
                       className={cn(
                         sticky,
-                        'top-0 z-20 h-9 px-3 text-left text-body weight-normal',
+                        'top-0 z-20 h-9 px-3 text-left text-modo-body weight-modo-normal',
                         index > 0 && 'border-l',
                       )}
                     >
@@ -277,8 +277,8 @@ export default function BusinessGrid({
                         className="flex items-baseline gap-1.5 whitespace-nowrap"
                         buttonClassName="-mx-1.5 px-1.5 py-1"
                       >
-                        <span className="weight-semibold text-foreground">{pack.title}</span>
-                        <span className="text-caption text-muted-foreground">
+                        <span className="weight-modo-semibold text-modo-foreground">{pack.title}</span>
+                        <span className="text-modo-caption text-modo-muted-foreground">
                           v{adoptedVersion(business, pack)}
                           {coverage.value !== null && ` · ${Math.round(coverage.value * 100)}%`}
                         </span>
@@ -291,7 +291,7 @@ export default function BusinessGrid({
                   rowSpan={2}
                   className={cn(
                     sticky,
-                    'top-0 z-20 w-full min-w-32 border-b pr-4 pl-3 text-left align-bottom text-caption weight-normal text-muted-foreground',
+                    'top-0 z-20 w-full min-w-32 border-b pr-4 pl-3 text-left align-bottom text-modo-caption weight-modo-normal text-modo-muted-foreground',
                   )}
                 >
                   <span className="flex h-9 items-center">Coverage</span>
@@ -322,13 +322,13 @@ export default function BusinessGrid({
                             active={activeItem === item.key}
                             label={`${item.title} v${item.version}`}
                             className={cn(
-                              'block max-h-32 rotate-180 truncate px-2 text-caption weight-normal [writing-mode:vertical-rl]',
-                              litItem === item.key ? 'text-foreground' : 'text-muted-foreground',
+                              'block max-h-32 rotate-180 truncate px-2 text-modo-caption weight-modo-normal [writing-mode:vertical-rl]',
+                              litItem === item.key ? 'text-modo-foreground' : 'text-modo-muted-foreground',
                             )}
                             buttonClassName="py-1"
                           >
                             <span aria-hidden>
-                              {item.label ?? item.title} <span className="text-micro">v{item.version}</span>
+                              {item.label ?? item.title} <span className="text-modo-micro">v{item.version}</span>
                             </span>
                           </Head>
                         </Tooltip>
@@ -345,13 +345,17 @@ export default function BusinessGrid({
                     scope="rowgroup"
                     className={cn(
                       sticky,
-                      'left-0 z-10 h-8 border-r pr-3 pb-1 pl-4 text-left align-bottom text-caption weight-normal text-muted-foreground',
+                      'left-0 z-10 h-8 border-r pr-3 pb-1 pl-4 text-left align-bottom text-modo-caption weight-modo-normal text-modo-muted-foreground',
                     )}
                   >
                     {KIND_LABEL[kind]} · {assets.length}
                   </th>
                   {columns.map(({ pack, items }, index) => (
-                    <td key={pack.id} colSpan={items.length} className={cn('border-border', index > 0 && 'border-l')} />
+                    <td
+                      key={pack.id}
+                      colSpan={items.length}
+                      className={cn('border-modo-border', index > 0 && 'border-l')}
+                    />
                   ))}
                   <td />
                 </tr>,
@@ -359,13 +363,13 @@ export default function BusinessGrid({
                   const red = redOf(asset.id)
                   const pickedHere = red.filter(cell => picked.includes(cellKey(cell.asset, cell.item))).length
                   const rowCells = cells.filter(cell => cell.asset === asset.id)
-                  const fill = cn('group-hover/row:bg-hover', activeAsset === asset.id && 'bg-hover')
+                  const fill = cn('group-hover/row:bg-modo-hover', activeAsset === asset.id && 'bg-modo-hover')
                   const divider = asset !== lastAsset && 'border-b'
                   return (
                     <tr key={asset.id} className="group/row">
                       <th
                         scope="row"
-                        className={cn(sticky, 'left-0 z-10 border-r p-0 text-left weight-normal', divider)}
+                        className={cn(sticky, 'left-0 z-10 border-r p-0 text-left weight-modo-normal', divider)}
                       >
                         <div className={cn(fill, 'flex h-9 items-center gap-2 whitespace-nowrap pr-3 pl-4')}>
                           {red.length > 0 && (
@@ -379,9 +383,9 @@ export default function BusinessGrid({
                               }
                             />
                           )}
-                          <span className="text-body text-foreground">{assetName(asset)}</span>
+                          <span className="text-modo-body text-modo-foreground">{assetName(asset)}</span>
                           {asset.stack && (
-                            <span className="ml-auto text-caption text-muted-foreground">{asset.stack}</span>
+                            <span className="ml-auto text-modo-caption text-modo-muted-foreground">{asset.stack}</span>
                           )}
                         </div>
                       </th>
@@ -398,8 +402,8 @@ export default function BusinessGrid({
                               key={item.key}
                               className={cn(
                                 fill,
-                                activeItem === item.key && 'bg-hover',
-                                'border-border p-0',
+                                activeItem === item.key && 'bg-modo-hover',
+                                'border-modo-border p-0',
                                 divider,
                                 itemEdge(pack, index, items.length),
                               )}
@@ -414,14 +418,14 @@ export default function BusinessGrid({
                                     now={now}
                                   />
                                 ) : (
-                                  <span aria-hidden className="size-1 rounded-full bg-border" />
+                                  <span aria-hidden className="size-1 rounded-full bg-modo-border" />
                                 )}
                               </div>
                             </td>
                           )
                         }),
                       )}
-                      <td className={cn(fill, 'border-border py-0 pr-4 pl-3 text-body', divider)}>
+                      <td className={cn(fill, 'border-modo-border py-0 pr-4 pl-3 text-modo-body', divider)}>
                         <CoverageMeter value={coverageOf(rowCells).value} label={`${assetName(asset)} coverage`} />
                       </td>
                     </tr>

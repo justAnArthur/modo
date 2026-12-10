@@ -18,21 +18,21 @@ import type { CellStatus, ShownState } from '../../../lib/types'
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const LOOK: Record<ShownState, string> = {
-  pass: 'bg-success-wash text-success-strong',
-  'pass-older': 'border border-success-wash text-success-strong',
-  fail: 'bg-destructive-wash text-destructive-strong',
-  running: 'bg-status-warning/16 text-foreground',
-  'pr-open': 'bg-status-info/16 text-status-info',
-  checking: 'bg-status-loading/16 text-foreground',
-  error: 'bg-active text-muted-foreground',
-  stale: 'border border-dashed border-control text-muted-foreground',
-  waived: 'border border-border text-muted-foreground',
-  unchecked: 'text-muted-foreground',
+  pass: 'bg-modo-success-wash text-modo-success-strong',
+  'pass-older': 'border border-modo-success-wash text-modo-success-strong',
+  fail: 'bg-modo-destructive-wash text-modo-destructive-strong',
+  running: 'bg-modo-status-warning/16 text-modo-foreground',
+  'pr-open': 'bg-modo-status-info/16 text-modo-status-info',
+  checking: 'bg-modo-status-loading/16 text-modo-foreground',
+  error: 'bg-modo-active text-modo-muted-foreground',
+  stale: 'border border-dashed border-modo-control text-modo-muted-foreground',
+  waived: 'border border-modo-border text-modo-muted-foreground',
+  unchecked: 'text-modo-muted-foreground',
 }
 
 const BOX = { default: 'size-6', small: 'size-4' }
 const ICON = { default: 'size-3.5', small: 'size-2.5' }
-const TEXT = { default: 'text-micro', small: 'text-micro-compact' }
+const TEXT = { default: 'text-modo-micro', small: 'text-modo-micro-compact' }
 const SPIN = { default: 22, small: 15 }
 
 const Spinning = statusGlyph('running')
@@ -54,7 +54,7 @@ interface StateGlyphProps {
 
 function GlyphMark({ state, worker, version = 1, size = 'default' }: StateGlyphProps) {
   const icon = cn(ICON[size], 'stroke-2')
-  const text = cn(TEXT[size], 'weight-semibold tabular-nums')
+  const text = cn(TEXT[size], 'weight-modo-semibold tabular-nums')
   if (state === 'pass') return <Check className={icon} />
   if (state === 'fail') return <X className={icon} />
   if (state === 'stale') return <Clock className={icon} />
@@ -64,8 +64,10 @@ function GlyphMark({ state, worker, version = 1, size = 'default' }: StateGlyphP
   if (state === 'pass-older') return <span className={text}>v{version}</span>
   if (state === 'running') return <span className={text}>{worker ? initialsOf(worker) : '…'}</span>
   if (state === 'error')
-    return <span className={cn(size === 'small' ? 'text-micro' : 'text-caption', 'weight-semibold')}>!</span>
-  return <span className="size-2 rounded-full border border-control" />
+    return (
+      <span className={cn(size === 'small' ? 'text-modo-micro' : 'text-modo-caption', 'weight-modo-semibold')}>!</span>
+    )
+  return <span className="size-2 rounded-full border border-modo-control" />
 }
 
 /** The cell's look alone, without the button or the card: for a legend or a summary. */
@@ -74,7 +76,7 @@ function StateGlyph({ size = 'default', className, ...props }: StateGlyphProps) 
     <span
       aria-hidden
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-box',
+        'inline-flex shrink-0 items-center justify-center rounded-modo-box',
         BOX[size],
         LOOK[props.state],
         className,
@@ -92,8 +94,8 @@ function CellCard({ cell, asset, now }: { cell: CellStatus; asset?: string; now:
     <>
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col">
-          <span className="text-subtitle weight-semibold text-foreground">{cell.title}</span>
-          <span className="truncate text-caption text-muted-foreground">
+          <span className="text-modo-subtitle weight-modo-semibold text-modo-foreground">{cell.title}</span>
+          <span className="truncate text-modo-caption text-modo-muted-foreground">
             {asset ?? cell.asset} · {cell.item}
           </span>
         </div>
@@ -101,40 +103,40 @@ function CellCard({ cell, asset, now }: { cell: CellStatus; asset?: string; now:
           {STATE_LABEL[state]}
         </Badge>
       </div>
-      {result && <p className="break-words font-mono text-caption text-foreground">{result.evidence}</p>}
-      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-caption">
+      {result && <p className="break-words font-modo-mono text-modo-caption text-modo-foreground">{result.evidence}</p>}
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-modo-caption">
         {cell.checking && (
           <>
-            <dt className="text-muted-foreground">Now</dt>
-            <dd className="text-foreground">
+            <dt className="text-modo-muted-foreground">Now</dt>
+            <dd className="text-modo-foreground">
               {result ? 'Checking again; the last result stands until it lands' : 'Checking for the first time'}
             </dd>
           </>
         )}
         {result && (
           <>
-            <dt className="text-muted-foreground">Checked</dt>
-            <dd className="text-foreground">
+            <dt className="text-modo-muted-foreground">Checked</dt>
+            <dd className="text-modo-foreground">
               {ago(result.checked_at, now)} · v{result.item_version}
             </dd>
           </>
         )}
         {run?.state === 'running' && (
           <>
-            <dt className="text-muted-foreground">Worker</dt>
-            <dd className="text-foreground">{run.worker}</dd>
+            <dt className="text-modo-muted-foreground">Worker</dt>
+            <dd className="text-modo-foreground">{run.worker}</dd>
           </>
         )}
         {run?.state === 'pr-open' && (
           <>
-            <dt className="text-muted-foreground">PR</dt>
-            <dd className="text-foreground">#{run.number}, open until the check passes</dd>
+            <dt className="text-modo-muted-foreground">PR</dt>
+            <dd className="text-modo-foreground">#{run.number}, open until the check passes</dd>
           </>
         )}
         {waiver && (
           <>
-            <dt className="text-muted-foreground">Waived</dt>
-            <dd className="text-foreground">
+            <dt className="text-modo-muted-foreground">Waived</dt>
+            <dd className="text-modo-foreground">
               {waiver.reason}
               {waiver.until && ` · until ${waiver.until}`}
             </dd>
@@ -142,8 +144,8 @@ function CellCard({ cell, asset, now }: { cell: CellStatus; asset?: string; now:
         )}
         {!result && !waiver && !cell.checking && (
           <>
-            <dt className="text-muted-foreground">Checked</dt>
-            <dd className="text-foreground">never</dd>
+            <dt className="text-modo-muted-foreground">Checked</dt>
+            <dd className="text-modo-foreground">never</dd>
           </>
         )}
       </dl>
@@ -206,10 +208,10 @@ const StateCell = Object.assign(
               type="button"
               onClick={onClick}
               className={cn(
-                'inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-box outline-none',
-                'transition-[box-shadow] duration-fast hover:ring-1 hover:ring-control focus-visible:ring-1 focus-visible:ring-focus-ring',
+                'inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-modo-box outline-none',
+                'transition-[box-shadow] duration-modo-fast hover:ring-1 hover:ring-modo-control focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
                 LOOK[state],
-                selected && 'ring-1 ring-brand ring-offset-1 ring-offset-background hover:ring-brand',
+                selected && 'ring-1 ring-modo-brand ring-offset-1 ring-offset-modo-background hover:ring-modo-brand',
               )}
             />
           }

@@ -63,9 +63,9 @@ export default function GithubStatus({
       <div className={cn('flex flex-col gap-3', className)}>
         {code ? (
           <>
-            <p className="text-body text-foreground">Enter this code on GitHub:</p>
+            <p className="text-modo-body text-modo-foreground">Enter this code on GitHub:</p>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-display text-foreground tabular-nums">{code}</span>
+              <span className="font-modo-mono text-modo-display text-modo-foreground tabular-nums">{code}</span>
               <Copy variant="glyph" value={code} aria-label="Copy the code" />
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -76,13 +76,13 @@ export default function GithubStatus({
                 Cancel
               </Button>
             </div>
-            <p role="status" className="flex items-center gap-2 text-caption text-muted-foreground">
+            <p role="status" className="flex items-center gap-2 text-modo-caption text-modo-muted-foreground">
               <Spinner className="size-3.5" />
               Waiting for you to authorize the app on GitHub…
             </p>
           </>
         ) : (
-          <p role="status" className="flex items-center gap-2 text-body text-muted-foreground">
+          <p role="status" className="flex items-center gap-2 text-modo-body text-modo-muted-foreground">
             <Spinner className="size-3.5" />
             Starting gh auth login…
           </p>
@@ -94,21 +94,23 @@ export default function GithubStatus({
 
   if (status.loggedIn)
     return (
-      <p className={cn('flex items-center gap-2 text-body text-foreground', className)}>
+      <p className={cn('flex items-center gap-2 text-modo-body text-modo-foreground', className)}>
         <StatusDot status="success" />
         <span className="min-w-0 truncate">
-          Signed in as <span className="weight-semibold">{status.user ?? 'an unknown account'}</span>
+          Signed in as <span className="weight-modo-semibold">{status.user ?? 'an unknown account'}</span>
         </span>
-        {status.protocol && <span className="shrink-0 text-caption text-muted-foreground">{status.protocol}</span>}
+        {status.protocol && (
+          <span className="shrink-0 text-modo-caption text-modo-muted-foreground">{status.protocol}</span>
+        )}
       </p>
     )
 
   return (
     <div className={cn('flex flex-col gap-3', className)}>
-      <p className="text-body text-muted-foreground">
+      <p className="text-modo-body text-modo-muted-foreground">
         Not signed in. Sign in to GitHub so fixes can open pull requests and you can merge them from here.
       </p>
-      {error && <p className="text-caption weight-medium text-destructive">{error}</p>}
+      {error && <p className="text-modo-caption weight-modo-medium text-modo-destructive">{error}</p>}
       <div>
         <Button variant="secondary" size="compact" leadingIcon={LogIn} onClick={onSignIn}>
           Sign in
