@@ -11,6 +11,15 @@ A standalone checkbox keeps its own state; pass `checked` and `onCheckedChange` 
   <Checkbox label="Subscribe to the newsletter" defaultChecked />
 </div>
 
+# Description
+
+`description` adds a muted line under the label; the box stays on the label's line. The label names the checkbox and the description describes it, and either may be any node.
+
+<Checkbox.Group className="w-80 max-w-full" defaultCheckedIndices={[0]}>
+  <Checkbox label="Read" description="See records and reports" />
+  <Checkbox label="Write" description="Create, change and delete records" />
+</Checkbox.Group>
+
 # Bare
 
 Without a `label` the checkbox is just the box: point a `<label htmlFor>` at its `id`, or name it with `aria-label`. It joins forms through `name` and `value`.

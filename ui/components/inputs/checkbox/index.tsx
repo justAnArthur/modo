@@ -21,6 +21,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useRef,
   useState,
 } from 'react'
@@ -147,8 +148,10 @@ CheckboxGroup.displayName = 'CheckboxGroup'
 type CheckboxCheckedState = boolean | 'indeterminate'
 
 interface CheckboxProps extends HTMLAttributes<HTMLDivElement> {
-  /** Text label for the checkbox. Omit it, outside a group, for the bare box (see Bare): name it with `aria-label`, `aria-labelledby` or a `<label htmlFor>` pointing at its `id`. */
-  label?: string
+  /** The checkbox's label, which also names it. Omit it, outside a group, for the bare box (see Bare): name it with `aria-label`, `aria-labelledby` or a `<label htmlFor>` pointing at its `id`. */
+  label?: ReactNode
+  /** Secondary text under the label: what checking it means (see Description). */
+  description?: ReactNode
   /** Whether the checkbox is checked (controlled); `'indeterminate'` shows the dash, as `indeterminate` does. Defaults to the group's checked set inside a `Checkbox.Group`, else its own state. */
   checked?: CheckboxCheckedState
   /** Whether a standalone checkbox starts checked (uncontrolled). Defaults to `false`. */
@@ -312,6 +315,7 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
   (
     {
       label,
+      description,
       checked: checkedProp,
       defaultChecked = false,
       indeterminate: indeterminateProp = false,
@@ -324,6 +328,7 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
       value,
       size,
       className,
+      'aria-describedby': describedBy,
       ...props
     },
     ref,
@@ -337,6 +342,8 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
     const [hovered, setHovered] = useState(false)
     const disabled = disabledProp ?? group?.disabled ?? false
     const bare = label === undefined && !group
+    const labelId = useId()
+    const descriptionId = useId()
 
     // An explicit `checked` wins, then the group's set, then the row's own state.
     const checked = explicit ?? (group ? group.checkedIndices.has(index) : ownChecked)
@@ -372,6 +379,17 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
         bare={bare}
       />
     )
+    const labelText = (
+      <WeightLabel
+        id={labelId}
+        emphasized={checked}
+        lit={checked || indeterminate || isActive}
+        trim
+        className={sizeClasses.text}
+      >
+        {label}
+      </WeightLabel>
+    )
     const hover = {
       onPointerEnter: (e: PointerEvent) => {
         if (e.pointerType === 'mouse') setHovered(true)
@@ -391,6 +409,7 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
           name={name}
           required={required}
           value={value}
+          aria-describedby={describedBy}
           {...hover}
           className={cn(
             'relative inline-flex shrink-0 cursor-pointer outline-none',
@@ -415,7 +434,9 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
         role="checkbox"
         aria-checked={indeterminate ? 'mixed' : checked}
         aria-disabled={disabled || undefined}
-        aria-label={label}
+        // A consumer's own name wins, as `aria-label` did when it carried the label.
+        aria-labelledby={label === undefined || props['aria-label'] ? undefined : labelId}
+        aria-describedby={[description && descriptionId, describedBy].filter(Boolean).join(' ') || undefined}
         onClick={onToggle}
         {...hover}
         onMouseDown={focusRowOnPress}
@@ -426,7 +447,11 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
           }
         }}
         className={cn(
-          `relative z-10 flex ${sizeClasses.control} items-center ${sizeClasses.gap} ${shape.item} ${sizeClasses.px} cursor-pointer outline-none`,
+          `relative z-10 ${sizeClasses.gap} ${shape.item} ${sizeClasses.px} cursor-pointer outline-none`,
+          // A description takes a second row under the label; the box stays centred on the label's line.
+          description
+            ? `grid grid-cols-[auto_minmax(0,1fr)] items-center gap-y-0 ${compact ? 'pb-1.5' : 'pb-2'}`
+            : `flex ${sizeClasses.control} items-center`,
           // The group draws one travelling focus ring; alone, the row rings itself.
           !group && 'focus-visible:ring-1 focus-visible:ring-focus-ring',
           disabled && 'opacity-50 pointer-events-none',
@@ -454,9 +479,22 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
           {box}
         </CheckboxPrimitive.Root>
 
-        <WeightLabel emphasized={checked} lit={checked || indeterminate || isActive} trim className={sizeClasses.text}>
-          {label}
-        </WeightLabel>
+        {description ? (
+          <span className={cn('flex min-w-0 items-center', compact ? 'min-h-7' : 'min-h-9')}>{labelText}</span>
+        ) : (
+          labelText
+        )}
+        {description && (
+          <span
+            id={descriptionId}
+            className={cn(
+              'col-start-2 leading-relaxed text-muted-foreground',
+              compact ? 'text-caption-compact' : 'text-caption',
+            )}
+          >
+            {description}
+          </span>
+        )}
       </div>
     )
   },

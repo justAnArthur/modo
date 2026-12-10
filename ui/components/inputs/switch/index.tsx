@@ -38,8 +38,8 @@ import { cn } from '../../../lib/utils'
 import { SizeScope } from '../../../primitives/systems/sizes'
 
 interface SwitchProps extends HTMLAttributes<HTMLDivElement> {
-  /** Text label displayed next to the switch. Omit it, outside a group, for the bare track (see Bare): name it with `aria-label`, `aria-labelledby` or a `<label htmlFor>` pointing at its `id`. */
-  label?: string
+  /** The switch's label, which also names it. Omit it, outside a group, for the bare track (see Bare): name it with `aria-label`, `aria-labelledby` or a `<label htmlFor>` pointing at its `id`. */
+  label?: ReactNode
   /** Secondary text under the label: what turning the switch on does. With one, the label stays at full contrast. */
   description?: ReactNode
   /** The side of the label the track sits on; `"end"` pushes it to the row's far edge, as in a settings list (always, inside a `Switch.Group`). Defaults to `"start"`. */
