@@ -29,7 +29,8 @@ import { cn } from '../../../lib/utils'
 import { WeightLabel } from '../../../lib/weight-label'
 import { useTabs, useTabsList } from './context'
 
-interface TabItemProps extends ComponentPropsWithoutRef<typeof TabsPrimitive.Tab> {
+// No `id`: the tab's id derives from the Tabs' and its value, and its panel is labelled by it.
+interface TabItemProps extends Omit<ComponentPropsWithoutRef<typeof TabsPrimitive.Tab>, 'id'> {
   /** The value this tab selects; its `Tabs.Panel` takes the same one. */
   value: string
   /** Icon before the label. Its stroke thickens while the tab is hovered or selected. */
@@ -75,8 +76,6 @@ const TabItem = forwardRef<HTMLButtonElement, TabItemProps>(
           onClick?.(e)
         }}
         ref={mergedRef}
-        // The id its panel's `aria-labelledby` names (see Tabs).
-        id={tabId(value)}
         value={value}
         render={link}
         nativeButton={link === undefined}
@@ -90,6 +89,8 @@ const TabItem = forwardRef<HTMLButtonElement, TabItemProps>(
           className,
         )}
         {...props}
+        // After the rest: the id its panel's `aria-labelledby` names (see Tabs).
+        id={tabId(value)}
       >
         {Icon && (
           <Icon

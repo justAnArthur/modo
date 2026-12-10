@@ -254,14 +254,15 @@ const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(
           {/* On its own a plain file input; inside a Field.Root it joins the field's label and error. */}
           <Field.Control
             ref={ref}
+            id={id}
             disabled={closed}
             // Not native `required`: the input is cleared after every pick, so it would always be missing.
             aria-required={field.required || undefined}
             aria-invalid={field.invalid || undefined}
             // Only when given: an undefined one would override the Field's own.
             {...(ariaDescribedBy && { 'aria-describedby': ariaDescribedBy })}
-            // A given id rides on the render element: as a prop, Base UI renders its own until an effect
-            // registers it. Only when given: an undefined one would override the Field's own.
+            // A given id also rides on the render element: as a prop alone, Base UI renders its own until an
+            // effect registers it. Only when given: an undefined one would override the Field's own.
             render={
               <input
                 {...(id !== undefined && { id })}
