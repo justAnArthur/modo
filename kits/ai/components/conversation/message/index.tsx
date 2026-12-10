@@ -30,8 +30,8 @@ interface MentionProps {
 function MentionChip({ path }: MentionProps) {
   const At = useIcon('at-sign')
   return (
-    <span className="inline-flex translate-y-px items-center gap-0.5 rounded-glyph bg-active px-1 align-baseline font-mono text-caption text-foreground">
-      <At size={11} strokeWidth={2} className="shrink-0 text-muted-foreground" />
+    <span className="inline-flex translate-y-px items-center gap-0.5 rounded-modo-glyph bg-modo-active px-1 align-baseline font-modo-mono text-modo-caption text-modo-foreground">
+      <At size={11} strokeWidth={2} className="shrink-0 text-modo-muted-foreground" />
       {path}
     </span>
   )
@@ -55,15 +55,15 @@ function AttachmentChip({ name, detail, kind = 'file', src }: AttachmentProps) {
   if (src)
     return (
       <Lightbox items={[{ src, alt: name, caption: detail ? `${name} · ${detail}` : name }]}>
-        <Lightbox.Trigger index={0} label={`View ${name}`} className="border border-border" />
+        <Lightbox.Trigger index={0} label={`View ${name}`} className="border border-modo-border" />
       </Lightbox>
     )
   return (
-    <span className={cn('inline-flex h-11 max-w-56 items-center gap-2 border border-border px-2.5', shape.item)}>
-      <Icon size={16} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+    <span className={cn('inline-flex h-11 max-w-56 items-center gap-2 border border-modo-border px-2.5', shape.item)}>
+      <Icon size={16} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
       <span className="flex min-w-0 flex-col">
-        <span className="truncate text-caption text-foreground">{name}</span>
-        {detail && <span className="truncate text-caption text-muted-foreground">{detail}</span>}
+        <span className="truncate text-modo-caption text-modo-foreground">{name}</span>
+        {detail && <span className="truncate text-modo-caption text-modo-muted-foreground">{detail}</span>}
       </span>
     </span>
   )
@@ -144,8 +144,8 @@ const Message = Object.assign(
         <div
           data-editing={editing || undefined}
           className={cn(
-            'min-w-0 bg-muted px-3 py-2 text-body text-foreground',
-            editing && 'ring-2 ring-focus-ring',
+            'min-w-0 bg-modo-muted px-3 py-2 text-modo-body text-modo-foreground',
+            editing && 'ring-2 ring-modo-focus-ring',
             shape.container,
           )}
         >

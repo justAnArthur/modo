@@ -57,17 +57,17 @@ function AgentRun({
   const shape = useShape()
   const Icon = useIcon(icon)
   return (
-    <div className={cn('flex flex-col gap-2 border border-border p-[var(--space-3)]', shape.container)}>
+    <div className={cn('flex flex-col gap-2 border border-modo-border p-[var(--modo-ui-space-3)]', shape.container)}>
       <div className="flex min-w-0 items-center gap-2">
-        <Icon size={16} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
-        <span className="shrink-0 text-body weight-medium text-foreground">{agent}</span>
-        <span className="min-w-0 truncate text-body text-muted-foreground">{description}</span>
+        <Icon size={16} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
+        <span className="shrink-0 text-modo-body weight-modo-medium text-modo-foreground">{agent}</span>
+        <span className="min-w-0 truncate text-modo-body text-modo-muted-foreground">{description}</span>
         {background && (
           <Badge size="compact" color="gray" className="shrink-0">
             Background
           </Badge>
         )}
-        <span className="ml-auto flex shrink-0 items-center gap-2 text-caption text-muted-foreground">
+        <span className="ml-auto flex shrink-0 items-center gap-2 text-modo-caption text-modo-muted-foreground">
           {meta}
           <ToolStatusMark status={status} />
         </span>

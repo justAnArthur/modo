@@ -60,16 +60,16 @@ function QueuedRow({ item, index, total, reduceMotion, isTouch, onEdit, onRemove
         claimReorderKeys(e, 'y')
       }}
       className={cn(
-        'group/qrow flex items-center gap-2 rounded-lg bg-muted',
-        compactStep ? 'h-7 px-2 text-body-compact' : 'h-8 px-2.5 text-body',
-        'text-foreground/85 select-none outline-none',
+        'group/qrow flex items-center gap-2 rounded-lg bg-modo-muted',
+        compactStep ? 'h-7 px-2 text-modo-body-compact' : 'h-8 px-2.5 text-modo-body',
+        'text-modo-foreground/85 select-none outline-none',
         'cursor-grab active:cursor-grabbing',
-        'focus-visible:ring-1 focus-visible:ring-focus-ring',
-        'weight-normal',
+        'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
+        'weight-modo-normal',
       )}
     >
       {fileCount > 0 && (
-        <span className="flex shrink-0 items-center gap-0.5 text-muted-foreground">
+        <span className="flex shrink-0 items-center gap-0.5 text-modo-muted-foreground">
           <ImageIcon size={13} />
           {item.text && <span className="tabular-nums">{fileCount}</span>}
         </span>
@@ -88,11 +88,11 @@ function QueuedRow({ item, index, total, reduceMotion, isTouch, onEdit, onRemove
           aria-label={`Remove queued message: ${label}`}
           className={cn(
             'shrink-0 flex h-5 w-5 items-center justify-center rounded-full',
-            'text-muted-foreground hover:text-foreground hover:bg-hover',
+            'text-modo-muted-foreground hover:text-modo-foreground hover:bg-modo-hover',
             // Touch has no hover to reveal it.
             isTouch ? 'opacity-100' : 'opacity-0 group-hover/qrow:opacity-100 focus-visible:opacity-100',
-            'transition-opacity duration-fast cursor-pointer outline-none',
-            'focus-visible:ring-1 focus-visible:ring-focus-ring',
+            'transition-opacity duration-modo-fast cursor-pointer outline-none',
+            'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           )}
         >
           <XIcon size={13} strokeWidth={2.5} />

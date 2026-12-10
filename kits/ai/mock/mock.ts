@@ -343,9 +343,9 @@ export const CHANGES: Change[] = [
     removed: 0,
     patch: `@@ -0,0 +1,6 @@
 +const BAR_FILL: Record<MeterTone, string> = {
-+  default: 'bg-muted-foreground',
-+  warning: 'bg-status-warning',
-+  error: 'bg-status-error',
++  default: 'bg-modo-muted-foreground',
++  warning: 'bg-modo-status-warning',
++  error: 'bg-modo-status-error',
 +}
 +`,
   },

@@ -42,7 +42,7 @@ function OfferPrompt({ title, brief, onChoose }: OfferProps) {
         </>
       }
     >
-      {brief && <p className="m-0 text-body text-muted-foreground">{brief}</p>}
+      {brief && <p className="m-0 text-modo-body text-modo-muted-foreground">{brief}</p>}
     </PromptCard>
   )
 }
@@ -76,7 +76,7 @@ function TaskPrompt({ title, brief, where, onDecide }: TaskProps) {
         </>
       }
     >
-      <p className="m-0 text-body text-muted-foreground">{brief}</p>
+      <p className="m-0 text-modo-body text-modo-muted-foreground">{brief}</p>
     </PromptCard>
   )
 }

@@ -8,18 +8,18 @@
    by specificity), so it gains contrast without thickening. */
 :where([data-composer-draft][data-click-to-focus]):hover {
   box-shadow:
-    0 0 0 1px var(--border),
-    var(--composer-edge-drop);
+    0 0 0 1px var(--modo-ui-border),
+    var(--modo-ui-composer-edge-drop);
 }
 
 :where([data-composer-draft]):has(textarea:focus-visible) {
   box-shadow:
-    0 0 0 1px var(--composer-edge-focus),
-    var(--composer-edge-drop);
+    0 0 0 1px var(--modo-ui-composer-edge-focus),
+    var(--modo-ui-composer-edge-drop);
 }
 
 [data-composer-draft][data-drag-over] {
   box-shadow:
-    0 0 0 1px var(--brand),
-    var(--composer-edge-drop);
+    0 0 0 1px var(--modo-ui-brand),
+    var(--modo-ui-composer-edge-drop);
 }

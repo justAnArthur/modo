@@ -40,15 +40,17 @@ function FileRow({ change }: { change: PaneChange }) {
   const { added, removed } = countLines(change.patch)
   return (
     <span className="flex min-w-0 flex-1 items-center gap-2">
-      <span className="w-3 shrink-0 font-mono text-caption text-muted-foreground">{STATUS_LETTER[change.status]}</span>
+      <span className="w-3 shrink-0 font-modo-mono text-modo-caption text-modo-muted-foreground">
+        {STATUS_LETTER[change.status]}
+      </span>
       <span className={cn('min-w-0 flex-1 truncate', size.text)}>
-        <span className={cn('text-foreground', change.status === 'deleted' && 'line-through')}>{name}</span>
-        <span className="text-caption text-muted-foreground"> {dir}</span>
+        <span className={cn('text-modo-foreground', change.status === 'deleted' && 'line-through')}>{name}</span>
+        <span className="text-modo-caption text-modo-muted-foreground"> {dir}</span>
       </span>
       {/* Gives way to the row's actions while they show. */}
-      <span className="flex shrink-0 gap-1.5 font-mono text-caption tabular-nums transition-[opacity] duration-fast group-focus-within/pick:opacity-0 group-hover/pick:opacity-0 pointer-coarse:opacity-0">
-        <span className="text-status-success">+{added}</span>
-        <span className="text-status-error">−{removed}</span>
+      <span className="flex shrink-0 gap-1.5 font-modo-mono text-modo-caption tabular-nums transition-[opacity] duration-modo-fast group-focus-within/pick:opacity-0 group-hover/pick:opacity-0 pointer-coarse:opacity-0">
+        <span className="text-modo-status-success">+{added}</span>
+        <span className="text-modo-status-error">−{removed}</span>
       </span>
     </span>
   )
@@ -137,9 +139,9 @@ function BranchRow({ branch, ahead = 0, behind = 0 }: { branch: string; ahead?: 
   const Up = useIcon('arrow-up')
   const Down = useIcon('arrow-down')
   return (
-    <div className="flex h-9 items-center gap-2 px-2 text-caption text-muted-foreground">
+    <div className="flex h-9 items-center gap-2 px-2 text-modo-caption text-modo-muted-foreground">
       <Branch size={14} strokeWidth={1.5} className="shrink-0" />
-      <span className="min-w-0 truncate font-mono text-foreground">{branch}</span>
+      <span className="min-w-0 truncate font-modo-mono text-modo-foreground">{branch}</span>
       {ahead > 0 && (
         <span className="flex shrink-0 items-center tabular-nums">
           <Up size={12} strokeWidth={1.5} aria-hidden />
@@ -210,7 +212,7 @@ export default function ChangesPane({
   const Open = useIcon('external-link')
 
   const errorLine = error ? (
-    <div role="alert" className="px-2 text-caption text-status-error">
+    <div role="alert" className="px-2 text-modo-caption text-modo-status-error">
       {error}
     </div>
   ) : null

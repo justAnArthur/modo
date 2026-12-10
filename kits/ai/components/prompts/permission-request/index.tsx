@@ -75,7 +75,7 @@ export default function PermissionRequest({
     >
       {/* With a detail (an edit's diff) the command is the path it touches: a line naming it, not a script to read. */}
       {detail ? (
-        <span className="min-w-0 truncate font-mono text-caption text-muted-foreground" title={command}>
+        <span className="min-w-0 truncate font-modo-mono text-modo-caption text-modo-muted-foreground" title={command}>
           {command}
         </span>
       ) : (

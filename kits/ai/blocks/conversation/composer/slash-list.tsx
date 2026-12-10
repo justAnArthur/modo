@@ -54,12 +54,14 @@ function SlashRow({ command, index, optionId, active, registerItem, onPick }: Sl
       onClick={onPick}
       className={cn(
         'relative flex cursor-pointer items-center gap-2 px-2',
-        compactStep ? 'h-7 text-body-compact' : 'h-8 text-body',
+        compactStep ? 'h-7 text-modo-body-compact' : 'h-8 text-modo-body',
       )}
     >
-      <span className="shrink-0 text-foreground">/{bareName(command)}</span>
+      <span className="shrink-0 text-modo-foreground">/{bareName(command)}</span>
       {command.description && (
-        <span className="min-w-0 flex-1 truncate text-caption text-muted-foreground">{command.description}</span>
+        <span className="min-w-0 flex-1 truncate text-modo-caption text-modo-muted-foreground">
+          {command.description}
+        </span>
       )}
       {command.kind && command.kind !== 'command' && (
         <Badge size="compact" color="gray" className="ml-auto shrink-0">

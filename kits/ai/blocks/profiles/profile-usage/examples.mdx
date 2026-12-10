@@ -6,7 +6,7 @@ import { PROFILES } from '../../../mock/mock'
 
 Every profile by name with its session and tightest weekly limit as pace bars: `work` is red because its session runs out before the reset, while jobiflow's 78% Opus week stays grey because it resets tomorrow. Press the row for every limit and its reset.
 
-<div className="flex h-[360px] w-full overflow-hidden rounded-xl border border-border bg-background">
+<div className="flex h-[360px] w-full overflow-hidden rounded-xl border border-modo-border bg-modo-background">
   <Sidebar.Provider className="h-full min-h-0" persist={false} mobileBreakpoint={0}>
     <Sidebar className="h-full">
       <Sidebar.Content>
@@ -24,7 +24,7 @@ Every profile by name with its session and tightest weekly limit as pace bars: `
 
 A profile has no limits until its first turn reports usage (`limits: []`): it reads "No usage yet" instead of a bar.
 
-<div className="flex h-[360px] w-full overflow-hidden rounded-xl border border-border bg-background">
+<div className="flex h-[360px] w-full overflow-hidden rounded-xl border border-modo-border bg-modo-background">
   <Sidebar.Provider className="h-full min-h-0" persist={false} mobileBreakpoint={0}>
     <Sidebar className="h-full">
       <Sidebar.Content>

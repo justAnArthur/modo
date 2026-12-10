@@ -18,7 +18,7 @@ Press the button: the search grows out of it with the field focused. Try "zoom" 
 
 Each matching line with one line of context on each side, grouped under its session.
 
-<div className="flex h-[520px] w-full max-w-[880px] flex-col rounded-xl border border-border bg-background p-4">
+<div className="flex h-[520px] w-full max-w-[880px] flex-col rounded-xl border border-modo-border bg-modo-background p-4">
   <TranscriptSearch.Panel className="flex-1" sessions={TRANSCRIPTS} projects={PROJECTS} profiles={PROFILES} defaultQuery="zoom" />
 </div>
 
@@ -26,7 +26,7 @@ Each matching line with one line of context on each side, grouped under its sess
 
 One project, the past week: older and other sessions drop out.
 
-<div className="flex h-[400px] w-full max-w-[880px] flex-col rounded-xl border border-border bg-background p-4">
+<div className="flex h-[400px] w-full max-w-[880px] flex-col rounded-xl border border-modo-border bg-modo-background p-4">
   <TranscriptSearch.Panel
     className="flex-1"
     sessions={TRANSCRIPTS}
@@ -41,10 +41,10 @@ One project, the past week: older and other sessions drop out.
 # Light and dark
 
 <div className="grid w-full gap-3 @3xl:grid-cols-2">
-  <div className="light flex h-[420px] flex-col rounded-xl border border-border bg-background p-4 text-foreground">
+  <div className="light flex h-[420px] flex-col rounded-xl border border-modo-border bg-modo-background p-4 text-modo-foreground">
     <TranscriptSearch.Panel className="flex-1" sessions={TRANSCRIPTS} projects={PROJECTS} profiles={PROFILES} defaultQuery="meter" />
   </div>
-  <div className="dark flex h-[420px] flex-col rounded-xl border border-border bg-background p-4 text-foreground">
+  <div className="dark flex h-[420px] flex-col rounded-xl border border-modo-border bg-modo-background p-4 text-modo-foreground">
     <TranscriptSearch.Panel className="flex-1" sessions={TRANSCRIPTS} projects={PROJECTS} profiles={PROFILES} defaultQuery="meter" />
   </div>
 </div>

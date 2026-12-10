@@ -193,9 +193,9 @@ function ProjectPicker({
         render={
           // Capped: a long folder name must leave the profile and run settings their room.
           <RowTrigger className="min-w-0 max-w-2/5" aria-label={`Project: ${label}${worktree ? ', new worktree' : ''}`}>
-            <Folder size={14} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+            <Folder size={14} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
             <span className="min-w-0 truncate">{label}</span>
-            {worktree && <Branch size={14} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />}
+            {worktree && <Branch size={14} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />}
           </RowTrigger>
         }
       />
@@ -229,7 +229,7 @@ function ProjectPicker({
               />
             )}
             {shown.length === 0 ? (
-              <p className="m-0 px-[var(--space-2)] py-[var(--space-2)] text-caption text-muted-foreground">
+              <p className="m-0 px-[var(--modo-ui-space-2)] py-[var(--modo-ui-space-2)] text-modo-caption text-modo-muted-foreground">
                 No project matches “{query.trim()}”
               </p>
             ) : (
@@ -254,11 +254,13 @@ function ProjectPicker({
                     disabled: locked && g.path !== project,
                     content: (
                       <span className="flex min-w-0 flex-1 items-baseline gap-3" title={g.path}>
-                        <span className="min-w-0 max-w-3/5 shrink-0 truncate text-body text-foreground">{g.label}</span>
+                        <span className="min-w-0 max-w-3/5 shrink-0 truncate text-modo-body text-modo-foreground">
+                          {g.label}
+                        </span>
                         {/* rtl clips the start, so the path keeps its end: the folders nearest the project. */}
                         <span
                           dir="rtl"
-                          className="min-w-0 flex-1 truncate text-right font-mono text-caption text-muted-foreground group-focus-within/choice:pr-6 group-hover/choice:pr-6"
+                          className="min-w-0 flex-1 truncate text-right font-modo-mono text-modo-caption text-modo-muted-foreground group-focus-within/choice:pr-6 group-hover/choice:pr-6"
                         >
                           <bdi>{g.path}</bdi>
                         </span>
@@ -284,7 +286,9 @@ function ProjectPicker({
             <List.Section title="Checkout">
               {branch && (
                 <List.Row label="Branch">
-                  <span className="min-w-0 truncate font-mono text-caption text-muted-foreground">{branch}</span>
+                  <span className="min-w-0 truncate font-modo-mono text-modo-caption text-modo-muted-foreground">
+                    {branch}
+                  </span>
                 </List.Row>
               )}
               {options.worktree && (
@@ -381,8 +385,8 @@ function RunSettings({
             className="max-w-full"
             aria-label={`Run settings: ${model}, ${effort} effort, ${mode}, context ${percent}%`}
           >
-            <ModeIcon size={14} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
-            {fast && <Zap size={14} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />}
+            <ModeIcon size={14} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
+            {fast && <Zap size={14} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />}
             <span className="min-w-0 truncate">
               {model} · {effort}
             </span>
@@ -402,14 +406,14 @@ function RunSettings({
                 label: m.name,
                 content: (
                   <span className="flex min-w-0 flex-1 items-baseline justify-between gap-2">
-                    <span className="text-body text-foreground">{m.name}</span>
-                    <span className="truncate text-caption text-muted-foreground">{m.note}</span>
+                    <span className="text-modo-body text-modo-foreground">{m.name}</span>
+                    <span className="truncate text-modo-caption text-modo-muted-foreground">{m.note}</span>
                   </span>
                 ),
               }))}
             />
           </List.Section>
-          <div className="px-[var(--space-2)]">
+          <div className="px-[var(--modo-ui-space-2)]">
             <Slider
               size="default"
               label="Effort"
@@ -775,7 +779,7 @@ const Composer = Object.assign(
         className={cn('w-full', className)}
         footer={
           <SizeProvider size="compact">
-            <ShellCard.Footer className="justify-start gap-[var(--space-1)] pt-[var(--space-1)]">
+            <ShellCard.Footer className="justify-start gap-[var(--modo-ui-space-1)] pt-[var(--modo-ui-space-1)]">
               <ProjectPicker
                 projects={projects}
                 branches={branches}

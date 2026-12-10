@@ -99,8 +99,8 @@ function Picker<T extends string>({
 
 function Line({ children, actions }: { children: ReactNode; actions: ReactNode }) {
   return (
-    <li className="group/row flex h-9 min-w-0 items-center gap-[var(--space-2)] border-b border-border last:border-b-0">
-      <span className="flex min-w-0 flex-1 items-center gap-[var(--space-2)]">{children}</span>
+    <li className="group/row flex h-9 min-w-0 items-center gap-[var(--modo-ui-space-2)] border-b border-modo-border last:border-b-0">
+      <span className="flex min-w-0 flex-1 items-center gap-[var(--modo-ui-space-2)]">{children}</span>
       {actions}
     </li>
   )
@@ -129,14 +129,14 @@ function AddRule({ rules, onAdd }: { rules: PermissionRule[]; onAdd: (rule: Perm
   }
 
   return (
-    <div className="flex flex-col gap-[var(--space-1)]">
-      <div className="flex flex-wrap items-center gap-[var(--space-2)]">
+    <div className="flex flex-col gap-[var(--modo-ui-space-1)]">
+      <div className="flex flex-wrap items-center gap-[var(--modo-ui-space-2)]">
         <Input
           variant="bordered"
           size="compact"
           aria-label="New rule"
           placeholder="Bash(bun run *)"
-          className="min-w-48 flex-1 font-mono"
+          className="min-w-48 flex-1 font-modo-mono"
           value={text}
           invalid={Boolean(error)}
           onValueChange={setRule}
@@ -148,7 +148,7 @@ function AddRule({ rules, onAdd }: { rules: PermissionRule[]; onAdd: (rule: Perm
           Add rule
         </Button>
       </div>
-      {error && <span className="text-caption text-destructive">{error}</span>}
+      {error && <span className="text-modo-caption text-modo-destructive">{error}</span>}
     </div>
   )
 }
@@ -165,14 +165,14 @@ function AddDirectory({ directories, onAdd }: { directories: string[]; onAdd: (p
   }
 
   return (
-    <div className="flex flex-col gap-[var(--space-1)] pt-[var(--space-2)]">
-      <div className="flex items-center gap-[var(--space-2)]">
+    <div className="flex flex-col gap-[var(--modo-ui-space-1)] pt-[var(--modo-ui-space-2)]">
+      <div className="flex items-center gap-[var(--modo-ui-space-2)]">
         <Input
           variant="bordered"
           size="compact"
           aria-label="New directory"
           placeholder="../../shared-config"
-          className="min-w-0 flex-1 font-mono"
+          className="min-w-0 flex-1 font-modo-mono"
           value={text}
           invalid={taken}
           onValueChange={setPath}
@@ -182,7 +182,7 @@ function AddDirectory({ directories, onAdd }: { directories: string[]; onAdd: (p
           Add directory
         </Button>
       </div>
-      {taken && <span className="text-caption text-destructive">Already listed.</span>}
+      {taken && <span className="text-modo-caption text-modo-destructive">Already listed.</span>}
     </div>
   )
 }
@@ -222,7 +222,7 @@ export default function PermissionRules({ value, defaultValue = EMPTY, onChange 
       title="Permissions"
       lead="What the sessions may do without asking. Project rules come from the repo's .claude/settings.json, local ones from its git-ignored settings.local.json."
     >
-      <List className="-ml-[var(--space-2)]">
+      <List className="-ml-[var(--modo-ui-space-2)]">
         <List.Row label="Default mode" description={mode?.note}>
           <Picker
             label="Default mode"
@@ -244,7 +244,7 @@ export default function PermissionRules({ value, defaultValue = EMPTY, onChange 
             aside={<span className="tabular-nums">{rules.length}</span>}
           >
             {rules.length === 0 ? (
-              <p className="m-0 py-[var(--space-2)] text-body text-muted-foreground">
+              <p className="m-0 py-[var(--modo-ui-space-2)] text-modo-body text-modo-muted-foreground">
                 No {behavior.label.toLowerCase()} rules.
               </p>
             ) : (
@@ -270,7 +270,9 @@ export default function PermissionRules({ value, defaultValue = EMPTY, onChange 
                       </>
                     }
                   >
-                    <span className="min-w-0 truncate font-mono text-caption text-foreground">{rule.rule}</span>
+                    <span className="min-w-0 truncate font-modo-mono text-modo-caption text-modo-foreground">
+                      {rule.rule}
+                    </span>
                     <Badge size="compact" color={SCOPE_BADGE[rule.scope]}>
                       {rule.scope}
                     </Badge>
@@ -298,7 +300,7 @@ export default function PermissionRules({ value, defaultValue = EMPTY, onChange 
                   />
                 }
               >
-                <span className="min-w-0 truncate font-mono text-caption text-foreground">{path}</span>
+                <span className="min-w-0 truncate font-modo-mono text-modo-caption text-modo-foreground">{path}</span>
               </Line>
             ))}
           </ul>

@@ -55,7 +55,7 @@ export default function Overview({
   const live = (s: Session): Session => ({ ...s, ...patches[s.id], children: s.children?.map(live) })
 
   return (
-    <div className="flex h-full min-h-[640px] w-full bg-background">
+    <div className="flex h-full min-h-[640px] w-full bg-modo-background">
       <Sidebar.Provider className="h-full min-h-0" persist={false} mobileBreakpoint={0} defaultOpen={sidebar}>
         <SessionSidebar
           className="h-full"
@@ -74,7 +74,7 @@ export default function Overview({
         <Sidebar.Inset className="min-h-0 min-w-0 overflow-auto">
           <header className="flex h-12 shrink-0 items-center gap-2 px-1.5">
             <Sidebar.Trigger />
-            <span className="text-body weight-medium text-foreground">Overview</span>
+            <span className="text-modo-body weight-modo-medium text-modo-foreground">Overview</span>
           </header>
           <main className="flex w-full flex-col px-3 pb-8">
             <SessionBoard

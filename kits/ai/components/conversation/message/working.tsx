@@ -38,7 +38,7 @@ function GooDots({ still }: { still: boolean }) {
         {[-1, 0, 1].map(side => (
           <motion.span
             key={side}
-            className="absolute size-[5px] rounded-full bg-muted-foreground"
+            className="absolute size-[5px] rounded-full bg-modo-muted-foreground"
             animate={still ? { x: side * GAP } : side ? { x: [side * GAP, 0, side * GAP] } : { scale: [1, MERGED, 1] }}
             transition={still ? { duration: 0 } : loop}
           />
@@ -59,7 +59,10 @@ function CyclingWord({ still }: { still: boolean }) {
   }, [still])
 
   return (
-    <span aria-hidden className="inline-grid overflow-hidden text-body-compact weight-medium text-muted-foreground">
+    <span
+      aria-hidden
+      className="inline-grid overflow-hidden text-modo-body-compact weight-modo-medium text-modo-muted-foreground"
+    >
       <span className="invisible col-start-1 row-start-1">{LONGEST}</span>
       {still ? (
         <span className="col-start-1 row-start-1">{WORDS[0]}</span>
@@ -93,7 +96,7 @@ function Working({ label }: WorkingProps) {
       <span className="sr-only">Thinking…</span>
       <GooDots still={still} />
       <CyclingWord still={still} />
-      {label && <span className="text-caption text-muted-foreground">{label}</span>}
+      {label && <span className="text-modo-caption text-modo-muted-foreground">{label}</span>}
     </div>
   )
 }

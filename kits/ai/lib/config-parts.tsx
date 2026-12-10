@@ -48,13 +48,13 @@ export function Field({
 }) {
   const id = useId()
   return (
-    <div className="flex min-w-0 flex-col gap-[var(--space-1)]">
+    <div className="flex min-w-0 flex-col gap-[var(--modo-ui-space-1)]">
       <Label htmlFor={id} invalid={Boolean(error)}>
         {label}
       </Label>
       {children(id)}
       {(error || hint) && (
-        <span className={cn('text-caption', error ? 'text-destructive' : 'text-muted-foreground')}>
+        <span className={cn('text-modo-caption', error ? 'text-modo-destructive' : 'text-modo-muted-foreground')}>
           {error ?? hint}
         </span>
       )}
@@ -65,10 +65,10 @@ export function Field({
 /** A caption over a control that has no single input to label: a segmented pick, a list. */
 export function Fieldset({ legend, hint, children }: { legend: string; hint?: ReactNode; children: ReactNode }) {
   return (
-    <fieldset className="m-0 flex min-w-0 flex-col gap-[var(--space-1)] border-0 p-0">
-      <legend className="mb-[var(--space-1)] p-0 text-caption text-muted-foreground">{legend}</legend>
+    <fieldset className="m-0 flex min-w-0 flex-col gap-[var(--modo-ui-space-1)] border-0 p-0">
+      <legend className="mb-[var(--modo-ui-space-1)] p-0 text-modo-caption text-modo-muted-foreground">{legend}</legend>
       {children}
-      {hint && <span className="text-caption text-muted-foreground">{hint}</span>}
+      {hint && <span className="text-modo-caption text-modo-muted-foreground">{hint}</span>}
     </fieldset>
   )
 }

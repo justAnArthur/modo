@@ -37,12 +37,14 @@ const SIDEBAR_ACTIONS = {
 function ProfileCard({ profile, isDefault }: { profile: Profile; isDefault: boolean }) {
   const shape = useShape()
   return (
-    <article className={cn('flex min-w-0 flex-col gap-4 border border-border p-4', shape.container)}>
+    <article className={cn('flex min-w-0 flex-col gap-4 border border-modo-border p-4', shape.container)}>
       <div className="flex min-w-0 items-start gap-3">
         <ProfileTile profile={profile} className="mt-0.5" />
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="truncate text-subtitle weight-semibold text-foreground">{profile.name}</span>
+            <span className="truncate text-modo-subtitle weight-modo-semibold text-modo-foreground">
+              {profile.name}
+            </span>
             <Badge size="compact" color={profile.provider === 'compatible' ? 'teal' : 'gray'}>
               {profile.plan}
             </Badge>
@@ -52,7 +54,7 @@ function ProfileCard({ profile, isDefault }: { profile: Profile; isDefault: bool
               </Badge>
             )}
           </div>
-          <span className="truncate text-caption text-muted-foreground">
+          <span className="truncate text-modo-caption text-modo-muted-foreground">
             {profile.account} · {profile.defaultModel} · {profile.running} running
           </span>
         </div>
@@ -86,10 +88,10 @@ function AddProfile() {
   const shape = useShape()
   const Plus = useIcon('plus')
   return (
-    <section aria-label="Add a profile" className={cn('flex flex-col gap-4 bg-muted p-4', shape.container)}>
+    <section aria-label="Add a profile" className={cn('flex flex-col gap-4 bg-modo-muted p-4', shape.container)}>
       <div className="flex flex-col gap-0.5">
-        <h2 className="m-0 text-title text-foreground">Add a profile</h2>
-        <p className="m-0 text-caption text-muted-foreground">
+        <h2 className="m-0 text-modo-title text-modo-foreground">Add a profile</h2>
+        <p className="m-0 text-modo-caption text-modo-muted-foreground">
           A Claude account gets its own config dir and signs in once; a compatible provider runs claude against its base
           URL.
         </p>
@@ -130,18 +132,18 @@ interface ProfilesProps {
  */
 export default function Profiles({ sidebar = true }: ProfilesProps) {
   return (
-    <div className="flex h-full min-h-[640px] w-full bg-background">
+    <div className="flex h-full min-h-[640px] w-full bg-modo-background">
       <Sidebar.Provider className="h-full min-h-0" persist={false} mobileBreakpoint={0} defaultOpen={sidebar}>
         <SessionSidebar {...SESSIONS} {...SIDEBAR_ACTIONS} className="h-full" defaultValue="" />
         <Sidebar.Inset className="@container min-h-0 min-w-0 overflow-auto">
           <header className="flex h-12 shrink-0 items-center gap-2 px-1.5">
             <Sidebar.Trigger />
-            <span className="text-body weight-medium text-foreground">Profiles</span>
+            <span className="text-modo-body weight-modo-medium text-modo-foreground">Profiles</span>
           </header>
           <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 pb-8 pt-4">
             <div className="flex flex-col gap-1">
-              <h1 className="m-0 text-display text-foreground">Profiles</h1>
-              <p className="m-0 text-body text-muted-foreground">
+              <h1 className="m-0 text-modo-display text-modo-foreground">Profiles</h1>
+              <p className="m-0 text-modo-body text-modo-muted-foreground">
                 4 profiles · 3 sessions running · usage refreshed 1 min ago
               </p>
             </div>

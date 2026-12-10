@@ -17,7 +17,7 @@ Press the button: the dialog grows out of it. Pick a transport and the form foll
 
 A command, its arguments and env vars; values stay masked until the eye shows one.
 
-<div className="@container w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="@container w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <McpServerDialog.Panel profiles={PROFILES} taken={MCP_TAKEN} defaultServer={MCP_POSTGRES} test={MCP_TEST_OK} onDelete={() => {}} />
 </div>
 
@@ -25,7 +25,7 @@ A command, its arguments and env vars; values stay masked until the eye shows on
 
 A URL and headers. Type a URL without its scheme to see it caught.
 
-<div className="@container w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="@container w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <McpServerDialog.Panel profiles={PROFILES} taken={MCP_TAKEN} defaultServer={MCP_LINEAR} />
 </div>
 
@@ -33,7 +33,7 @@ A URL and headers. Type a URL without its scheme to see it caught.
 
 The test button spins while the app connects.
 
-<div className="@container w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="@container w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <McpServerDialog.Panel defaultServer={MCP_POSTGRES} test={MCP_TEST_TESTING} />
 </div>
 
@@ -41,17 +41,17 @@ The test button spins while the app connects.
 
 The server's last words, so you can fix the command or env and test again.
 
-<div className="@container w-full max-w-[540px] rounded-xl border border-border bg-background p-6">
+<div className="@container w-full max-w-[540px] rounded-xl border border-modo-border bg-modo-background p-6">
   <McpServerDialog.Panel defaultServer={MCP_POSTGRES} test={MCP_TEST_FAILED} />
 </div>
 
 # Light and dark
 
 <div className="grid w-full gap-3 @3xl:grid-cols-2">
-  <div className="light @container rounded-xl border border-border bg-background p-6 text-foreground">
+  <div className="light @container rounded-xl border border-modo-border bg-modo-background p-6 text-modo-foreground">
     <McpServerDialog.Panel defaultServer={MCP_LINEAR} test={MCP_TEST_OK} />
   </div>
-  <div className="dark @container rounded-xl border border-border bg-background p-6 text-foreground">
+  <div className="dark @container rounded-xl border border-modo-border bg-modo-background p-6 text-modo-foreground">
     <McpServerDialog.Panel defaultServer={MCP_LINEAR} test={MCP_TEST_FAILED} />
   </div>
 </div>

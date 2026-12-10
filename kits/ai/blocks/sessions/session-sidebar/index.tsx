@@ -393,7 +393,7 @@ const GroupSection = memo(
               <Sidebar.MenuButton
                 icon={MoreRows}
                 aria-expanded={limit === undefined}
-                className="text-muted-foreground"
+                className="text-modo-muted-foreground"
                 onClick={() => onToggle(groupKey(group))}
               >
                 {limit === undefined ? 'Show fewer' : `Show ${hidden} more`}
@@ -655,7 +655,9 @@ export default function SessionSidebar({
                 <Sidebar.MenuButton icon={Board} value="overview">
                   Overview
                   {waiting > 0 && (
-                    <span className="ml-auto text-micro tabular-nums text-muted-foreground">{waiting} need you</span>
+                    <span className="ml-auto text-modo-micro tabular-nums text-modo-muted-foreground">
+                      {waiting} need you
+                    </span>
                   )}
                 </Sidebar.MenuButton>
               </Sidebar.MenuItem>

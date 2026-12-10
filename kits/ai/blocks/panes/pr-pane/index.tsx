@@ -19,8 +19,8 @@ function CheckGlyph({ status }: { status: PaneCheck['status'] }) {
   const Done = useIcon('circle-check')
   const Failed = useIcon('circle-x')
   if (status === 'running') return <RunningGlyph size={14} />
-  if (status === 'success') return <Done size={14} strokeWidth={1.5} className="shrink-0 text-status-success" />
-  return <Failed size={14} strokeWidth={1.5} className="shrink-0 text-status-error" />
+  if (status === 'success') return <Done size={14} strokeWidth={1.5} className="shrink-0 text-modo-status-success" />
+  return <Failed size={14} strokeWidth={1.5} className="shrink-0 text-modo-status-error" />
 }
 
 function CheckItem({
@@ -42,7 +42,7 @@ function CheckItem({
         <span className="flex min-w-0 items-center gap-2">
           <CheckGlyph status={check.status} />
           <span className="shrink-0">{check.name}</span>
-          <span className="min-w-0 flex-1 truncate text-right text-caption weight-normal text-muted-foreground">
+          <span className="min-w-0 flex-1 truncate text-right text-modo-caption weight-modo-normal text-modo-muted-foreground">
             {check.detail}
           </span>
         </span>
@@ -116,15 +116,15 @@ export default function PullRequestPane({
     <div className="flex flex-col gap-2">
       <div className="flex flex-col gap-1 px-2 pt-2">
         <div className="flex items-start gap-2">
-          <Icon size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-muted-foreground" />
-          <span className="min-w-0 flex-1 text-body weight-medium text-foreground">{pr.title}</span>
+          <Icon size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-modo-muted-foreground" />
+          <span className="min-w-0 flex-1 text-modo-body weight-modo-medium text-modo-foreground">{pr.title}</span>
         </div>
-        <div className="flex min-w-0 items-center gap-2 pl-6 text-caption text-muted-foreground">
+        <div className="flex min-w-0 items-center gap-2 pl-6 text-modo-caption text-modo-muted-foreground">
           <Badge size="compact" color="green" className="shrink-0">
             Open
           </Badge>
           <span className="shrink-0 tabular-nums">#{pr.number}</span>
-          <span className="min-w-0 truncate font-mono">
+          <span className="min-w-0 truncate font-modo-mono">
             {pr.branch} → {pr.base}
           </span>
         </div>
@@ -151,11 +151,11 @@ export default function PullRequestPane({
         <ul className="m-0 flex list-none flex-col gap-2 p-0 px-2 pb-1">
           {pr.reviews.map((review, i) => (
             <li key={`${i}:${review.where}`} className="flex min-w-0 flex-col">
-              <span className="flex min-w-0 gap-2 text-caption text-muted-foreground">
-                <span className="shrink-0 weight-medium text-foreground">{review.author}</span>
-                <span className="min-w-0 truncate font-mono">{review.where}</span>
+              <span className="flex min-w-0 gap-2 text-modo-caption text-modo-muted-foreground">
+                <span className="shrink-0 weight-modo-medium text-modo-foreground">{review.author}</span>
+                <span className="min-w-0 truncate font-modo-mono">{review.where}</span>
               </span>
-              <span className="text-body text-foreground">{review.body}</span>
+              <span className="text-modo-body text-modo-foreground">{review.body}</span>
             </li>
           ))}
         </ul>
@@ -172,7 +172,7 @@ export default function PullRequestPane({
       </div>
 
       <div className="flex items-center gap-2 px-2 pt-2">
-        <span className="min-w-0 flex-1 truncate text-caption text-muted-foreground">
+        <span className="min-w-0 flex-1 truncate text-modo-caption text-modo-muted-foreground">
           {failing > 0 ? `${failing} failing check blocks the merge` : 'Ready to merge'}
         </span>
         <Button variant="tertiary" size="compact" trailingIcon={Open} onClick={onOpenOnGitHub}>

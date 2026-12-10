@@ -16,7 +16,7 @@ function MessageActions({ children }: ActionsProps) {
     <div
       role="toolbar"
       aria-label="Message actions"
-      className="flex items-center justify-end gap-0.5 opacity-0 transition-opacity duration-fast group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100"
+      className="flex items-center justify-end gap-0.5 opacity-0 transition-opacity duration-modo-fast group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100"
     >
       {children}
     </div>
@@ -45,7 +45,7 @@ function MessageAction({ icon, label, disabledReason, onClick }: MessageActionPr
         aria-label={label}
         // Disabled through aria, not the attribute: the tooltip still says why, and focus still reaches it.
         aria-disabled={disabledReason ? true : undefined}
-        className={disabledReason ? 'text-muted-foreground' : undefined}
+        className={disabledReason ? 'text-modo-muted-foreground' : undefined}
         onClick={disabledReason ? undefined : onClick}
       >
         <Icon />

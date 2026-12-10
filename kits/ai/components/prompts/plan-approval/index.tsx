@@ -82,8 +82,8 @@ export default function PlanApproval({
         </>
       }
     >
-      <ScrollArea className="max-h-72 min-h-0 rounded-xl border border-border" viewportClassName="scroll-fade">
-        <MarkdownProse className="p-[var(--space-3)]">{children}</MarkdownProse>
+      <ScrollArea className="max-h-72 min-h-0 rounded-xl border border-modo-border" viewportClassName="scroll-fade">
+        <MarkdownProse className="p-[var(--modo-ui-space-3)]">{children}</MarkdownProse>
       </ScrollArea>
       <div data-autofocus className="flex shrink-0 flex-col">
         <Textarea minRows={1} maxRows={4} value={feedback} onValueChange={setFeedback} placeholder={placeholder} />

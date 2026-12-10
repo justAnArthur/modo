@@ -5,7 +5,7 @@ import { DEMO_CHAPTERS, DEMO_IMAGE, DEMO_TASKS, DemoBuilding, DemoSession } from
 
 A whole session: chapters, your turns with attachments (an image with its `src` opens full size) and @-mentions, folded work with reasoning, tool runs, an Explore run and a background agent, the live turn at the bottom. Open the chapter list in the corner to jump.
 
-<div className="flex h-[720px] w-full overflow-hidden rounded-xl border border-border bg-background">
+<div className="flex h-[720px] w-full overflow-hidden rounded-xl border border-modo-border bg-modo-background">
   <Transcript chapters={DEMO_CHAPTERS} footer={<Transcript.TaskList items={DEMO_TASKS} />}>
     <DemoSession />
   </Transcript>
@@ -15,7 +15,7 @@ A whole session: chapters, your turns with attachments (an image with its `src` 
 
 Every turn's work starts unfolded; the eye in the corner folds it all again.
 
-<div className="flex h-[560px] w-full overflow-hidden rounded-xl border border-border bg-background">
+<div className="flex h-[560px] w-full overflow-hidden rounded-xl border border-modo-border bg-modo-background">
   <Transcript defaultShowWork>
     <DemoBuilding />
   </Transcript>
@@ -25,7 +25,7 @@ Every turn's work starts unfolded; the eye in the corner folds it all again.
 
 The footer stays under the column: the pinned task list folded to one row, then the wrap-up box with its question.
 
-<div className="flex h-[560px] w-full overflow-hidden rounded-xl border border-border bg-background">
+<div className="flex h-[560px] w-full overflow-hidden rounded-xl border border-modo-border bg-modo-background">
   <Transcript
     footer={
       <>
@@ -46,7 +46,7 @@ The footer stays under the column: the pinned task list folded to one row, then 
 
 `Transcript.Compact` marks where the conversation was compacted: a centered hairline whose label opens the summary, instead of the summary as one giant message. `Transcript.Notice` is a quiet line for something that happened to the session, like an interrupted turn.
 
-<div className="flex h-[560px] w-full overflow-hidden rounded-xl border border-border bg-background">
+<div className="flex h-[560px] w-full overflow-hidden rounded-xl border border-modo-border bg-modo-background">
   <Transcript>
     <Transcript.User>Now run the permission test again, in bypass mode.</Transcript.User>
     <Transcript.Assistant>{'Re-running the create-and-delete test with permissions bypassed.'}</Transcript.Assistant>
@@ -73,7 +73,7 @@ The footer stays under the column: the pinned task list folded to one row, then 
 
 Each prompt carries its actions under the bubble on hover (here edit, rewind and fork); the list in the corner jumps to a prompt, and Alt+↑ / Alt+↓ step through them.
 
-<div className="flex h-[480px] w-full overflow-hidden rounded-xl border border-border bg-background">
+<div className="flex h-[480px] w-full overflow-hidden rounded-xl border border-modo-border bg-modo-background">
   <Transcript
     prompts={[
       { id: 'demo-prompt-1', title: 'Split the session store per profile.' },

@@ -107,28 +107,30 @@ function Stepper({ step }: { step: OnboardingStep }) {
   const Check = useIcon('check')
   const at = STEPS.findIndex(s => s.id === step)
   return (
-    <ol aria-label="Steps" className="m-0 flex list-none items-center gap-[var(--space-2)] p-0">
+    <ol aria-label="Steps" className="m-0 flex list-none items-center gap-[var(--modo-ui-space-2)] p-0">
       {STEPS.map((s, i) => (
         <li
           key={s.id}
           aria-current={i === at ? 'step' : undefined}
           className={cn(
-            'flex items-center gap-[var(--space-1)] text-caption transition-[color] duration-fast',
-            i <= at ? 'text-foreground' : 'text-muted-foreground',
+            'flex items-center gap-[var(--modo-ui-space-1)] text-modo-caption transition-[color] duration-modo-fast',
+            i <= at ? 'text-modo-foreground' : 'text-modo-muted-foreground',
           )}
         >
           <span
             className={cn(
-              'flex size-4 items-center justify-center rounded-full text-micro tabular-nums transition-[background-color,color] duration-fast',
-              i < at && 'bg-foreground text-background',
-              i === at && 'bg-brand text-background',
-              i > at && 'border border-border',
+              'flex size-4 items-center justify-center rounded-full text-modo-micro tabular-nums transition-[background-color,color] duration-modo-fast',
+              i < at && 'bg-modo-foreground text-modo-background',
+              i === at && 'bg-modo-brand text-modo-background',
+              i > at && 'border border-modo-border',
             )}
           >
             {i < at ? <Check size={10} strokeWidth={2.5} /> : i + 1}
           </span>
           {s.label}
-          {i < STEPS.length - 1 && <span aria-hidden="true" className="ml-[var(--space-1)] h-px w-4 bg-border" />}
+          {i < STEPS.length - 1 && (
+            <span aria-hidden="true" className="ml-[var(--modo-ui-space-1)] h-px w-4 bg-modo-border" />
+          )}
         </li>
       ))}
     </ol>
@@ -138,11 +140,11 @@ function Stepper({ step }: { step: OnboardingStep }) {
 function KindOption({ icon, title, note }: { icon: IconName; title: string; note: string }) {
   const Icon = useIcon(icon)
   return (
-    <span className="flex min-w-0 flex-1 items-start gap-[var(--space-3)]">
-      <Icon size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-muted-foreground" />
+    <span className="flex min-w-0 flex-1 items-start gap-[var(--modo-ui-space-3)]">
+      <Icon size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-modo-muted-foreground" />
       <span className="flex min-w-0 flex-col">
-        <span className="text-body text-foreground">{title}</span>
-        <span className="text-caption text-muted-foreground">{note}</span>
+        <span className="text-modo-body text-modo-foreground">{title}</span>
+        <span className="text-modo-caption text-modo-muted-foreground">{note}</span>
       </span>
     </span>
   )
@@ -165,7 +167,7 @@ function Field({
 }) {
   const id = useId()
   return (
-    <div className="flex flex-col gap-[var(--space-1)]">
+    <div className="flex flex-col gap-[var(--modo-ui-space-1)]">
       <Label htmlFor={id} invalid={invalid}>
         {label}
       </Label>
@@ -177,7 +179,7 @@ function Field({
         invalid={invalid}
         onValueChange={onChange}
       />
-      {hint && <span className="text-caption text-muted-foreground">{hint}</span>}
+      {hint && <span className="text-modo-caption text-modo-muted-foreground">{hint}</span>}
     </div>
   )
 }
@@ -206,7 +208,7 @@ function Details({
 
   if (draft.kind === 'anthropic')
     return (
-      <div className="flex flex-col gap-[var(--space-4)]">
+      <div className="flex flex-col gap-[var(--modo-ui-space-4)]">
         {name}
         <Field
           label="Config dir"
@@ -215,7 +217,7 @@ function Details({
           hint={
             <>
               Its own sign-in, settings, memory and limits. The app runs{' '}
-              <code className="font-mono">CLAUDE_CONFIG_DIR={configDirFor(draft) || '…'} claude</code>.
+              <code className="font-modo-mono">CLAUDE_CONFIG_DIR={configDirFor(draft) || '…'} claude</code>.
             </>
           }
           onChange={value => set({ configDir: value })}
@@ -238,7 +240,7 @@ function Details({
   )
 
   return (
-    <div className="flex flex-col gap-[var(--space-4)]">
+    <div className="flex flex-col gap-[var(--modo-ui-space-4)]">
       {name}
       <Field
         label="Base URL"
@@ -270,7 +272,7 @@ function CodeField({ onSubmit }: { onSubmit: (code: string) => void }) {
   const trimmed = code.trim()
   return (
     <form
-      className="flex flex-col gap-[var(--space-1)]"
+      className="flex flex-col gap-[var(--modo-ui-space-1)]"
       onSubmit={e => {
         e.preventDefault()
         if (!trimmed) return
@@ -281,7 +283,7 @@ function CodeField({ onSubmit }: { onSubmit: (code: string) => void }) {
       <Label htmlFor={id} size="compact">
         The page shows a code instead? Paste it here
       </Label>
-      <div className="flex items-center gap-[var(--space-2)]">
+      <div className="flex items-center gap-[var(--modo-ui-space-2)]">
         <Input
           id={id}
           variant="bordered"
@@ -332,12 +334,12 @@ function SignIn({
         : 'Finish signing in on the page that opened; this step moves on by itself.',
     },
     success: {
-      icon: <CircleCheck size={16} strokeWidth={1.5} className="text-status-success" />,
+      icon: <CircleCheck size={16} strokeWidth={1.5} className="text-modo-status-success" />,
       title: compatible ? 'The provider answered' : `Signed in as ${status.account ?? 'your account'}`,
       detail: status.plan ?? (compatible ? draft.models.sonnet : undefined),
     },
     failed: {
-      icon: <CircleX size={16} strokeWidth={1.5} className="text-status-error" />,
+      icon: <CircleX size={16} strokeWidth={1.5} className="text-modo-status-error" />,
       title: compatible ? 'The provider refused the request' : 'Sign-in did not finish',
       detail: status.error,
     },
@@ -345,13 +347,13 @@ function SignIn({
   const { icon, title, detail } = head[status.state]
 
   return (
-    <div className="flex flex-col gap-[var(--space-4)]">
-      <div className="flex items-start gap-[var(--space-3)]">
+    <div className="flex flex-col gap-[var(--modo-ui-space-4)]">
+      <div className="flex items-start gap-[var(--modo-ui-space-3)]">
         {/* One 20px column for the spinner and the marks, so the title doesn't shift between states. */}
         <span className="flex size-5 shrink-0 items-center justify-center">{icon}</span>
         <div aria-live="polite" className="flex min-w-0 flex-1 flex-col">
-          <span className="text-body weight-medium text-foreground">{title}</span>
-          {detail && <span className="text-caption text-muted-foreground">{detail}</span>}
+          <span className="text-modo-body weight-modo-medium text-modo-foreground">{title}</span>
+          {detail && <span className="text-modo-caption text-modo-muted-foreground">{detail}</span>}
         </div>
         {status.state === 'failed' && onRetry && (
           <Button variant="secondary" size="compact" leadingIcon={Retry} onClick={onRetry}>
@@ -361,7 +363,7 @@ function SignIn({
       </div>
 
       {waiting && status.url && (
-        <div className="flex items-center gap-[var(--space-2)]">
+        <div className="flex items-center gap-[var(--modo-ui-space-2)]">
           <Copy
             value={status.url}
             size="compact"
@@ -399,25 +401,25 @@ function Summary({ draft, status }: { draft: ProfileDraft; status: SignInStatus 
     <List>
       <List.Section title={draft.name}>
         <List.Row label="Kind">
-          <span className="pr-[var(--space-3)] text-muted-foreground">
+          <span className="pr-[var(--modo-ui-space-3)] text-modo-muted-foreground">
             {compatible ? 'Compatible provider' : 'Claude account'}
           </span>
         </List.Row>
         <List.Row label={compatible ? 'Base URL' : 'Config dir'}>
-          <span className="min-w-0 truncate pr-[var(--space-3)] font-mono text-muted-foreground">
+          <span className="min-w-0 truncate pr-[var(--modo-ui-space-3)] font-modo-mono text-modo-muted-foreground">
             {compatible ? draft.baseUrl : configDirFor(draft)}
           </span>
         </List.Row>
         {compatible ? (
           <List.Row label="Models">
-            <span className="min-w-0 truncate pr-[var(--space-3)] text-muted-foreground">
+            <span className="min-w-0 truncate pr-[var(--modo-ui-space-3)] text-modo-muted-foreground">
               {[draft.models.opus, draft.models.sonnet, draft.models.haiku].filter(Boolean).join(' · ') ||
                 'Provider default'}
             </span>
           </List.Row>
         ) : (
           <List.Row label="Account">
-            <span className="min-w-0 truncate pr-[var(--space-3)] text-muted-foreground">
+            <span className="min-w-0 truncate pr-[var(--modo-ui-space-3)] text-modo-muted-foreground">
               {[status.account, status.plan].filter(Boolean).join(' · ')}
             </span>
           </List.Row>
@@ -519,11 +521,11 @@ function ProfileOnboardingPanel({
   }
 
   return (
-    <div className={cn('flex flex-col gap-[var(--space-5)]', className)}>
+    <div className={cn('flex flex-col gap-[var(--modo-ui-space-5)]', className)}>
       {!signInOnly && <Stepper step={current} />}
-      <div className="flex flex-col gap-[var(--space-1)]">
-        <h2 className="m-0 text-title text-foreground">{titles[current].title}</h2>
-        <p className="m-0 text-body text-muted-foreground">{titles[current].description}</p>
+      <div className="flex flex-col gap-[var(--modo-ui-space-1)]">
+        <h2 className="m-0 text-modo-title text-modo-foreground">{titles[current].title}</h2>
+        <p className="m-0 text-modo-body text-modo-muted-foreground">{titles[current].description}</p>
       </div>
 
       {current === 'kind' && (
@@ -563,7 +565,7 @@ function ProfileOnboardingPanel({
       )}
       {current === 'done' && <Summary draft={draft} status={signIn} />}
 
-      <div className="flex items-center justify-end gap-[var(--space-2)]">
+      <div className="flex items-center justify-end gap-[var(--modo-ui-space-2)]">
         {back ? (
           <Button variant="ghost" onClick={() => setCurrent(back)}>
             Back

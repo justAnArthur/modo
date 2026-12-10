@@ -37,13 +37,13 @@ function TaskRow({
 
   return (
     <li className="flex min-h-11 items-center gap-2 px-2 py-1">
-      <Icon size={16} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+      <Icon size={16} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-body text-foreground">{task.title}</span>
+        <span className="truncate text-modo-body text-modo-foreground">{task.title}</span>
         <span
           className={cn(
-            'truncate text-caption',
-            task.status === 'failed' ? 'text-status-error' : 'text-muted-foreground',
+            'truncate text-modo-caption',
+            task.status === 'failed' ? 'text-modo-status-error' : 'text-modo-muted-foreground',
           )}
         >
           {task.status === 'stopped' ? `Stopped · ${task.detail}` : task.detail}
@@ -51,8 +51,8 @@ function TaskRow({
       </span>
       <span className="flex size-4 shrink-0 items-center justify-center">
         {running && <RunningGlyph size={14} />}
-        {task.status === 'done' && <Done size={14} strokeWidth={1.5} className="text-muted-foreground" />}
-        {task.status === 'failed' && <Failed size={14} strokeWidth={1.5} className="text-status-error" />}
+        {task.status === 'done' && <Done size={14} strokeWidth={1.5} className="text-modo-muted-foreground" />}
+        {task.status === 'failed' && <Failed size={14} strokeWidth={1.5} className="text-modo-status-error" />}
       </span>
       {/* One slot for the action, so the glyphs line up whether a row has one or not. */}
       {slot && (

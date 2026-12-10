@@ -420,8 +420,8 @@ const ComposerDraft = forwardRef<HTMLDivElement, ComposerDraftProps>(
     const leftContent = typeof leftSlot === 'function' ? leftSlot(slotCtx) : leftSlot
     const rightContent = typeof rightSlot === 'function' ? rightSlot(slotCtx) : rightSlot
     const textStep = compactStep
-      ? 'text-subtitle-compact leading-4.5 px-1.5 py-1.5'
-      : 'text-subtitle leading-5 px-2 py-2'
+      ? 'text-modo-subtitle-compact leading-4.5 px-1.5 py-1.5'
+      : 'text-modo-subtitle leading-5 px-2 py-2'
 
     return (
       <SizeScope size={size}>
@@ -434,7 +434,7 @@ const ComposerDraft = forwardRef<HTMLDivElement, ComposerDraftProps>(
           onMouseDown={handleContainerMouseDown}
           {...attachments.dropHandlers}
           className={cn(
-            'flex flex-col gap-1 p-2 transition-[box-shadow,color] duration-fast',
+            'flex flex-col gap-1 p-2 transition-[box-shadow,color] duration-modo-fast',
             surfaceClasses(2, 2),
             shape.container,
             clickToFocus && !disabled && 'cursor-text',
@@ -526,7 +526,7 @@ const ComposerDraft = forwardRef<HTMLDivElement, ComposerDraftProps>(
                   transition={REGION_SPRING}
                   className="overflow-hidden"
                 >
-                  <div ref={slashRegionRef} className="border-b border-border/60 pb-1">
+                  <div ref={slashRegionRef} className="border-b border-modo-border/60 pb-1">
                     <SlashList
                       commands={slashMatches}
                       listId={slashListId}
@@ -577,9 +577,9 @@ const ComposerDraft = forwardRef<HTMLDivElement, ComposerDraftProps>(
                 }
                 className={cn(
                   'w-full resize-none rounded-none bg-transparent outline-none',
-                  'text-foreground placeholder:text-muted-foreground',
+                  'text-modo-foreground placeholder:text-modo-muted-foreground',
                   textStep,
-                  'weight-normal',
+                  'weight-modo-normal',
                 )}
                 {...restTextareaProps}
               />
@@ -588,17 +588,17 @@ const ComposerDraft = forwardRef<HTMLDivElement, ComposerDraftProps>(
                 <div
                   aria-hidden="true"
                   className={cn(
-                    'pointer-events-none absolute inset-0 overflow-hidden text-muted-foreground',
+                    'pointer-events-none absolute inset-0 overflow-hidden text-modo-muted-foreground',
                     textStep,
-                    'weight-normal',
+                    'weight-modo-normal',
                   )}
                 >
                   <span className="flex max-w-full items-center gap-1.5">
                     <span className="min-w-0 truncate">{placeholderSuggestion}</span>
                     <kbd
                       className={cn(
-                        'inline-flex shrink-0 -translate-y-px items-center rounded-box border border-border bg-background px-1 font-sans text-muted-foreground',
-                        compactStep ? 'h-4 text-micro-compact' : 'h-[18px] text-micro',
+                        'inline-flex shrink-0 -translate-y-px items-center rounded-modo-box border border-modo-border bg-modo-background px-1 font-modo-sans text-modo-muted-foreground',
+                        compactStep ? 'h-4 text-modo-micro-compact' : 'h-[18px] text-modo-micro',
                       )}
                     >
                       Tab
@@ -616,7 +616,9 @@ const ComposerDraft = forwardRef<HTMLDivElement, ComposerDraftProps>(
               className={cn(
                 'flex items-center justify-between',
                 // Slot buttons are the consumer's: the compact step scales every one, send included.
-                compactStep ? 'gap-1.5 [&_button]:h-6 [&_button.w-7]:w-6 [&_button]:text-caption-compact' : 'gap-2',
+                compactStep
+                  ? 'gap-1.5 [&_button]:h-6 [&_button.w-7]:w-6 [&_button]:text-modo-caption-compact'
+                  : 'gap-2',
               )}
             >
               <div className="flex items-center gap-1.5 min-w-0">{leftContent}</div>
@@ -640,7 +642,7 @@ const ComposerDraft = forwardRef<HTMLDivElement, ComposerDraftProps>(
                       className="flex items-center justify-center leading-none"
                     >
                       {buttonMode === 'stop' ? (
-                        <span className="h-3 w-3 rounded-glyph bg-current" />
+                        <span className="h-3 w-3 rounded-modo-glyph bg-current" />
                       ) : (
                         // A touch larger than icon-compact's 14px svg.
                         <ArrowUpIcon
@@ -680,7 +682,7 @@ const ComposerDraft = forwardRef<HTMLDivElement, ComposerDraftProps>(
                       onMouseMove={suggestionHandlers.onMouseMove}
                       onMouseLeave={suggestionHandlers.onMouseLeave}
                       onClick={suggestionHandlers.onClick}
-                      className="relative mt-2 flex flex-col border-t border-border/60 px-1.5 pt-1.5"
+                      className="relative mt-2 flex flex-col border-t border-modo-border/60 px-1.5 pt-1.5"
                     >
                       <FluidHoverHighlight hover={suggestionHover} className={shape.bg} />
                       {suggestionList.map((s, i) => (

@@ -79,13 +79,15 @@ export default function Worktrees({
               value={worktree.path}
               index={i}
               label={worktree.session}
-              caption={<span className="font-mono">{worktree.branch}</span>}
+              caption={<span className="font-modo-mono">{worktree.branch}</span>}
               meta={
                 <>
                   <Badge size="compact" variant="dot" color={BADGE[worktree.state].color}>
                     {BADGE[worktree.state].label}
                   </Badge>
-                  <span className="hidden w-14 text-right text-caption tabular-nums @md:inline">{worktree.size}</span>
+                  <span className="hidden w-14 text-right text-modo-caption tabular-nums @md:inline">
+                    {worktree.size}
+                  </span>
                 </>
               }
               action={
@@ -104,7 +106,7 @@ export default function Worktrees({
                 )
               }
             >
-              <p className="m-0 text-body text-foreground">{NOTE[worktree.state]}</p>
+              <p className="m-0 text-modo-body text-modo-foreground">{NOTE[worktree.state]}</p>
               <Facts
                 items={[
                   ['Path', <Mono key="p">{worktree.path}</Mono>],
@@ -117,7 +119,7 @@ export default function Worktrees({
                   ],
                 ]}
               />
-              <div className="flex justify-end gap-[var(--space-1)]">
+              <div className="flex justify-end gap-[var(--modo-ui-space-1)]">
                 <Button
                   size="compact"
                   variant="ghost"

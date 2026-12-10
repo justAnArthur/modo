@@ -66,16 +66,16 @@ export default function ProfileUsage({ profiles, onManage }: ProfileUsageProps) 
             render={
               <Sidebar.MenuButton
                 aria-label={`Usage pace of ${profiles.length} profiles`}
-                className="h-auto py-[var(--space-2)]"
+                className="h-auto py-[var(--modo-ui-space-2)]"
               >
-                <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] items-center gap-x-[var(--space-2)] gap-y-[var(--space-2)]">
+                <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] items-center gap-x-[var(--modo-ui-space-2)] gap-y-[var(--modo-ui-space-2)]">
                   {paces.map(({ profile, limits, binding }) => (
                     <span key={profile.id} className="contents">
                       <span
                         className={cn(
-                          'truncate text-caption',
+                          'truncate text-modo-caption',
                           binding === undefined || binding.verdict === 'free'
-                            ? 'text-foreground'
+                            ? 'text-modo-foreground'
                             : VERDICT_TEXT[binding.verdict],
                         )}
                       >
@@ -88,7 +88,7 @@ export default function ProfileUsage({ profiles, onManage }: ProfileUsageProps) 
                           ))}
                         </span>
                       ) : (
-                        <span className="truncate text-caption text-muted-foreground">{NO_USAGE}</span>
+                        <span className="truncate text-modo-caption text-modo-muted-foreground">{NO_USAGE}</span>
                       )}
                     </span>
                   ))}
@@ -98,7 +98,7 @@ export default function ProfileUsage({ profiles, onManage }: ProfileUsageProps) 
           />
           <Popover.Content side="right" align="end" sideOffset={12} className={LIST_POPOVER}>
             <SizeProvider size="default">
-              <p className="m-0 px-[var(--space-2)] text-caption text-muted-foreground">
+              <p className="m-0 px-[var(--modo-ui-space-2)] text-modo-caption text-modo-muted-foreground">
                 The tick is where an even spend would be by now; a fill past it spends faster than the window refills.
               </p>
               {paces.map(({ profile, limits, binding }) => (
@@ -109,14 +109,14 @@ export default function ProfileUsage({ profiles, onManage }: ProfileUsageProps) 
                     binding ? (
                       <span className={VERDICT_TEXT[binding.verdict]}>{VERDICT_WORD[binding.verdict]}</span>
                     ) : (
-                      <span className="text-muted-foreground">{NO_USAGE}</span>
+                      <span className="text-modo-muted-foreground">{NO_USAGE}</span>
                     )
                   }
                 >
                   {limits.map(pace => (
                     <List.Row key={pace.limit.label} label={pace.limit.label}>
                       <PaceBar pace={pace} className="w-16" />
-                      <span className="w-24 pr-[var(--space-3)] text-right text-caption tabular-nums text-muted-foreground">
+                      <span className="w-24 pr-[var(--modo-ui-space-3)] text-right text-modo-caption tabular-nums text-modo-muted-foreground">
                         {percent(pace.limit.value)} · {duration(pace.limit.resetsInHours)}
                       </span>
                     </List.Row>

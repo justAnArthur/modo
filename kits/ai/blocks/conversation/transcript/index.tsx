@@ -83,7 +83,7 @@ function CompactBoundary({ summary, label = 'Conversation compacted', defaultOpe
   const reduceMotion = useReduceMotion()
   const Chevron = useIcon(open ? 'chevron-up' : 'chevron-down')
   const id = useId()
-  const rule = <span aria-hidden="true" className="h-px flex-1 bg-border" />
+  const rule = <span aria-hidden="true" className="h-px flex-1 bg-modo-border" />
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-3">
@@ -100,7 +100,7 @@ function CompactBoundary({ summary, label = 'Conversation compacted', defaultOpe
             {label}
           </Button>
         ) : (
-          <span className="text-caption text-muted-foreground">{label}</span>
+          <span className="text-modo-caption text-modo-muted-foreground">{label}</span>
         )}
         {rule}
       </div>
@@ -114,7 +114,7 @@ function CompactBoundary({ summary, label = 'Conversation compacted', defaultOpe
             transition={spring.moderate}
             className="overflow-hidden"
           >
-            <div className={cn('border border-border px-4 py-3 text-muted-foreground', shape.container)}>
+            <div className={cn('border border-modo-border px-4 py-3 text-modo-muted-foreground', shape.container)}>
               {typeof summary === 'string' ? <Markdown>{summary}</Markdown> : summary}
             </div>
           </motion.div>
@@ -135,7 +135,7 @@ interface TranscriptNoticeProps {
 function TranscriptNotice({ children, icon }: TranscriptNoticeProps) {
   const Icon = useIcon(icon ?? 'circle-dot')
   return (
-    <p role="note" className="m-0 flex items-center justify-center gap-2 text-caption text-muted-foreground">
+    <p role="note" className="m-0 flex items-center justify-center gap-2 text-modo-caption text-modo-muted-foreground">
       {icon && <Icon size={14} strokeWidth={1.5} className="shrink-0" />}
       {children}
     </p>

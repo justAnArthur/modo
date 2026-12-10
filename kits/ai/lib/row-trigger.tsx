@@ -23,7 +23,7 @@ export const RowTrigger = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTM
         {...field.props}
         className={cn(
           field.props.className,
-          'flex cursor-pointer items-center outline-none focus-visible:ring-1 focus-visible:ring-focus-ring',
+          'flex cursor-pointer items-center outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           field.size.control,
           field.size.text,
           field.size.gap,
@@ -35,7 +35,7 @@ export const RowTrigger = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTM
         <Chevron
           size={field.size.icon}
           strokeWidth={1.5}
-          className="shrink-0 text-muted-foreground transition-[color] duration-fast group-hover/field:text-foreground"
+          className="shrink-0 text-modo-muted-foreground transition-[color] duration-modo-fast group-hover/field:text-modo-foreground"
         />
       </button>
     )

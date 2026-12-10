@@ -48,12 +48,12 @@ export interface InboxItem {
 }
 
 const KIND: Record<InboxKind, { icon: IconName; label: string; tone: string }> = {
-  permission: { icon: 'shield', label: 'Permission', tone: 'text-status-warning' },
-  question: { icon: 'message-circle', label: 'Question', tone: 'text-status-warning' },
-  plan: { icon: 'list-checks', label: 'Plan to review', tone: 'text-status-warning' },
-  finished: { icon: 'circle-check', label: 'Finished', tone: 'text-muted-foreground' },
-  'ci-failed': { icon: 'circle-x', label: 'CI failed', tone: 'text-status-error' },
-  'rate-limit': { icon: 'gauge', label: 'Limit', tone: 'text-status-warning' },
+  permission: { icon: 'shield', label: 'Permission', tone: 'text-modo-status-warning' },
+  question: { icon: 'message-circle', label: 'Question', tone: 'text-modo-status-warning' },
+  plan: { icon: 'list-checks', label: 'Plan to review', tone: 'text-modo-status-warning' },
+  finished: { icon: 'circle-check', label: 'Finished', tone: 'text-modo-muted-foreground' },
+  'ci-failed': { icon: 'circle-x', label: 'CI failed', tone: 'text-modo-status-error' },
+  'rate-limit': { icon: 'gauge', label: 'Limit', tone: 'text-modo-status-warning' },
 }
 
 const GROUPS: { label: string; until: number }[] = [
@@ -114,37 +114,42 @@ function Row({
     <div
       ref={ref}
       className={cn(
-        'relative z-10 flex items-start gap-[var(--space-3)] px-[var(--space-2)] py-[var(--space-2)]',
+        'relative z-10 flex items-start gap-[var(--modo-ui-space-3)] px-[var(--modo-ui-space-2)] py-[var(--modo-ui-space-2)]',
         shape.item,
       )}
     >
       <Icon size={16} strokeWidth={1.5} className={cn('mt-0.5 shrink-0', kind.tone)} />
-      <div className="flex min-w-0 flex-1 flex-col gap-[var(--space-1)]">
+      <div className="flex min-w-0 flex-1 flex-col gap-[var(--modo-ui-space-1)]">
         {/* The row opens its session; the buttons sit above this stretched target. */}
         <button
           type="button"
           onClick={() => onAction('open')}
-          className='flex min-w-0 cursor-pointer flex-col text-left outline-none after:absolute after:inset-0 after:rounded-box after:content-[""] focus-visible:after:ring-1 focus-visible:after:ring-focus-ring'
+          className='flex min-w-0 cursor-pointer flex-col text-left outline-none after:absolute after:inset-0 after:rounded-modo-box after:content-[""] focus-visible:after:ring-1 focus-visible:after:ring-modo-focus-ring'
         >
-          <span className="flex min-w-0 items-baseline gap-[var(--space-2)]">
+          <span className="flex min-w-0 items-baseline gap-[var(--modo-ui-space-2)]">
             <span
-              className={cn('min-w-0 flex-1 truncate text-body', read ? 'text-muted-foreground' : 'text-foreground')}
+              className={cn(
+                'min-w-0 flex-1 truncate text-modo-body',
+                read ? 'text-modo-muted-foreground' : 'text-modo-foreground',
+              )}
             >
               {item.title}
             </span>
-            <span className="shrink-0 text-caption tabular-nums text-muted-foreground">{ago(item.ago)}</span>
+            <span className="shrink-0 text-modo-caption tabular-nums text-modo-muted-foreground">{ago(item.ago)}</span>
           </span>
-          <span className="min-w-0 truncate text-caption text-muted-foreground">
+          <span className="min-w-0 truncate text-modo-caption text-modo-muted-foreground">
             {[kind.label, item.session, item.project, item.profile].filter(Boolean).join(' · ')}
           </span>
           {item.detail && (
-            <span className="min-w-0 truncate font-mono text-caption text-muted-foreground">{item.detail}</span>
+            <span className="min-w-0 truncate font-modo-mono text-modo-caption text-modo-muted-foreground">
+              {item.detail}
+            </span>
           )}
         </button>
         {resolved ? (
-          <span className="text-caption text-muted-foreground">{resolved}</span>
+          <span className="text-modo-caption text-modo-muted-foreground">{resolved}</span>
         ) : (
-          <span className="relative z-20 flex items-center gap-[var(--space-1)] empty:hidden">
+          <span className="relative z-20 flex items-center gap-[var(--modo-ui-space-1)] empty:hidden">
             <Actions item={item} onAction={onAction} />
           </span>
         )}
@@ -210,11 +215,13 @@ function InboxList({ items, onAction, onMarkAllRead, header = true, className }:
   }
 
   return (
-    <div className={cn('flex min-h-0 flex-1 flex-col gap-[var(--space-2)]', className)}>
+    <div className={cn('flex min-h-0 flex-1 flex-col gap-[var(--modo-ui-space-2)]', className)}>
       {header && (
-        <div className="flex items-center gap-[var(--space-2)] pl-[var(--space-2)]">
-          <span className="text-subtitle text-foreground">Inbox</span>
-          {unread > 0 && <span className="text-caption tabular-nums text-muted-foreground">{unread} unread</span>}
+        <div className="flex items-center gap-[var(--modo-ui-space-2)] pl-[var(--modo-ui-space-2)]">
+          <span className="text-modo-subtitle text-modo-foreground">Inbox</span>
+          {unread > 0 && (
+            <span className="text-modo-caption tabular-nums text-modo-muted-foreground">{unread} unread</span>
+          )}
           <Button
             variant="ghost"
             size="compact"
@@ -230,10 +237,10 @@ function InboxList({ items, onAction, onMarkAllRead, header = true, className }:
         </div>
       )}
       {sorted.length === 0 ? (
-        <div className="flex flex-col items-center gap-[var(--space-1)] px-[var(--space-4)] py-[var(--space-6)] text-center">
-          <Inbox size={20} strokeWidth={1.5} className="text-muted-foreground" />
-          <span className="text-body text-foreground">Nothing needs you</span>
-          <span className="text-caption text-muted-foreground">
+        <div className="flex flex-col items-center gap-[var(--modo-ui-space-1)] px-[var(--modo-ui-space-4)] py-[var(--modo-ui-space-6)] text-center">
+          <Inbox size={20} strokeWidth={1.5} className="text-modo-muted-foreground" />
+          <span className="text-modo-body text-modo-foreground">Nothing needs you</span>
+          <span className="text-modo-caption text-modo-muted-foreground">
             Waiting sessions, finished turns and failed checks land here.
           </span>
         </div>
@@ -243,12 +250,12 @@ function InboxList({ items, onAction, onMarkAllRead, header = true, className }:
           <div
             ref={containerRef}
             {...hover.handlers}
-            className="@container relative flex flex-col gap-[var(--space-2)]"
+            className="@container relative flex flex-col gap-[var(--modo-ui-space-2)]"
           >
             <FluidHoverHighlight hover={hover} className={shape.bg} />
             {groups.map(group => (
               <section key={group.label} aria-label={group.label} className="flex flex-col">
-                <span className="px-[var(--space-2)] pb-[var(--space-1)] text-caption text-muted-foreground">
+                <span className="px-[var(--modo-ui-space-2)] pb-[var(--modo-ui-space-1)] text-modo-caption text-modo-muted-foreground">
                   {group.label}
                 </span>
                 {group.rows}
@@ -340,7 +347,7 @@ const Inbox = Object.assign(
                 {unread > 0 && (
                   <span
                     aria-hidden="true"
-                    className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-micro tabular-nums text-background"
+                    className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-modo-brand px-1 text-modo-micro tabular-nums text-modo-background"
                   >
                     {unread > 9 ? '9+' : unread}
                   </span>
@@ -353,7 +360,7 @@ const Inbox = Object.assign(
           side={side}
           align={align}
           sideOffset={8}
-          className="flex max-h-[520px] w-96 flex-col p-[var(--space-2)]"
+          className="flex max-h-[520px] w-96 flex-col p-[var(--modo-ui-space-2)]"
         >
           <SizeProvider size="default">
             <InboxList

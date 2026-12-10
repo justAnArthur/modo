@@ -61,12 +61,12 @@ function WorkFold({
           <span className="flex min-w-0 items-center gap-2">
             {running && <Spinner className="size-3.5" />}
             <span className="shrink-0">{summary}</span>
-            {detail && <span className="min-w-0 truncate weight-normal text-muted-foreground">{detail}</span>}
+            {detail && <span className="min-w-0 truncate weight-modo-normal text-modo-muted-foreground">{detail}</span>}
           </span>
         </Accordion.Trigger>
         <Accordion.Content>
           {/* As deep on the right as the guide sits on the left: tool rows reach 10px into the margin and would meet the fold's edge. */}
-          {body && <div className="flex flex-col gap-2 border-l border-border pl-3 pr-2.5">{children}</div>}
+          {body && <div className="flex flex-col gap-2 border-l border-modo-border pl-3 pr-2.5">{children}</div>}
         </Accordion.Content>
       </Accordion.Item>
     </Accordion>

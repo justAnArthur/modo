@@ -89,7 +89,7 @@ export default function FilePane({ file, files, onPick, onOpen }: FilePaneProps)
           className="mb-2"
         />
       )}
-      <p className="m-0 px-2 pb-2 text-caption text-muted-foreground">
+      <p className="m-0 px-2 pb-2 text-modo-caption text-modo-muted-foreground">
         {file.language} · {file.source.split('\n').length} lines · modified in this session
       </p>
       <Code language={file.language}>{file.source}</Code>

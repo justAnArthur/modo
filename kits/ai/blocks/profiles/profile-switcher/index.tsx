@@ -29,8 +29,8 @@ type ProfileTileSize = 'sm' | 'md'
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const TILE_SIZE: Record<ProfileTileSize, string> = { sm: 'size-4', md: 'size-5' }
 const TILE_TONE: Record<Profile['provider'], string> = {
-  anthropic: 'bg-foreground text-background',
-  compatible: 'bg-accent text-foreground',
+  anthropic: 'bg-modo-foreground text-modo-background',
+  compatible: 'bg-modo-accent text-modo-foreground',
 }
 
 interface ProfileTileProps {
@@ -46,7 +46,7 @@ interface ProfileTileProps {
 export function ProfileTile({ profile, size = 'md', className }: ProfileTileProps) {
   return (
     <Avatar shape="square" role="img" aria-label={profile.name} className={cn('shrink-0', TILE_SIZE[size], className)}>
-      <Avatar.Fallback className={cn('text-micro-compact weight-semibold', TILE_TONE[profile.provider])}>
+      <Avatar.Fallback className={cn('text-modo-micro-compact weight-modo-semibold', TILE_TONE[profile.provider])}>
         <span aria-hidden="true">{profile.name.slice(0, 1).toUpperCase()}</span>
       </Avatar.Fallback>
     </Avatar>
@@ -73,9 +73,9 @@ function ProfileRow({ profile }: { profile: Profile }) {
   return (
     <span className="flex min-w-0 flex-1 items-center gap-2">
       <ProfileTile profile={profile} />
-      <span className="min-w-0 flex-1 truncate text-body text-foreground">{profile.name}</span>
-      <span className="shrink-0 text-caption text-muted-foreground">{profile.plan}</span>
-      <span className="w-8 shrink-0 text-right text-caption tabular-nums text-muted-foreground">
+      <span className="min-w-0 flex-1 truncate text-modo-body text-modo-foreground">{profile.name}</span>
+      <span className="shrink-0 text-modo-caption text-modo-muted-foreground">{profile.plan}</span>
+      <span className="w-8 shrink-0 text-right text-modo-caption tabular-nums text-modo-muted-foreground">
         {top === undefined ? (
           <>
             <span aria-hidden="true">–</span>
@@ -164,9 +164,9 @@ export default function ProfileSwitcher({
         <span aria-hidden="true" className="pointer-events-none absolute left-1.5 top-1/2 -translate-y-1/2">
           <ProfileTile profile={active} />
         </span>
-        <span className="min-w-0 truncate text-body weight-semibold text-foreground">{active.name}</span>
-        <span className="min-w-0 truncate text-caption text-muted-foreground">{active.plan}</span>
-        <ChevronsUpDown size={14} strokeWidth={1.5} className="ml-auto shrink-0 text-muted-foreground" />
+        <span className="min-w-0 truncate text-modo-body weight-modo-semibold text-modo-foreground">{active.name}</span>
+        <span className="min-w-0 truncate text-modo-caption text-modo-muted-foreground">{active.plan}</span>
+        <ChevronsUpDown size={14} strokeWidth={1.5} className="ml-auto shrink-0 text-modo-muted-foreground" />
       </Sidebar.MenuButton>
     ) : (
       // A borderless Select trigger, so it sits in a row of Selects (project, branch) as one of them.
@@ -196,7 +196,7 @@ export default function ProfileSwitcher({
             aside={active.provider === 'compatible' ? active.baseUrl : active.configDir}
           >
             {!hasUsage(active) && (
-              <p className="m-0 px-2 text-caption text-muted-foreground">
+              <p className="m-0 px-2 text-modo-caption text-modo-muted-foreground">
                 {NO_USAGE}: limits show once a session under this profile reports usage.
               </p>
             )}
@@ -204,7 +204,7 @@ export default function ProfileSwitcher({
               active.limits.map(limit => (
                 <List.Row key={limit.label} label={limit.label}>
                   <Meter variant="line" className="w-16" label={limit.label} value={limit.value} />
-                  <span className="w-28 pr-3 text-right text-caption tabular-nums text-muted-foreground">
+                  <span className="w-28 pr-3 text-right text-modo-caption tabular-nums text-modo-muted-foreground">
                     {limit.detail}
                   </span>
                 </List.Row>

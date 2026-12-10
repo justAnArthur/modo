@@ -31,9 +31,9 @@ function ArtifactRow({ artifact, index, onOpen }: { artifact: PaneArtifact; inde
   const Icon = useIcon(ARTIFACT_ICON[artifact.kind])
   return (
     <FluidHover.Item index={index} onClick={onOpen} className={cn('gap-2 px-2', size.control, size.text)}>
-      <Icon size={size.icon} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+      <Icon size={size.icon} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
       <span className="min-w-0 flex-1 truncate">{artifact.title}</span>
-      <span className="shrink-0 text-caption text-muted-foreground">
+      <span className="shrink-0 text-modo-caption text-modo-muted-foreground">
         {ARTIFACT_KIND[artifact.kind]} · {artifact.updated}
       </span>
     </FluidHover.Item>

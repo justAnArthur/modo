@@ -17,14 +17,14 @@ export const PANE_CHANGES: PaneChange[] = [
  type MeterTone = 'default' | 'warning' | 'error'
 
  const BAR_FILL: Record<MeterTone, string> = {
--  default: 'bg-foreground',
-+  default: 'bg-muted-foreground',
-   warning: 'bg-status-warning',
-   error: 'bg-status-error',
+-  default: 'bg-modo-foreground',
++  default: 'bg-modo-muted-foreground',
+   warning: 'bg-modo-status-warning',
+   error: 'bg-modo-status-error',
  }
 
 -function toneOf(share: number, warnAt: number, errorAt: number): MeterTone {
-+// The track is bg-active, so the bar reads on any surface level, light or dark.
++// The track is bg-modo-active, so the bar reads on any surface level, light or dark.
 +function toneOf(share: number, warnAt = 0.8, errorAt = 0.95): MeterTone {
    if (share >= errorAt) return 'error'`,
   },
@@ -79,12 +79,12 @@ export const PANE_FILE: PaneFile = {
   source: `type MeterTone = 'default' | 'warning' | 'error'
 
 const BAR_FILL: Record<MeterTone, string> = {
-  default: 'bg-muted-foreground',
-  warning: 'bg-status-warning',
-  error: 'bg-status-error',
+  default: 'bg-modo-muted-foreground',
+  warning: 'bg-modo-status-warning',
+  error: 'bg-modo-status-error',
 }
 
-// The track is bg-active, so the bar reads on any surface level, light or dark.
+// The track is bg-modo-active, so the bar reads on any surface level, light or dark.
 function toneOf(share: number, warnAt = 0.8, errorAt = 0.95): MeterTone {
   if (share >= errorAt) return 'error'
   if (share >= warnAt) return 'warning'

@@ -53,12 +53,12 @@ function TodoList({ items, title = 'Tasks', defaultOpen = true }: TodoListProps)
   return (
     <section
       aria-label={title}
-      className={cn('flex flex-col gap-1 border border-border p-[var(--space-3)]', shape.container)}
+      className={cn('flex flex-col gap-1 border border-modo-border p-[var(--modo-ui-space-3)]', shape.container)}
     >
-      <div className="flex min-w-0 items-center gap-2 text-caption">
-        <span className="shrink-0 weight-medium text-foreground">{title}</span>
-        {!open && current && <span className="min-w-0 truncate text-muted-foreground">{current.content}</span>}
-        <span className="ml-auto shrink-0 tabular-nums text-muted-foreground">
+      <div className="flex min-w-0 items-center gap-2 text-modo-caption">
+        <span className="shrink-0 weight-modo-medium text-modo-foreground">{title}</span>
+        {!open && current && <span className="min-w-0 truncate text-modo-muted-foreground">{current.content}</span>}
+        <span className="ml-auto shrink-0 tabular-nums text-modo-muted-foreground">
           {done} of {items.length}
         </span>
         <Button
@@ -69,26 +69,28 @@ function TodoList({ items, title = 'Tasks', defaultOpen = true }: TodoListProps)
           className="-mr-1.5 size-6"
           onClick={() => setOpen(!open)}
         >
-          <Chevron className={cn('transition-transform duration-fast', !open && 'rotate-180')} />
+          <Chevron className={cn('transition-transform duration-modo-fast', !open && 'rotate-180')} />
         </Button>
       </div>
       <ol className={cn('m-0 flex flex-col p-0', !open && 'hidden')}>
         {items.map((item, i) => (
-          <li key={`${i}:${item.content}`} className="flex min-h-6 items-center gap-2 text-body">
+          <li key={`${i}:${item.content}`} className="flex min-h-6 items-center gap-2 text-modo-body">
             <span className="flex size-4 shrink-0 items-center justify-center">
               {item.status === 'in_progress' ? (
                 <Spinner className="size-3.5" />
               ) : item.status === 'completed' ? (
-                <Check size={14} strokeWidth={2} className="text-muted-foreground" />
+                <Check size={14} strokeWidth={2} className="text-modo-muted-foreground" />
               ) : (
-                <span className="size-2.5 rounded-full border border-muted-foreground" />
+                <span className="size-2.5 rounded-full border border-modo-muted-foreground" />
               )}
             </span>
             <span
               className={cn(
                 'min-w-0 truncate',
-                item.status === 'in_progress' ? 'weight-medium text-foreground' : 'text-muted-foreground',
-                item.status === 'pending' && 'text-foreground',
+                item.status === 'in_progress'
+                  ? 'weight-modo-medium text-modo-foreground'
+                  : 'text-modo-muted-foreground',
+                item.status === 'pending' && 'text-modo-foreground',
               )}
             >
               {item.content}

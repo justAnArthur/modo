@@ -29,9 +29,9 @@ export function PaneSection({
   const id = useId()
   return (
     <section aria-labelledby={id} className="flex flex-col">
-      <div className="flex h-9 items-center gap-2 px-2 text-caption text-muted-foreground">
+      <div className="flex h-9 items-center gap-2 px-2 text-modo-caption text-modo-muted-foreground">
         {/* Not a heading: the docs' table of contents collects every h1–h3 on the page. */}
-        <span id={id} className="min-w-0 truncate weight-medium text-foreground">
+        <span id={id} className="min-w-0 truncate weight-modo-medium text-modo-foreground">
           {title}
         </span>
         {meta && <span className="min-w-0 truncate tabular-nums">{meta}</span>}
