@@ -169,7 +169,7 @@ const compat = [
   `@layer theme {\n  :root {\n${Object.keys(DERIVED_RADII)
     .map(name => `    --modo-ui-radius-${name}: var(--radius-${name});`)
     .join('\n')}\n  }\n}`,
-  legacyName(read('docs/elements.css')),
+  legacyName(read('docs/theme/elements.css')),
   '/* The helper classes under their 3.x names (base.css draws them as `.modo-scroll-fade`, `.modo-scrollbar-hide` …). */',
   ...legacyHelperRules(base),
 ].join('\n\n')

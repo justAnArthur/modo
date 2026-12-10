@@ -7,6 +7,12 @@
  * theme keeps them. A host on compat.css already has them under their 3.x
  * values: it loads docs/chrome.css alone, never this file (the two would be
  * a cycle).
+ *
+ * It lives in docs/theme/, not beside docs/index.ts: modo loads every stylesheet
+ * in a shell slot's folder (`@justanarthur/modo-ui/docs#Button` and the other
+ * slots), so a file there would reach every docs site using the chrome, and on
+ * a host whose own theme feeds the `--modo-ui-*` tokens from these names, both
+ * sides would be a cycle and resolve to nothing.
  */
 
 @import "./elements.css";
