@@ -64,14 +64,14 @@ function themeSnapshot(): string {
  */
 function colorTiles(vars: Var[]) {
   const colors = vars.filter(v => colorValue(v.name, resolved(v.name, v.value)) !== null)
-  const byName = new Map(colors.map(v => [v.name, v]))
-  const partner = (name: string) => byName.get(name === '--background' ? '--foreground' : `${name}-foreground`)
-  const partners = new Set(colors.map(v => partner(v.name)?.name))
-  const tiles = new Map(colors.filter(v => !partners.has(v.name)).map(v => [v.name, { v, fg: partner(v.name) }]))
+  const byKey = new Map(colors.map(v => [v.key, v]))
+  const partner = (key: string) => byKey.get(key === '--background' ? '--foreground' : `${key}-foreground`)
+  const partners = new Set(colors.map(v => partner(v.key)?.key))
+  const tiles = new Map(colors.filter(v => !partners.has(v.key)).map(v => [v.key, { v, fg: partner(v.key) }]))
   return {
     theme: THEME.map(col => col.flatMap(n => tiles.get(n) ?? [])),
-    custom: families([...tiles.values()].filter(t => !THEME_NAMES.has(t.v.name))),
-    other: vars.filter(v => !byName.has(v.name)),
+    custom: families([...tiles.values()].filter(t => !THEME_NAMES.has(t.v.key))),
+    other: vars.filter(v => !byKey.has(v.key)),
   }
 }
 
@@ -93,10 +93,10 @@ export function ColorGroups({ vars, all }: { vars: Var[]; all: Var[] }) {
  * siblings share loose columns. Long families wrap every MAX_STACK tiles.
  */
 function families(tiles: Tile[]): Tile[][] {
-  const names = tiles.map(t => t.v.name)
+  const names = tiles.map(t => t.v.key)
   const key = (n: string) => (names.some(o => o.startsWith(`${n}-`)) ? n : n.slice(0, n.lastIndexOf('-')))
   const byKey = new Map<string, Tile[]>()
-  for (const t of tiles) byKey.set(key(t.v.name), [...(byKey.get(key(t.v.name)) ?? []), t])
+  for (const t of tiles) byKey.set(key(t.v.key), [...(byKey.get(key(t.v.key)) ?? []), t])
   const loose = [...byKey.values()].filter(f => f.length === 1).flat()
   return [...[...byKey.values()].filter(f => f.length > 1), loose].flatMap(chunk)
 }

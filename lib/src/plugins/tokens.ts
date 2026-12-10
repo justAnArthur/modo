@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
-import { buildGroup, GROUPS, type Group, parseTokenFile } from '../lib/css'
+import { buildGroup, GROUPS, type Group, parseCss, parseTokenFile, tokenNamespace } from '../lib/css'
 import { tokenPath } from '../lib/paths'
 import { cap } from '../lib/text'
 import { loadModoConfig } from '../node/config-loader'
@@ -32,7 +32,9 @@ function readTokens(dir: string): Tokens {
     .sort()
     .filter(f => f.endsWith('.css'))
     .map(f => resolve(dir, f))
-  const all = cssFiles.flatMap(file => parseTokenFile(readFileSync(file, 'utf8'), file.slice(dir.length + 1)))
+  const sources = cssFiles.map(file => ({ file: file.slice(dir.length + 1), css: readFileSync(file, 'utf8') }))
+  const namespace = tokenNamespace(sources.flatMap(({ css }) => parseCss(css).map(v => v.name)))
+  const all = sources.flatMap(({ file, css }) => parseTokenFile(css, file, namespace))
   const groups = GROUPS.map(g =>
     buildGroup(
       g,

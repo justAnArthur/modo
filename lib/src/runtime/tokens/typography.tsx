@@ -28,18 +28,22 @@ function role(v: Var): Role {
 }
 
 function roles(all: Var[]) {
-  const elements = (Object.keys(TYPE_ROLES) as TypeRole[]).filter(e => all.some(v => v.name === `--font-size-${e}`))
-  const vars = all.filter(v => !ROLE_TOKEN.test(v.name))
+  // The element roles are modo's contract: the token files, or the page (a system whose own names are namespaced
+  // sets them in its docs stylesheet).
+  const elements = (Object.keys(TYPE_ROLES) as TypeRole[]).filter(
+    e => all.some(v => v.key === `--font-size-${e}`) || resolved(`--font-size-${e}`) !== '',
+  )
+  const vars = all.filter(v => !ROLE_TOKEN.test(v.key))
   const of = (r: Role) => vars.filter(v => role(v) === r)
   const weights = of('weight')
   const sizes = byLength(of('size'))
   /** A size's own weight, when the system pairs them (`--text-h1-weight`). */
-  const weightOf = (size: Var) => weights.find(w => w.name === `${size.name}-weight`)
+  const weightOf = (size: Var) => weights.find(w => w.key === `${size.key}-weight`)
   /** A size's own line-height: `--leading-x` / `--line-height-x` for `--text-x`, or Tailwind's `--text-x--line-height`. */
   const leadingOf = (size: Var) => {
-    const step = size.name.replace(SIZE_PREFIX, '')
-    const names = [`--leading-${step}`, `--line-height-${step}`, `${size.name}--line-height`]
-    return vars.find(v => names.includes(v.name))
+    const step = size.key.replace(SIZE_PREFIX, '')
+    const keys = [`--leading-${step}`, `--line-height-${step}`, `${size.key}--line-height`]
+    return vars.find(v => keys.includes(v.key))
   }
   const leadings = new Set(sizes.map(leadingOf))
   return {

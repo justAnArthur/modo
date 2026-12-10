@@ -1,5 +1,7 @@
 export interface ParsedVar {
   name: string
+  /** The name without the host's namespace (`--modo-ui-text-title` → `--text-title`), which the pages classify by. */
+  key: string
   value: string
   group: GroupName
   /** Set when the declaring block only applies in dark mode (`.dark`, `prefers-color-scheme: dark`). */
@@ -68,16 +70,17 @@ const EXACT_TO_GROUP: Record<string, GroupName> = {
   '--font': 'typography',
 }
 
-export function parseCss(src: string): ParsedVar[] {
+export function parseCss(src: string, namespace = '--'): ParsedVar[] {
   const cleaned = stripComments(src)
   const dark = darkBlocks(cleaned)
   const out: ParsedVar[] = []
   // A declaration ends at `;` or, for the last one in a block, at `}`.
   for (const m of cleaned.matchAll(/(--[a-zA-Z0-9_-]+)\s*:\s*([^;}]+)/g)) {
     const name = m[1]!
+    const key = unprefixed(name, namespace)
     const value = m[2]!.trim()
     const inDark = dark.some(([start, end]) => m.index > start && m.index < end)
-    out.push({ name, value, group: prefixGroup(name) ?? 'colors', ...(inDark && { scheme: 'dark' as const }) })
+    out.push({ name, key, value, group: prefixGroup(key) ?? 'colors', ...(inDark && { scheme: 'dark' as const }) })
   }
   return out
 }
@@ -88,11 +91,29 @@ export function parseCss(src: string): ParsedVar[] {
  * another group goes there (`--radius-sm` in `colors.css`). Any other file
  * groups by prefix alone.
  */
-export function parseTokenFile(src: string, fileName: string): ParsedVar[] {
+export function parseTokenFile(src: string, fileName: string, namespace = '--'): ParsedVar[] {
   const base = fileName.replace(/\.css$/i, '').toLowerCase()
   const owner = GROUPS.find(g => g === base)
-  return parseCss(src).map(v => (owner ? { ...v, group: prefixGroup(v.name) ?? owner } : v))
+  return parseCss(src, namespace).map(v => (owner ? { ...v, group: prefixGroup(v.key) ?? owner } : v))
 }
+
+/**
+ * The prefix every token of a host shares, up to a dash (`--modo-ui-` for a
+ * system that names its tokens `--modo-ui-*`); `--` when they share none. The
+ * pages read the names without it, so a namespaced system still shows its
+ * theme schema, its type scale with its leadings and its groups.
+ */
+export function tokenNamespace(names: string[]): string {
+  if (names.length === 0) return '--'
+  let common = names[0]!
+  for (const name of names) while (!name.startsWith(common)) common = common.slice(0, -1)
+  const namespace = common.slice(0, common.lastIndexOf('-') + 1)
+  // A shared group prefix (`--radius-` across a radius-only set) is a group, not a namespace.
+  return namespace.length > 2 && !(namespace in PREFIX_TO_GROUP) ? namespace : '--'
+}
+
+const unprefixed = (name: string, namespace: string) =>
+  namespace !== '--' && name.startsWith(namespace) ? `--${name.slice(namespace.length)}` : name
 
 /** The [open, close] offsets of every block that only applies in dark mode. */
 function darkBlocks(src: string): Array<[number, number]> {
@@ -176,11 +197,11 @@ function resolveRef(value: string, byName: Map<string, string>, seen = new Set<s
   return resolveRef(next, byName, seen)
 }
 
-function buildSwatch(group: GroupName, { name, value }: ParsedVar): Swatch | undefined {
+function buildSwatch(group: GroupName, { key, value }: ParsedVar): Swatch | undefined {
   if (group === 'colors') return undefined
   if (group === 'spacing' || group === 'radius') return lengthSwatch(value)
   if (group === 'motion') return durationSwatch(value) ?? lengthSwatch(value)
-  return typographySwatch(name, value)
+  return typographySwatch(key, value)
 }
 
 // By name first: `--font-weight-bold: 700` and `--leading-tight: 1.25` are
