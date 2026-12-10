@@ -17,6 +17,8 @@ interface TabsContextValue {
   selectedValue: string | undefined
   /** The first tab's value: selected while nothing else is. */
   setFallback: Dispatch<SetStateAction<string | undefined>>
+  /** The id of the tab with this value, the same on the server and the client: its panel's `aria-labelledby` points at it before Base UI wires the pair. */
+  tabId: (value: string) => string
 }
 
 interface TabsListContextValue {

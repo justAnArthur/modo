@@ -45,7 +45,7 @@ const TabItem = forwardRef<HTMLButtonElement, TabItemProps>(
     const own = useRef<HTMLButtonElement>(null)
     const mergedRef = useMergeRefs<HTMLButtonElement>(own, ref)
     const index = useRowIndex()
-    const { variant, activeLabel, selectedValue } = useTabs('Tabs.Item')
+    const { variant, activeLabel, selectedValue, tabId } = useTabs('Tabs.Item')
     const { registerTab, hoveredIndex, setOptimisticIndex } = useTabsList()
     const shape = useShape()
     const size = useSize()
@@ -75,6 +75,8 @@ const TabItem = forwardRef<HTMLButtonElement, TabItemProps>(
           onClick?.(e)
         }}
         ref={mergedRef}
+        // The id its panel's `aria-labelledby` names (see Tabs).
+        id={tabId(value)}
         value={value}
         render={link}
         nativeButton={link === undefined}
