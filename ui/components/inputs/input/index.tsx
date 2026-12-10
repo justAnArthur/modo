@@ -152,6 +152,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       onSelect,
       size,
       className,
+      id,
       ...props
     },
     ref,
@@ -174,6 +175,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {/* On its own a plain input; inside a Field.Root it joins the field's wiring. */}
         <Field.Control
           ref={mergeRefs(inputRef, ref) as Ref<HTMLElement>}
+          // Inside a Field.Root, Base UI renders its own id until an effect
+          // registers this one, so server HTML would leave a label's `for`
+          // dangling. On the render element the given id wins from the start.
+          render={id === undefined ? undefined : <input id={id} />}
           type={type}
           onSelect={e => {
             keepSelection(e.currentTarget)
