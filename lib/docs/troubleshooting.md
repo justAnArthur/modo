@@ -48,8 +48,8 @@ Fix the source and save; dev rebuilds.
 
 | Message | Meaning |
 | --- | --- |
-| `warning: typescript (>=5 <7) is not installed: …` | modo reads items with its plain parser. Add `typescript` to your devDependencies for re-exported items, `{@inheritDoc}` and props from other types. See [items.md](./items.md#without-typescript). |
-| `warning: typescript 7.x has no JavaScript compiler API …` | TypeScript 7 (the native port) dropped the API modo reads items with, so modo uses its plain parser. For re-exported items, `{@inheritDoc}` and props from other types, use `typescript` 5 or 6 where modo runs. See [items.md](./items.md#without-typescript). |
+| `warning: typescript (>=5 <7) is not installed: …` / `typescript could not be loaded (…)` | modo reads items with its plain parser. Add `typescript` to your devDependencies for re-exported items, `{@inheritDoc}` and props from other types. See [items.md](./items.md#without-typescript). |
+| `warning: typescript 7.x has no JavaScript compiler API …` | TypeScript 7 (the native port) dropped the API modo reads items with, so modo uses its plain parser. For re-exported items, `{@inheritDoc}` and props from other types, the project's `typescript` must be 5 or 6: under TypeScript 7 there is no way yet to give modo an older one. See [items.md](./items.md#without-typescript). |
 | `warning: <tier>/<id>: No type literal found on parameter` | Plain parser only: no props type found, so there's no props table. An item with no props at all gets this too; it is harmless. |
 | `warning: <tier>/<id>: Could not find object type literal` | Plain parser only: the props type is a name that isn't an `interface` or object `type` in the same file. Install `typescript`, or declare it in `index.tsx`. See [items.md](./items.md#props). |
 | `warning: <tier>/<id>: No \`export default\` found` | The parser found no `export default`. |

@@ -49,8 +49,11 @@ export async function createDocsService(
   let mod: unknown
   try {
     mod = await load()
-  } catch {
-    return { service: null, reason: 'typescript (>=5 <7) is not installed' }
+  } catch (err) {
+    const code = (err as { code?: unknown }).code
+    if (code === 'ERR_MODULE_NOT_FOUND' || code === 'MODULE_NOT_FOUND')
+      return { service: null, reason: 'typescript (>=5 <7) is not installed' }
+    return { service: null, reason: `typescript could not be loaded (${(err as Error).message})` }
   }
   const api = compilerApi(mod)
   if (typeof api === 'string') return { service: null, reason: api }
@@ -62,8 +65,9 @@ export async function createDocsService(
 function compilerApi(mod: unknown): typeof TS | string {
   const api = ((mod as { default?: unknown }).default ?? mod) as Partial<typeof TS>
   if (typeof api.createLanguageService === 'function' && api.sys) return api as typeof TS
-  const version = typeof api.version === 'string' ? api.version : 'unknown'
-  return `typescript ${version} has no JavaScript compiler API (TypeScript 7 dropped it; modo needs typescript >=5 <7 for it)`
+  const version = typeof api.version === 'string' ? api.version : undefined
+  const why = Number(version?.split('.')[0]) >= 7 ? 'TypeScript 7 dropped it; ' : ''
+  return `typescript${version ? ` ${version}` : ''} has no JavaScript compiler API (${why}modo needs typescript >=5 <7 for it)`
 }
 
 interface Docs extends DocComment {

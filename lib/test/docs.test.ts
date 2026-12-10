@@ -401,8 +401,22 @@ describe('without the compiler API', () => {
   })
 
   test('typescript not installed: no service', async () => {
-    const result = await create({ root: HOST }, () => Promise.reject(new Error("Cannot find package 'typescript'")))
+    const missing = Object.assign(new Error("Cannot find package 'typescript'"), { code: 'ERR_MODULE_NOT_FOUND' })
+    const result = await create({ root: HOST }, () => Promise.reject(missing))
     expect(result).toEqual({ service: null, reason: 'typescript (>=5 <7) is not installed' })
+  })
+
+  test('a typescript that fails to load: no service, and the reason carries the error', async () => {
+    const result = await create({ root: HOST }, () => Promise.reject(new SyntaxError('Unexpected token')))
+    expect(result).toEqual({ service: null, reason: 'typescript could not be loaded (Unexpected token)' })
+  })
+
+  test('a module without the API and without a version is not blamed on TypeScript 7', async () => {
+    const result = await create({ root: HOST }, async () => ({ default: {} }))
+    expect(result).toEqual({
+      service: null,
+      reason: 'typescript has no JavaScript compiler API (modo needs typescript >=5 <7 for it)',
+    })
   })
 
   test('a later run with the compiler API still gets a service', async () => {
