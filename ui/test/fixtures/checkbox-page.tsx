@@ -23,6 +23,12 @@ createRoot(document.getElementById('root')!).render(
         description="See records and reports"
       />
       <Switch label={<b>Sync</b>} description="Keep the car in step" />
+      <p id="hint">Applies to every car</p>
+      <Checkbox label="Apples" aria-label="Pick apples" description="Fruit" aria-describedby="hint" />
+      <Checkbox aria-label="Select row" aria-describedby="hint" />
+      <Checkbox.Group>
+        <Checkbox aria-label="Unlabelled row" />
+      </Checkbox.Group>
     </div>
   </div>,
 )

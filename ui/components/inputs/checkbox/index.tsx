@@ -328,6 +328,7 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
       value,
       size,
       className,
+      'aria-describedby': describedBy,
       ...props
     },
     ref,
@@ -408,6 +409,7 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
           name={name}
           required={required}
           value={value}
+          aria-describedby={describedBy}
           {...hover}
           className={cn(
             'relative inline-flex shrink-0 cursor-pointer outline-none',
@@ -432,8 +434,9 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
         role="checkbox"
         aria-checked={indeterminate ? 'mixed' : checked}
         aria-disabled={disabled || undefined}
-        aria-labelledby={labelId}
-        aria-describedby={description ? descriptionId : undefined}
+        // A consumer's own name wins, as `aria-label` did when it carried the label.
+        aria-labelledby={label === undefined || props['aria-label'] ? undefined : labelId}
+        aria-describedby={[description && descriptionId, describedBy].filter(Boolean).join(' ') || undefined}
         onClick={onToggle}
         {...hover}
         onMouseDown={focusRowOnPress}
@@ -477,7 +480,7 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>(
         </CheckboxPrimitive.Root>
 
         {description ? (
-          <span className={`flex min-w-0 items-center ${sizeClasses.control}`}>{labelText}</span>
+          <span className={cn('flex min-w-0 items-center', compact ? 'min-h-7' : 'min-h-9')}>{labelText}</span>
         ) : (
           labelText
         )}

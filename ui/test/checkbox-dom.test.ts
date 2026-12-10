@@ -33,18 +33,38 @@ describe('Checkbox and Switch labels', () => {
   )
 
   test(
+    "a consumer's aria-label and aria-describedby still apply",
+    () =>
+      withPage(true, async page => {
+        const describedBy = (name: string) =>
+          page.getByRole('checkbox', { name, exact: true }).evaluate(el =>
+            (el.getAttribute('aria-describedby') ?? '')
+              .split(' ')
+              .map(id => document.getElementById(id)?.textContent)
+              .join(' | '),
+          )
+        expect(await describedBy('Pick apples')).toBe('Fruit | Applies to every car')
+        expect(await describedBy('Select row')).toBe('Applies to every car')
+        await expect(page.getByRole('checkbox', { name: 'Unlabelled row', exact: true }).count()).resolves.toBe(1)
+      }),
+    TEST_TIMEOUT,
+  )
+
+  test(
     'the box sits centred on the label line, the description under the label',
     () =>
       withPage(true, async page => {
         const row = page.getByRole('checkbox', { name: 'Read records' })
         const [box, label, description] = await Promise.all([
           row.locator('[aria-hidden]').first().boundingBox(),
-          page.getByText('Read', { exact: false }).first().boundingBox(),
+          page.locator(`[id="${await row.getAttribute('aria-labelledby')}"]`).boundingBox(),
           page.getByText('See records and reports').boundingBox(),
         ])
         const mid = (b: { y: number; height: number }) => b.y + b.height / 2
         expect(Math.abs(mid(box!) - mid(label!))).toBeLessThan(2)
+        // The description starts right under the label's control-height line: no row gap.
         expect(description!.y).toBeGreaterThan(label!.y + label!.height)
+        expect(Math.abs(description!.y - (mid(box!) + 18))).toBeLessThan(1)
         expect(Math.abs(description!.x - label!.x)).toBeLessThan(1)
       }),
     TEST_TIMEOUT,
