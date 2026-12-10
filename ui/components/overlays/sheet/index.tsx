@@ -129,7 +129,7 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
       <DrawerPrimitive.Portal container={portal}>
         <DrawerPrimitive.Backdrop
           render={<motion.div style={{ opacity: morph.progress }} />}
-          className={cn(inset, 'inset-0 z-50 bg-scrim')}
+          className={cn(inset, 'inset-0 z-50 bg-modo-scrim')}
         />
         {/* The viewport carries Base UI's swipe handling. */}
         <DrawerPrimitive.Viewport className={cn(inset, 'inset-0 z-50')}>
@@ -145,7 +145,7 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
               // offset only moves top and bottom sheets) and springs back on
               // release; Base UI drops the transition while a swipe is live.
               '[transform:translate(var(--drawer-swipe-movement-x),calc(var(--drawer-snap-point-offset)_+_var(--drawer-swipe-movement-y)))]',
-              'transition-[transform] duration-slow',
+              'transition-[transform] duration-modo-slow',
               popupClassName,
             )}
           >
@@ -154,7 +154,7 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
               lift="panel"
               className={cn('flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6', edge && 'pt-3', className)}
             >
-              {edge && <div aria-hidden className="mx-auto h-1 w-10 shrink-0 rounded-full bg-overlay/16" />}
+              {edge && <div aria-hidden className="mx-auto h-1 w-10 shrink-0 rounded-full bg-modo-overlay/16" />}
               {children}
             </PopupSurface>
           </DrawerPrimitive.Popup>
@@ -171,7 +171,7 @@ const SheetIndent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>((
     <DrawerPrimitive.Indent
       ref={ref}
       className={cn(
-        'origin-top transition-[transform] duration-slow data-[active]:scale-[0.96] data-[active]:overflow-hidden',
+        'origin-top transition-[transform] duration-modo-slow data-[active]:scale-[0.96] data-[active]:overflow-hidden',
         INDENT_RADIUS[shape.variant],
         className,
       )}

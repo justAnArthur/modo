@@ -275,7 +275,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
                 {...props}
               >
                 <SelectionBackgrounds blocks={blocks} />
-                {checkedRect && <GooIndicator rect={checkedRect} className={cn('bg-active', POPUP_SHAPE.bg)} />}
+                {checkedRect && <GooIndicator rect={checkedRect} className={cn('bg-modo-active', POPUP_SHAPE.bg)} />}
                 <FluidHoverHighlight hover={hover} from={checkedRect} className={POPUP_SHAPE.bg} />
                 <FocusRing rect={focus.focusRect} className={POPUP_SHAPE.focusRing} />
                 {rows.content}

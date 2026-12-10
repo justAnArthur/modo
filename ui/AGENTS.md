@@ -17,10 +17,10 @@ is specific to this package.
 
 ## where things live
 
-- `tokens/*.css` — colors (`light-dark()`), typography (`--text-*`, `--leading-*`, `--weight-*`), motion
-  (`--duration-*`), radius, spacing. The surface ladder and shadows are in `primitives/systems/surface/surface.css`.
-- `uno.config.ts` — the utilities over the tokens (`text-<role>`, `weight-*`, `duration-<tier>`,
-  `bg-surface-N`, `shadow-surface-N`, `rounded-box|glyph|pill|focus-ring|pill-focus-ring|shell|pill-shell`). `lib/utils.ts` — `cn`, which knows them: its class groups live in `lib/cn/config.ts`; after changing them run
+- `tokens/*.css` — colors (`light-dark()`), typography (`--modo-ui-text-*`, `--modo-ui-leading-*`, `--modo-ui-weight-*`), motion
+  (`--modo-ui-duration-*`), radius, spacing. The surface ladder and shadows are in `primitives/systems/surface/surface.css`.
+- `uno.config.ts` — the utilities over the tokens (`text-modo-<role>`, `weight-modo-*`, `duration-modo-<tier>`,
+  `bg-modo-surface-N`, `shadow-modo-surface-N`, `rounded-modo-box|glyph|pill|focus-ring|pill-focus-ring|shell|pill-shell`). `lib/utils.ts` — `cn`, which knows them: its class groups live in `lib/cn/config.ts`; after changing them run
   `bun run gen:cn` (the test fails on stale `lib/cn/tables.js`).
 - `lib/` — the shared systems: `springs` (+ `springEnter`), `size-context` (+ the pure `size-scale`),
   `shape-context` (+ the pure `shape-classes`), `surface-*` (+ `useLift`), `use-fluid-hover` +
@@ -54,8 +54,8 @@ is specific to this package.
 - **Compose before you create.** Most asks are an existing item or a composition of them; wrap a shipped
   item instead of forking it.
 - **Behavior from Base UI, look from the systems.** Never hand-roll focus, dismissal or positioning.
-- **Tokens only.** `text-<role>`, `weight-*`, `bg-surface-N` via `SURFACE_BG[level]`, `bg-hover` /
-  `bg-active`, `useShape()`, `useSize()`, `spring.*` / `duration-<tier>`. Two text colors. No `font-*`
+- **Tokens only.** `text-modo-<role>`, `weight-modo-*`, `bg-modo-surface-N` via `SURFACE_BG[level]`, `bg-modo-hover` /
+  `bg-modo-active`, `useShape()`, `useSize()`, `spring.*` / `duration-modo-<tier>`. Two text colors. No `font-*`
   weights, no uppercase, no letter-spacing, no arbitrary visual values.
 - **Motion has a source.** One fluid hover highlight per list; a `GooIndicator` for anything that
   travels; `useMorph` + `MorphSurface` for any new overlay; `useReduceMotion()` wherever you drive motion.

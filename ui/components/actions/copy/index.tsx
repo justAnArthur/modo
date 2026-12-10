@@ -59,10 +59,10 @@ const DISC_RECT = inLayer((GLYPH - DISC) / 2, DISC, DISC / 2)
 
 // Literal per state so the class extractor sees each one. The disc's tint is
 // the layer's opacity, applied after the goo filter, which needs opaque shapes.
-const TONE_BG = { copied: 'bg-status-success', error: 'bg-status-error' }
-const TONE_TEXT = { copied: 'text-status-success', error: 'text-status-error' }
+const TONE_BG = { copied: 'bg-modo-status-success', error: 'bg-modo-status-error' }
+const TONE_TEXT = { copied: 'text-modo-status-success', error: 'text-modo-status-error' }
 const CHECK_STROKE: Record<'icon' | 'button', string> = {
-  icon: '[&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-fast group-hover:[&_svg]:stroke-[2]',
+  icon: '[&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-modo-fast group-hover:[&_svg]:stroke-[2]',
   button: '[&_svg]:stroke-[2]',
 }
 
@@ -143,7 +143,7 @@ function CopyGlyph({
             <CopyIcon
               size={14}
               strokeWidth={1.5}
-              className="transition-[stroke-width] duration-fast group-hover:stroke-[2]"
+              className="transition-[stroke-width] duration-modo-fast group-hover:stroke-[2]"
             />
           </motion.span>
         ) : (
@@ -235,17 +235,17 @@ interface CopyBaseProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
 type CopyProps = CopyBaseProps &
   ({ variant?: Exclude<CopyVariant, 'chip'>; value: string } | { variant: 'chip'; value?: string })
 
-// The chip's fill: `bg-muted` in light, and in dark three surface steps above the
+// The chip's fill: `bg-modo-muted` in light, and in dark three surface steps above the
 // substrate, so it still reads inside a Card or Dialog. Literal per level for the extractor.
 const DARK_CHIP_BG: Record<number, string> = {
-  1: 'dark:bg-surface-1',
-  2: 'dark:bg-surface-2',
-  3: 'dark:bg-surface-3',
-  4: 'dark:bg-surface-4',
-  5: 'dark:bg-surface-5',
-  6: 'dark:bg-surface-6',
-  7: 'dark:bg-surface-7',
-  8: 'dark:bg-surface-8',
+  1: 'dark:bg-modo-surface-1',
+  2: 'dark:bg-modo-surface-2',
+  3: 'dark:bg-modo-surface-3',
+  4: 'dark:bg-modo-surface-4',
+  5: 'dark:bg-modo-surface-5',
+  6: 'dark:bg-modo-surface-6',
+  7: 'dark:bg-modo-surface-7',
+  8: 'dark:bg-modo-surface-8',
 }
 
 /**
@@ -391,7 +391,7 @@ const Copy = forwardRef<HTMLElement, CopyProps>(
         <span
           ref={ref as Ref<HTMLSpanElement>}
           className={cn(
-            'relative inline-flex rounded-box bg-muted',
+            'relative inline-flex rounded-modo-box bg-modo-muted',
             DARK_CHIP_BG[chipLevel],
             disabled && 'opacity-50 pointer-events-none',
             className,
@@ -405,19 +405,22 @@ const Copy = forwardRef<HTMLElement, CopyProps>(
             disabled={disabled}
             aria-label={ariaLabel}
             className={cn(
-              'group relative inline-flex cursor-pointer select-none items-center gap-1 rounded-box px-1 py-0.5 text-foreground outline-none',
-              'focus-visible:ring-1 focus-visible:ring-focus-ring',
+              'group relative inline-flex cursor-pointer select-none items-center gap-1 rounded-modo-box px-1 py-0.5 text-modo-foreground outline-none',
+              'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
             )}
           >
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-box bg-hover opacity-0 transition-opacity duration-fast group-hover:opacity-100"
+              className="pointer-events-none absolute inset-0 rounded-modo-box bg-modo-hover opacity-0 transition-opacity duration-modo-fast group-hover:opacity-100"
             />
-            <span ref={textRef} className={cn('relative font-mono', compact ? 'text-caption-compact' : 'text-caption')}>
+            <span
+              ref={textRef}
+              className={cn('relative font-modo-mono', compact ? 'text-modo-caption-compact' : 'text-modo-caption')}
+            >
               {children ?? value}
             </span>
             {!ariaLabel && <span className="sr-only">, {words.copy}</span>}
-            <span className="relative text-muted-foreground transition-colors duration-fast group-hover:text-foreground">
+            <span className="relative text-modo-muted-foreground transition-colors duration-modo-fast group-hover:text-modo-foreground">
               <CopyGlyph status={status} copyCount={copyCount} variant="icon" CopyIcon={CopyIcon} />
             </span>
           </button>
@@ -452,8 +455,8 @@ const Copy = forwardRef<HTMLElement, CopyProps>(
               disabled={disabled}
               aria-label={name}
               className={cn(
-                'group inline-flex shrink-0 cursor-pointer items-center justify-center text-muted-foreground outline-none transition-colors duration-fast',
-                'hover:bg-hover hover:text-foreground active:bg-active focus-visible:ring-1 focus-visible:ring-focus-ring',
+                'group inline-flex shrink-0 cursor-pointer items-center justify-center text-modo-muted-foreground outline-none transition-colors duration-modo-fast',
+                'hover:bg-modo-hover hover:text-modo-foreground active:bg-modo-active focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
                 shape.button,
                 compact ? 'size-7' : 'size-9',
               )}
@@ -470,11 +473,11 @@ const Copy = forwardRef<HTMLElement, CopyProps>(
       variant === 'button' ? (
         <span
           className={cn(
-            'shrink-0 flex items-center gap-1.5 px-1.5 transition-colors duration-fast',
+            'shrink-0 flex items-center gap-1.5 px-1.5 transition-colors duration-modo-fast',
             rowPy,
             sizeClasses.text,
-            'text-muted-foreground group-hover:text-foreground',
-            'weight-normal',
+            'text-modo-muted-foreground group-hover:text-modo-foreground',
+            'weight-modo-normal',
           )}
         >
           <CopyGlyph status={status} copyCount={copyCount} variant="button" CopyIcon={CopyIcon} />
@@ -487,7 +490,7 @@ const Copy = forwardRef<HTMLElement, CopyProps>(
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={status}
-                className={cn('col-start-1 row-start-1', status === 'error' && 'text-destructive')}
+                className={cn('col-start-1 row-start-1', status === 'error' && 'text-modo-destructive')}
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8, transition: spring.fast.exit }}
@@ -501,9 +504,9 @@ const Copy = forwardRef<HTMLElement, CopyProps>(
       ) : (
         <span
           className={cn(
-            'shrink-0 flex px-1.5 transition-colors duration-fast',
+            'shrink-0 flex px-1.5 transition-colors duration-modo-fast',
             rowPy,
-            'text-muted-foreground group-hover:text-foreground',
+            'text-modo-muted-foreground group-hover:text-modo-foreground',
           )}
         >
           <CopyGlyph status={status} copyCount={copyCount} variant="icon" CopyIcon={CopyIcon} />
@@ -513,14 +516,14 @@ const Copy = forwardRef<HTMLElement, CopyProps>(
     const valueElement = (
       <span
         className={cn(
-          'flex-1 min-w-0 text-left text-foreground font-mono select-none truncate',
+          'flex-1 min-w-0 text-left text-modo-foreground font-modo-mono select-none truncate',
           sizeClasses.text,
           rowPy,
           align === 'left' ? 'pl-1' : 'pl-0',
-          'weight-normal',
+          'weight-modo-normal',
         )}
       >
-        <mark className="bg-transparent text-foreground transition-colors duration-fast group-hover:bg-brand/20 group-hover:text-foreground">
+        <mark className="bg-transparent text-modo-foreground transition-colors duration-modo-fast group-hover:bg-modo-brand/20 group-hover:text-modo-foreground">
           {value}
         </mark>
       </span>
@@ -551,8 +554,8 @@ const Copy = forwardRef<HTMLElement, CopyProps>(
         }
         aria-labelledby={label ? `${buttonId} ${labelId}` : undefined}
         className={cn(
-          'group flex items-center w-full cursor-pointer outline-none transition-all duration-fast',
-          'focus-visible:ring-1 focus-visible:ring-focus-ring',
+          'group flex items-center w-full cursor-pointer outline-none transition-all duration-modo-fast',
+          'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           shape.input,
         )}
       >
@@ -573,10 +576,10 @@ const Copy = forwardRef<HTMLElement, CopyProps>(
           <span
             id={labelId}
             className={cn(
-              'text-muted-foreground',
+              'text-modo-muted-foreground',
               sizeClasses.text,
               align === 'left' ? 'pl-1' : 'pl-0',
-              'weight-normal',
+              'weight-modo-normal',
             )}
           >
             {label}

@@ -34,7 +34,7 @@ function useCrumbClasses() {
   const size = useSize()
   const shape = useShape()
   return cn(
-    'relative z-10 flex min-w-0 items-center whitespace-nowrap outline-none focus-visible:ring-1 focus-visible:ring-focus-ring',
+    'relative z-10 flex min-w-0 items-center whitespace-nowrap outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
     size.control,
     size.itemPx,
     size.text,
@@ -57,8 +57,8 @@ function Crumb({ item, current, index, hover }: CrumbProps) {
   const lit = current || hover.activeIndex === index
   const text = cn(
     classes,
-    'truncate transition-[color] duration-fast',
-    lit ? 'text-foreground' : 'text-muted-foreground',
+    'truncate transition-[color] duration-modo-fast',
+    lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
     interactive && 'cursor-pointer',
   )
 
@@ -87,7 +87,7 @@ function Separator() {
   const size = useSize()
   const Chevron = useIcon('chevron-right')
   return (
-    <li aria-hidden="true" className="flex shrink-0 items-center text-muted-foreground">
+    <li aria-hidden="true" className="flex shrink-0 items-center text-modo-muted-foreground">
       <Chevron size={size.icon} strokeWidth={1.5} />
     </li>
   )
@@ -119,8 +119,8 @@ function Overflow({
               aria-label={`${items.length} more`}
               className={cn(
                 classes,
-                'cursor-pointer transition-[color] duration-fast',
-                lit ? 'text-foreground' : 'text-muted-foreground',
+                'cursor-pointer transition-[color] duration-modo-fast',
+                lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
               )}
             />
           }

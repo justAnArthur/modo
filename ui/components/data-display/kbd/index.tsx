@@ -14,10 +14,10 @@ type KbdVariant = 'plain' | 'outline'
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const VARIANT: Record<KbdVariant, Record<SizeVariant, string>> = {
-  plain: { default: 'text-caption', compact: 'text-caption-compact' },
+  plain: { default: 'text-modo-caption', compact: 'text-modo-caption-compact' },
   outline: {
-    default: 'rounded-box border border-border bg-background px-1 text-micro',
-    compact: 'rounded-box border border-border bg-background px-1 text-micro-compact',
+    default: 'rounded-modo-box border border-modo-border bg-modo-background px-1 text-modo-micro',
+    compact: 'rounded-modo-box border border-modo-border bg-modo-background px-1 text-modo-micro-compact',
   },
 }
 
@@ -49,7 +49,7 @@ function Kbd({ children, variant = 'outline', size, className }: KbdProps) {
   return (
     <kbd
       className={cn(
-        'inline-flex shrink-0 items-center font-sans text-muted-foreground',
+        'inline-flex shrink-0 items-center font-modo-sans text-modo-muted-foreground',
         VARIANT[variant][ladder.variant],
         className,
       )}

@@ -107,8 +107,8 @@ const DropdownSubTrigger = forwardRef<HTMLDivElement, DropdownSubTriggerProps>(
               size={size.icon}
               strokeWidth={open ? 2 : 1.5}
               className={cn(
-                'ml-auto shrink-0 transition-[color,stroke-width] duration-fast',
-                open ? 'text-foreground' : 'text-muted-foreground',
+                'ml-auto shrink-0 transition-[color,stroke-width] duration-modo-fast',
+                open ? 'text-modo-foreground' : 'text-modo-muted-foreground',
               )}
             />
           </Menu.SubmenuTrigger>

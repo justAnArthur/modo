@@ -1,24 +1,26 @@
-:root {
-  /* Fluid Functionalism's corner token (upstream tokens/radius.css). */
-  --radius: 0.625rem;
+@layer theme {
+  :root {
+    /* Fluid Functionalism's corner token (upstream tokens/radius.css). */
+    --modo-ui-radius: 0.625rem;
 
-  /* Small-box corners between wind4's xs (2px) and md (6px) steps, read by
-     the `rounded-box|glyph` utility in preset.ts: checkbox squares and
-     keycaps, and the composer's stop glyph. */
-  --radius-box: 5px;
-  --radius-glyph: 3px;
+    /* Small-box corners between wind4's xs (2px) and md (6px) steps, read by
+       the `rounded-modo-box|glyph` utility in preset.ts: checkbox squares and
+       keycaps, and the composer's stop glyph. */
+    --modo-ui-radius-box: 5px;
+    --modo-ui-radius-glyph: 3px;
 
-  /* shape-context's steps off wind4's scale, read by `rounded-pill|focus-ring|
-     pill-focus-ring` in preset.ts: the pill mode's item corner, and the focus
-     ring 2px outside an item in each mode (item + 2, so it stays concentric).
-     test/shape-radii.test.ts holds shape-classes' numeric radii to them. */
-  --radius-pill: 20px;
-  --radius-focus-ring: 10px;
-  --radius-pill-focus-ring: 22px;
+    /* shape-context's steps off wind4's scale, read by `rounded-modo-pill|focus-ring|
+       pill-focus-ring` in preset.ts: the pill mode's item corner, and the focus
+       ring 2px outside an item in each mode (item + 2, so it stays concentric).
+       test/shape-radii.test.ts holds shape-classes' numeric radii to them. */
+    --modo-ui-radius-pill: 20px;
+    --modo-ui-radius-focus-ring: 10px;
+    --modo-ui-radius-pill-focus-ring: 22px;
 
-  /* A shell one spacing step around a container, concentric with it: the
-     container's corner (12px rounded, 24px pill) plus the inset, read by
-     `rounded-shell|pill-shell` (ShellCard). */
-  --radius-shell: calc(12px + var(--space-2));
-  --radius-pill-shell: calc(24px + var(--space-2));
+    /* A shell one spacing step around a container, concentric with it: the
+       container's corner (12px rounded, 24px pill) plus the inset, read by
+       `rounded-modo-shell|pill-shell` (ShellCard). */
+    --modo-ui-radius-shell: calc(12px + var(--modo-ui-space-2));
+    --modo-ui-radius-pill-shell: calc(24px + var(--modo-ui-space-2));
+  }
 }

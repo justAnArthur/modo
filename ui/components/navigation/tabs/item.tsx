@@ -97,8 +97,8 @@ const TabItem = forwardRef<HTMLButtonElement, TabItemProps>(
             size={size.icon}
             strokeWidth={lit ? 2 : 1.5}
             className={cn(
-              'shrink-0 transition-[color,stroke-width] duration-fast',
-              lit ? 'text-foreground' : 'text-muted-foreground',
+              'shrink-0 transition-[color,stroke-width] duration-modo-fast',
+              lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
             )}
           />
         )}

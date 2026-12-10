@@ -11,13 +11,13 @@ const tokens: Record<string, string> = {
     Object.entries(uno.config.theme.radius ?? {}).map(([key, value]) => [`--radius-${key}`, value]),
   ),
   ...Object.fromEntries(
-    [...radiusCss.matchAll(/(--radius-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]),
+    [...radiusCss.matchAll(/(--modo-ui-radius-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]),
   ),
 }
 
 async function px(className: string) {
   const { css } = await uno.generate(className, { preflights: false })
-  const token = css.match(/border-radius:var\((--radius-[\w-]+)\)/)?.[1] ?? ''
+  const token = css.match(/border-radius:var\((--(?:modo-ui-)?radius-[\w-]+)\)/)?.[1] ?? ''
   const value = tokens[token] ?? ''
   return value.endsWith('rem') ? Number.parseFloat(value) * 16 : Number.parseFloat(value)
 }

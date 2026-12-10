@@ -47,8 +47,8 @@ With `onValueChange` and no `defaultValue`, the group starts empty and reports e
 its content (`aria-labelledby`).
 
 <Radio.Group defaultValue="pro">
-  <Radio value="free" label={<span className="flex gap-2">Free <span className="text-muted-foreground">$0</span></span>} />
-  <Radio value="pro" label={<span className="flex gap-2">Pro <span className="text-muted-foreground">$12 / month</span></span>} />
+  <Radio value="free" label={<span className="flex gap-2">Free <span className="text-modo-muted-foreground">$0</span></span>} />
+  <Radio value="pro" label={<span className="flex gap-2">Pro <span className="text-modo-muted-foreground">$12 / month</span></span>} />
 </Radio.Group>
 
 # Bare
@@ -64,8 +64,8 @@ A `Radio` without a `label` is just the circle, picked by its `value`. Lay bare 
     <div key={value} className="flex items-start gap-2.5">
       <Radio id={`ship-${value}`} value={value} className="mt-0.5" />
       <label htmlFor={`ship-${value}`} className="flex flex-col gap-1 cursor-pointer">
-        <span className="text-body text-foreground text-trim">{title}</span>
-        <span className="text-caption text-muted-foreground">{note}</span>
+        <span className="text-modo-body text-modo-foreground text-trim">{title}</span>
+        <span className="text-modo-caption text-modo-muted-foreground">{note}</span>
       </label>
     </div>
   ))}

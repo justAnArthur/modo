@@ -136,8 +136,8 @@ const DropdownShortcut = forwardRef<HTMLElement, DropdownShortcutProps>(({ class
     <kbd
       ref={ref}
       className={cn(
-        'ml-auto shrink-0 pl-4 font-sans text-muted-foreground',
-        compact ? 'text-caption-compact' : 'text-caption',
+        'ml-auto shrink-0 pl-4 font-modo-sans text-modo-muted-foreground',
+        compact ? 'text-modo-caption-compact' : 'text-modo-caption',
         className,
       )}
       {...props}
@@ -243,7 +243,7 @@ const MenuRow = forwardRef<HTMLDivElement, MenuRowProps>(
     const itemClassName = cn(
       rowClasses({ size, shape: POPUP_SHAPE, lit, disabled }),
       inset && INSET_PX[size.variant],
-      freeform && ['min-w-0', FREEFORM_SVG[size.variant], isChecked ? 'weight-semibold' : 'weight-normal'],
+      freeform && ['min-w-0', FREEFORM_SVG[size.variant], isChecked ? 'weight-modo-semibold' : 'weight-modo-normal'],
       className,
     )
 

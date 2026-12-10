@@ -194,9 +194,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           aria-invalid={box.invalid || undefined}
           className={cn(
             // min-w-0: the adornments take their width first, the text the rest.
-            'w-full min-w-0 rounded-none bg-transparent text-foreground placeholder:text-muted-foreground outline-none font-[inherit]',
+            'w-full min-w-0 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none font-[inherit]',
             sizeClasses.text,
-            'weight-normal',
+            'weight-modo-normal',
           )}
           {...props}
         />
@@ -416,8 +416,8 @@ const InputField = forwardRef<HTMLDivElement, InputFieldProps>(
           <Field.Error
             match
             className={cn(
-              'text-destructive weight-medium',
-              sizeClasses.variant === 'compact' ? 'text-caption-compact' : 'text-caption',
+              'text-modo-destructive weight-modo-medium',
+              sizeClasses.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption',
               fieldTextInset[sizeClasses.variant],
             )}
           >

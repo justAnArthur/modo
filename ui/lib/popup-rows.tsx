@@ -32,13 +32,13 @@ interface RowClassesOptions {
  */
 export function rowClasses({ size, shape, lit, disabled = false }: RowClassesOptions) {
   return cn(
-    'relative z-10 flex shrink-0 cursor-pointer select-none items-center outline-none transition-[color] duration-fast',
+    'relative z-10 flex shrink-0 cursor-pointer select-none items-center outline-none transition-[color] duration-modo-fast',
     size.control,
     size.gap,
     size.itemPx,
     size.text,
     shape.item,
-    lit !== undefined && (lit ? 'text-foreground' : 'text-muted-foreground'),
+    lit !== undefined && (lit ? 'text-modo-foreground' : 'text-modo-muted-foreground'),
     disabled && 'pointer-events-none opacity-50',
   )
 }
@@ -63,7 +63,7 @@ export function RowIcon({ icon: Icon, lit }: { icon: IconComponent; lit: boolean
     <Icon
       size={size.icon}
       strokeWidth={lit ? 2 : 1.5}
-      className="shrink-0 transition-[color,stroke-width] duration-fast"
+      className="shrink-0 transition-[color,stroke-width] duration-modo-fast"
     />
   )
 }
@@ -100,7 +100,7 @@ export function CheckMark({ checked, reserve = false }: CheckMarkProps) {
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="shrink-0 text-foreground"
+          className="shrink-0 text-modo-foreground"
           // Holds the svg while the path erases.
           exit={{ opacity: 1 }}
         >
@@ -130,8 +130,8 @@ export const PopupLabel = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEleme
     <div
       ref={ref}
       className={cn(
-        'shrink-0 px-2 py-1.5 text-muted-foreground',
-        compact ? 'text-caption-compact' : 'text-caption',
+        'shrink-0 px-2 py-1.5 text-modo-muted-foreground',
+        compact ? 'text-modo-caption-compact' : 'text-modo-caption',
         className,
       )}
       {...props}
@@ -144,7 +144,12 @@ PopupLabel.displayName = 'PopupLabel'
 export const PopupSeparator = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     // biome-ignore lint/a11y/useSemanticElements: an <hr> brings its own border; the hairline is a fill.
-    <div ref={ref} role="separator" className={cn('-mx-1 my-1 h-px shrink-0 bg-border/60', className)} {...props} />
+    <div
+      ref={ref}
+      role="separator"
+      className={cn('-mx-1 my-1 h-px shrink-0 bg-modo-border/60', className)}
+      {...props}
+    />
   ),
 )
 PopupSeparator.displayName = 'PopupSeparator'

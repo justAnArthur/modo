@@ -28,11 +28,11 @@ export function SidebarSearchField({ placeholder = 'Search…', shortcut = '⌘K
       <SearchIcon
         size={iconSize}
         strokeWidth={1.5}
-        className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
+        className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-modo-muted-foreground"
       />
       <SidebarInput placeholder={placeholder} aria-label="Search" className="pl-8 pr-12" {...props} />
       {shortcut && (
-        <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 font-sans text-micro text-muted-foreground opacity-0 transition-opacity duration-fast group-hover/search:opacity-100 group-focus-within/search:opacity-100">
+        <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 font-modo-sans text-modo-micro text-modo-muted-foreground opacity-0 transition-opacity duration-modo-fast group-hover/search:opacity-100 group-focus-within/search:opacity-100">
           {shortcut}
         </kbd>
       )}

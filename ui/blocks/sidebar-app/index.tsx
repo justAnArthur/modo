@@ -84,8 +84,8 @@ function AppSidebar({ variant, side, className, value, onValueChange }: AppSideb
             <Sidebar.MenuItem>
               <Sidebar.MenuButton icon={PlusIcon}>
                 New
-                <span className="ml-auto inline-flex opacity-0 transition-opacity duration-fast group-hover/menu-item:opacity-100 group-focus-within/menu-item:opacity-100">
-                  <kbd className="font-sans text-micro text-muted-foreground">⇧⌘O</kbd>
+                <span className="ml-auto inline-flex opacity-0 transition-opacity duration-modo-fast group-hover/menu-item:opacity-100 group-focus-within/menu-item:opacity-100">
+                  <kbd className="font-modo-sans text-modo-micro text-modo-muted-foreground">⇧⌘O</kbd>
                 </span>
               </Sidebar.MenuButton>
             </Sidebar.MenuItem>
@@ -137,7 +137,7 @@ function AppSidebar({ variant, side, className, value, onValueChange }: AppSideb
           <SidebarUserFooter
             name="Jane Doe"
             avatar={
-              <span className="flex size-5 items-center justify-center rounded-full bg-muted-foreground text-micro-compact text-background">
+              <span className="flex size-5 items-center justify-center rounded-full bg-modo-muted-foreground text-modo-micro-compact text-modo-background">
                 J
               </span>
             }
@@ -217,7 +217,7 @@ export default function SidebarApp({
       {/* The floating card sits in a p-2 gutter: the topbar drops to line up with it. */}
       <Sidebar.Inset className={cn(contained && 'min-h-0', variant === 'floating' && 'pt-2')}>
         <SidebarInsetTopbar>
-          <span className="truncate text-body text-muted-foreground">{thread}</span>
+          <span className="truncate text-modo-body text-modo-muted-foreground">{thread}</span>
         </SidebarInsetTopbar>
         <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto p-4">
           {children ?? (section && item && <ThreadPage section={section.label} thread={item} />)}

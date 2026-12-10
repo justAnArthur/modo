@@ -24,16 +24,16 @@ interface DiffLine {
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const ROW: Record<DiffLineKind, string> = {
-  add: 'bg-status-success/16',
-  remove: 'bg-status-error/16',
+  add: 'bg-modo-status-success/16',
+  remove: 'bg-modo-status-error/16',
   context: '',
-  hunk: 'bg-hover text-muted-foreground',
+  hunk: 'bg-modo-hover text-modo-muted-foreground',
 }
 const SIGN: Record<DiffLineKind, string> = {
-  add: 'text-status-success',
-  remove: 'text-status-error',
-  context: 'text-muted-foreground',
-  hunk: 'text-muted-foreground',
+  add: 'text-modo-status-success',
+  remove: 'text-modo-status-error',
+  context: 'text-modo-muted-foreground',
+  hunk: 'text-modo-muted-foreground',
 }
 const SIGN_CHAR: Record<DiffLineKind, string> = { add: '+', remove: '−', context: ' ', hunk: '' }
 
@@ -115,11 +115,11 @@ export default function Diff({ patch, path, lineNumbers = true, wrap = false, ac
   const removed = lines.filter(l => l.kind === 'remove').length
 
   const body = (
-    <div className={cn('py-1 font-mono text-caption', wrap ? 'min-w-0' : 'w-max min-w-full')}>
+    <div className={cn('py-1 font-modo-mono text-modo-caption', wrap ? 'min-w-0' : 'w-max min-w-full')}>
       {lines.map((line, i) => (
         <div key={i} className={cn('flex min-w-full', ROW[line.kind])}>
           {lineNumbers && line.kind !== 'hunk' && (
-            <span aria-hidden="true" className="flex w-16 shrink-0 select-none text-muted-foreground tabular-nums">
+            <span aria-hidden="true" className="flex w-16 shrink-0 select-none text-modo-muted-foreground tabular-nums">
               <span className="w-8 pr-1 text-right">{line.oldNo ?? ''}</span>
               <span className="w-8 pr-1 text-right">{line.newNo ?? ''}</span>
             </span>
@@ -129,7 +129,10 @@ export default function Diff({ patch, path, lineNumbers = true, wrap = false, ac
           </span>
           <span className="sr-only">{line.kind === 'add' ? 'added' : line.kind === 'remove' ? 'removed' : ''}</span>
           <span
-            className={cn('pr-4 text-foreground', wrap ? 'min-w-0 whitespace-pre-wrap break-words' : 'whitespace-pre')}
+            className={cn(
+              'pr-4 text-modo-foreground',
+              wrap ? 'min-w-0 whitespace-pre-wrap break-words' : 'whitespace-pre',
+            )}
           >
             {line.text || ' '}
           </span>
@@ -141,11 +144,15 @@ export default function Diff({ patch, path, lineNumbers = true, wrap = false, ac
   return (
     <div className={cn('flex min-w-0 flex-col overflow-hidden rounded-xl', SURFACE_BG[level], className)}>
       {path && (
-        <div className="flex h-9 items-center gap-2 border-b border-border px-3">
-          <FileIcon size={14} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
-          <span className="min-w-0 truncate font-mono text-caption text-foreground">{path}</span>
-          <span className="shrink-0 font-mono text-caption tabular-nums text-status-success">+{added}</span>
-          <span className="shrink-0 font-mono text-caption tabular-nums text-status-error">−{removed}</span>
+        <div className="flex h-9 items-center gap-2 border-b border-modo-border px-3">
+          <FileIcon size={14} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
+          <span className="min-w-0 truncate font-modo-mono text-modo-caption text-modo-foreground">{path}</span>
+          <span className="shrink-0 font-modo-mono text-modo-caption tabular-nums text-modo-status-success">
+            +{added}
+          </span>
+          <span className="shrink-0 font-modo-mono text-modo-caption tabular-nums text-modo-status-error">
+            −{removed}
+          </span>
           {actions && <div className="ml-auto flex shrink-0 items-center gap-1">{actions}</div>}
         </div>
       )}

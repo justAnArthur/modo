@@ -12,8 +12,8 @@
  * The goo is the morph engine's (`GOO_MATRIX` and `GOO_BLUR_RATIO` in
  * `lib/use-morph.ts`, after beUI's gooey popover and Sileo, notices
  * LICENSE.beui and LICENSE.sileo). `GooFilter` lays the source over the
- * thresholded blur, which only works for opaque fills: `bg-hover` and
- * `bg-active` are a few percent alpha, under the threshold. `GooLayer`
+ * thresholded blur, which only works for opaque fills: `bg-modo-hover` and
+ * `bg-modo-active` are a few percent alpha, under the threshold. `GooLayer`
  * thresholds the shapes' coverage instead and fills the result with their own
  * token, read from their fill class, so translucent and opaque fills melt
  * alike.

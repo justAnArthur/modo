@@ -182,7 +182,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               <NumberField.ScrubArea className="cursor-ew-resize select-none">
                 {startAdornment}
                 {/* The pointer is locked while scrubbing; this stands in for it. */}
-                <NumberField.ScrubAreaCursor className="text-foreground">
+                <NumberField.ScrubAreaCursor className="text-modo-foreground">
                   <Arrows size={box.size.icon} strokeWidth={2} className="rotate-90" />
                 </NumberField.ScrubAreaCursor>
               </NumberField.ScrubArea>
@@ -195,7 +195,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             aria-invalid={box.invalid || undefined}
             {...props}
             className={cn(
-              'w-full min-w-0 rounded-none bg-transparent text-foreground tabular-nums placeholder:text-muted-foreground outline-none font-[inherit] weight-normal',
+              'w-full min-w-0 rounded-none bg-transparent text-modo-foreground tabular-nums placeholder:text-modo-muted-foreground outline-none font-[inherit] weight-modo-normal',
               box.size.text,
             )}
           />

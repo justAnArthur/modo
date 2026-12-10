@@ -105,23 +105,23 @@ A menu inside a dialog, on each side. Check it in both themes.
 
 <Craft
   bad={
-    <div className="flex w-60 flex-col gap-3 rounded-xl bg-surface-5 p-4 shadow-surface-5">
-      <span className="text-subtitle weight-semibold text-foreground">Move to</span>
-      <div className="flex flex-col rounded-xl bg-surface-5 p-1">
-        <span className="flex flex-wrap h-9 items-center px-2 text-body text-foreground">Inbox</span>
-        <span className="flex flex-wrap h-9 items-center px-2 text-body text-foreground">Archive</span>
-        <span className="flex flex-wrap h-9 items-center px-2 text-body text-foreground">Trash</span>
+    <div className="flex w-60 flex-col gap-3 rounded-xl bg-modo-surface-5 p-4 shadow-modo-surface-5">
+      <span className="text-modo-subtitle weight-modo-semibold text-modo-foreground">Move to</span>
+      <div className="flex flex-col rounded-xl bg-modo-surface-5 p-1">
+        <span className="flex flex-wrap h-9 items-center px-2 text-modo-body text-modo-foreground">Inbox</span>
+        <span className="flex flex-wrap h-9 items-center px-2 text-modo-body text-modo-foreground">Archive</span>
+        <span className="flex flex-wrap h-9 items-center px-2 text-modo-body text-modo-foreground">Trash</span>
       </div>
     </div>
   }
   badNote="The menu paints a fixed level. Inside the dialog it lands on the dialog's own level and melts into it."
   good={
     <Elevated offset={4} className="flex w-60 flex-col gap-3 rounded-xl p-4">
-      <span className="text-subtitle weight-semibold text-foreground">Move to</span>
+      <span className="text-modo-subtitle weight-modo-semibold text-modo-foreground">Move to</span>
       <Elevated offset={2} shadowLevel={3} className="flex flex-col rounded-xl p-1">
-        <span className="flex flex-wrap h-9 items-center px-2 text-body text-foreground">Inbox</span>
-        <span className="flex flex-wrap h-9 items-center px-2 text-body text-foreground">Archive</span>
-        <span className="flex flex-wrap h-9 items-center px-2 text-body text-foreground">Trash</span>
+        <span className="flex flex-wrap h-9 items-center px-2 text-modo-body text-modo-foreground">Inbox</span>
+        <span className="flex flex-wrap h-9 items-center px-2 text-modo-body text-modo-foreground">Archive</span>
+        <span className="flex flex-wrap h-9 items-center px-2 text-modo-body text-modo-foreground">Trash</span>
       </Elevated>
     </Elevated>
   }
@@ -133,7 +133,7 @@ A menu inside a dialog, on each side. Check it in both themes.
 Click each button, then press Tab to reach it from the keyboard.
 
 <Craft
-  bad={<Button variant="secondary" className="focus:ring-1 focus:ring-focus-ring">Save draft</Button>}
+  bad={<Button variant="secondary" className="focus:ring-1 focus:ring-modo-focus-ring">Save draft</Button>}
   badNote="The ring shows on every click and stays there, so a mouse user sees a stuck outline."
   good={<Button variant="secondary">Save draft</Button>}
   goodNote="The ring appears only when focus comes from the keyboard, where it tells you where you are."

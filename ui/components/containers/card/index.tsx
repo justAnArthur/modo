@@ -200,9 +200,9 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     // only when it draws a frame (a borderless one has no surface to hug);
     // a card in a continuous block leans on the group's frame.
     const tileShape = !group
-      ? cn(shape.container, 'overflow-hidden', border === 'outlined' && 'border border-border/60')
+      ? cn(shape.container, 'overflow-hidden', border === 'outlined' && 'border border-modo-border/60')
       : separated && outlined
-        ? cn(shape.container, 'overflow-hidden border border-border/60')
+        ? cn(shape.container, 'overflow-hidden border border-modo-border/60')
         : ''
 
     // The stretched overlay makes the whole card the target while actions
@@ -210,7 +210,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     // in a button. A disabled card drops it, so it can't be tabbed to
     // (pointer-events-none only blocks the mouse).
     const overlayClass =
-      'absolute inset-0 z-20 outline-none focus-visible:ring-1 focus-visible:ring-focus-ring rounded-[inherit]'
+      'absolute inset-0 z-20 outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring rounded-[inherit]'
     const overlay =
       clickable && !disabled ? (
         href ? (
@@ -275,7 +275,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
                   ? cn('flex flex-row items-center', compact ? 'gap-2.5 pl-3' : 'gap-3 pl-4')
                   : cn('flex flex-col', compact ? 'pb-3' : 'pb-4'),
               // Without a group's highlight, a clickable card tints itself.
-              !group && clickable && !disabled && 'transition-colors duration-fast hover:bg-hover',
+              !group && clickable && !disabled && 'transition-colors duration-modo-fast hover:bg-modo-hover',
               // An inline row's dismiss would sit on the title's tail: the
               // header yields the room while the control shows.
               dismissible &&
@@ -293,18 +293,21 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
             {selected && (
               <span
                 aria-hidden
-                className={cn('absolute inset-0 -z-10 bg-active pointer-events-none', shape.container)}
+                className={cn('absolute inset-0 -z-10 bg-modo-active pointer-events-none', shape.container)}
               />
             )}
             {showBottom && (
-              <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-border/60 pointer-events-none -z-10" />
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 h-px bg-modo-border/60 pointer-events-none -z-10"
+              />
             )}
             {/* Stops 1px short of a bottom hairline, which owns the crossing pixel: two 60% lines would stack brighter. */}
             {showRight && (
               <span
                 aria-hidden
                 className={cn(
-                  'absolute top-0 right-0 w-px bg-border/60 pointer-events-none -z-10',
+                  'absolute top-0 right-0 w-px bg-modo-border/60 pointer-events-none -z-10',
                   showBottom ? 'bottom-px' : 'bottom-0',
                 )}
               />
@@ -319,13 +322,13 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
                 onClick={onDismiss}
                 aria-label="Dismiss"
                 className={cn(
-                  'absolute right-2 top-2 z-30 flex h-7 w-7 items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer outline-none transition-colors duration-fast focus-visible:ring-1 focus-visible:ring-focus-ring',
+                  'absolute right-2 top-2 z-30 flex h-7 w-7 items-center justify-center text-modo-muted-foreground hover:text-modo-foreground cursor-pointer outline-none transition-colors duration-modo-fast focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
                   // Over media the icon needs its own ground.
-                  hasImage ? 'bg-card/70 backdrop-blur-sm hover:bg-card' : 'hover:bg-hover',
+                  hasImage ? 'bg-modo-card/70 backdrop-blur-sm hover:bg-modo-card' : 'hover:bg-modo-hover',
                   // An invisible control must not swallow taps meant for the card
                   // (touch has no hover to reveal it); pointer-events never blocks tabbing.
                   dismissOnHover &&
-                    'pointer-events-none opacity-0 transition-opacity duration-fast group-hover/card:pointer-events-auto group-hover/card:opacity-100 group-focus-within/card:pointer-events-auto group-focus-within/card:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100',
+                    'pointer-events-none opacity-0 transition-opacity duration-modo-fast group-hover/card:pointer-events-auto group-hover/card:opacity-100 group-focus-within/card:pointer-events-auto group-focus-within/card:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100',
                   shape.button,
                 )}
               >

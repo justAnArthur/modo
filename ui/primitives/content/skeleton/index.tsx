@@ -1,6 +1,6 @@
 /*
  * Local addition (not part of Fluid Functionalism): the loading placeholder.
- * A `--skeleton` fill that pulses in opacity (`skeleton.css`), on the shape
+ * A `--modo-ui-skeleton` fill that pulses in opacity (`skeleton.css`), on the shape
  * slots and, for rows, on the size ladder.
  */
 
@@ -55,7 +55,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
           aria-hidden
           data-reduced={reduced}
           {...props}
-          className={cn('skeleton-pulse bg-skeleton', shape.item, className)}
+          className={cn('skeleton-pulse bg-modo-skeleton', shape.item, className)}
         />
       )
 
@@ -64,13 +64,17 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
         ref={ref}
         aria-hidden
         {...props}
-        className={cn('flex flex-col gap-1', bordered && cn('border border-border p-1', shape.container), className)}
+        className={cn(
+          'flex flex-col gap-1',
+          bordered && cn('border border-modo-border p-1', shape.container),
+          className,
+        )}
       >
         {Array.from({ length: rows }, (_, i) => (
           <div
             key={i}
             data-reduced={reduced}
-            className={cn('skeleton-pulse w-full bg-skeleton', size.control, shape.item)}
+            className={cn('skeleton-pulse w-full bg-modo-skeleton', size.control, shape.item)}
           />
         ))}
       </div>

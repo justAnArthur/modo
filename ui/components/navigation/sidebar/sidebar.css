@@ -43,7 +43,7 @@
     left: var(--scroll-divider-inset, 0px);
     right: var(--scroll-divider-inset, 0px);
     height: 1px;
-    background-color: var(--border);
+    background-color: var(--modo-ui-border);
     pointer-events: none;
     z-index: 1;
     opacity: 0;

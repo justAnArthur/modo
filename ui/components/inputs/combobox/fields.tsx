@@ -24,11 +24,14 @@ import { type ComboboxItemData, itemLabel, itemNode, itemValue, useComboboxConte
 
 // The clear and chevron buttons sit inside the field's ring, so they need no frame.
 const fieldButtonClass =
-  'flex shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-fast hover:text-foreground focus-visible:ring-1 focus-visible:ring-focus-ring data-[disabled]:pointer-events-none'
+  'flex shrink-0 items-center justify-center rounded-md text-modo-muted-foreground outline-none transition-colors duration-modo-fast hover:text-modo-foreground focus-visible:ring-1 focus-visible:ring-modo-focus-ring data-[disabled]:pointer-events-none'
 // The clear ✕ is a real icon button; the chevron beside it only decorates the field.
-const clearButtonClass = cn(fieldButtonClass, 'hover:bg-hover active:bg-active transition-[color,background-color]')
+const clearButtonClass = cn(
+  fieldButtonClass,
+  'hover:bg-modo-hover active:bg-modo-active transition-[color,background-color]',
+)
 // A chip's ✕ sits on the chip's own hover fill, so it steps up a notch.
-const chipRemoveClass = cn(fieldButtonClass, 'rounded hover:bg-active')
+const chipRemoveClass = cn(fieldButtonClass, 'rounded hover:bg-modo-active')
 
 export interface ComboboxFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'defaultValue' | 'onChange'> {
@@ -115,7 +118,7 @@ function FieldControls({ clearable, hideTrigger, compact, iconSize }: FieldContr
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="transition-colors duration-fast"
+                className="transition-colors duration-modo-fast"
               >
                 <path d="M6 9l6 6 6-6" />
               </svg>
@@ -175,7 +178,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
             placeholder={placeholder ?? labels.placeholder ?? 'Search…'}
             aria-invalid={invalid || undefined}
             className={cn(
-              'min-w-0 flex-1 rounded-none bg-transparent text-foreground placeholder:text-muted-foreground outline-none font-[inherit]',
+              'min-w-0 flex-1 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none font-[inherit]',
               sizeClasses.text,
               // The caret is as tall as the line box (Chrome, Safari).
               compact ? 'leading-5' : 'leading-6',
@@ -189,7 +192,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
             iconSize={sizeClasses.icon}
           />
         </ComboboxPrimitive.InputGroup>
-        {error && <span className="text-caption text-destructive pl-3">{error}</span>}
+        {error && <span className="text-modo-caption text-modo-destructive pl-3">{error}</span>}
       </div>
     )
   },
@@ -311,10 +314,10 @@ export const ComboboxChips = forwardRef<HTMLInputElement, ComboboxChipsProps>(
                           <ComboboxPrimitive.Chip
                             aria-label={label}
                             className={cn(
-                              'inline-flex max-w-full shrink-0 items-center gap-0.5 bg-hover pl-2 pr-0.5 text-foreground outline-none',
+                              'inline-flex max-w-full shrink-0 items-center gap-0.5 bg-modo-hover pl-2 pr-0.5 text-modo-foreground outline-none',
                               shape.variant === 'pill' ? 'rounded-full' : 'rounded-md',
-                              'focus-visible:ring-1 focus-visible:ring-focus-ring',
-                              compact ? 'h-5 text-caption-compact' : 'h-6 text-caption',
+                              'focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
+                              compact ? 'h-5 text-modo-caption-compact' : 'h-6 text-modo-caption',
                             )}
                           >
                             <span
@@ -350,7 +353,7 @@ export const ComboboxChips = forwardRef<HTMLInputElement, ComboboxChipsProps>(
                       placeholder={selected?.length ? undefined : (placeholder ?? labels.placeholder ?? 'Search…')}
                       aria-invalid={invalid || undefined}
                       className={cn(
-                        'w-full min-w-0 rounded-none bg-transparent text-foreground placeholder:text-muted-foreground outline-none font-[inherit]',
+                        'w-full min-w-0 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none font-[inherit]',
                         compact ? 'h-5 leading-5' : 'h-6 leading-6',
                         sizeClasses.text,
                       )}
@@ -368,7 +371,7 @@ export const ComboboxChips = forwardRef<HTMLInputElement, ComboboxChipsProps>(
             iconSize={sizeClasses.icon}
           />
         </ComboboxPrimitive.Chips>
-        {error && <span className="text-caption text-destructive pl-3">{error}</span>}
+        {error && <span className="text-modo-caption text-modo-destructive pl-3">{error}</span>}
       </div>
     )
   },

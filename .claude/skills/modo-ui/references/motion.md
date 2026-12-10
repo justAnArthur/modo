@@ -54,8 +54,8 @@ animate(progress, 1, { ...springEnter(spring.moderate), onUpdate: render })
 setTimeout(unmount, exitFallbackMs(spring.moderate))
 ```
 
-CSS transitions use the tier utilities: `transition-[color,stroke-width] duration-fast`,
-`duration-moderate-exit`, `delay-fast`. A property wind4 doesn't know (`stroke-width` and
+CSS transitions use the tier utilities: `transition-[color,stroke-width] duration-modo-fast`,
+`duration-modo-moderate-exit`, `delay-modo-fast`. A property wind4 doesn't know (`stroke-width` and
 `font-variation-settings` are already added) needs `theme.property` in `uno.config.ts`.
 
 Animate `transform` and `opacity`. Only the morph engine and `GooIndicator` write boxes, because they
@@ -190,7 +190,7 @@ const hovering = hoverRect !== undefined && hovered !== selected
   // The hover pill rests on the selection, so it drips back into it as it fades
   <GooIndicator
     rect={hovering ? hoverRect : selectedRect}
-    className={cn('bg-hover', shape.bg)}
+    className={cn('bg-modo-hover', shape.bg)}
     transition={spring.fast}
     opacity={hovering ? 0.4 : 0}
   />
@@ -199,7 +199,7 @@ const hovering = hoverRect !== undefined && hovered !== selected
 
 - `transition` defaults to `spring.moderate`; `false` snaps (a reflow, not a change of item).
 - `from` sets where it first appears and travels in from.
-- Translucent fills (`bg-hover`, `bg-active`) melt as well as opaque ones: `GooLayer` thresholds
+- Translucent fills (`bg-modo-hover`, `bg-modo-active`) melt as well as opaque ones: `GooLayer` thresholds
   coverage and refills with the fill's own token.
 - A square fill has no radius to melt and simply slides.
 - Contiguous multi-selection: `useSelectionRuns(checked)` → `useMergeSplitBlocks(runs, itemRects,
@@ -207,7 +207,7 @@ const hovering = hoverRect !== undefined && hovered !== selected
 
 ## Weight without reflow
 
-State (selected, active, open) makes a label `weight-semibold`. A heavier weight is wider, so reserve
+State (selected, active, open) makes a label `weight-modo-semibold`. A heavier weight is wider, so reserve
 the width with an invisible semibold copy in the same grid cell. `WeightLabel` is that pair:
 
 ```tsx
@@ -224,14 +224,14 @@ adds `text-trim` for a fixed-height row, `truncate` ends a long label in an elli
 
 ```tsx
 <span className={cn('inline-grid whitespace-nowrap', size.text)}>
-  <span aria-hidden="true" className="invisible col-start-1 row-start-1 weight-semibold text-trim">
+  <span aria-hidden="true" className="invisible col-start-1 row-start-1 weight-modo-semibold text-trim">
     {label}
   </span>
   <span
     className={cn(
-      'col-start-1 row-start-1 transition-[color,font-variation-settings] duration-fast text-trim',
-      active ? 'text-foreground' : 'text-muted-foreground',
-      selected ? 'weight-semibold' : 'weight-normal',
+      'col-start-1 row-start-1 transition-[color,font-variation-settings] duration-modo-fast text-trim',
+      active ? 'text-modo-foreground' : 'text-modo-muted-foreground',
+      selected ? 'weight-modo-semibold' : 'weight-modo-normal',
     )}
   >
     {label}
@@ -240,7 +240,7 @@ adds `text-trim` for a fixed-height row, `truncate` ends a long label in an elli
 ```
 
 - The transition list must include `font-variation-settings`; `transition-colors` snaps the weight.
-- The pair is `weight-normal` → `weight-semibold`. Don't invent other pairs.
+- The pair is `weight-modo-normal` → `weight-modo-semibold`. Don't invent other pairs.
 - Hover previews through the highlight and the text color, not through weight; weight is for persistent
   state.
 - Skip the ghost only when the weight never changes or the box is fixed-width anyway.
@@ -321,7 +321,7 @@ const FlyoutContent = forwardRef<HTMLDivElement, FlyoutContentProps>(
         >
           {/* The popup keeps its final size: positioning and collision never see the animation */}
           <PopoverPrimitive.Popup ref={popupRef} className="relative outline-none" {...props}>
-            {/* +2 above the substrate, re-provided, shadow-surface-3; lift="panel" for a dialog-like +4 */}
+            {/* +2 above the substrate, re-provided, shadow-modo-surface-3; lift="panel" for a dialog-like +4 */}
             <PopupSurface morph={morph} className={cn('flex flex-col gap-1 p-4', className)}>
               {children}
             </PopupSurface>
@@ -367,7 +367,7 @@ Details the engine handles, which you must not redo: the exit hold that keeps Ba
 mid-close, focus returning to the trigger, cutting the source out of the growing shape, the outline
 standing in for the shadow while the neck is attached, picking up a reopen mid-close. A modal's
 backdrop fades with the engine's progress: `render={<motion.div style={{ opacity: morph.progress }} />}`
-(see Dialog). Inverted surfaces pass `bg="bg-foreground"` and no shadow (see Tooltip). The neck's
+(see Dialog). Inverted surfaces pass `bg="bg-modo-foreground"` and no shadow (see Tooltip). The neck's
 length is the gap between trigger and panel: keep `sideOffset` at 12 for a panel, 6 for a list (Select,
 Combobox, Dropdown, Search, the pickers).
 
@@ -379,13 +379,13 @@ A part in the trigger and its twin in the panel fly between each other while the
 
 ```tsx
 <Dialog>
-  <Dialog.Trigger className="flex w-56 flex-col gap-3 rounded-xl bg-surface-2 p-3 text-left shadow-surface-2 outline-none focus-visible:ring-1 focus-visible:ring-focus-ring">
-    <Morph.Part id="cover" className="h-28 w-full rounded-lg bg-brand/20" />
-    <Morph.Part id="title" className="text-subtitle weight-semibold text-foreground">Liquid glass</Morph.Part>
+  <Dialog.Trigger className="flex w-56 flex-col gap-3 rounded-xl bg-modo-surface-2 p-3 text-left shadow-modo-surface-2 outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring">
+    <Morph.Part id="cover" className="h-28 w-full rounded-lg bg-modo-brand/20" />
+    <Morph.Part id="title" className="text-modo-subtitle weight-modo-semibold text-modo-foreground">Liquid glass</Morph.Part>
   </Dialog.Trigger>
   <Dialog.Content width="lg" effect="morph" hideSource>
-    <Morph.Part id="cover" className="h-48 w-full rounded-lg bg-brand/20" />
-    <Morph.Part id="title" className="text-title weight-semibold text-foreground">Liquid glass</Morph.Part>
+    <Morph.Part id="cover" className="h-48 w-full rounded-lg bg-modo-brand/20" />
+    <Morph.Part id="title" className="text-modo-title weight-modo-semibold text-modo-foreground">Liquid glass</Morph.Part>
   </Dialog.Content>
 </Dialog>
 ```
@@ -437,10 +437,10 @@ neighbours, absolutely positioned from the edge that stays put, lifted to a popu
 ```tsx
 <motion.div
   className={cn(
-    'absolute top-0 h-full overflow-hidden ring-1 transition-[box-shadow] duration-moderate',
+    'absolute top-0 h-full overflow-hidden ring-1 transition-[box-shadow] duration-modo-moderate',
     align === 'end' ? 'right-0' : 'left-0',
     shape.input,
-    expanded ? cn('z-10 ring-transparent', SURFACE_BG[level], SURFACE_SHADOW[3]) : 'ring-border',
+    expanded ? cn('z-10 ring-transparent', SURFACE_BG[level], SURFACE_SHADOW[3]) : 'ring-modo-border',
   )}
   initial={false}
   animate={{ width: expanded ? width : restWidth }}

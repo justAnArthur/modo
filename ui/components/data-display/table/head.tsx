@@ -45,7 +45,7 @@ function SortGlyph({ glyph, shown, sorted }: { glyph: IconName; shown: boolean; 
       <Icon
         size={size.icon}
         strokeWidth={1.5}
-        className={cn('transition-[stroke-width] duration-fast group-hover/sort:stroke-2', sorted && 'stroke-2')}
+        className={cn('transition-[stroke-width] duration-modo-fast group-hover/sort:stroke-2', sorted && 'stroke-2')}
       />
     </motion.span>
   )
@@ -67,7 +67,7 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(({ value, cla
     <th
       ref={ref}
       aria-sort={sortable ? ARIA_SORT[state] : undefined}
-      className={cn('text-left text-foreground', padding, className)}
+      className={cn('text-left text-modo-foreground', padding, className)}
       {...props}
     >
       {sortable ? (
@@ -75,7 +75,7 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(({ value, cla
           type="button"
           onClick={() => table.toggleSort(value)}
           className={cn(
-            'group/sort -mx-1 inline-flex cursor-pointer items-center rounded-glyph px-1 text-inherit outline-none focus-visible:ring-1 focus-visible:ring-focus-ring',
+            'group/sort -mx-1 inline-flex cursor-pointer items-center rounded-modo-glyph px-1 text-inherit outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
             size.gap,
           )}
         >
@@ -83,8 +83,8 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(({ value, cla
           <span
             aria-hidden
             className={cn(
-              'grid shrink-0 transition-[color] duration-fast group-hover/sort:text-foreground',
-              state === 'none' ? 'text-muted-foreground' : 'text-foreground',
+              'grid shrink-0 transition-[color] duration-modo-fast group-hover/sort:text-modo-foreground',
+              state === 'none' ? 'text-modo-muted-foreground' : 'text-modo-foreground',
             )}
           >
             {GLYPHS.map(([glyphState, glyph]) => (

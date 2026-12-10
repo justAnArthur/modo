@@ -40,6 +40,7 @@
     "lib/*.ts",
     "lib/*.tsx",
     "lib/cn",
+    "codemod",
     "primitives",
     "components",
     "blocks",
@@ -334,6 +335,8 @@
       "default": "./dist/docs/vite.js"
     },
     "./docs/chrome.css": "./docs/chrome.css",
+    "./docs/contract.css": "./docs/contract.css",
+    "./docs/elements.css": "./docs/elements.css",
     "./unocss": {
       "types": "./dist/preset.d.ts",
       "default": "./dist/preset.js"
@@ -342,6 +345,12 @@
     "./base.css": "./dist/base.css",
     "./tokens.css": "./dist/tokens.css",
     "./tailwind.css": "./dist/tailwind.css",
+    "./compat.css": "./dist/compat.css",
+    "./tailwind-compat.css": "./dist/tailwind-compat.css",
+    "./codemod/v4": {
+      "types": "./dist/codemod/v4.d.ts",
+      "default": "./dist/codemod/v4.js"
+    },
     "./tokens/*": "./tokens/*",
     "./package.json": "./package.json"
   },

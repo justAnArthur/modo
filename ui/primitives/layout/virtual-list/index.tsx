@@ -240,7 +240,7 @@ const VirtualList = forwardRef<VirtualListHandle, VirtualListProps>(
         // A scrolling region takes focus so it scrolls by keyboard.
         tabIndex={own ? 0 : undefined}
         className={cn(
-          own && 'overflow-auto outline-none focus-visible:ring-1 focus-visible:ring-focus-ring',
+          own && 'overflow-auto outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
           className,
         )}
       >

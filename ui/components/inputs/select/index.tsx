@@ -159,7 +159,7 @@ const SelectValue = forwardRef<HTMLSpanElement, SelectValueProps>(
         placeholder={placeholder}
         className={cn(
           textLabel ? rowLabelClass : 'flex min-w-0 flex-1 items-center',
-          'text-left text-foreground data-[placeholder]:text-muted-foreground',
+          'text-left text-modo-foreground data-[placeholder]:text-modo-muted-foreground',
           className,
         )}
         {...props}
@@ -225,7 +225,7 @@ const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
           ...field.props,
           className: cn(
             field.props.className,
-            'flex items-center justify-between cursor-pointer outline-none focus-visible:ring-focus-ring',
+            'flex items-center justify-between cursor-pointer outline-none focus-visible:ring-modo-focus-ring',
             sizeClasses.control,
             sizeClasses.text,
             sizeClasses.gap,
@@ -253,14 +253,14 @@ const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="shrink-0 text-muted-foreground transition-colors duration-fast group-hover/field:text-foreground"
+                className="shrink-0 text-modo-muted-foreground transition-colors duration-modo-fast group-hover/field:text-modo-foreground"
               >
                 <path d="M6 9l6 6 6-6" />
               </svg>
             </>
           )}
         </SelectPrimitive.Trigger>
-        {error && <span className="text-caption text-destructive pl-3">{error}</span>}
+        {error && <span className="text-modo-caption text-modo-destructive pl-3">{error}</span>}
       </div>
     )
   },
@@ -391,7 +391,7 @@ const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
                       <GooIndicator
                         rect={checkedRect}
                         opacity={open ? 1 : 0}
-                        className={cn('bg-active', POPUP_SHAPE.bg)}
+                        className={cn('bg-modo-active', POPUP_SHAPE.bg)}
                       />
                     )}
                     <FluidHoverHighlight hover={hover} hidden={!open} className={POPUP_SHAPE.bg} />

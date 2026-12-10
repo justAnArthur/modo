@@ -270,7 +270,7 @@ const DropdownSearch = forwardRef<HTMLInputElement, DropdownSearchProps>(
       <div
         // Bleeds into the popup's padding so the divider runs edge to edge.
         className={cn(
-          'group/search sticky top-0 z-20 -mx-1 -mt-1 mb-0.5 flex shrink-0 items-center border-b border-border/60',
+          'group/search sticky top-0 z-20 -mx-1 -mt-1 mb-0.5 flex shrink-0 items-center border-b border-modo-border/60',
           SURFACE_BG[surface],
           sizeClasses.control,
           sizeClasses.gap,
@@ -281,7 +281,7 @@ const DropdownSearch = forwardRef<HTMLInputElement, DropdownSearchProps>(
         <SearchIcon
           size={sizeClasses.icon}
           strokeWidth={1.5}
-          className="shrink-0 text-muted-foreground transition-[color,stroke-width] duration-fast group-focus-within/search:text-foreground group-focus-within/search:stroke-[2]"
+          className="shrink-0 text-modo-muted-foreground transition-[color,stroke-width] duration-modo-fast group-focus-within/search:text-modo-foreground group-focus-within/search:stroke-[2]"
         />
         {/* biome-ignore lint/a11y/useSemanticElements: type="search" brings the platform's own clear button. */}
         <input
@@ -297,7 +297,7 @@ const DropdownSearch = forwardRef<HTMLInputElement, DropdownSearchProps>(
           placeholder={placeholder}
           // rounded-none: a focus-visible radius would clip the caret at the corners.
           className={cn(
-            'min-w-0 flex-1 rounded-none bg-transparent text-foreground placeholder:text-muted-foreground outline-none font-[inherit]',
+            'min-w-0 flex-1 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none font-[inherit]',
             sizeClasses.text,
             // Safari runs the caret the line box's height.
             compact ? 'leading-5' : 'leading-6',
@@ -319,7 +319,7 @@ const DropdownEmpty = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>
       ref={ref}
       role="status"
       aria-live="polite"
-      className={cn('px-2 py-6 text-center text-muted-foreground', sizeClasses.text, className)}
+      className={cn('px-2 py-6 text-center text-modo-muted-foreground', sizeClasses.text, className)}
       {...props}
     />
   )

@@ -1,6 +1,6 @@
 /*
  * Local addition (not part of Fluid Functionalism): terminal and log output.
- * ANSI SGR colors land on the --syntax-* and --status-* tokens, so a log
+ * ANSI SGR colors land on the --modo-ui-syntax-* and --modo-ui-status-* tokens, so a log
  * follows light and dark like Code; the rows are a VirtualList that follows
  * new lines until the reader scrolls up.
  */
@@ -25,22 +25,22 @@ const CSI = new RegExp(`${String.fromCharCode(27)}\\[([0-?]*)[ -/]*([@-~])`, 'g'
 // Literal table: UnoCSS only generates the classes it can read whole. The
 // eight basic colors and their bright twins, on the syntax and status hues.
 const FG: Record<number, string> = {
-  30: 'text-syntax-comment',
-  31: 'text-status-error',
-  32: 'text-status-success',
-  33: 'text-status-warning',
-  34: 'text-status-info',
-  35: 'text-syntax-keyword',
-  36: 'text-syntax-property',
-  37: 'text-foreground',
-  90: 'text-muted-foreground',
-  91: 'text-status-error',
-  92: 'text-syntax-string',
-  93: 'text-syntax-class',
-  94: 'text-syntax-entity',
-  95: 'text-syntax-keyword',
-  96: 'text-syntax-property',
-  97: 'text-foreground',
+  30: 'text-modo-syntax-comment',
+  31: 'text-modo-status-error',
+  32: 'text-modo-status-success',
+  33: 'text-modo-status-warning',
+  34: 'text-modo-status-info',
+  35: 'text-modo-syntax-keyword',
+  36: 'text-modo-syntax-property',
+  37: 'text-modo-foreground',
+  90: 'text-modo-muted-foreground',
+  91: 'text-modo-status-error',
+  92: 'text-modo-syntax-string',
+  93: 'text-modo-syntax-class',
+  94: 'text-modo-syntax-entity',
+  95: 'text-modo-syntax-keyword',
+  96: 'text-modo-syntax-property',
+  97: 'text-modo-foreground',
 }
 
 interface Style {
@@ -80,8 +80,8 @@ function applySgr(style: Style, params: string): Style {
 
 function segmentClass(style: Style) {
   return cn(
-    style.dim ? 'text-muted-foreground' : style.fg,
-    style.bold && 'weight-semibold',
+    style.dim ? 'text-modo-muted-foreground' : style.fg,
+    style.bold && 'weight-modo-semibold',
     style.italic && 'italic',
     style.underline && 'underline',
   )
@@ -121,12 +121,12 @@ const Row = memo(({ line, number, digits, prompt, wrap, gutterBg }: RowProps) =>
   )
 
   return (
-    <div className="flex pr-[var(--space-3)]">
+    <div className="flex pr-[var(--modo-ui-space-3)]">
       {number !== undefined && (
         <span
           aria-hidden="true"
           className={cn(
-            'sticky left-0 box-content shrink-0 select-none px-[var(--space-3)] text-right text-muted-foreground tabular-nums',
+            'sticky left-0 box-content shrink-0 select-none px-[var(--modo-ui-space-3)] text-right text-modo-muted-foreground tabular-nums',
             gutterBg,
           )}
           style={{ minWidth: `${digits}ch` }}
@@ -136,13 +136,13 @@ const Row = memo(({ line, number, digits, prompt, wrap, gutterBg }: RowProps) =>
       )}
       <span
         className={cn(
-          'text-foreground',
-          number === undefined && 'pl-[var(--space-3)]',
+          'text-modo-foreground',
+          number === undefined && 'pl-[var(--modo-ui-space-3)]',
           wrap ? 'min-w-0 flex-1 whitespace-pre-wrap break-words' : 'whitespace-pre',
-          isPrompt && 'weight-semibold',
+          isPrompt && 'weight-modo-semibold',
         )}
       >
-        {isPrompt && <span className="weight-normal text-muted-foreground">{prompt}</span>}
+        {isPrompt && <span className="weight-modo-normal text-modo-muted-foreground">{prompt}</span>}
         {segments.length === 0 && !isPrompt
           ? ' '
           : segments.map((s, i) => (
@@ -230,7 +230,7 @@ function LogView({
       className={cn('relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-xl', gutterBg, className)}
       style={{ maxHeight }}
     >
-      <span ref={probe} aria-hidden="true" className="invisible absolute font-mono text-caption">
+      <span ref={probe} aria-hidden="true" className="invisible absolute font-modo-mono text-modo-caption">
         0
       </span>
       {rowHeight > 0 && (
@@ -245,9 +245,9 @@ function LogView({
           contentWidth={
             wrap
               ? undefined
-              : `calc(${widest + (lineNumbers ? digits : 0)}ch + ${lineNumbers ? 3 : 2} * var(--space-3))`
+              : `calc(${widest + (lineNumbers ? digits : 0)}ch + ${lineNumbers ? 3 : 2} * var(--modo-ui-space-3))`
           }
-          className="min-h-0 flex-1 rounded-xl py-[var(--space-2)] font-mono text-caption"
+          className="min-h-0 flex-1 rounded-xl py-[var(--modo-ui-space-2)] font-modo-mono text-modo-caption"
           renderItem={i => (
             <Row
               line={lines[i] ?? ''}
@@ -264,7 +264,7 @@ function LogView({
       <AnimatePresence>
         {follow && detached && (
           <motion.div
-            className="absolute right-[var(--space-3)] bottom-[var(--space-3)]"
+            className="absolute right-[var(--modo-ui-space-3)] bottom-[var(--modo-ui-space-3)]"
             initial={{ opacity: 0, y: reduced ? 0 : 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reduced ? 0 : 4, transition: spring.fast.exit }}

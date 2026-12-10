@@ -28,10 +28,10 @@ import { SidebarRail } from './sidebar-rail'
 const BREAKPOINT_FADE_BASE =
   'transition-[opacity,display] ease-out [transition-behavior:allow-discrete] motion-reduce:transition-none'
 const BREAKPOINT_HIDDEN: Record<number, string> = {
-  640: 'max-sm:hidden max-sm:opacity-0 max-sm:duration-moderate sm:duration-slow sm:starting:opacity-0',
-  768: 'max-md:hidden max-md:opacity-0 max-md:duration-moderate md:duration-slow md:starting:opacity-0',
-  1024: 'max-lg:hidden max-lg:opacity-0 max-lg:duration-moderate lg:duration-slow lg:starting:opacity-0',
-  1280: 'max-xl:hidden max-xl:opacity-0 max-xl:duration-moderate xl:duration-slow xl:starting:opacity-0',
+  640: 'max-sm:hidden max-sm:opacity-0 max-sm:duration-modo-moderate sm:duration-modo-slow sm:starting:opacity-0',
+  768: 'max-md:hidden max-md:opacity-0 max-md:duration-modo-moderate md:duration-modo-slow md:starting:opacity-0',
+  1024: 'max-lg:hidden max-lg:opacity-0 max-lg:duration-modo-moderate lg:duration-modo-slow lg:starting:opacity-0',
+  1280: 'max-xl:hidden max-xl:opacity-0 max-xl:duration-modo-moderate xl:duration-modo-slow xl:starting:opacity-0',
 }
 
 /** Props motion redefines with other signatures: never forwarded onto a motion.div. */
@@ -147,7 +147,7 @@ const SidebarShell = forwardRef<HTMLDivElement, SidebarShellProps>(
                 'flex h-full w-full min-h-0 flex-col',
                 bordered &&
                   variant === 'sidebar' &&
-                  (side === 'left' ? 'border-r border-border' : 'border-l border-border'),
+                  (side === 'left' ? 'border-r border-modo-border' : 'border-l border-modo-border'),
               )}
             >
               {children}

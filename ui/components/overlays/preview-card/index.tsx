@@ -43,7 +43,7 @@ const PreviewCardTrigger = forwardRef<HTMLAnchorElement, PreviewCardTriggerProps
       render={render}
       className={cn(
         !render &&
-          'weight-medium text-foreground underline decoration-border underline-offset-4 transition-colors duration-fast hover:decoration-foreground',
+          'weight-modo-medium text-modo-foreground underline decoration-modo-border underline-offset-4 transition-colors duration-modo-fast hover:decoration-modo-foreground',
         className,
       )}
       {...props}

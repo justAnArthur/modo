@@ -23,7 +23,7 @@
      captions and paragraphs each ended at a different width. */
   --modo-measure: 45rem;
   /* The inset topbar's band, where the corner triggers sit (`nav-trigger` below). */
-  --docs-band: calc(3rem + var(--space-2));
+  --docs-band: calc(3rem + var(--modo-ui-space-2));
 }
 
 /* One reading column on every page: the article (example cards and prop
@@ -41,7 +41,7 @@
 }
 
 [data-modo="content"]:has(> [data-modo="canvas"]) {
-  height: calc(100dvh - 2 * var(--space-2));
+  height: calc(100dvh - 2 * var(--modo-ui-space-2));
   overflow: hidden;
 }
 
@@ -51,11 +51,11 @@
    Below md the lib's stacked layout stands: the header on top, the nav
    folded under its menu toggle, the card at full width, the panel below. */
 [data-modo="content"] {
-  margin: var(--space-2);
+  margin: var(--modo-ui-space-2);
   border-radius: var(--radius-xl);
-  background-color: var(--surface-2);
-  box-shadow: var(--shadow-2);
-  transition: margin var(--duration-fast);
+  background-color: var(--modo-ui-surface-2);
+  box-shadow: var(--modo-ui-shadow-2);
+  transition: margin var(--modo-ui-duration-fast);
 }
 
 @media (min-width: 768px) {
@@ -105,16 +105,16 @@
     /* The brand centres on the corner toggle. */
     box-sizing: border-box;
     height: var(--docs-band);
-    padding-top: var(--space-2);
+    padding-top: var(--modo-ui-space-2);
     padding-bottom: 0;
   }
 
   [data-modo="sidebar"] > [data-modo="header"] > :first-child {
-    padding-left: var(--space-4);
+    padding-left: var(--modo-ui-space-4);
   }
 
   [data-modo="sidebar"] > [data-modo="header"] > :last-child {
-    padding-right: var(--space-4);
+    padding-right: var(--modo-ui-space-4);
   }
 
   [data-modo="content"] {
@@ -145,12 +145,12 @@
    just outside the aside's edge, a gutter further out while that aside is hidden. */
 [data-modo-ui="nav-trigger"] {
   position: absolute;
-  top: var(--space-2);
+  top: var(--modo-ui-space-2);
   display: flex;
-  height: calc(var(--docs-band) - var(--space-2));
+  height: calc(var(--docs-band) - var(--modo-ui-space-2));
   align-items: center;
-  padding-inline: calc(var(--space-1) * 1.5);
-  transition: margin var(--duration-fast);
+  padding-inline: calc(var(--modo-ui-space-1) * 1.5);
+  transition: margin var(--modo-ui-duration-fast);
 }
 
 [data-modo-ui="nav-trigger"][data-side="left"] {
@@ -162,16 +162,16 @@
 }
 
 [data-modo-ui="nav-trigger"][data-side="left"][data-gutter] {
-  margin-left: var(--space-2);
+  margin-left: var(--modo-ui-space-2);
 }
 
 [data-modo-ui="nav-trigger"][data-side="right"][data-gutter] {
-  margin-right: var(--space-2);
+  margin-right: var(--modo-ui-space-2);
 }
 
 /* A panel section's control (the Theme select) under its group label. */
 [data-modo-ui="nav-controls"] {
-  padding-inline: var(--space-2);
+  padding-inline: var(--modo-ui-space-2);
 }
 
 /* The site view's indicator (/site): the badge and its menu as one of the
@@ -179,47 +179,47 @@
 [data-modo="site-badge"],
 [data-modo="site-menu"] {
   border-color: transparent;
-  background-color: var(--surface-3);
-  box-shadow: var(--shadow-3);
+  background-color: var(--modo-ui-surface-3);
+  box-shadow: var(--modo-ui-shadow-3);
 }
 
 [data-modo="site-badge"] {
-  transition: background-color var(--duration-fast);
+  transition: background-color var(--modo-ui-duration-fast);
 }
 
 [data-modo="site-badge"]:hover {
-  background-image: linear-gradient(var(--hover), var(--hover));
+  background-image: linear-gradient(var(--modo-ui-hover), var(--modo-ui-hover));
 }
 
 [data-modo="site-menu"] {
-  border-radius: var(--radius-shell);
+  border-radius: var(--modo-ui-radius-shell);
 }
 
 [data-modo="site-menu-page"] {
-  border-radius: var(--radius);
-  transition: background-color var(--duration-fast);
+  border-radius: var(--modo-ui-radius);
+  transition: background-color var(--modo-ui-duration-fast);
 }
 
 [data-modo="site-menu-page"]:hover {
-  background-color: var(--hover);
+  background-color: var(--modo-ui-hover);
 }
 
 [data-modo="site-menu-page"][aria-current="page"] {
-  background-color: var(--active);
+  background-color: var(--modo-ui-active);
 }
 
 /* The SiteSwitcher slot (./chrome.tsx): its badge is a popup surface off the
    page, round around its icon button; the logo sits at the icon's size. */
 [data-modo-ui="site-badge"] {
   display: flex;
-  padding: var(--space-1);
-  border-radius: var(--radius-pill-shell);
-  background-color: var(--surface-3);
-  box-shadow: var(--shadow-3);
+  padding: var(--modo-ui-space-1);
+  border-radius: var(--modo-ui-radius-pill-shell);
+  background-color: var(--modo-ui-surface-3);
+  box-shadow: var(--modo-ui-shadow-3);
 }
 
 [data-modo-ui="site-badge"] > button {
-  border-radius: var(--radius-pill);
+  border-radius: var(--modo-ui-radius-pill);
 }
 
 [data-modo-ui="site-badge"] img {
@@ -231,10 +231,10 @@
 [data-modo-ui="site-head"] {
   display: flex;
   flex-direction: column;
-  padding-inline: var(--space-2);
+  padding-inline: var(--modo-ui-space-2);
 }
 
 [data-modo-ui="site-foot"] {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--modo-ui-space-1);
 }

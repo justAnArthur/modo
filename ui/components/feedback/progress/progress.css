@@ -1,7 +1,7 @@
 /*
  * Local addition (not part of Fluid Functionalism): the indeterminate
  * Progress bar's sweep, a segment travelling across the track (transform
- * only) on `--duration-loop`. Under reduced motion it fills the track and
+ * only) on `--modo-ui-duration-loop`. Under reduced motion it fills the track and
  * breathes instead (Progress swaps the class through useReduceMotion; the
  * media query covers the first paint).
  */
@@ -16,12 +16,12 @@
 }
 
 .progress-sweep {
-  animation: progress-sweep var(--duration-loop) ease-in-out infinite;
+  animation: progress-sweep var(--modo-ui-duration-loop) ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .progress-sweep {
     width: 100%;
-    animation: spinner-breathe var(--duration-loop) ease-in-out infinite;
+    animation: spinner-breathe var(--modo-ui-duration-loop) ease-in-out infinite;
   }
 }

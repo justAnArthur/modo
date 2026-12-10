@@ -63,7 +63,7 @@ function Row({
       onClick={() => setRevealed(!revealed)}
     />
   )
-  const cell = 'min-w-0 flex-1 font-mono'
+  const cell = 'min-w-0 flex-1 font-modo-mono'
 
   return (
     <li aria-label={name} className={cn('group/row flex items-center', size.gap)}>
@@ -98,7 +98,7 @@ function Row({
         aria-label={`Remove ${name}`}
         disabled={disabled}
         onClick={onRemove}
-        className="shrink-0 opacity-0 transition-[opacity] duration-fast focus-visible:opacity-100 group-focus-within/row:opacity-100 group-hover/row:opacity-100 pointer-coarse:opacity-100"
+        className="shrink-0 opacity-0 transition-[opacity] duration-modo-fast focus-visible:opacity-100 group-focus-within/row:opacity-100 group-hover/row:opacity-100 pointer-coarse:opacity-100"
       >
         <X />
       </Button>
@@ -202,8 +202,8 @@ function KeyValue({
       <p
         aria-live="polite"
         className={cn(
-          'text-destructive weight-medium',
-          size.variant === 'compact' ? 'text-caption-compact' : 'text-caption',
+          'text-modo-destructive weight-modo-medium',
+          size.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption',
           duplicates.length === 0 && 'sr-only',
         )}
       >

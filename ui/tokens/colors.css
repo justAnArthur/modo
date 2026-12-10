@@ -7,7 +7,7 @@
  *
  * Migration from upstream: every HEX literal was converted to its exact oklch
  * equivalent (sRGB → OKLab, round-trip verified to the original hex). The
- * rgb()/rgba() alpha overlays (--overlay, --hover, --active, --shadow-color,
+ * rgb()/rgba() alpha overlays (--modo-ui-overlay, --modo-ui-hover, --modo-ui-active, --modo-ui-shadow-color,
  * --dm-*) are kept as-is — they are alpha contracts, not palette colors.
  *
  * Every color token is written ONCE, as light-dark(light, dark). Which side
@@ -20,219 +20,231 @@
  *
  * The surface ladder and its shadow recipes live with their primitive in
  * primitives/systems/surface/surface.css. The one token that cannot ride
- * light-dark() here — the --overlay RGB triplet (consumed as
- * rgb(var(--overlay) / α), an alpha contract) — is re-pointed per scheme in
+ * light-dark() here — the --modo-ui-overlay RGB triplet (consumed as
+ * rgb(var(--modo-ui-overlay) / α), an alpha contract) — is re-pointed per scheme in
  * base.css.
  */
 
-:root,
-.light,
-.dark {
-  /* The surface ladder (--surface-1..8) and the shadow recipes pair with it
-     in primitives/systems/surface/surface.css. */
+@layer theme {
+  :root,
+  .light,
+  .dark {
+    /* The surface ladder (--modo-ui-surface-1..8) and the shadow recipes pair with it
+       in primitives/systems/surface/surface.css. */
 
-  /* ── Semantic tokens ── */
-  /* Same color as --surface-1, inlined so the global token set never
-     depends on the surface primitive's CSS being loaded. */
-  --background: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
-  --foreground: light-dark(oklch(0.205 0 0), oklch(0.97 0 0));
-  /* Same color as --surface-3, inlined for the same reason. */
-  --card: light-dark(oklch(1 0 0), oklch(0.264 0 0));
-  --card-foreground: light-dark(oklch(0.205 0 0), oklch(0.97 0 0));
-  /* Light `muted` decouples from surface-2: the light surface ladder is so
-     compressed that a ladder value would read as near-white, making anything
-     sitting on it blend together. A slightly greyer value gives muted real
-     semantic presence. Dark keeps the ladder value (= surface-2). */
-  --muted: light-dark(oklch(0.967 0.001 286.375), oklch(0.235 0 0));
-  --muted-foreground: light-dark(oklch(0.556 0 0), oklch(0.7155 0 0));
-  /* A tray set into the page, below surface 1 in both schemes (greyer in
-     light, darker in dark), so a card resting in it lifts out: ShellCard. */
-  --sunken: light-dark(oklch(0.955 0 0), oklch(0.17 0 0));
+    /* ── Semantic tokens ── */
+    /* Same color as --modo-ui-surface-1, inlined so the global token set never
+       depends on the surface primitive's CSS being loaded. */
+    --modo-ui-background: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
+    --modo-ui-foreground: light-dark(oklch(0.205 0 0), oklch(0.97 0 0));
+    /* Same color as --modo-ui-surface-3, inlined for the same reason. */
+    --modo-ui-card: light-dark(oklch(1 0 0), oklch(0.264 0 0));
+    --modo-ui-card-foreground: light-dark(oklch(0.205 0 0), oklch(0.97 0 0));
+    /* Light `muted` decouples from surface-2: the light surface ladder is so
+       compressed that a ladder value would read as near-white, making anything
+       sitting on it blend together. A slightly greyer value gives muted real
+       semantic presence. Dark keeps the ladder value (= surface-2). */
+    --modo-ui-muted: light-dark(oklch(0.967 0.001 286.375), oklch(0.235 0 0));
+    --modo-ui-muted-foreground: light-dark(oklch(0.556 0 0), oklch(0.7155 0 0));
+    /* A tray set into the page, below surface 1 in both schemes (greyer in
+       light, darker in dark), so a card resting in it lifts out: ShellCard. */
+    --modo-ui-sunken: light-dark(oklch(0.955 0 0), oklch(0.17 0 0));
 
-  /* True black in both schemes, for a surface that has to match hardware
-     (a display notch, a bezel) rather than the theme. */
-  --ink: oklch(0 0 0);
+    /* True black in both schemes, for a surface that has to match hardware
+       (a display notch, a bezel) rather than the theme. */
+    --modo-ui-ink: oklch(0 0 0);
 
-  /* ── Interactive states ── */
-  --accent: light-dark(oklch(0.922 0 0), oklch(0.439 0 0));
-  --accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.97 0 0));
-  /* --accent nudged toward the overlay direction (the switch track's hover). */
-  --accent-hover: color-mix(in oklab, var(--accent), rgb(var(--overlay)) 10%);
-  --selected: light-dark(oklch(0.87 0 0), oklch(0.439 0 0));
+    /* ── Interactive states ── */
+    --modo-ui-accent: light-dark(oklch(0.922 0 0), oklch(0.439 0 0));
+    --modo-ui-accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.97 0 0));
+    /* --modo-ui-accent nudged toward the overlay direction (the switch track's hover). */
+    --modo-ui-accent-hover: color-mix(in oklab, var(--modo-ui-accent), rgb(var(--modo-ui-overlay)) 10%);
+    --modo-ui-selected: light-dark(oklch(0.87 0 0), oklch(0.439 0 0));
 
-  /* ── Borders ──
-     --border mixes from --foreground, so it tracks the theme automatically —
-     including inside nested forced scopes, where light-dark() re-resolves
-     --foreground before the mix happens. */
-  --border: color-mix(in oklab, var(--foreground) 12%, transparent);
-  --ring: light-dark(oklch(0.922 0 0), oklch(0.371 0 0));
-  --input: light-dark(oklch(0.922 0 0), oklch(0.371 0 0));
+    /* ── Borders ──
+       --modo-ui-border mixes from --modo-ui-foreground, so it tracks the theme automatically —
+       including inside nested forced scopes, where light-dark() re-resolves
+       --modo-ui-foreground before the mix happens. */
+    --modo-ui-border: color-mix(in oklab, var(--modo-ui-foreground) 12%, transparent);
+    --modo-ui-ring: light-dark(oklch(0.922 0 0), oklch(0.371 0 0));
+    --modo-ui-input: light-dark(oklch(0.922 0 0), oklch(0.371 0 0));
 
-  /* ── Error / Destructive ── */
-  --destructive: light-dark(oklch(0.6368 0.2078 25.33), oklch(0.7106 0.1661 22.22));
-  --destructive-light: light-dark(oklch(0.971 0.013 17.38), oklch(0.2575 0.0886 26.04));
+    /* ── Error / Destructive ── */
+    --modo-ui-destructive: light-dark(oklch(0.6368 0.2078 25.33), oklch(0.7106 0.1661 22.22));
+    --modo-ui-destructive-light: light-dark(oklch(0.971 0.013 17.38), oklch(0.2575 0.0886 26.04));
 
-  /* ── Brand blue ──
-     FF's one chromatic accent: the switch's on-track, the copy field's hover
-     highlight, drop-target and selected-swatch rings. */
-  --brand: oklch(0.693 0.16 265);
-  --brand-hover: oklch(0.649 0.164 264.76);
+    /* ── Brand blue ──
+       FF's one chromatic accent: the switch's on-track, the copy field's hover
+       highlight, drop-target and selected-swatch rings. */
+    --modo-ui-brand: oklch(0.693 0.16 265);
+    --modo-ui-brand-hover: oklch(0.649 0.164 264.76);
 
-  /* ── Focus indicator ──
-     Every component focus ring reads it (`ring-focus-ring`,
-     `border-focus-ring`), so this is the single theming point. */
-  --focus-ring: var(--brand);
+    /* ── Focus indicator ──
+       Every component focus ring reads it (`ring-modo-focus-ring`,
+       `border-modo-focus-ring`), so this is the single theming point. */
+    --modo-ui-focus-ring: var(--modo-ui-brand);
 
-  /* ── Alpha checkerboard (color-picker swatches) ── */
-  --checker-a: light-dark(oklch(0.792 0 0), oklch(0.239 0 0));
-  --checker-b: light-dark(oklch(1 0 0), oklch(0.285 0 0));
-  /* Swatch edges: a mid-grey hairline that reads on any swatch color in
-     either scheme, plus the hover / selected rings, set off by a
-     --background gap. */
-  --swatch-edge: rgb(127 127 127 / 0.25);
-  --swatch-edge-hover: rgb(127 127 127 / 0.4);
-  --shadow-swatch: inset 0 0 0 1px var(--swatch-edge);
-  --shadow-swatch-hover: var(--shadow-swatch), 0 0 0 2px var(--background), 0 0 0 4px var(--swatch-edge-hover);
-  --shadow-swatch-selected: var(--shadow-swatch), 0 0 0 2px var(--background), 0 0 0 4px var(--brand);
+    /* ── Alpha checkerboard (color-picker swatches) ── */
+    --modo-ui-checker-a: light-dark(oklch(0.792 0 0), oklch(0.239 0 0));
+    --modo-ui-checker-b: light-dark(oklch(1 0 0), oklch(0.285 0 0));
+    /* Swatch edges: a mid-grey hairline that reads on any swatch color in
+       either scheme, plus the hover / selected rings, set off by a
+       --modo-ui-background gap. */
+    --modo-ui-swatch-edge: rgb(127 127 127 / 0.25);
+    --modo-ui-swatch-edge-hover: rgb(127 127 127 / 0.4);
+    --modo-ui-shadow-swatch: inset 0 0 0 1px var(--modo-ui-swatch-edge);
+    --modo-ui-shadow-swatch-hover:
+      var(--modo-ui-shadow-swatch), 0 0 0 2px var(--modo-ui-background), 0 0 0 4px var(--modo-ui-swatch-edge-hover);
+    --modo-ui-shadow-swatch-selected:
+      var(--modo-ui-shadow-swatch), 0 0 0 2px var(--modo-ui-background), 0 0 0 4px var(--modo-ui-brand);
 
-  /* ── Thumbs (switch, slider) ──
-     White in both schemes, set off by a soft drop. */
-  --thumb: oklch(1 0 0);
-  --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.1);
+    /* ── Thumbs (switch, slider) ──
+       White in both schemes, set off by a soft drop. */
+    --modo-ui-thumb: oklch(1 0 0);
+    --modo-ui-shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.1);
 
-  /* ── Color picker affordances ──
-     Drawn over any user color, so fixed white and black rather than theme
-     colors: they have to read on every fill, in either scheme. */
-  --picker-edge: oklch(0 0 0);
-  --picker-ring: oklch(1 0 0 / 0.55);
-  --picker-thumb-border: oklch(1 0 0 / 0.9);
-  --shadow-picker-thumb: 0 0 0 1px var(--picker-edge);
-  --shadow-picker-cursor: 0 0 0 1px oklch(0 0 0 / 0.2);
-  --drop-shadow-picker-cursor: 0 1px 1px oklch(0 0 0 / 0.4);
+    /* ── Color picker affordances ──
+       Drawn over any user color, so fixed white and black rather than theme
+       colors: they have to read on every fill, in either scheme. */
+    --modo-ui-picker-edge: oklch(0 0 0);
+    --modo-ui-picker-ring: oklch(1 0 0 / 0.55);
+    --modo-ui-picker-thumb-border: oklch(1 0 0 / 0.9);
+    --modo-ui-shadow-picker-thumb: 0 0 0 1px var(--modo-ui-picker-edge);
+    --modo-ui-shadow-picker-cursor: 0 0 0 1px oklch(0 0 0 / 0.2);
+    --modo-ui-drop-shadow-picker-cursor: 0 1px 1px oklch(0 0 0 / 0.4);
 
-  /* ── Composer (the ai kit's Composer.Draft) ──
-     The focused edge recolors surface-2's 1px ring; the drop keeps the
-     composer's lift under every edge state. */
-  --composer-edge-focus: color-mix(in oklab, var(--foreground) 20%, transparent);
-  --composer-edge-drop: 0 1px 1px -0.5px var(--shadow-color);
+    /* ── Composer (the ai kit's Composer.Draft) ──
+       The focused edge recolors surface-2's 1px ring; the drop keeps the
+       composer's lift under every edge state. */
+    --modo-ui-composer-edge-focus: color-mix(in oklab, var(--modo-ui-foreground) 20%, transparent);
+    --modo-ui-composer-edge-drop: 0 1px 1px -0.5px var(--modo-ui-shadow-color);
 
-  /* ── Controls ──
-     An unchecked checkbox or radio takes a stronger edge than --border;
-     a modal dialog dims the page behind it with the scrim. */
-  --control-border: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
-  --scrim: light-dark(oklch(0 0 0 / 0.4), oklch(0 0 0 / 0.8));
+    /* ── Controls ──
+       An unchecked checkbox or radio takes a stronger edge than --modo-ui-border;
+       a modal dialog dims the page behind it with the scrim. */
+    --modo-ui-control-border: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
+    --modo-ui-scrim: light-dark(oklch(0 0 0 / 0.4), oklch(0 0 0 / 0.8));
 
-  /* ── Button status washes (local) ──
-     Button's destructive and success variants: the hue as text on a wash of
-     itself, never a solid fill behind text (DESIGN.md › Status). The washes
-     mix toward transparent like --hover, so they read on any surface level,
-     and deepen on hover and press (16 → 20 → 24%). The -strong text steps
-     are the hue darkened in light and lightened in dark, so a 13px label
-     holds WCAG AA (≥ 4.5:1) on its wash at rest, hover and press over
-     surfaces 1–5 in both schemes. */
-  --destructive-strong: light-dark(oklch(0.47 0.175 27), oklch(0.81 0.105 22));
-  --destructive-wash: color-mix(in oklab, var(--destructive) 16%, transparent);
-  --destructive-wash-hover: color-mix(in oklab, var(--destructive) 20%, transparent);
-  --destructive-wash-active: color-mix(in oklab, var(--destructive) 24%, transparent);
-  --success-strong: light-dark(oklch(0.46 0.12 151), oklch(0.83 0.15 152));
-  --success-wash: color-mix(in oklab, var(--status-success) 16%, transparent);
-  --success-wash-hover: color-mix(in oklab, var(--status-success) 20%, transparent);
-  --success-wash-active: color-mix(in oklab, var(--status-success) 24%, transparent);
+    /* ── Button status washes (local) ──
+       Button's destructive and success variants: the hue as text on a wash of
+       itself, never a solid fill behind text (DESIGN.md › Status). The washes
+       mix toward transparent like --modo-ui-hover, so they read on any surface level,
+       and deepen on hover and press (16 → 20 → 24%). The -strong text steps
+       are the hue darkened in light and lightened in dark, so a 13px label
+       holds WCAG AA (≥ 4.5:1) on its wash at rest, hover and press over
+       surfaces 1–5 in both schemes. */
+    --modo-ui-destructive-strong: light-dark(oklch(0.47 0.175 27), oklch(0.81 0.105 22));
+    --modo-ui-destructive-wash: color-mix(in oklab, var(--modo-ui-destructive) 16%, transparent);
+    --modo-ui-destructive-wash-hover: color-mix(in oklab, var(--modo-ui-destructive) 20%, transparent);
+    --modo-ui-destructive-wash-active: color-mix(in oklab, var(--modo-ui-destructive) 24%, transparent);
+    --modo-ui-success-strong: light-dark(oklch(0.46 0.12 151), oklch(0.83 0.15 152));
+    --modo-ui-success-wash: color-mix(in oklab, var(--modo-ui-status-success) 16%, transparent);
+    --modo-ui-success-wash-hover: color-mix(in oklab, var(--modo-ui-status-success) 20%, transparent);
+    --modo-ui-success-wash-active: color-mix(in oklab, var(--modo-ui-status-success) 24%, transparent);
 
-  /* ── Button outline (local) ──
-     The outline variant's frame on --control-border, which holds 3:1
-     against the surfaces (WCAG 1.4.11) where --border is a hairline. At
-     rest it is a 1px ring outside the fill; pressed it hands off to an inset
-     ring, so the frame moves in with the fill. */
-  --shadow-button-outline: 0 0 0 1px var(--control-border), inset 0 0 0 0 var(--control-border);
-  --shadow-button-outline-pressed: 0 0 0 0 var(--control-border), inset 0 0 0 1px var(--control-border);
-  /* The ghost variant's rest ring: the 1px spread its hover wash grows into,
-     transparent so the ring fades in instead of popping. */
-  --shadow-button-ghost: 0 0 0 1px transparent;
+    /* ── Button outline (local) ──
+       The outline variant's frame on --modo-ui-control-border, which holds 3:1
+       against the surfaces (WCAG 1.4.11) where --modo-ui-border is a hairline. At
+       rest it is a 1px ring outside the fill; pressed it hands off to an inset
+       ring, so the frame moves in with the fill. */
+    --modo-ui-shadow-button-outline:
+      0 0 0 1px var(--modo-ui-control-border), inset 0 0 0 0 var(--modo-ui-control-border);
+    --modo-ui-shadow-button-outline-pressed:
+      0 0 0 0 var(--modo-ui-control-border), inset 0 0 0 1px var(--modo-ui-control-border);
+    /* The ghost variant's rest ring: the 1px spread its hover wash grows into,
+       transparent so the ring fades in instead of popping. */
+    --modo-ui-shadow-button-ghost: 0 0 0 1px transparent;
 
-  /* ── Placeholders ──
-     The Skeleton's fill: a foreground mix like --border, so it tracks the
-     scheme and reads on any surface level. */
-  --skeleton: color-mix(in oklab, var(--foreground) 8%, transparent);
+    /* ── Placeholders ──
+       The Skeleton's fill: a foreground mix like --modo-ui-border, so it tracks the
+       scheme and reads on any surface level. */
+    --modo-ui-skeleton: color-mix(in oklab, var(--modo-ui-foreground) 8%, transparent);
 
-  /* ── Surface-relative interactive overlays (work on any elevation) ──
-     --overlay is the tint-direction triplet — black for light surfaces,
-     white for dark. Components consume it as rgb(var(--overlay) / α), so it
-     stays an RGB triplet and switches per theme in base.css. --hover and
-     --active are the pre-mixed conveniences. */
-  --overlay: 0 0 0;
-  --hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
-  --active: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1));
+    /* ── Surface-relative interactive overlays (work on any elevation) ──
+       --modo-ui-overlay is the tint-direction triplet — black for light surfaces,
+       white for dark. Components consume it as rgb(var(--modo-ui-overlay) / α), so it
+       stays an RGB triplet and switches per theme in base.css. --modo-ui-hover and
+       --modo-ui-active are the pre-mixed conveniences. */
+    --modo-ui-overlay: 0 0 0;
+    --modo-ui-hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
+    --modo-ui-active: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1));
 
-  /* ── Syntax (primitives/content/code) ──
-     Low-chroma hues so code reads as text first; identifiers, JSX text and
-     punctuation ride the existing foreground pair. */
-  --syntax-keyword: light-dark(oklch(0.52 0.16 300), oklch(0.76 0.12 300));
-  --syntax-string: light-dark(oklch(0.52 0.12 150), oklch(0.79 0.11 150));
-  --syntax-class: light-dark(oklch(0.56 0.12 65), oklch(0.81 0.1 75));
-  --syntax-entity: light-dark(oklch(0.52 0.15 255), oklch(0.77 0.11 250));
-  --syntax-property: light-dark(oklch(0.52 0.1 205), oklch(0.79 0.08 200));
-  --syntax-comment: light-dark(oklch(0.62 0 0), oklch(0.56 0 0));
-  --syntax-identifier: var(--foreground);
-  --syntax-jsx: var(--foreground);
-  --syntax-sign: var(--muted-foreground);
+    /* ── Syntax (primitives/content/code) ──
+       Low-chroma hues so code reads as text first; identifiers, JSX text and
+       punctuation ride the existing foreground pair. */
+    --modo-ui-syntax-keyword: light-dark(oklch(0.52 0.16 300), oklch(0.76 0.12 300));
+    --modo-ui-syntax-string: light-dark(oklch(0.52 0.12 150), oklch(0.79 0.11 150));
+    --modo-ui-syntax-class: light-dark(oklch(0.56 0.12 65), oklch(0.81 0.1 75));
+    --modo-ui-syntax-entity: light-dark(oklch(0.52 0.15 255), oklch(0.77 0.11 250));
+    --modo-ui-syntax-property: light-dark(oklch(0.52 0.1 205), oklch(0.79 0.08 200));
+    --modo-ui-syntax-comment: light-dark(oklch(0.62 0 0), oklch(0.56 0 0));
+    --modo-ui-syntax-identifier: var(--modo-ui-foreground);
+    --modo-ui-syntax-jsx: var(--modo-ui-foreground);
+    --modo-ui-syntax-sign: var(--modo-ui-muted-foreground);
+  }
 }
 
 /* ── Primary action (theme hooks) ──
    What the primary Button paints, as hooks a host re-points to recolour it
    (a brand fill with a lit edge) without forking the component:
-     --primary                the fill. Defaults to the ink.
-     --primary-hover          its hover fill, 10% toward --background.
-     --primary-active         its pressed fill, 20% toward --background.
-     --primary-foreground     the label on the fill. Defaults to --background.
-     --shadow-button-primary  an extra shadow list for the fill layer, drawn
+     --modo-ui-primary                the fill. Defaults to the ink.
+     --modo-ui-primary-hover          its hover fill, 10% toward --modo-ui-background.
+     --modo-ui-primary-active         its pressed fill, 20% toward --modo-ui-background.
+     --modo-ui-primary-foreground     the label on the fill. Defaults to --modo-ui-background.
+     --modo-ui-shadow-button-primary  an extra shadow list for the fill layer, drawn
                               over the layer's own press ring (a highlight,
                               an outline, a drop). The default is an
                               invisible no-op that stays valid in a list.
    All five default to what the primary Button always drew. Override
-   --primary-hover and --primary-active with --primary, since their defaults
-   mix from the value --primary has where they are declared. `bg-primary`,
-   `text-primary-foreground` and `shadow-button-primary` read them. Zero
+   --modo-ui-primary-hover and --modo-ui-primary-active with --modo-ui-primary, since their defaults
+   mix from the value --modo-ui-primary has where they are declared. `bg-modo-primary`,
+   `text-modo-primary-foreground` and `shadow-modo-button-primary` read them. Zero
    specificity (:where), so a host's override wins in any stylesheet order. */
-:where(:root, .light, .dark) {
-  --primary: var(--foreground);
-  --primary-hover: color-mix(in oklab, var(--primary) 90%, var(--background));
-  --primary-active: color-mix(in oklab, var(--primary) 80%, var(--background));
-  --primary-foreground: var(--background);
-  --shadow-button-primary: 0 0 #0000;
+@layer theme {
+  :where(:root, .light, .dark) {
+    --modo-ui-primary: var(--modo-ui-foreground);
+    --modo-ui-primary-hover: color-mix(in oklab, var(--modo-ui-primary) 90%, var(--modo-ui-background));
+    --modo-ui-primary-active: color-mix(in oklab, var(--modo-ui-primary) 80%, var(--modo-ui-background));
+    --modo-ui-primary-foreground: var(--modo-ui-background);
+    --modo-ui-shadow-button-primary: 0 0 #0000;
+  }
 }
 
 /* ── Badge palette ──
    Badge's `color` hues (upstream hex, as exact oklch). Constant across
-   schemes; the solid variant mixes each 15% into --background. */
-:root {
-  --badge-gray: oklch(0.715 0 0);
-  --badge-red: oklch(0.637 0.208 25.33);
-  --badge-orange: oklch(0.7049 0.1867 47.6);
-  --badge-amber: oklch(0.7686 0.1647 70.08);
-  --badge-yellow: oklch(0.7952 0.1617 86.05);
-  --badge-lime: oklch(0.7681 0.2044 130.85);
-  --badge-green: oklch(0.723 0.192 149.58);
-  --badge-emerald: oklch(0.6959 0.1491 162.48);
-  --badge-teal: oklch(0.704 0.123 182.5);
-  --badge-cyan: oklch(0.7148 0.1257 215.22);
-  --badge-blue: oklch(0.623 0.188 259.81);
-  --badge-indigo: oklch(0.585 0.204 277.12);
-  --badge-violet: oklch(0.606 0.219 292.72);
-  --badge-purple: oklch(0.627 0.233 303.9);
-  --badge-fuchsia: oklch(0.667 0.259 322.15);
-  --badge-pink: oklch(0.656 0.212 354.31);
-  --badge-rose: oklch(0.645 0.215 16.44);
+   schemes; the solid variant mixes each 15% into --modo-ui-background. */
+@layer theme {
+  :root {
+    --modo-ui-badge-gray: oklch(0.715 0 0);
+    --modo-ui-badge-red: oklch(0.637 0.208 25.33);
+    --modo-ui-badge-orange: oklch(0.7049 0.1867 47.6);
+    --modo-ui-badge-amber: oklch(0.7686 0.1647 70.08);
+    --modo-ui-badge-yellow: oklch(0.7952 0.1617 86.05);
+    --modo-ui-badge-lime: oklch(0.7681 0.2044 130.85);
+    --modo-ui-badge-green: oklch(0.723 0.192 149.58);
+    --modo-ui-badge-emerald: oklch(0.6959 0.1491 162.48);
+    --modo-ui-badge-teal: oklch(0.704 0.123 182.5);
+    --modo-ui-badge-cyan: oklch(0.7148 0.1257 215.22);
+    --modo-ui-badge-blue: oklch(0.623 0.188 259.81);
+    --modo-ui-badge-indigo: oklch(0.585 0.204 277.12);
+    --modo-ui-badge-violet: oklch(0.606 0.219 292.72);
+    --modo-ui-badge-purple: oklch(0.627 0.233 303.9);
+    --modo-ui-badge-fuchsia: oklch(0.667 0.259 322.15);
+    --modo-ui-badge-pink: oklch(0.656 0.212 354.31);
+    --modo-ui-badge-rose: oklch(0.645 0.215 16.44);
+  }
 }
 
 /* ── Status roles ──
-   The toast states, picked from the badge palette (and --destructive /
-   --brand) by reference, so a status reads the same wherever it shows. */
-:root {
-  --status-success: var(--badge-green);
-  --status-loading: var(--badge-gray);
-  --status-error: var(--destructive);
-  --status-warning: var(--badge-amber);
-  --status-info: var(--badge-blue);
-  --status-action: var(--brand);
+   The toast states, picked from the badge palette (and --modo-ui-destructive /
+   --modo-ui-brand) by reference, so a status reads the same wherever it shows. */
+@layer theme {
+  :root {
+    --modo-ui-status-success: var(--modo-ui-badge-green);
+    --modo-ui-status-loading: var(--modo-ui-badge-gray);
+    --modo-ui-status-error: var(--modo-ui-destructive);
+    --modo-ui-status-warning: var(--modo-ui-badge-amber);
+    --modo-ui-status-info: var(--modo-ui-badge-blue);
+    --modo-ui-status-action: var(--modo-ui-brand);
+  }
 }

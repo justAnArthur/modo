@@ -40,7 +40,7 @@ function isItemDisabled(element: HTMLElement) {
 }
 
 const itemBaseClass =
-  'relative z-10 flex shrink-0 cursor-pointer items-center text-left text-body text-foreground outline-none focus-visible:ring-1 focus-visible:ring-focus-ring'
+  'relative z-10 flex shrink-0 cursor-pointer items-center text-left text-modo-body text-modo-foreground outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring'
 
 const itemAxisClass: Record<FluidHoverAxis, string> = {
   y: 'h-9 w-full px-3',
@@ -93,7 +93,7 @@ const FluidHoverItem = forwardRef<HTMLButtonElement, FluidHoverItemProps>(
           itemBaseClass,
           itemAxisClass[axis],
           shape.item,
-          disabled && 'cursor-default text-muted-foreground opacity-55',
+          disabled && 'cursor-default text-modo-muted-foreground opacity-55',
           className,
         )}
       >
@@ -118,7 +118,7 @@ interface FluidHoverProps extends HTMLAttributes<HTMLDivElement> {
   disabledIndices?: number[]
   /** Whether a click that lands between rows goes to the lit one, so what is lit is what a click hits. `false` leaves empty space inert; `{ maxDistance }` routes only clicks within that many pixels of the lit row. Defaults to `true`. */
   gapClick?: boolean | { maxDistance?: number }
-  /** Classes for the highlight itself — radius and z-index. Merged over `absolute bg-hover` and the shape system's radius. */
+  /** Classes for the highlight itself — radius and z-index. Merged over `absolute bg-modo-hover` and the shape system's radius. */
   highlightClassName?: string
   /** Classes for the list container. Padding here is part of the list: a click in it still lands on the lit row. */
   className?: string

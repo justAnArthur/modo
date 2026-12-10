@@ -5,7 +5,7 @@
  * upstream FF's CarouselDots fill (never scaled, so its rounded end keeps its
  * shape); the indeterminate bar sweeps a segment across the track
  * (`progress.css`), and the spinner is Button's loading glyph
- * (`lib/spinner-glyph.tsx`), both on `--duration-loop`.
+ * (`lib/spinner-glyph.tsx`), both on `--modo-ui-duration-loop`.
  */
 
 'use client'
@@ -28,7 +28,7 @@ import { cn } from '../../../lib/utils'
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const SPINNER_BOX = { default: 'size-9', compact: 'size-7' }
-const CAPTION = { default: 'text-caption', compact: 'text-caption-compact' }
+const CAPTION = { default: 'text-modo-caption', compact: 'text-modo-caption-compact' }
 
 const enter = springEnter(spring.moderate)
 
@@ -129,24 +129,26 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         {(label || showValue) && (
           <div className={cn('flex items-baseline justify-between gap-3', CAPTION[size.variant])}>
             {label && (
-              <ProgressPrimitive.Label className="min-w-0 truncate text-foreground">{label}</ProgressPrimitive.Label>
+              <ProgressPrimitive.Label className="min-w-0 truncate text-modo-foreground">
+                {label}
+              </ProgressPrimitive.Label>
             )}
             {showValue && value !== null && (
-              <ProgressPrimitive.Value className="ml-auto shrink-0 tabular-nums text-muted-foreground" />
+              <ProgressPrimitive.Value className="ml-auto shrink-0 tabular-nums text-modo-muted-foreground" />
             )}
           </div>
         )}
-        <ProgressPrimitive.Track className="relative h-1 w-full overflow-hidden rounded-full bg-border">
+        <ProgressPrimitive.Track className="relative h-1 w-full overflow-hidden rounded-full bg-modo-border">
           {share === null ? (
             <span
               className={cn(
-                'absolute inset-y-0 left-0 rounded-full bg-foreground',
+                'absolute inset-y-0 left-0 rounded-full bg-modo-foreground',
                 reduced ? 'w-full spinner-breathe' : 'w-2/5 progress-sweep',
               )}
             />
           ) : (
             <motion.span
-              className="absolute inset-0 rounded-full bg-foreground"
+              className="absolute inset-0 rounded-full bg-modo-foreground"
               initial={false}
               animate={{ x: `${(share - 1) * 100}%` }}
               transition={reduced ? { duration: 0 } : enter}

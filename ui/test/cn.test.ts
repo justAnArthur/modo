@@ -33,6 +33,6 @@ test('every class string ui and the kits write merges as before', () => {
   expect(strings.length).toBeGreaterThan(4000)
   expect(strings.filter(s => cn(s) !== runtime(s))).toEqual([])
   // modo's own groups: a role size and a color both stay; a later tier wins.
-  expect(cn('text-body', 'text-muted-foreground')).toBe('text-body text-muted-foreground')
-  expect(cn('duration-fast', 'duration-slow')).toBe('duration-slow')
+  expect(cn('text-modo-body', 'text-modo-muted-foreground')).toBe('text-modo-body text-modo-muted-foreground')
+  expect(cn('duration-modo-fast', 'duration-modo-slow')).toBe('duration-modo-slow')
 })

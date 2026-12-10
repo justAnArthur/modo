@@ -165,11 +165,11 @@ const SidebarRail = forwardRef<HTMLButtonElement, SidebarRailProps>(({ className
         // The column escapes the surface's trim: both lines re-apply it, so the gap alone sets the rhythm.
         <span className="flex flex-col items-start gap-2">
           <span className="text-trim">
-            <span className="weight-semibold">Drag</span> to resize
+            <span className="weight-modo-semibold">Drag</span> to resize
           </span>
           <span className="flex items-center gap-1.5">
             <span className="text-trim">
-              <span className="weight-semibold">Click</span> to collapse
+              <span className="weight-modo-semibold">Click</span> to collapse
             </span>
             <ShortcutKbd>{shortcutKey}</ShortcutKbd>
           </span>
@@ -191,8 +191,8 @@ const SidebarRail = forwardRef<HTMLButtonElement, SidebarRailProps>(({ className
           'absolute inset-y-0 z-20 w-2 cursor-col-resize touch-none outline-none',
           // From context, not group-data selectors, so variant offsets in className win the merge.
           side === 'left' ? 'right-0' : 'left-0',
-          'after:absolute after:inset-y-0 after:w-px after:bg-transparent hover:after:bg-foreground/25 after:transition-colors after:duration-fast',
-          tooltipOpen && 'after:bg-foreground/25',
+          'after:absolute after:inset-y-0 after:w-px after:bg-transparent hover:after:bg-modo-foreground/25 after:transition-colors after:duration-modo-fast',
+          tooltipOpen && 'after:bg-modo-foreground/25',
           side === 'left' ? 'after:right-0' : 'after:left-0',
           className,
         )}

@@ -62,7 +62,7 @@ type TabsComponent = ForwardRefExoticComponent<TabsProps & RefAttributes<HTMLDiv
  *
  * The `segmented` variant is a padded track whose indicator is lifted three
  * surface levels above whatever it sits on; arrow keys move and select. The
- * `subtle` variant is a borderless strip with a `bg-active` pill and manual
+ * `subtle` variant is a borderless strip with a `bg-modo-active` pill and manual
  * activation: arrows move focus, Enter or Space selects. With `activeLabel`
  * the tabs collapse to their icons and the selected one opens its label to a
  * measured width.

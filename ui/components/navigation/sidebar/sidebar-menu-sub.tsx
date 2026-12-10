@@ -67,7 +67,7 @@ const SidebarMenuSub = forwardRef<HTMLUListElement, SidebarMenuSubProps>(
             // A margin, not a translate, so the measured rects include it:
             // 15px + the 1px border + pl-2 + the row's pl-2 lands the label on
             // the parent label's 32px axis.
-            'relative ml-[15px] flex min-w-0 flex-col border-l border-border pl-2 select-none',
+            'relative ml-[15px] flex min-w-0 flex-col border-l border-modo-border pl-2 select-none',
             className,
           )}
           {...props}
@@ -148,7 +148,7 @@ const SidebarMenuSubButton = forwardRef<HTMLAnchorElement, SidebarMenuSubButtonP
         tabIndex: isActive ? 0 : -1,
         className: cn(
           'relative z-10 flex w-full cursor-pointer select-none items-center gap-2 pl-2 text-left outline-none',
-          'transition-[padding] duration-fast pr-[var(--row-gutter)] group-hover/menu-sub-item:pr-[var(--row-gutter-hover)] group-focus-within/menu-sub-item:pr-[var(--row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-sub-item:pr-[var(--row-gutter-hover)]',
+          'transition-[padding] duration-modo-fast pr-[var(--row-gutter)] group-hover/menu-sub-item:pr-[var(--row-gutter-hover)] group-focus-within/menu-sub-item:pr-[var(--row-gutter-hover)] group-has-[[data-sidebar=menu-action]:is([data-popup-open],[aria-expanded=true])]/menu-sub-item:pr-[var(--row-gutter-hover)]',
           sizeClasses.variant === 'compact' ? 'h-6' : 'h-7',
           shape.item,
           className,
@@ -166,8 +166,8 @@ const SidebarMenuSubButton = forwardRef<HTMLAnchorElement, SidebarMenuSubButtonP
             size={sizeClasses.icon}
             strokeWidth={lit ? 2 : 1.5}
             className={cn(
-              'shrink-0 transition-[color,stroke-width] duration-fast',
-              lit ? 'text-foreground' : 'text-muted-foreground',
+              'shrink-0 transition-[color,stroke-width] duration-modo-fast',
+              lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
             )}
           />
         )}

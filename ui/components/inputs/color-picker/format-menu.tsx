@@ -109,21 +109,21 @@ export function FormatMenu({ value, onValueChange, open, defaultOpen, onOpenChan
       <Menu.Root open={root.open} onOpenChange={root.onOpenChange} modal={false}>
         <Menu.Trigger
           className={cn(
-            'flex items-center justify-between bg-transparent hover:bg-hover hover:text-foreground transition-colors duration-fast outline-none focus-visible:ring-1 focus-visible:ring-focus-ring cursor-pointer',
+            'flex items-center justify-between bg-transparent hover:bg-modo-hover hover:text-modo-foreground transition-colors duration-modo-fast outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring cursor-pointer',
             sizeClasses.gap,
             sizeClasses.control,
             sizeClasses.px,
             sizeClasses.text,
-            root.open ? 'bg-active text-foreground' : 'text-muted-foreground active:bg-active',
+            root.open ? 'bg-modo-active text-modo-foreground' : 'text-modo-muted-foreground active:bg-modo-active',
             shape.input,
-            'weight-medium',
+            'weight-modo-medium',
           )}
         >
           <span>{FORMAT_LABELS[value]}</span>
           <ChevronDownIcon
             size={14}
             strokeWidth={1.5}
-            className={cn('text-muted-foreground transition-transform duration-150', root.open && 'rotate-180')}
+            className={cn('text-modo-muted-foreground transition-transform duration-150', root.open && 'rotate-180')}
           />
         </Menu.Trigger>
         <FormatPopup value={value} onValueChange={onValueChange} />
@@ -171,7 +171,7 @@ function FormatPopup({ value, onValueChange }: Pick<FormatMenuProps, 'value' | '
                 <AnimatePresence>
                   {checkedRect && (
                     <motion.div
-                      className={`absolute ${POPUP_SHAPE.bg} bg-active pointer-events-none`}
+                      className={`absolute ${POPUP_SHAPE.bg} bg-modo-active pointer-events-none`}
                       initial={false}
                       animate={{
                         top: checkedRect.top,

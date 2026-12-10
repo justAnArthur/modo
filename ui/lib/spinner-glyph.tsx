@@ -1,7 +1,7 @@
 /*
  * Local addition (not part of Fluid Functionalism): Button's loading glyph,
  * FF's figure-eight stroke, as one module for Button and Progress.Spinner.
- * The animation is CSS (`.spinner-glyph` in base.css, on `--duration-loop`).
+ * The animation is CSS (`.spinner-glyph` in base.css, on `--modo-ui-duration-loop`).
  */
 
 'use client'

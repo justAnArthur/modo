@@ -23,10 +23,10 @@ interface WeightLabelProps extends HTMLAttributes<HTMLSpanElement> {
   className?: string
 }
 
-const HEAVY = { medium: 'weight-medium', semibold: 'weight-semibold' } as const
+const HEAVY = { medium: 'weight-modo-medium', semibold: 'weight-modo-semibold' } as const
 
 /**
- * A label that animates between `weight-normal` and a heavier weight
+ * A label that animates between `weight-modo-normal` and a heavier weight
  * without reflowing its row: an invisible copy at the heavy weight sits in
  * the same grid cell and holds the width, hidden from assistive tech.
  */
@@ -54,9 +54,9 @@ export const WeightLabel = forwardRef<HTMLSpanElement, WeightLabelProps>(
         <span
           className={cn(
             cell,
-            'transition-[color,font-variation-settings] duration-fast',
-            lit !== undefined && (lit ? 'text-foreground' : 'text-muted-foreground'),
-            emphasized ? HEAVY[weight] : 'weight-normal',
+            'transition-[color,font-variation-settings] duration-modo-fast',
+            lit !== undefined && (lit ? 'text-modo-foreground' : 'text-modo-muted-foreground'),
+            emphasized ? HEAVY[weight] : 'weight-modo-normal',
           )}
         >
           {children}

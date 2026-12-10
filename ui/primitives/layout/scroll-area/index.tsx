@@ -229,8 +229,8 @@ const ScrollBar = forwardRef<
         // The 10px track is the hit target; the thumb inside rests narrow.
         'group/scrollbar absolute z-20 flex touch-none select-none',
         // Hiding waits out the thumb's shrink, so it visibly narrows before it fades.
-        'opacity-0 transition-opacity duration-moderate-exit ease-out delay-moderate',
-        'data-[hovering]:duration-moderate data-[scrolling]:duration-moderate',
+        'opacity-0 transition-opacity duration-modo-moderate-exit ease-out delay-modo-moderate',
+        'data-[hovering]:duration-modo-moderate data-[scrolling]:duration-modo-moderate',
         'data-[hovering]:opacity-100 data-[scrolling]:opacity-100',
         'data-[hovering]:delay-0 data-[scrolling]:delay-0',
         orientation === 'vertical' && 'top-0 right-0 h-full w-2.5',
@@ -242,8 +242,8 @@ const ScrollBar = forwardRef<
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
         className={cn(
-          'relative bg-overlay/8 transition-[background-color,width,height] duration-moderate ease-in-out',
-          'group-hover/scrollbar:bg-overlay/12 active:!bg-overlay/16',
+          'relative bg-modo-overlay/8 transition-[background-color,width,height] duration-modo-moderate ease-in-out',
+          'group-hover/scrollbar:bg-modo-overlay/12 active:!bg-modo-overlay/16',
           shape.bg,
           // The thumb sits 2px off the edge; the track stays flush so edge throws land.
           orientation === 'vertical' &&

@@ -30,7 +30,7 @@ import { SizeScope } from '../../../primitives/systems/sizes'
 import Label from '../label'
 
 // Literal table: UnoCSS only generates the classes it can read whole.
-const CAPTION = { default: 'text-caption', compact: 'text-caption-compact' }
+const CAPTION = { default: 'text-modo-caption', compact: 'text-modo-caption-compact' }
 
 type BaseFieldRootProps = Omit<
   ComponentPropsWithoutRef<typeof BaseField.Root>,
@@ -99,7 +99,7 @@ function FieldDescription({ children, className }: FieldDescriptionProps) {
   return (
     <BaseField.Description
       className={cn(
-        'text-muted-foreground weight-normal data-[disabled]:opacity-50',
+        'text-modo-muted-foreground weight-modo-normal data-[disabled]:opacity-50',
         CAPTION[size.variant],
         fieldTextInset[size.variant],
         className,
@@ -131,10 +131,10 @@ function FieldError({ children, match, className }: FieldErrorProps) {
       // Without a message and a match, Base UI shows the native validation message.
       match={match ?? (hasMessage || undefined)}
       className={cn(
-        'text-destructive weight-medium',
+        'text-modo-destructive weight-modo-medium',
         CAPTION[size.variant],
         fieldTextInset[size.variant],
-        'transition-opacity duration-fast data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-fast-exit',
+        'transition-opacity duration-modo-fast data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-modo-fast-exit',
         className,
       )}
       // An explicit `children: undefined` would hide Base UI's own message.

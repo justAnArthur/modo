@@ -108,7 +108,7 @@ function EditableText({
         field.props.className,
         // The ring marks keyboard focus on the text or the pencil; the input, a text
         // field, signals focus by its fill alone.
-        'inline-flex max-w-full min-w-0 items-center has-[button:focus-visible]:!ring-focus-ring',
+        'inline-flex max-w-full min-w-0 items-center has-[button:focus-visible]:!ring-modo-focus-ring',
         size.control,
         size.gap,
         className,
@@ -132,7 +132,7 @@ function EditableText({
               onBlur={() => finish(true, false)}
               className={cn(
                 cell,
-                'w-full bg-transparent p-0 text-foreground outline-none placeholder:text-muted-foreground',
+                'w-full bg-transparent p-0 text-modo-foreground outline-none placeholder:text-modo-muted-foreground',
               )}
             />
           </>
@@ -146,7 +146,7 @@ function EditableText({
             className={cn(
               cell,
               'select-none text-left outline-none',
-              shown ? 'text-foreground' : 'text-muted-foreground',
+              shown ? 'text-modo-foreground' : 'text-modo-muted-foreground',
             )}
           >
             {shown || placeholder}
@@ -163,7 +163,7 @@ function EditableText({
           onMouseDown={e => e.preventDefault()}
           onClick={editing ? () => inputRef.current?.focus() : start}
           className={cn(
-            'flex shrink-0 cursor-pointer items-center text-muted-foreground opacity-0 outline-none transition-[color,opacity] duration-fast hover:text-foreground focus-visible:opacity-100 group-hover/field:opacity-100 pointer-coarse:opacity-100',
+            'flex shrink-0 cursor-pointer items-center text-modo-muted-foreground opacity-0 outline-none transition-[color,opacity] duration-modo-fast hover:text-modo-foreground focus-visible:opacity-100 group-hover/field:opacity-100 pointer-coarse:opacity-100',
             editing && 'invisible',
           )}
         >

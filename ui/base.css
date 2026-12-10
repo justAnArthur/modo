@@ -12,10 +12,10 @@
  * Where upstream's sections went:
  * - §1 design tokens → tokens/colors.css; the surface ladder and shadow
  *   recipes → primitives/systems/surface/surface.css. All HEX migrated to oklch.
- * - §2 theme switching → the color-scheme / --overlay block below (the
+ * - §2 theme switching → the color-scheme / --modo-ui-overlay block below (the
  *   shadow re-pointing lives in surface.css).
  * - §3 `@theme inline` → preset.ts `theme`; the `--fs-*` roles and
- *   `@utility text-*` → tokens/typography.css (`--text-*`) + preset.ts
+ *   `@utility text-*` → tokens/typography.css (`--modo-ui-text-*`) + preset.ts
  *   `utilities`.
  * - §4–6 → below: html/body base, `@layer base` (text wrap, inline code chip,
  *   :focus-visible fallback), html.transitioning, native scrollbars,
@@ -24,10 +24,10 @@
  *   Message.Working keeps its goo look only).
  *
  * Local addition: the `.spinner-glyph` / `.spinner-breathe` classes over the
- * spinner keyframes, on `--duration-loop`, with a reduced-motion breathe.
+ * spinner keyframes, on `--modo-ui-duration-loop`, with a reduced-motion breathe.
  *
  * Local value changes: the inline code chip reads color tokens instead of
- * upstream's hex (light `--muted`, dark `--surface-4`).
+ * upstream's hex (light `--modo-ui-muted`, dark `--modo-ui-surface-4`).
  *
  * Dropped: the Tailwind directives (`@import "tailwindcss"`,
  * `@custom-variant`), the self-hosted Inter @font-face (replaced by
@@ -55,7 +55,7 @@
    `color-scheme` is what flips every light-dark() token; the classes work on
    <html> (vite.ts puts the stored preference there, or the OS one under
    'system') and on any subtree (forced-theme previews). The only value that can't ride light-dark() here
-   is the --overlay RGB triplet, consumed as rgb(var(--overlay) / α). */
+   is the --modo-ui-overlay RGB triplet, consumed as rgb(var(--modo-ui-overlay) / α). */
 
 :root {
   color-scheme: light dark;
@@ -63,18 +63,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --overlay: 255 255 255;
+    --modo-ui-overlay: 255 255 255;
   }
 }
 
 .light.light {
   color-scheme: light;
-  --overlay: 0 0 0;
+  --modo-ui-overlay: 0 0 0;
 }
 
 .dark.dark {
   color-scheme: dark;
-  --overlay: 255 255 255;
+  --modo-ui-overlay: 255 255 255;
 }
 
 /* ── Base styles (upstream §4) ── */
@@ -92,11 +92,11 @@ body {
   margin: 0;
   min-height: 100vh;
   overscroll-behavior-y: none;
-  background-color: var(--background);
+  background-color: var(--modo-ui-background);
   /* Explicit text color so unstyled text follows the theme (and so the UA's
      color-scheme-driven canvastext default never shows through). */
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  color: var(--modo-ui-foreground);
+  font-family: var(--modo-ui-font-sans);
   /* Inherited by everything (portals included) — a `subpixel-antialiased`
      utility on a subtree is the only way to opt back out. */
   -webkit-font-smoothing: antialiased;
@@ -122,11 +122,11 @@ body {
      code inside <pre>. Base layer, so a page can still override with
      utilities. */
   code:not(pre code) {
-    background: light-dark(var(--muted), var(--surface-4));
+    background: light-dark(var(--modo-ui-muted), var(--modo-ui-surface-4));
     border-radius: 4px;
     padding: 1px 4px;
-    font-size: var(--text-caption, 12px);
-    color: var(--foreground, inherit);
+    font-size: var(--modo-ui-text-caption, 12px);
+    color: var(--modo-ui-foreground, inherit);
   }
 }
 
@@ -154,7 +154,7 @@ html.transitioning *::after {
    default. */
 @layer base {
   :focus-visible {
-    outline: 1px solid var(--focus-ring);
+    outline: 1px solid var(--modo-ui-focus-ring);
     outline-offset: 2px;
     border-radius: var(--shape-input-radius, 8px);
   }
@@ -170,7 +170,7 @@ html.transitioning *::after {
    Matches the ScrollArea thumb language (narrow, low-contrast, darkens on
    hover) so surfaces that fall back to native scrollbars stay consistent
    with the custom scrollbar. Rides the surface-relative overlay ramp (rest
-   8%, hover 12%, drag 16%) — adapts to dark mode through --overlay. Only on
+   8%, hover 12%, drag 16%) — adapts to dark mode through --modo-ui-overlay. Only on
    fine pointers; touch devices keep their overlay momentum bars. Chromium
    121+ renders scrollbar-color and ignores the ::-webkit-* block, so both
    ramps must stay in sync. */
@@ -178,7 +178,7 @@ html.transitioning *::after {
 @media (pointer: fine) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(var(--overlay) / 0.08) transparent;
+    scrollbar-color: rgb(var(--modo-ui-overlay) / 0.08) transparent;
   }
 
   ::-webkit-scrollbar {
@@ -195,7 +195,7 @@ html.transitioning *::after {
     /* Transparent borders + content-box clip leave a ~4px visible thumb
        inside the 10px hit area; the asymmetric edge-side border slides it
        2px away from the edge, matching the ScrollArea thumb's nudge. */
-    background-color: rgb(var(--overlay) / 0.08);
+    background-color: rgb(var(--modo-ui-overlay) / 0.08);
     border: 3px solid transparent;
     background-clip: content-box;
     border-radius: 9999px;
@@ -212,11 +212,11 @@ html.transitioning *::after {
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(var(--overlay) / 0.12);
+    background-color: rgb(var(--modo-ui-overlay) / 0.12);
   }
 
   ::-webkit-scrollbar-thumb:active {
-    background-color: rgb(var(--overlay) / 0.16);
+    background-color: rgb(var(--modo-ui-overlay) / 0.16);
   }
 }
 
@@ -232,25 +232,25 @@ html.transitioning *::after {
 /* ── Utilities (upstream §6) ── */
 
 /* The spinner glyph (lib/spinner-glyph.tsx: Button's loading state,
-   Progress.Spinner): the figure-eight stroke travels on --duration-loop. Under
+   Progress.Spinner): the figure-eight stroke travels on --modo-ui-duration-loop. Under
    reduced motion it breathes in place instead (the glyph also swaps the class
    through useReduceMotion, for a MotionConfig that asks for it). */
 
 .spinner-glyph {
   stroke-dasharray: 15 85;
   animation:
-    spinner-move var(--duration-loop) linear infinite,
-    spinner-dash calc(var(--duration-loop) * 2) ease-in-out infinite;
+    spinner-move var(--modo-ui-duration-loop) linear infinite,
+    spinner-dash calc(var(--modo-ui-duration-loop) * 2) ease-in-out infinite;
 }
 
 .spinner-breathe {
-  animation: spinner-breathe var(--duration-loop) ease-in-out infinite;
+  animation: spinner-breathe var(--modo-ui-duration-loop) ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .spinner-glyph {
     stroke-dasharray: none;
-    animation: spinner-breathe var(--duration-loop) ease-in-out infinite;
+    animation: spinner-breathe var(--modo-ui-duration-loop) ease-in-out infinite;
   }
 }
 
@@ -283,12 +283,12 @@ html.transitioning *::after {
    scroll-driven animations fall back to a static fade on both edges. Apply
    to a scroll container, or to a ScrollArea via `viewportClassName`. */
 
-@property --sf-start {
+@property --modo-ui-sf-start {
   syntax: "<number>";
   inherits: false;
   initial-value: 1;
 }
-@property --sf-end {
+@property --modo-ui-sf-end {
   syntax: "<number>";
   inherits: false;
   initial-value: 1;
@@ -296,24 +296,24 @@ html.transitioning *::after {
 
 @keyframes sf-reveal-start {
   from {
-    --sf-start: 1;
+    --modo-ui-sf-start: 1;
   }
   to {
-    --sf-start: 0;
+    --modo-ui-sf-start: 0;
   }
 }
 @keyframes sf-reveal-end {
   from {
-    --sf-end: 0;
+    --modo-ui-sf-end: 0;
   }
   to {
-    --sf-end: 1;
+    --modo-ui-sf-end: 1;
   }
 }
 
 /* Registered, not declared on .scroll-fade: a declaration there beats the size utilities
-   (`[--scroll-fade-size:16px]`), and an unregistered var would leak into nested scrollers. */
-@property --scroll-fade-size {
+   (`[--modo-ui-scroll-fade-size:16px]`), and an unregistered var would leak into nested scrollers. */
+@property --modo-ui-scroll-fade-size {
   syntax: "<length>";
   inherits: false;
   initial-value: 48px;
@@ -324,15 +324,15 @@ html.transitioning *::after {
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    #000 var(--scroll-fade-size),
-    #000 calc(100% - var(--scroll-fade-size)),
+    #000 var(--modo-ui-scroll-fade-size),
+    #000 calc(100% - var(--modo-ui-scroll-fade-size)),
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    #000 var(--scroll-fade-size),
-    #000 calc(100% - var(--scroll-fade-size)),
+    #000 var(--modo-ui-scroll-fade-size),
+    #000 calc(100% - var(--modo-ui-scroll-fade-size)),
     transparent 100%
   );
 }
@@ -340,15 +340,15 @@ html.transitioning *::after {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 var(--scroll-fade-size),
-    #000 calc(100% - var(--scroll-fade-size)),
+    #000 var(--modo-ui-scroll-fade-size),
+    #000 calc(100% - var(--modo-ui-scroll-fade-size)),
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 var(--scroll-fade-size),
-    #000 calc(100% - var(--scroll-fade-size)),
+    #000 var(--modo-ui-scroll-fade-size),
+    #000 calc(100% - var(--modo-ui-scroll-fade-size)),
     transparent 100%
   );
 }
@@ -358,46 +358,46 @@ html.transitioning *::after {
   .scroll-fade {
     mask-image: linear-gradient(
       to bottom,
-      rgba(0, 0, 0, var(--sf-start)) 0,
-      #000 var(--scroll-fade-size),
-      #000 calc(100% - var(--scroll-fade-size)),
-      rgba(0, 0, 0, var(--sf-end)) 100%
+      rgba(0, 0, 0, var(--modo-ui-sf-start)) 0,
+      #000 var(--modo-ui-scroll-fade-size),
+      #000 calc(100% - var(--modo-ui-scroll-fade-size)),
+      rgba(0, 0, 0, var(--modo-ui-sf-end)) 100%
     );
     -webkit-mask-image: linear-gradient(
       to bottom,
-      rgba(0, 0, 0, var(--sf-start)) 0,
-      #000 var(--scroll-fade-size),
-      #000 calc(100% - var(--scroll-fade-size)),
-      rgba(0, 0, 0, var(--sf-end)) 100%
+      rgba(0, 0, 0, var(--modo-ui-sf-start)) 0,
+      #000 var(--modo-ui-scroll-fade-size),
+      #000 calc(100% - var(--modo-ui-scroll-fade-size)),
+      rgba(0, 0, 0, var(--modo-ui-sf-end)) 100%
     );
     animation:
       sf-reveal-start both linear,
       sf-reveal-end both linear;
     animation-timeline: scroll(self), scroll(self);
-    animation-range-start: 0, calc(100% - var(--scroll-fade-size));
-    animation-range-end: var(--scroll-fade-size), 100%;
+    animation-range-start: 0, calc(100% - var(--modo-ui-scroll-fade-size));
+    animation-range-end: var(--modo-ui-scroll-fade-size), 100%;
   }
   .scroll-fade-x {
     mask-image: linear-gradient(
       to right,
-      rgba(0, 0, 0, var(--sf-start)) 0,
-      #000 var(--scroll-fade-size),
-      #000 calc(100% - var(--scroll-fade-size)),
-      rgba(0, 0, 0, var(--sf-end)) 100%
+      rgba(0, 0, 0, var(--modo-ui-sf-start)) 0,
+      #000 var(--modo-ui-scroll-fade-size),
+      #000 calc(100% - var(--modo-ui-scroll-fade-size)),
+      rgba(0, 0, 0, var(--modo-ui-sf-end)) 100%
     );
     -webkit-mask-image: linear-gradient(
       to right,
-      rgba(0, 0, 0, var(--sf-start)) 0,
-      #000 var(--scroll-fade-size),
-      #000 calc(100% - var(--scroll-fade-size)),
-      rgba(0, 0, 0, var(--sf-end)) 100%
+      rgba(0, 0, 0, var(--modo-ui-sf-start)) 0,
+      #000 var(--modo-ui-scroll-fade-size),
+      #000 calc(100% - var(--modo-ui-scroll-fade-size)),
+      rgba(0, 0, 0, var(--modo-ui-sf-end)) 100%
     );
     animation:
       sf-reveal-start both linear,
       sf-reveal-end both linear;
     animation-timeline: scroll(self inline), scroll(self inline);
-    animation-range-start: 0, calc(100% - var(--scroll-fade-size));
-    animation-range-end: var(--scroll-fade-size), 100%;
+    animation-range-start: 0, calc(100% - var(--modo-ui-scroll-fade-size));
+    animation-range-end: var(--modo-ui-scroll-fade-size), 100%;
   }
 }
 
@@ -409,15 +409,15 @@ html.transitioning *::after {
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    #000 min(var(--scroll-fade-size), var(--scroll-area-overflow-y-start)),
-    #000 calc(100% - min(var(--scroll-fade-size), var(--scroll-area-overflow-y-end))),
+    #000 min(var(--modo-ui-scroll-fade-size), var(--scroll-area-overflow-y-start)),
+    #000 calc(100% - min(var(--modo-ui-scroll-fade-size), var(--scroll-area-overflow-y-end))),
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    #000 min(var(--scroll-fade-size), var(--scroll-area-overflow-y-start)),
-    #000 calc(100% - min(var(--scroll-fade-size), var(--scroll-area-overflow-y-end))),
+    #000 min(var(--modo-ui-scroll-fade-size), var(--scroll-area-overflow-y-start)),
+    #000 calc(100% - min(var(--modo-ui-scroll-fade-size), var(--scroll-area-overflow-y-end))),
     transparent 100%
   );
 }
@@ -426,15 +426,15 @@ html.transitioning *::after {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 min(var(--scroll-fade-size), var(--scroll-area-overflow-x-start)),
-    #000 calc(100% - min(var(--scroll-fade-size), var(--scroll-area-overflow-x-end))),
+    #000 min(var(--modo-ui-scroll-fade-size), var(--scroll-area-overflow-x-start)),
+    #000 calc(100% - min(var(--modo-ui-scroll-fade-size), var(--scroll-area-overflow-x-end))),
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 min(var(--scroll-fade-size), var(--scroll-area-overflow-x-start)),
-    #000 calc(100% - min(var(--scroll-fade-size), var(--scroll-area-overflow-x-end))),
+    #000 min(var(--modo-ui-scroll-fade-size), var(--scroll-area-overflow-x-start)),
+    #000 calc(100% - min(var(--modo-ui-scroll-fade-size), var(--scroll-area-overflow-x-end))),
     transparent 100%
   );
 }

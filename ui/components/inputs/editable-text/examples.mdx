@@ -14,7 +14,7 @@ Inside a row the box fills the width it is given and the title truncates; the pe
 <div className="flex w-80 flex-col">
   {['Fix the breadcrumb overflow', 'Draft the release notes', ''].map((title, i) => (
     <div key={i} className="flex items-center gap-2 pl-2">
-      <MessageCircle size={16} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+      <MessageCircle size={16} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
       <EditableText label="Session title" defaultValue={title} placeholder="Untitled session" className="flex-1" />
     </div>
   ))}

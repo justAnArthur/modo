@@ -161,7 +161,7 @@ const MaskedDateInput = forwardRef<HTMLInputElement, MaskedDateInputProps>(
             )}
           >
             <span className="invisible">{text}</span>
-            <span className="text-muted-foreground">{ghost.slice(text.length)}</span>
+            <span className="text-modo-muted-foreground">{ghost.slice(text.length)}</span>
           </span>
         )}
         <input
@@ -192,7 +192,7 @@ const MaskedDateInput = forwardRef<HTMLInputElement, MaskedDateInputProps>(
             onBlur?.(e)
           }}
           className={cn(
-            'relative w-full min-w-0 bg-transparent tabular-nums text-foreground outline-none font-[inherit] weight-normal placeholder:text-muted-foreground',
+            'relative w-full min-w-0 bg-transparent tabular-nums text-modo-foreground outline-none font-[inherit] weight-modo-normal placeholder:text-modo-muted-foreground',
             size.text,
           )}
         />

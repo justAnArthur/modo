@@ -276,14 +276,20 @@ const PickerField = forwardRef<HTMLButtonElement, PickerFieldProps>(
         className={cn(
           box.props.className,
           // A button field has no caret: keyboard focus rings it.
-          'flex w-full min-w-0 items-center text-left cursor-pointer outline-none focus-visible:ring-focus-ring',
+          'flex w-full min-w-0 items-center text-left cursor-pointer outline-none focus-visible:ring-modo-focus-ring',
           box.size.gap,
           box.size.control,
           className,
         )}
       >
         <Icon size={box.size.icon} strokeWidth={1.5} className={fieldIconClasses} />
-        <span className={cn('flex-1 truncate', box.size.text, display ? 'text-foreground' : 'text-muted-foreground')}>
+        <span
+          className={cn(
+            'flex-1 truncate',
+            box.size.text,
+            display ? 'text-modo-foreground' : 'text-modo-muted-foreground',
+          )}
+        >
           {display || placeholder}
         </span>
       </button>
@@ -374,7 +380,7 @@ function PanelHeader({
   const X = useIcon('x')
   const sizeClasses = useSize()
   return (
-    <div className="flex items-center gap-1 border-b border-border pb-1">
+    <div className="flex items-center gap-1 border-b border-modo-border pb-1">
       <div className="flex min-w-0 flex-1 items-center gap-1">{header}</div>
       <Button variant="ghost" size="icon-compact" aria-label={closeLabel} onClick={close}>
         <X size={sizeClasses.icon} strokeWidth={1.5} />

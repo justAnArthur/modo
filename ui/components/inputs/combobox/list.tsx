@@ -179,7 +179,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
                   // Not a row: no hover, no pick.
                   <div
                     className={cn(
-                      'flex items-center justify-center text-muted-foreground',
+                      'flex items-center justify-center text-modo-muted-foreground',
                       size.control,
                       size.itemPx,
                       size.gap,
@@ -197,7 +197,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
               </div>
               {footerNode !== undefined && footerNode !== null && footerNode !== false && (
                 // Outside the scrolling list, so it stays put while the rows scroll.
-                <div ref={footerRef} className="shrink-0 border-t border-border p-1">
+                <div ref={footerRef} className="shrink-0 border-t border-modo-border p-1">
                   {footerNode}
                 </div>
               )}
@@ -290,7 +290,7 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(({ cla
               rect={checkedRect}
               opacity={open ? 1 : 0}
               transition={reflowSnap ? false : undefined}
-              className={cn('bg-active', POPUP_SHAPE.bg)}
+              className={cn('bg-modo-active', POPUP_SHAPE.bg)}
             />
           )}
           <FluidHoverHighlight
@@ -394,7 +394,7 @@ export const ComboboxEmpty = forwardRef<HTMLDivElement, ComboboxEmptyProps>(
       // A live region Base UI keeps mounted, rendering the children only while the list is empty.
       <ComboboxPrimitive.Empty
         ref={ref}
-        className={cn('px-3 text-center text-muted-foreground [&:not(:empty)]:py-6', size.text, className)}
+        className={cn('px-3 text-center text-modo-muted-foreground [&:not(:empty)]:py-6', size.text, className)}
         {...props}
       >
         {combobox.loading ? null : combobox.allSelected && allSelected !== undefined ? allSelected : children}

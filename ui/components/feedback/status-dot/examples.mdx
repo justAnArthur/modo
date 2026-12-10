@@ -6,7 +6,7 @@ import { SizeProvider } from '../../../primitives/systems/sizes'
 
 Running turns; the others are dots in their own hue.
 
-<div className="flex flex-col gap-2 text-body text-foreground">
+<div className="flex flex-col gap-2 text-modo-body text-modo-foreground">
   <span className="flex items-center gap-2"><StatusDot status="running" />Running</span>
   <span className="flex items-center gap-2"><StatusDot status="waiting" />Needs your input</span>
   <span className="flex items-center gap-2"><StatusDot status="unread" />Unread</span>
@@ -44,7 +44,7 @@ It sits on the size ladder's icon step: 16px, or 14px compact.
 
 `statusGlyph(status)` turns a state into an icon component for a row's `icon` slot.
 
-<div className="flex h-[240px] w-64 overflow-hidden rounded-xl border border-border bg-background">
+<div className="flex h-[240px] w-64 overflow-hidden rounded-xl border border-modo-border bg-modo-background">
   <Sidebar.Provider className="h-full min-h-0" persist={false} mobileBreakpoint={0}>
     <Sidebar className="h-full" collapsible="none" defaultValue="parser">
       <Sidebar.Content>
@@ -66,10 +66,10 @@ It sits on the size ladder's icon step: 16px, or 14px compact.
 # Light and dark
 
 <div className="flex gap-3">
-  <div className="light flex items-center gap-2 rounded-xl border border-border bg-background p-4 text-foreground">
+  <div className="light flex items-center gap-2 rounded-xl border border-modo-border bg-modo-background p-4 text-modo-foreground">
     <StatusDot status="running" /><StatusDot status="waiting" /><StatusDot status="unread" /><StatusDot status="idle" /><StatusDot status="success" /><StatusDot status="error" />
   </div>
-  <div className="dark flex items-center gap-2 rounded-xl border border-border bg-background p-4 text-foreground">
+  <div className="dark flex items-center gap-2 rounded-xl border border-modo-border bg-modo-background p-4 text-modo-foreground">
     <StatusDot status="running" /><StatusDot status="waiting" /><StatusDot status="unread" /><StatusDot status="idle" /><StatusDot status="success" /><StatusDot status="error" />
   </div>
 </div>

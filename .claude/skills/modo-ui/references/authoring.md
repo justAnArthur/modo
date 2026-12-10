@@ -235,7 +235,7 @@ function PageButton({ page, index, current, lit, register, onSelect }: PageButto
       aria-current={current ? 'page' : undefined}
       onClick={() => onSelect(page)}
       className={cn(
-        'relative z-10 flex cursor-pointer items-center justify-center px-2 tabular-nums outline-none focus-visible:ring-1 focus-visible:ring-focus-ring',
+        'relative z-10 flex cursor-pointer items-center justify-center px-2 tabular-nums outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
         size.control,
         SQUARE[size.variant],
         shape.button,
@@ -317,7 +317,7 @@ function Pagination({
       </Button>
 
       <div ref={containerRef} {...hover.handlers} className="relative flex items-center gap-1">
-        {lastRect.current && <GooIndicator rect={lastRect.current} className={cn('bg-accent', shape.bg)} />}
+        {lastRect.current && <GooIndicator rect={lastRect.current} className={cn('bg-modo-accent', shape.bg)} />}
         <FluidHoverHighlight hover={hover} className={shape.bg} />
         {list.map((slot, i) =>
           slot === 'gap' ? (
@@ -325,7 +325,7 @@ function Pagination({
               key={`gap-${i}`}
               aria-hidden="true"
               className={cn(
-                'flex items-center justify-center text-muted-foreground',
+                'flex items-center justify-center text-modo-muted-foreground',
                 size.control,
                 SQUARE[size.variant],
                 size.text,
@@ -416,8 +416,8 @@ The mechanical pass every ported item went through (PORTING › Items):
 2. Keep `"use client"` (below the header); rewrite `@/lib/*` and `@/hooks/*` to `../../../lib/*`, `SizeProvider` to
    `primitives/systems/sizes`, `Elevated` to `primitives/systems/surface`, `@/registry/radix/*` to the Base sibling,
    `framer-motion` to `motion/react`, `next/link` to an anchor.
-3. Translate styling to tokens: `text-[Npx]` → `text-<role>[-compact]`, `fontVariationSettings` →
-   `weight-*`, `duration-80|160|240` → `duration-<tier>`, hex rings → `ring-focus-ring`. Sizes go on
+3. Translate styling to tokens: `text-[Npx]` → `text-modo-<role>[-compact]`, `fontVariationSettings` →
+   `weight-modo-*`, `duration-80|160|240` → `duration-modo-<tier>`, hex rings → `ring-modo-focus-ring`. Sizes go on
    the ladder (`SizeVariant`), dropping upstream's aliases.
 4. Replace upstream motion with the local layer where it applies: popups and tooltips morph
    (`useMorph` + `MorphSurface`), traveling fills become `GooIndicator`s.
@@ -441,7 +441,7 @@ The mechanical pass every ported item went through (PORTING › Items):
 2. Its utility in `uno.config.ts`: `theme.colors` / `theme.shadow` for a color or shadow (pointing at the
    var), a `rules` entry for a new utility family.
 3. A class group in `lib/utils.ts` when the utility's prefix could collide in `cn` (a `text-*` that is
-   not a color, a new `duration-*`).
+   not a color, a new `duration-modo-*`).
 4. Mirror it in `DESIGN.md` (front matter and prose) so the design doc stays the readable source.
 
 ## Verify

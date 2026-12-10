@@ -21,7 +21,7 @@ import { cn } from '../../../lib/utils'
 interface ElevatedProps extends ComponentPropsWithoutRef<'div'> {
   /** Steps above the current substrate: the level becomes `min(substrate + offset, 8)` and is re-provided to descendants. Conventionally 2 for a dropdown, popover or select menu, 4 for a dialog. */
   offset: number
-  /** A fixed shadow level, for a surface whose shadow should not deepen with nesting (a dropdown reads `shadow-surface-3` on the page and in a dialog). Defaults to the surface level. */
+  /** A fixed shadow level, for a surface whose shadow should not deepen with nesting (a dropdown reads `shadow-modo-surface-3` on the page and in a dialog). Defaults to the surface level. */
   shadowLevel?: number
   /** Merged after the surface classes; radius and padding go here. */
   className?: string
@@ -39,7 +39,7 @@ type ElevatedComponent = ForwardRefExoticComponent<ElevatedProps & RefAttributes
  * visible at any depth — in both light and dark mode.
  *
  * Three pieces: tokens, substrate context, and the primitive. The tokens are
- * eight `bg-surface-N` / `shadow-surface-N` pairs. The substrate is a React
+ * eight `bg-modo-surface-N` / `shadow-modo-surface-N` pairs. The substrate is a React
  * context holding the level of the container you are in (1, the page, when
  * nothing provides one). `Elevated` reads that substrate, settles at
  * `min(substrate + offset, 8)`, paints the matching background and shadow,

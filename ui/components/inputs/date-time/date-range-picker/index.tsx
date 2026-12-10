@@ -373,7 +373,7 @@ function DateRangePicker<T extends DateValueType = 'date'>({
   const header = (
     <div className={cn('flex min-w-0 flex-1 items-center', withTime && 'flex-wrap gap-y-1')}>
       {headerInput('from')}
-      <span aria-hidden className="px-0.5 text-muted-foreground">
+      <span aria-hidden className="px-0.5 text-modo-muted-foreground">
         –
       </span>
       {headerInput('to')}
@@ -428,7 +428,7 @@ function DateRangePicker<T extends DateValueType = 'date'>({
         editable && (
           <>
             {masked('from', startInputProps)}
-            <span aria-hidden className={cn('shrink-0 text-muted-foreground', sizeClasses.text)}>
+            <span aria-hidden className={cn('shrink-0 text-modo-muted-foreground', sizeClasses.text)}>
               –
             </span>
             {masked('to', endInputProps)}
@@ -486,8 +486,8 @@ function DateRangePicker<T extends DateValueType = 'date'>({
         <p
           role="alert"
           className={cn(
-            'mt-1 weight-medium text-destructive',
-            sizeClasses.variant === 'compact' ? 'text-caption-compact' : 'text-caption',
+            'mt-1 weight-modo-medium text-modo-destructive',
+            sizeClasses.variant === 'compact' ? 'text-modo-caption-compact' : 'text-modo-caption',
           )}
         >
           {invalidCaption}

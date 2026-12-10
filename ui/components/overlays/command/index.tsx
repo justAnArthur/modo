@@ -141,7 +141,12 @@ function CommandListRoot({ items, ...props }: CommandListRootProps) {
 }
 
 function CommandShortcut({ className, ...props }: HTMLAttributes<HTMLElement>) {
-  return <kbd className={cn('ml-auto shrink-0 font-sans text-caption text-muted-foreground', className)} {...props} />
+  return (
+    <kbd
+      className={cn('ml-auto shrink-0 font-modo-sans text-modo-caption text-modo-muted-foreground', className)}
+      {...props}
+    />
+  )
 }
 
 // Memoized: filtering re-renders the list, and a row keeps its render unless its item or index moved.
@@ -212,7 +217,7 @@ function CommandList({ onPick, emptyMessage, className }: CommandListProps) {
         className={cn(popupScrollAreaClass, className)}
         viewportClassName={cn(popupViewportClass, 'scroll-fade')}
       >
-        <Autocomplete.Empty className="px-4 py-6 text-center text-body text-muted-foreground empty:hidden">
+        <Autocomplete.Empty className="px-4 py-6 text-center text-modo-body text-modo-muted-foreground empty:hidden">
           {emptyMessage}
         </Autocomplete.Empty>
         <Autocomplete.List ref={containerRef} className="relative flex flex-col p-1 outline-none data-[empty]:p-0">
@@ -279,12 +284,12 @@ function CommandPalette({
       }}
     >
       <div className={cn('flex flex-col', className)}>
-        <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-4">
-          <SearchIcon size={size.icon} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+        <div className="flex h-12 shrink-0 items-center gap-2 border-b border-modo-border px-4">
+          <SearchIcon size={size.icon} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
           <Autocomplete.Input
             placeholder={placeholder}
             className={cn(
-              'h-full min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground',
+              'h-full min-w-0 flex-1 bg-transparent text-modo-foreground outline-none placeholder:text-modo-muted-foreground',
               size.text,
             )}
           />

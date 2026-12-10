@@ -304,7 +304,7 @@ const MenuPopupBody = forwardRef<HTMLDivElement, MenuPopupProps>(
                             <GooIndicator
                               rect={checkedRect}
                               opacity={open ? 1 : 0}
-                              className={cn('bg-active', POPUP_SHAPE.bg)}
+                              className={cn('bg-modo-active', POPUP_SHAPE.bg)}
                             />
                           )}
                           <FluidHoverHighlight

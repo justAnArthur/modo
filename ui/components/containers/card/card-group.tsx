@@ -163,7 +163,7 @@ const CardGroup = forwardRef<HTMLDivElement, CardGroupProps>(
           className={cn(
             'relative grid',
             // A shared frame clips the highlight and dividers to its corners; separated tiles clip themselves.
-            outlined && !separated && `border border-border/60 overflow-hidden ${shape.container}`,
+            outlined && !separated && `border border-modo-border/60 overflow-hidden ${shape.container}`,
             separated ? 'gap-2' : 'gap-0',
             className,
           )}

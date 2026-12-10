@@ -118,7 +118,7 @@ function ResizablePanel({ children, className }: ResizablePanelProps) {
       // A drag follows the pointer; a size set any other way (a key, a reset, a controlled toggle) tweens there.
       className={cn(
         'min-h-0 min-w-0 overflow-hidden',
-        !group.dragging && !reduced && 'transition-[flex-grow] duration-moderate',
+        !group.dragging && !reduced && 'transition-[flex-grow] duration-modo-moderate',
         className,
       )}
       style={{ flex: `${size} 1 0px` }}
@@ -254,9 +254,9 @@ function ResizableHandle({ label = 'Resize', className }: ResizableHandleProps) 
       <motion.span
         aria-hidden="true"
         className={cn(
-          'pointer-events-none transition-[background-color] duration-fast group-focus-visible/handle:bg-focus-ring',
+          'pointer-events-none transition-[background-color] duration-modo-fast group-focus-visible/handle:bg-modo-focus-ring',
           horizontal ? 'h-full w-px' : 'h-px w-full',
-          active ? 'bg-muted-foreground' : 'bg-border',
+          active ? 'bg-modo-muted-foreground' : 'bg-modo-border',
         )}
         initial={false}
         animate={horizontal ? { scaleX: active ? 3 : 1 } : { scaleY: active ? 3 : 1 }}

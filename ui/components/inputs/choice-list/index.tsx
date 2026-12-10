@@ -77,7 +77,7 @@ const Row = memo(function Row({ option, index, selected, tabbable, register, onP
         pick()
       }}
       className={cn(
-        'relative z-10 flex w-full cursor-pointer items-start gap-2 text-left text-foreground outline-none transition-[opacity] duration-fast',
+        'relative z-10 flex w-full cursor-pointer items-start gap-2 text-left text-modo-foreground outline-none transition-[opacity] duration-modo-fast',
         option.disabled && 'pointer-events-none opacity-50',
         size.itemPx,
         ROW_PY[size.variant],
@@ -94,7 +94,7 @@ const Row = memo(function Row({ option, index, selected, tabbable, register, onP
   return (
     <div className="group/choice relative">
       {row}
-      <div className="absolute inset-y-0 right-1 z-20 flex items-center gap-0.5 opacity-0 transition-[opacity] duration-fast focus-within:opacity-100 group-hover/choice:opacity-100 pointer-coarse:opacity-100">
+      <div className="absolute inset-y-0 right-1 z-20 flex items-center gap-0.5 opacity-0 transition-[opacity] duration-modo-fast focus-within:opacity-100 group-hover/choice:opacity-100 pointer-coarse:opacity-100">
         {option.actions}
       </div>
     </div>
@@ -157,7 +157,7 @@ const ChoiceList = forwardRef<HTMLDivElement, ChoiceListProps>(
           {...rowGroup.handlers}
           className={cn('relative flex select-none flex-col', className)}
         >
-          {selectedRect && <GooIndicator rect={selectedRect} className={cn('bg-active', shape.bg)} />}
+          {selectedRect && <GooIndicator rect={selectedRect} className={cn('bg-modo-active', shape.bg)} />}
           <FluidHoverHighlight hover={hover} className={shape.bg} />
           <FocusRing rect={rowGroup.focusRect} />
           {options.map((option, i) => (

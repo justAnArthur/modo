@@ -27,14 +27,16 @@
  * progress bar). They never land, so they are not a spring tier.
  */
 
-:root {
-  --duration-fast: 80ms;
-  --duration-fast-exit: 60ms;
-  --duration-moderate: 160ms;
-  --duration-moderate-exit: 120ms;
-  --duration-slow: 240ms;
-  --duration-slow-exit: 160ms;
-  --duration-goo: 250ms;
-  --duration-goo-exit: 200ms;
-  --duration-loop: 2s;
+@layer theme {
+  :root {
+    --modo-ui-duration-fast: 80ms;
+    --modo-ui-duration-fast-exit: 60ms;
+    --modo-ui-duration-moderate: 160ms;
+    --modo-ui-duration-moderate-exit: 120ms;
+    --modo-ui-duration-slow: 240ms;
+    --modo-ui-duration-slow-exit: 160ms;
+    --modo-ui-duration-goo: 250ms;
+    --modo-ui-duration-goo-exit: 200ms;
+    --modo-ui-duration-loop: 2s;
+  }
 }

@@ -41,11 +41,11 @@ function Day({ day: _, modifiers, className, ...props }: DayProps) {
       {...props}
       className={cn(
         'relative p-0',
-        // FF's fills: a committed span is `bg-active` (Checkbox's merged
-        // rows), the preview one step lighter at `bg-hover`.
-        !modifiers.hidden && modifiers.range_middle && 'bg-active',
-        !modifiers.hidden && modifiers.preview && !modifiers.selected && 'bg-hover',
-        (start || end) && 'before:absolute before:inset-y-0 before:bg-active',
+        // FF's fills: a committed span is `bg-modo-active` (Checkbox's merged
+        // rows), the preview one step lighter at `bg-modo-hover`.
+        !modifiers.hidden && modifiers.range_middle && 'bg-modo-active',
+        !modifiers.hidden && modifiers.preview && !modifiers.selected && 'bg-modo-hover',
+        (start || end) && 'before:absolute before:inset-y-0 before:bg-modo-active',
         start && 'before:start-1/2 before:end-0',
         end && 'before:start-0 before:end-1/2',
         className,
@@ -70,17 +70,19 @@ function DayButton({ day: _, modifiers, className, ...props }: DayButtonProps) {
       {...props}
       className={cn(
         'relative flex items-center justify-center tabular-nums outline-none cursor-pointer',
-        'transition-[color,background-color] duration-fast focus-visible:ring-1 focus-visible:ring-focus-ring',
+        'transition-[color,background-color] duration-modo-fast focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
         'disabled:opacity-50 disabled:cursor-default',
         sizeClasses.variant === 'compact' ? 'size-7' : 'size-9',
         sizeClasses.text,
         shape.item,
         // FF keeps red for errors: weekends step back to the muted text.
-        modifiers.weekend && 'text-muted-foreground',
+        modifiers.weekend && 'text-modo-muted-foreground',
         modifiers.today &&
           'after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current',
-        // Foreground is FF's primary (its primary button's fill), text-background on it.
-        pill ? 'bg-foreground text-background weight-semibold hover:bg-foreground/90' : 'enabled:hover:bg-hover',
+        // Foreground is FF's primary (its primary button's fill), text-modo-background on it.
+        pill
+          ? 'bg-modo-foreground text-modo-background weight-modo-semibold hover:bg-modo-foreground/90'
+          : 'enabled:hover:bg-modo-hover',
         className,
       )}
     />
@@ -252,19 +254,19 @@ function Calendar({
   const after = [columnsSide === 'end' && [monthColumn, yearColumn], extraColumnsSide === 'end' && extras]
   const side = (place: 'start' | 'end') =>
     wide
-      ? cn(dividedColumns, 'h-full shrink-0 border-border', place === 'start' ? 'border-e' : 'border-s')
-      : 'order-first flex w-full flex-col [&>*]:border-b [&>*]:border-border'
+      ? cn(dividedColumns, 'h-full shrink-0 border-modo-border', place === 'start' ? 'border-e' : 'border-s')
+      : 'order-first flex w-full flex-col [&>*]:border-b [&>*]:border-modo-border'
 
   const grid = (
     <div className={cn('flex min-h-0 shrink-0 flex-col', wide ? 'h-full' : 'flex-1 self-center')}>
-      <div aria-hidden className="flex border-b border-border px-1 pb-1">
+      <div aria-hidden className="flex border-b border-modo-border px-1 pb-1">
         {weekdays.map(day => (
           <span
             key={day.getDay()}
             className={cn(
-              'flex items-center justify-center text-caption',
+              'flex items-center justify-center text-modo-caption',
               sizeClasses.variant === 'compact' ? 'w-7' : 'w-9',
-              'text-muted-foreground',
+              'text-modo-muted-foreground',
             )}
           >
             {format(day, 'EEEEEE', { locale })}
@@ -274,7 +276,7 @@ function Calendar({
       <div
         ref={scroll.scrollerRef}
         onScroll={scroll.measure}
-        className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-1 scrollbar-hide scroll-fade [--scroll-fade-size:16px] [overflow-anchor:none]"
+        className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-1 scrollbar-hide scroll-fade [--modo-ui-scroll-fade-size:16px] [overflow-anchor:none]"
       >
         <DayPicker
           {...props}
@@ -306,8 +308,8 @@ function Calendar({
             months: 'flex flex-col',
             month: 'pb-2',
             month_caption: cn(
-              'px-2 pt-4 pb-1 text-subtitle weight-semibold',
-              sizeClasses.variant === 'compact' && 'text-subtitle-compact',
+              'px-2 pt-4 pb-1 text-modo-subtitle weight-modo-semibold',
+              sizeClasses.variant === 'compact' && 'text-modo-subtitle-compact',
             ),
             month_grid: 'border-collapse',
             ...props.classNames,

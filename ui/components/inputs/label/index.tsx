@@ -50,8 +50,8 @@ const Label = forwardRef<HTMLLabelElement, LabelProps>(({ children, invalid, siz
       ref={ref}
       className={cn(
         sizeClasses.text,
-        'weight-normal',
-        invalid ? 'text-destructive' : 'text-muted-foreground',
+        'weight-modo-normal',
+        invalid ? 'text-modo-destructive' : 'text-modo-muted-foreground',
         // Inside a disabled field, Field.Label stamps `data-disabled`.
         'data-[disabled]:opacity-50',
         fieldTextInset[sizeClasses.variant],

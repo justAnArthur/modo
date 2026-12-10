@@ -107,7 +107,7 @@ interface MorphProps {
  * - The goo filter runs only while a blob is alive; at rest an indicator is
  *   one plain element.
  * - The melted shape is filled with the indicator's own token, so
- *   translucent fills such as `bg-hover` and `bg-active` melt like opaque
+ *   translucent fills such as `bg-modo-hover` and `bg-modo-active` melt like opaque
  *   surfaces. Shadows are drawn again beneath the goo while it moves.
  * - A short move or a resize in place springs without a blob, and a square
  *   indicator, with no radius to melt, only slides.

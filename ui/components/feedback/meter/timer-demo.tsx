@@ -29,7 +29,7 @@ export default function TimerDemo() {
       max={TOTAL}
       tone="default"
       animate={false}
-      className="size-16 text-caption"
+      className="size-16 text-modo-caption"
     >
       {time}
     </Meter>

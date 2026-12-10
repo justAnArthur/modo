@@ -1,0 +1,79 @@
+---
+title: Upgrading to 4.0
+description: modo-ui 4 puts its tokens under names of its own, so a host's Tailwind theme and modo-ui's never overwrite each other. Keep the 3.x names with one import, or move to the new ones with the codemod.
+---
+
+## What changed
+
+In 3.x, modo-ui declared generic names on the page: `--accent`, `--muted`, `--border`, `--text-title`, `--font-sans`, `--font-weight-medium` and the rest, unlayered on `:root`, plus Tailwind utilities over them (`bg-accent`, `text-title`, `font-mono`). A host with a theme of its own lost to them: its `text-title` took modo-ui's 16px and 22px line height, its font became Inter, and whichever `accent` came last coloured both the host's buttons and modo-ui's menus.
+
+In 4.0 every name is modo-ui's own:
+
+| | 3.x | 4.0 |
+| --- | --- | --- |
+| Variables | `--accent`, `--text-title`, `--font-sans`, `--radius-box`, `--surface-3` … | `--modo-ui-accent`, `--modo-ui-text-title`, `--modo-ui-font-sans`, `--modo-ui-radius-box`, `--modo-ui-surface-3` … |
+| Colors | `bg-accent`, `text-muted-foreground`, `border-border`, `ring-focus-ring` … | `bg-modo-accent`, `text-modo-muted-foreground`, `border-modo-border`, `ring-modo-focus-ring` … |
+| Shadows | `shadow-surface-3`, `shadow-button-primary` | `shadow-modo-surface-3`, `shadow-modo-button-primary` |
+| Type, weight, motion, radius | `text-title`, `weight-medium`, `duration-fast`, `delay-fast`, `rounded-box` | `text-modo-title`, `weight-modo-medium`, `duration-modo-fast`, `delay-modo-fast`, `rounded-modo-box` |
+| Fonts | `font-sans`, `font-mono` (over modo-ui's `--font-*`) | `font-modo-sans`, `font-modo-mono` |
+| Where the tokens sit | unlayered | the `theme` cascade layer |
+
+The components look and behave exactly as in 3.1: only the names moved. `text-trim` and the docs chrome's look are unchanged.
+
+## Pick one
+
+### Keep the 3.x names
+
+For a host that writes `bg-accent`, `text-muted-foreground` or `var(--primary)` in its own code, or re-points 3.x tokens. One import brings every 3.x name back, with its 3.x value; each `--modo-ui-*` reads its 3.x name, so re-pointing `--primary` still restyles the primary Button:
+
+```css
+/* Tailwind CSS v4 */
+@import "tailwindcss";
+@import "@justanarthur/modo-ui/tailwind.css";
+@import "@justanarthur/modo-ui/tailwind-compat.css";
+```
+
+```ts
+// UnoCSS: presetModoUi({ compat: true }) in uno.config.ts, then
+import 'virtual:uno.css'
+import '@justanarthur/modo-ui/base.css'
+import '@justanarthur/modo-ui/compat.css'
+```
+
+```ts
+// Prebuilt: the 3.x variables (styles.css holds the components' own utilities only, as in 3.x)
+import '@justanarthur/modo-ui/styles.css'
+import '@justanarthur/modo-ui/compat.css'
+```
+
+The page then looks as it did on 3.1. `cn` knows both names (`cn('text-body', 'text-muted-foreground')` keeps both, as before).
+
+### Move to the new names
+
+The codemod rewrites the 3.x class names and variables in your sources (`.ts`, `.tsx`, `.js`, `.css`, `.mdx`, `.md`, `.html` …), skipping `node_modules` and build output. It only touches whole names, and running it twice changes nothing:
+
+```bash
+node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js src app
+```
+
+Review the diff: a dynamic name (`` `bg-surface-${level}` ``) is left as it is. Without compat.css, the generic names are the host's: `font-sans` and `font-medium` follow your Tailwind theme (500, not modo-ui's 450), and `var(--background)` is whatever you declare.
+
+### A host with a theme of its own
+
+Import `tailwind.css` (or `base.css`, or `tokens.css` to leave `html` and `body` alone) and nothing else: your theme keeps its names. Point modo-ui's variables at your brand where the components should follow it:
+
+```css
+:root,
+.light,
+.dark {
+  --modo-ui-primary: var(--color-brand);
+  --modo-ui-focus-ring: var(--color-brand);
+  --modo-ui-font-sans: var(--font-sans);
+}
+```
+
+## Also
+
+- **Cascade layers.** The tokens are in `@layer theme`. An unlayered override wins in any order, and so does one in a later layer (`@layer base { :root { --modo-ui-primary: … } }`), which 3.x's unlayered tokens beat. The `.light.light` / `.dark.dark` scheme switches stay unlayered.
+- **modo docs sites.** modo's chrome reads the generic contract (`--border`, `--muted-foreground`, `--space-*`, `--font-sans`, the element roles …), which modo-ui no longer declares. A docs site on modo-ui imports `@justanarthur/modo-ui/docs/contract.css` before `docs/chrome.css`; a site on compat.css already has the names and imports chrome.css alone.
+- **Kits.** modo-ui-ai 0.9, modo-ui-notch 0.11, modo-ui-standards 0.8 and modo-ui-music 0.4 take modo-ui ^4 and use the new names.

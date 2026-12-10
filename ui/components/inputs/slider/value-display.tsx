@@ -20,9 +20,9 @@ export function ValueBubble({ children }: { children: ReactNode }) {
   return (
     <span
       className={cn(
-        'text-caption text-background tabular-nums whitespace-nowrap bg-foreground px-2 py-1',
+        'text-modo-caption text-modo-background tabular-nums whitespace-nowrap bg-modo-foreground px-2 py-1',
         shape.bg,
-        'weight-medium',
+        'weight-modo-medium',
       )}
     >
       {children}
@@ -87,14 +87,14 @@ export function ValueDisplay({
   const renderValue = (index: number) => {
     if (editingIndex === index) {
       return (
-        <span className="inline-grid text-body">
+        <span className="inline-grid text-modo-body">
           {/* Reserves the widest value, so editing doesn't reflow. */}
-          <span className="col-start-1 row-start-1 invisible weight-medium" aria-hidden="true">
+          <span className="col-start-1 row-start-1 invisible weight-modo-medium" aria-hidden="true">
             {label ? `${label}: ` : ''}
             {formatValue(max)}
           </span>
           <span className="col-start-1 row-start-1 flex items-center gap-1">
-            {label && <span className="text-muted-foreground">{label}:</span>}
+            {label && <span className="text-modo-muted-foreground">{label}:</span>}
             <input
               ref={inputRef}
               type="number"
@@ -110,9 +110,9 @@ export function ValueDisplay({
               }}
               aria-label={`Edit slider value${isRange ? (index === 0 ? ' (start)' : ' (end)') : ''}`}
               className={cn(
-                'w-[5ch] bg-transparent text-foreground outline-none border-b border-border text-center',
+                'w-[5ch] bg-transparent text-modo-foreground outline-none border-b border-modo-border text-center',
                 shape.input,
-                'weight-medium',
+                'weight-modo-medium',
               )}
             />
           </span>
@@ -134,21 +134,21 @@ export function ValueDisplay({
   return (
     <span
       className={cn(
-        'inline-grid shrink-0 text-body leading-none text-muted-foreground transition-[font-variation-settings] duration-100',
+        'inline-grid shrink-0 text-modo-body leading-none text-modo-muted-foreground transition-[font-variation-settings] duration-100',
         'tabular-nums',
-        isInteracting ? 'weight-medium' : 'weight-normal',
+        isInteracting ? 'weight-modo-medium' : 'weight-modo-normal',
       )}
     >
       {/* Reserves the widest value. */}
-      <span className="col-start-1 row-start-1 invisible whitespace-nowrap weight-medium" aria-hidden="true">
+      <span className="col-start-1 row-start-1 invisible whitespace-nowrap weight-modo-medium" aria-hidden="true">
         {widestValue}
       </span>
       <span className="col-start-1 row-start-1 whitespace-nowrap">
-        {label && editingIndex === null && <span className="text-muted-foreground">{label}: </span>}
+        {label && editingIndex === null && <span className="text-modo-muted-foreground">{label}: </span>}
         {isRange ? (
           <>
             {renderValue(0)}
-            <span className="mx-1 text-muted-foreground/50">—</span>
+            <span className="mx-1 text-modo-muted-foreground/50">—</span>
             {renderValue(1)}
           </>
         ) : (

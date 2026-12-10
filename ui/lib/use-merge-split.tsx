@@ -177,13 +177,13 @@ export function SelectionBackgrounds({ blocks }: { blocks: SelBlock[] }) {
   radius.current = Math.max(changing ? radius.current : 0, ...blocks.flatMap(b => b.radii))
 
   return (
-    <GooLayer active={melting} blur={radius.current * GOO_BLUR_RATIO} box={covered.current} fill="bg-active">
+    <GooLayer active={melting} blur={radius.current * GOO_BLUR_RATIO} box={covered.current} fill="bg-modo-active">
       <AnimatePresence initial={false} custom={mode}>
         {blocks.map(b => (
           <motion.div
             key={b.key}
             aria-hidden
-            className="pointer-events-none absolute bg-active"
+            className="pointer-events-none absolute bg-modo-active"
             custom={mode}
             variants={variants(b)}
             initial={mode === 'snap' ? false : 'enter'}

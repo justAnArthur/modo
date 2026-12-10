@@ -499,7 +499,7 @@ export function useMenuScope(containerRef: RefObject<HTMLElement | null>, { focu
 
   const overlays: ReactNode = isMeasured ? (
     <>
-      <ActiveBackgrounds items={activeRects} className={cn('bg-active', shape.bg)} />
+      <ActiveBackgrounds items={activeRects} className={cn('bg-modo-active', shape.bg)} />
       <FluidHoverHighlight
         rect={hoverRect}
         session={sessionRef.current}

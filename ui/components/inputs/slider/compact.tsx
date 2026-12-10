@@ -467,7 +467,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
           initial={false}
         >
           <motion.span
-            className={cn('block rounded-full shadow-thumb', !thumbColor && 'bg-thumb')}
+            className={cn('block rounded-full shadow-modo-thumb', !thumbColor && 'bg-modo-thumb')}
             initial={false}
             animate={{
               width: THUMB_SIZE_REST,
@@ -480,7 +480,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
             }}
           />
           <motion.span
-            className="absolute rounded-full border border-focus-ring pointer-events-none"
+            className="absolute rounded-full border border-modo-focus-ring pointer-events-none"
             initial={false}
             animate={{
               opacity: focusedThumb === index ? 1 : 0,
@@ -660,7 +660,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
 
             <motion.div
               className={cn(
-                'absolute bg-transparent border border-border overflow-hidden rounded-full',
+                'absolute bg-transparent border border-modo-border overflow-hidden rounded-full',
                 trackClassName,
               )}
               initial={false}
@@ -678,7 +678,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
               {!hideFill && (
                 <motion.div
                   className={cn(
-                    'absolute bg-selected/50 dark:bg-accent/40',
+                    'absolute bg-modo-selected/50 dark:bg-modo-accent/40',
                     vertical ? 'w-full' : 'h-full',
                     fillClassName,
                   )}
@@ -690,7 +690,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
               )}
 
               <motion.div
-                className={cn('absolute bg-accent/40 pointer-events-none z-[2]', vertical ? 'w-full' : 'h-full')}
+                className={cn('absolute bg-modo-accent/40 pointer-events-none z-[2]', vertical ? 'w-full' : 'h-full')}
                 initial={false}
                 animate={{
                   opacity: hoverPreview && !isPressed ? 1 : 0,
@@ -744,7 +744,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
                     }}
                   >
                     <motion.div
-                      className="rounded-full flex-shrink-0 bg-muted-foreground opacity-30"
+                      className="rounded-full flex-shrink-0 bg-modo-muted-foreground opacity-30"
                       initial={false}
                       animate={{
                         width: isHovered ? DOT_SIZE * 1.25 : DOT_SIZE,

@@ -241,7 +241,7 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
               'flex h-full w-full min-h-0 flex-col',
               bordered &&
                 variant === 'sidebar' &&
-                (side === 'left' ? 'border-r border-border' : 'border-l border-border'),
+                (side === 'left' ? 'border-r border-modo-border' : 'border-l border-modo-border'),
             )}
           >
             {children}

@@ -130,7 +130,7 @@ function TreeGroup({ open, items, depth }: { open: boolean; items: TreeItem[]; d
         role="group"
         data-tree-group={open ? 'open' : 'closed'}
         {...inertProps(!open)}
-        className={cn('flex flex-col border-l border-border pl-[var(--space-1)]', GUIDE[size.variant])}
+        className={cn('flex flex-col border-l border-modo-border pl-[var(--modo-ui-space-1)]', GUIDE[size.variant])}
       >
         {items.map(item => (
           <TreeRow key={item.id} item={item} depth={depth} />
@@ -191,7 +191,7 @@ function TreeRow({ item, depth }: { item: TreeItem; depth: number }) {
               animate={{ rotate: open ? 90 : 0 }}
               transition={reduced ? { duration: 0 } : spring.fast}
             >
-              <Chevron size={size.icon} strokeWidth={1.5} className="text-muted-foreground" />
+              <Chevron size={size.icon} strokeWidth={1.5} className="text-modo-muted-foreground" />
             </motion.span>
           )}
         </span>
@@ -200,8 +200,8 @@ function TreeRow({ item, depth }: { item: TreeItem; depth: number }) {
             size={size.icon}
             strokeWidth={lit ? 2 : 1.5}
             className={cn(
-              'shrink-0 transition-[color,stroke-width] duration-fast',
-              lit ? 'text-foreground' : 'text-muted-foreground',
+              'shrink-0 transition-[color,stroke-width] duration-modo-fast',
+              lit ? 'text-modo-foreground' : 'text-modo-muted-foreground',
             )}
           />
         )}
@@ -389,7 +389,7 @@ function Tree({
           >
             <GooIndicator
               rect={selectedRect}
-              className={cn('bg-active', shape.bg)}
+              className={cn('bg-modo-active', shape.bg)}
               transition={travels.value ? spring.moderate : false}
             />
           </motion.div>

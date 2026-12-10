@@ -2,6 +2,22 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 4.0.0
+
+### @justanarthur/modo-ui 4.0.0
+
+Breaking: every name modo-ui puts on the page is its own, so a host with a Tailwind theme of its own keeps it. The variables are `--modo-ui-*` (`--accent` → `--modo-ui-accent`, `--text-title` → `--modo-ui-text-title`, `--font-sans` → `--modo-ui-font-sans`) in the `theme` cascade layer, and the utilities carry `modo-` (`bg-modo-accent`, `text-modo-title`, `shadow-modo-surface-3`, `rounded-modo-box`, `font-modo-mono`). The components look as in 3.1. See [Upgrading to 4.0](ui/guides/04-upgrading-to-4.mdx).
+
+- `compat.css` and `tailwind-compat.css` bring the 3.x names back with their 3.x values; `presetModoUi({ compat: true })` does the same for UnoCSS. `cn` knows both names.
+- The codemod `dist/codemod/v4.js` (also `@justanarthur/modo-ui/codemod/v4`) moves sources to the new names.
+- `docs/contract.css` wires modo's generic docs contract (`--border`, `--space-*`, the element roles …) onto the new tokens; docs sites import it before `docs/chrome.css`.
+- The registered properties behind the scroll fades are `--modo-ui-sf-start`, `--modo-ui-sf-end` and `--modo-ui-scroll-fade-size`.
+- The kits take modo-ui ^4 and use the new names.
+
+### @justanarthur/modo
+
+- The token pages read a namespaced token set (`--modo-ui-text-title`): the theme columns, the colour families, the type scale with its leadings and the element roles (from the page when a docs stylesheet sets them) show as they do for unprefixed names.
+
 ## 2026-11-17 — modo-ui 2.2.0
 
 ### @justanarthur/modo-ui 2.2.0

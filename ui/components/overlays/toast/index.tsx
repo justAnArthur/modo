@@ -61,12 +61,12 @@ const GLYPH: Record<ToastType, IconName> = {
 
 // Literal per state so the class extractor sees each one.
 const TONES: Record<ToastType, string> = {
-  success: 'text-status-success bg-status-success/16',
-  loading: 'text-status-loading bg-status-loading/16',
-  error: 'text-status-error bg-status-error/16',
-  warning: 'text-status-warning bg-status-warning/16',
-  info: 'text-status-info bg-status-info/16',
-  action: 'text-status-action bg-status-action/16',
+  success: 'text-modo-status-success bg-modo-status-success/16',
+  loading: 'text-modo-status-loading bg-modo-status-loading/16',
+  error: 'text-modo-status-error bg-modo-status-error/16',
+  warning: 'text-modo-status-warning bg-modo-status-warning/16',
+  info: 'text-modo-status-info bg-modo-status-info/16',
+  action: 'text-modo-status-action bg-modo-status-action/16',
 }
 
 const VIEWPORT: Record<ToastPosition, string> = {
@@ -259,7 +259,7 @@ function ToastItem({ toast }: { toast: ToastPrimitive.Root.ToastObject<ToastData
                 <span className={cn('flex size-6 items-center justify-center rounded-full', TONES[type])}>
                   <StatusIcon type={type} icon={toast.data?.icon} />
                 </span>
-                <span className="text-body weight-medium text-foreground">{toast.title}</span>
+                <span className="text-modo-body weight-modo-medium text-modo-foreground">{toast.title}</span>
               </motion.span>
             </AnimatePresence>
           </ToastPrimitive.Title>
@@ -272,7 +272,7 @@ function ToastItem({ toast }: { toast: ToastPrimitive.Root.ToastObject<ToastData
             transition={{ ...move, opacity: expanded ? spring.slow : spring.slow.exit }}
           >
             <div ref={body} className={cn('flex flex-col items-start gap-3 p-4', top ? 'pt-6' : 'pb-6')}>
-              <ToastPrimitive.Description className="text-caption text-muted-foreground" />
+              <ToastPrimitive.Description className="text-modo-caption text-modo-muted-foreground" />
               {toast.actionProps && <ToastPrimitive.Action render={<Button size="compact" variant="secondary" />} />}
               {customAction}
             </div>

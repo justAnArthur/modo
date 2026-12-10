@@ -59,7 +59,7 @@ import '@justanarthur/modo-ui/styles.css'
 
 `tailwind.css` imports the tokens and base styles, adds `@source` for the
 components, the `dark:` variant, the theme (`@theme inline`) and the token
-utilities (`text-body`, `weight-medium`, `duration-fast`, …):
+utilities (`text-modo-body`, `weight-modo-medium`, `duration-modo-fast`, …):
 
 ```css
 @import "tailwindcss";
@@ -93,6 +93,31 @@ import '@justanarthur/modo-ui/base.css'
 `@justanarthur/modo-ui/tokens.css` holds the CSS variables alone, for a host
 that brings its own base styles.
 
+### Names that never meet yours
+
+Every name the package puts on the page is its own (since 4.0): the variables
+are `--modo-ui-*`, in the `theme` cascade layer, and the utilities carry
+`modo-` (`bg-modo-accent`, `text-modo-title`, `font-modo-mono`). Your own
+`accent`, `text-title` or `--font-sans` keep your values, in your classes and
+in your preflight; the components keep theirs. `base.css` and `styles.css`
+still style `html` and `body` (the page's colors and Inter); a host with its
+own page styles takes `tokens.css` instead.
+
+A host that writes the 3.x names in its own code (`bg-accent`,
+`text-muted-foreground`, `var(--primary)`) adds them back, and they behave as
+in 3.x (re-pointing `--primary` restyles the components too):
+
+```css
+/* Tailwind: after tailwind.css */
+@import "@justanarthur/modo-ui/tailwind-compat.css";
+/* anything else: after base.css or styles.css, plus presetModoUi({ compat: true }) on UnoCSS */
+@import "@justanarthur/modo-ui/compat.css";
+```
+
+Or move the code to the new names with the codemod:
+`node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js src`. The
+[upgrade guide](./guides/04-upgrading-to-4.mdx) has the details.
+
 ## Theming and dark mode
 
 Every color is a `light-dark()` token, so `color-scheme` picks the side. It
@@ -108,31 +133,32 @@ document.documentElement.classList.toggle('light', !dark)
 A subtree with its own class keeps that scheme (a dark preview card on a light
 page).
 
-To re-brand, override tokens after the package's stylesheet, on the same
-selector the tokens use (`.light` / `.dark` subtrees re-declare them). Give a
-color both sides with `light-dark()`:
+To re-brand, override tokens on the same selector the tokens use (`.light` /
+`.dark` subtrees re-declare them). The package's tokens sit in the `theme`
+layer, so your unlayered override wins in any stylesheet order. Give a color
+both sides with `light-dark()`:
 
 ```css
 :root,
 .light,
 .dark {
-  --brand: oklch(0.65 0.19 150);
-  --brand-hover: oklch(0.6 0.19 150);
-  --background: light-dark(oklch(0.99 0.005 150), oklch(0.2 0.01 150));
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --modo-ui-brand: oklch(0.65 0.19 150);
+  --modo-ui-brand-hover: oklch(0.6 0.19 150);
+  --modo-ui-background: light-dark(oklch(0.99 0.005 150), oklch(0.2 0.01 150));
+  --modo-ui-font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
 }
 ```
 
 The primary Button paints with its own hooks, so a brand fill needs no fork:
-`--primary`, `--primary-hover`, `--primary-active`, `--primary-foreground` and
-`--shadow-button-primary` (an extra shadow list on the fill). They default to
-the ink; re-point `--primary-hover` and `--primary-active` with `--primary`.
+`--modo-ui-primary`, `--modo-ui-primary-hover`, `--modo-ui-primary-active`, `--modo-ui-primary-foreground` and
+`--modo-ui-shadow-button-primary` (an extra shadow list on the fill). They default to
+the ink; re-point `--modo-ui-primary-hover` and `--modo-ui-primary-active` with `--modo-ui-primary`.
 
-The tokens live in five groups: colors (`--background`, `--foreground`,
-`--muted-foreground`, `--accent`, `--brand`, `--destructive`, `--status-*`,
-`--syntax-*`, …), typography (`--font-sans`, `--text-<role>`,
-`--weight-*`), motion (`--duration-*`), radius and spacing. The surface ladder
-(`--surface-1…8`, `--shadow-1…8`) re-points per scheme. The docs'
+The tokens live in five groups: colors (`--modo-ui-background`, `--modo-ui-foreground`,
+`--modo-ui-muted-foreground`, `--modo-ui-accent`, `--modo-ui-brand`, `--modo-ui-destructive`, `--modo-ui-status-*`,
+`--modo-ui-syntax-*`, …), typography (`--modo-ui-font-sans`, `--modo-ui-text-<role>`,
+`--modo-ui-weight-*`), motion (`--modo-ui-duration-*`), radius and spacing. The surface ladder
+(`--modo-ui-surface-1…8`, `--modo-ui-shadow-1…8`) re-points per scheme. The docs'
 Foundations pages list every one with its value.
 
 ## Component API
@@ -226,7 +252,7 @@ show them):
 | `Sortable`, `useSortableHandle`, `VirtualList`, `Resizable` | Building blocks for lists and layouts: reorder by pointer or keyboard (the handle props for a button of your own), render only the rows in view (a ref's `scrollToIndex`), and split a region into panes that resize. |
 | `Diff`, `Markdown`, `LogView`, `parsePatch`, `parseAnsi` | Text on the page: a unified patch, a markdown string (on `marked`, raw HTML stays text, `streaming` for text that is still arriving) and terminal output with ANSI colors that follows its tail; the parsers for your own rendering. |
 | `useAutosizeTextarea(ref, { minRows, maxRows }, deps)`, `useTouchPrimary()` | A textarea that grows with its text and then scrolls; whether the primary pointer is touch, to skip pointer-only machinery. |
-| `cn` | Class merging that knows the token utilities (`cn('text-body', 'text-muted-foreground')` keeps both). |
+| `cn` | Class merging that knows the token utilities (`cn('text-modo-body', 'text-modo-muted-foreground')` keeps both). |
 
 ## Documenting ui items in your own modo site
 

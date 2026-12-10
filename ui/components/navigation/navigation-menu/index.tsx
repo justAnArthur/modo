@@ -161,7 +161,7 @@ const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(
                   ref={morph.popupRef}
                   className={cn(
                     'relative h-[var(--popup-height)] w-[var(--popup-width)] outline-none',
-                    !reduceMotion && 'transition-[width,height] duration-moderate',
+                    !reduceMotion && 'transition-[width,height] duration-modo-moderate',
                   )}
                 >
                   <PopupSurface

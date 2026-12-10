@@ -1,7 +1,7 @@
 /*
  * Local addition (not part of Fluid Functionalism): a sunken shell
- * (`bg-sunken`, a hairline inside) holding one raised card and a footer row.
- * The inset is `--space-2`; the shell's corner (`rounded-shell|pill-shell`)
+ * (`bg-modo-sunken`, a hairline inside) holding one raised card and a footer row.
+ * The inset is `--modo-ui-space-2`; the shell's corner (`rounded-modo-shell|pill-shell`)
  * is the inner card's plus that inset, so the two stay concentric.
  */
 
@@ -48,7 +48,7 @@ function ShellCardFooter({ children, className, ...props }: ShellCardFooterProps
   return (
     <div
       className={cn(
-        'flex min-w-0 items-center justify-between gap-[var(--space-2)] px-[var(--space-2)] pb-0 pt-[var(--space-2)] text-caption text-muted-foreground',
+        'flex min-w-0 items-center justify-between gap-[var(--modo-ui-space-2)] px-[var(--modo-ui-space-2)] pb-0 pt-[var(--modo-ui-space-2)] text-modo-caption text-modo-muted-foreground',
         className,
       )}
       {...props}
@@ -59,7 +59,7 @@ function ShellCardFooter({ children, className, ...props }: ShellCardFooterProps
 }
 
 // Literal table: UnoCSS only generates the classes it can read whole.
-const SHELL_RADIUS = { rounded: 'rounded-shell', pill: 'rounded-pill-shell' } as const
+const SHELL_RADIUS = { rounded: 'rounded-modo-shell', pill: 'rounded-modo-pill-shell' } as const
 
 interface ShellCardProps extends HTMLAttributes<HTMLDivElement> {
   /** The inner card: a `ShellCard.Inner`, or any card-like element of its own (a composer). */
@@ -78,13 +78,13 @@ interface ShellCardProps extends HTMLAttributes<HTMLDivElement> {
  * not its content (a category and a date, or the controls that set where
  * a message goes).
  *
- * By default the shell is a tray set into the page (`bg-sunken`: greyer
+ * By default the shell is a tray set into the page (`bg-modo-sunken`: greyer
  * in light, darker in dark) with a hairline inside its edge;
  * `variant="elevated"` lifts it off the page instead, two surface levels
  * with a popup's shadow, like other floating cards (a composer, a prompt).
  * The inner card lifts two levels above the shell with its shadow, so the
  * two read as a card resting in its holder in both schemes. The inset is
- * one spacing step (`--space-2`) and the corners nest: the shell's is the
+ * one spacing step (`--modo-ui-space-2`) and the corners nest: the shell's is the
  * inner card's plus that inset, in rounded and pill shapes alike. Any
  * card-like element (the ai kit's composer draft) can take `ShellCard.Inner`'s place.
  * For a flat list of cards, see Card.
@@ -103,10 +103,10 @@ const ShellCard = Object.assign(
       <SurfaceProvider value={level}>
         <div
           className={cn(
-            'flex min-w-0 flex-col p-[var(--space-2)]',
+            'flex min-w-0 flex-col p-[var(--modo-ui-space-2)]',
             variant === 'elevated' && SURFACE_BG[level],
             variant === 'elevated' && SURFACE_SHADOW[3],
-            variant === 'sunken' && 'bg-sunken ring-1 ring-inset ring-border',
+            variant === 'sunken' && 'bg-modo-sunken ring-1 ring-inset ring-modo-border',
             SHELL_RADIUS[shape.variant],
             className,
           )}

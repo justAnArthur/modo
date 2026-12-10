@@ -20,13 +20,13 @@ import type { SizeVariant } from './size-scale'
  */
 export const fieldVariants = cva(
   [
-    'group/field ring-1 cursor-text transition-[background-color,box-shadow,opacity] duration-fast',
-    'hover:bg-muted/50 hover:ring-border data-[active]:bg-muted/50 data-[active]:ring-border',
+    'group/field ring-1 cursor-text transition-[background-color,box-shadow,opacity] duration-modo-fast',
+    'hover:bg-modo-muted/50 hover:ring-modo-border data-[active]:bg-modo-muted/50 data-[active]:ring-modo-border',
     // `!`: Uno doesn't emit the state variants in a fixed order, so the
     // states that must win (focus fill, invalid ring) win on importance.
-    'focus-within:!bg-card focus-within:ring-border',
-    'data-[invalid]:!ring-destructive/50 data-[invalid]:hover:bg-destructive-light/60 data-[invalid]:data-[active]:bg-destructive-light/60',
-    'data-[disabled]:ring-border data-[disabled]:opacity-50 data-[disabled]:pointer-events-none',
+    'focus-within:!bg-modo-card focus-within:ring-modo-border',
+    'data-[invalid]:!ring-modo-destructive/50 data-[invalid]:hover:bg-modo-destructive-light/60 data-[invalid]:data-[active]:bg-modo-destructive-light/60',
+    'data-[disabled]:ring-modo-border data-[disabled]:opacity-50 data-[disabled]:pointer-events-none',
     // The attribute selector outranks the focus fill's at equal importance.
     'data-[readonly]:cursor-default data-[readonly]:hover:!bg-transparent data-[readonly]:data-[active]:!bg-transparent data-[readonly]:focus-within:!bg-transparent',
   ],
@@ -36,7 +36,7 @@ export const fieldVariants = cva(
         // Invisible until lit or focused.
         borderless: 'bg-transparent ring-transparent',
         // Framed at rest.
-        bordered: 'bg-transparent ring-border',
+        bordered: 'bg-transparent ring-modo-border',
       },
     },
     defaultVariants: {
@@ -47,11 +47,11 @@ export const fieldVariants = cva(
 
 /** A leading icon inside a `fieldVariants` box: muted at rest, it darkens and thickens with the field. Pass `strokeWidth={1.5}`. */
 export const fieldIconClasses =
-  'shrink-0 text-muted-foreground transition-[color,stroke-width] duration-fast group-hover/field:text-foreground group-hover/field:stroke-[2] group-data-[active]/field:text-foreground group-data-[active]/field:stroke-[2] group-focus-within/field:text-foreground group-focus-within/field:stroke-[2]'
+  'shrink-0 text-modo-muted-foreground transition-[color,stroke-width] duration-modo-fast group-hover/field:text-modo-foreground group-hover/field:stroke-[2] group-data-[active]/field:text-modo-foreground group-data-[active]/field:stroke-[2] group-focus-within/field:text-modo-foreground group-focus-within/field:stroke-[2]'
 
 /** Content beside a field's text (an adornment): muted, and lit with the field like a leading icon. */
 export const fieldAdornmentClasses =
-  'flex shrink-0 items-center whitespace-nowrap text-muted-foreground transition-[color] duration-fast group-hover/field:text-foreground group-data-[active]/field:text-foreground group-focus-within/field:text-foreground'
+  'flex shrink-0 items-center whitespace-nowrap text-modo-muted-foreground transition-[color] duration-modo-fast group-hover/field:text-modo-foreground group-data-[active]/field:text-modo-foreground group-focus-within/field:text-modo-foreground'
 
 /** Glyph size for an adornment's icons, per ladder step. */
 export const FIELD_ADORNMENT_ICON: Record<SizeVariant, string> = {
@@ -89,7 +89,7 @@ export const FIELD_ACTION_RADIUS: Record<ShapeVariant, string> = {
 
 /** What every field action shares, beside its `FIELD_ACTION` size and radius. */
 export const fieldActionClasses =
-  'relative inline-flex shrink-0 cursor-pointer items-center justify-center text-muted-foreground outline-none transition-[color,background-color,opacity] duration-fast hover:bg-hover hover:text-foreground active:bg-active focus-visible:ring-1 focus-visible:ring-focus-ring disabled:pointer-events-none disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50'
+  'relative inline-flex shrink-0 cursor-pointer items-center justify-center text-modo-muted-foreground outline-none transition-[color,background-color,opacity] duration-modo-fast hover:bg-modo-hover hover:text-modo-foreground active:bg-modo-active focus-visible:ring-1 focus-visible:ring-modo-focus-ring disabled:pointer-events-none disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50'
 
 /**
  * Framed at rest (`bordered`), or invisible until hovered or focused
