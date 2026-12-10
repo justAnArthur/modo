@@ -148,7 +148,7 @@ Shell slot matching reads these props too: keep `children` (and `href` for a Lin
 
 ### Without TypeScript
 
-`typescript` (5 or later) is an optional peer dependency. Without it, modo prints one `[modo:bundle] warning:` and reads items with a plain parser: the props come from the inline object type, or a same-file `interface` / object `type` (`function X(props: XProps)`, `forwardRef<HTMLElement, XProps>`); quoted prop names, inherited members and imported types are left out, and re-exported items and `{@inheritDoc}` don't resolve.
+`typescript` (5 or 6) is an optional peer dependency. modo reads items through its JavaScript compiler API, which TypeScript 7 (the native port) no longer ships. Without it, or with TypeScript 7, modo prints one `[modo:bundle] warning:` and reads items with a plain parser: the props come from the inline object type, or a same-file `interface` / object `type` (`function X(props: XProps)`, `forwardRef<HTMLElement, XProps>`); quoted prop names, inherited members and imported types are left out, and re-exported items and `{@inheritDoc}` don't resolve.
 
 ## Re-exported items
 

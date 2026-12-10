@@ -34,14 +34,36 @@ interface DocsOptions {
 // A peer dependency: without it the caller keeps the plain parser.
 let ts: typeof TS
 
-/** Null when `typescript` isn't installed. */
-export async function createDocsService(opts: DocsOptions): Promise<DocsService | null> {
+/** The service, or why there is none: the caller reads items with the plain parser and warns. */
+export type DocsServiceResult = { service: DocsService } | { service: null; reason: string }
+
+/**
+ * `load` imports `typescript` (tests pass a stand-in). TypeScript 7, the native port, no longer
+ * ships the JavaScript compiler API this service runs on: its `typescript` export is only the
+ * version, so it counts as not installed, with a reason that says so.
+ */
+export async function createDocsService(
+  opts: DocsOptions,
+  load: () => Promise<unknown> = () => import('typescript'),
+): Promise<DocsServiceResult> {
+  let mod: unknown
   try {
-    ts ??= (await import('typescript')).default
+    mod = await load()
   } catch {
-    return null
+    return { service: null, reason: 'typescript (>=5 <7) is not installed' }
   }
-  return docsService(opts)
+  const api = compilerApi(mod)
+  if (typeof api === 'string') return { service: null, reason: api }
+  ts = api
+  return { service: docsService(opts) }
+}
+
+/** The module's compiler API, else why it has none. */
+function compilerApi(mod: unknown): typeof TS | string {
+  const api = ((mod as { default?: unknown }).default ?? mod) as Partial<typeof TS>
+  if (typeof api.createLanguageService === 'function' && api.sys) return api as typeof TS
+  const version = typeof api.version === 'string' ? api.version : 'unknown'
+  return `typescript ${version} has no JavaScript compiler API (TypeScript 7 dropped it; modo needs typescript >=5 <7 for it)`
 }
 
 interface Docs extends DocComment {
