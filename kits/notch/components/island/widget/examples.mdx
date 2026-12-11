@@ -33,7 +33,7 @@ A context line, the hero (a number on the display role, a name on the title role
 
 `Widget.Figure` sets a number on the display role with its unit (or a word before it) on the title role, digits tabular; `color` takes a data color.
 
-<div className="dark flex flex-wrap items-baseline gap-8 rounded-xl bg-modo-ink p-5 text-modo-foreground">
+<div className="dark flex flex-wrap items-baseline gap-8 rounded-modo-xl bg-modo-ink p-5 text-modo-foreground">
   <Widget.Figure prefix="in" value="12" unit="min" />
   <Widget.Figure value="Now" unit="35 min left" />
   <Widget.Figure value="4:00" unit="PM" />
@@ -44,7 +44,7 @@ A context line, the hero (a number on the display role, a name on the title role
 
 `Widget.Action` is a ghost icon button with a tooltip; `pressed` lights a toggle (in a data `color` if given), `emphasis="primary"` is the widget's main action.
 
-<div className="dark flex items-center gap-1 rounded-xl bg-modo-ink p-4 text-modo-foreground">
+<div className="dark flex items-center gap-1 rounded-modo-xl bg-modo-ink p-4 text-modo-foreground">
   <Widget.Action icon={Play} label="Play" emphasis="primary" filled />
   <Widget.Action icon={Pause} label="Pause" />
   <Widget.Action icon={Sparkles} label="Enhance" pressed color="var(--modo-ui-badge-violet)" />
@@ -55,7 +55,7 @@ A context line, the hero (a number on the display role, a name on the title role
 
 `Widget.Row` is the island's list row: a muted figure, a color mark, the title and a muted end; `Widget.Chip` a small label one surface up.
 
-<div className="dark flex w-full max-w-90 flex-col rounded-xl bg-modo-ink p-4 text-modo-foreground">
+<div className="dark flex w-full max-w-90 flex-col rounded-modo-xl bg-modo-ink p-4 text-modo-foreground">
   <Widget.Section label="Later today" trailing={<Widget.Chip color="var(--modo-ui-badge-green)">Team offsite</Widget.Chip>}>
     <Widget.Row leading="12:45" color="var(--modo-ui-badge-orange)">Lunch with Ana</Widget.Row>
     <Widget.Row leading="16:00" color="var(--modo-ui-badge-violet)" trailing={<MapPin size={12} strokeWidth={1.5} />}>Ship the island kit</Widget.Row>

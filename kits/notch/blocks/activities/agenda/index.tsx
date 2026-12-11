@@ -350,7 +350,7 @@ function AgendaStarting({ event, onJoin }: Omit<ActivityProps, 'locale'>) {
     <IslandFlash
       icon={
         <span
-          className="flex size-9 items-center justify-center rounded-lg"
+          className="flex size-9 items-center justify-center rounded-modo-lg"
           style={{ color: event.color, backgroundColor: `color-mix(in oklab, ${event.color} 22%, transparent)` }}
         >
           {event.meetingUrl ? <Video size={16} strokeWidth={1.5} /> : <CalendarDays size={16} strokeWidth={1.5} />}

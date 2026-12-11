@@ -163,7 +163,7 @@ function Picture({ preview, className }: { preview: string | ReactNode; classNam
 function Mark({ clip }: { clip: ClipboardClip }) {
   if (clip.kind === 'color')
     return <span aria-hidden className="size-3.5 shrink-0 rounded-full" style={{ backgroundColor: paint(clip) }} />
-  if (clip.preview != null) return <Picture preview={clip.preview} className="size-4 rounded-sm" />
+  if (clip.preview != null) return <Picture preview={clip.preview} className="size-4 rounded-modo-sm" />
   const Icon = KIND_ICON[clip.kind]
   return <Icon size={14} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />
 }
@@ -174,12 +174,12 @@ const hasMedia = (clip: ClipboardClip) => clip.kind === 'image' || clip.kind ===
 function Media({ clip }: { clip: ClipboardClip }) {
   const level = useLift(1)
   if (clip.kind === 'image' && clip.preview != null)
-    return <Picture preview={clip.preview} className="h-24 w-36 rounded-xl" />
+    return <Picture preview={clip.preview} className="h-24 w-36 rounded-modo-xl" />
   if (clip.kind === 'color')
     return (
       <span
         aria-hidden
-        className="size-24 shrink-0 rounded-xl ring-1 ring-modo-border ring-inset"
+        className="size-24 shrink-0 rounded-modo-xl ring-1 ring-modo-border ring-inset"
         style={{ backgroundColor: paint(clip) }}
       />
     )
@@ -187,7 +187,7 @@ function Media({ clip }: { clip: ClipboardClip }) {
     return (
       <span
         className={cn(
-          'flex size-24 items-center justify-center rounded-xl text-modo-muted-foreground',
+          'flex size-24 items-center justify-center rounded-modo-xl text-modo-muted-foreground',
           SURFACE_BG[level],
         )}
       >
@@ -209,7 +209,7 @@ function Body({ clip }: { clip: ClipboardClip }) {
     return (
       <div className="flex min-w-0 flex-col gap-0.5">
         <Widget.Title
-          leading={clip.preview != null && <Picture preview={clip.preview} className="size-4 rounded-sm" />}
+          leading={clip.preview != null && <Picture preview={clip.preview} className="size-4 rounded-modo-sm" />}
         >
           {domain(clip.content)}
         </Widget.Title>
@@ -348,22 +348,22 @@ function Tile({ clip }: { clip: ClipboardClip }) {
     return (
       <span
         aria-hidden
-        className="size-8 shrink-0 rounded-lg ring-1 ring-modo-border ring-inset"
+        className="size-8 shrink-0 rounded-modo-lg ring-1 ring-modo-border ring-inset"
         style={{ backgroundColor: paint(clip) }}
       />
     )
   if (clip.kind === 'image' && clip.preview != null)
-    return <Picture preview={clip.preview} className="size-8 rounded-lg" />
+    return <Picture preview={clip.preview} className="size-8 rounded-modo-lg" />
   const Icon = KIND_ICON[clip.kind]
   return (
     <span
       className={cn(
-        'flex size-8 shrink-0 items-center justify-center rounded-lg text-modo-muted-foreground',
+        'flex size-8 shrink-0 items-center justify-center rounded-modo-lg text-modo-muted-foreground',
         SURFACE_BG[level],
       )}
     >
       {clip.kind === 'link' && clip.preview != null ? (
-        <Picture preview={clip.preview} className="size-4 rounded-sm" />
+        <Picture preview={clip.preview} className="size-4 rounded-modo-sm" />
       ) : (
         <Icon size={15} strokeWidth={1.5} />
       )}
@@ -448,7 +448,7 @@ function Full({ clip }: { clip: ClipboardClip }) {
     return (
       <div className="flex min-w-0 flex-col gap-1">
         <Widget.Title
-          leading={clip.preview != null && <Picture preview={clip.preview} className="size-5 rounded-md" />}
+          leading={clip.preview != null && <Picture preview={clip.preview} className="size-5 rounded-modo-md" />}
         >
           {clip.detail ?? domain(clip.content)}
         </Widget.Title>
@@ -460,15 +460,15 @@ function Full({ clip }: { clip: ClipboardClip }) {
     clip.kind === 'color' ? (
       <span
         aria-hidden
-        className="block h-36 w-full rounded-2xl ring-1 ring-modo-border ring-inset"
+        className="block h-36 w-full rounded-modo-2xl ring-1 ring-modo-border ring-inset"
         style={{ backgroundColor: paint(clip) }}
       />
     ) : clip.kind === 'image' && clip.preview != null ? (
-      <Picture preview={clip.preview} className="aspect-[16/10] w-full rounded-2xl" />
+      <Picture preview={clip.preview} className="aspect-[16/10] w-full rounded-modo-2xl" />
     ) : (
       <span
         className={cn(
-          'flex h-36 w-full items-center justify-center rounded-2xl text-modo-muted-foreground',
+          'flex h-36 w-full items-center justify-center rounded-modo-2xl text-modo-muted-foreground',
           SURFACE_BG[level],
         )}
       >
@@ -552,15 +552,15 @@ function ClipboardHistoryCopied({ clip, onPin }: CopiedProps) {
     clip.kind === 'color' ? (
       <span
         aria-hidden
-        className="size-9 rounded-lg ring-1 ring-modo-border ring-inset"
+        className="size-9 rounded-modo-lg ring-1 ring-modo-border ring-inset"
         style={{ backgroundColor: paint(clip) }}
       />
     ) : clip.kind === 'image' && clip.preview != null ? (
-      <Picture preview={clip.preview} className="size-9 rounded-lg" />
+      <Picture preview={clip.preview} className="size-9 rounded-modo-lg" />
     ) : (
       <span
         className={cn(
-          'flex size-9 items-center justify-center rounded-lg text-modo-muted-foreground',
+          'flex size-9 items-center justify-center rounded-modo-lg text-modo-muted-foreground',
           SURFACE_BG[level],
         )}
       >

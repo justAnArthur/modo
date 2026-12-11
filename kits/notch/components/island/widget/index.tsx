@@ -257,7 +257,7 @@ function WidgetMessage({
       <div className="flex w-full max-w-120 items-center gap-4">
         <span
           className={cn(
-            'flex size-12 shrink-0 items-center justify-center rounded-xl text-modo-muted-foreground',
+            'flex size-12 shrink-0 items-center justify-center rounded-modo-xl text-modo-muted-foreground',
             SURFACE_BG[level],
           )}
         >
@@ -432,7 +432,7 @@ interface WidgetProps {
  * step: the hero's action (Join, Copy, Open, Start focus) or a message's
  * way forward. Every other button is `secondary`, or a quiet `Widget.Action`.
  * Tiles that touch the content edge take the radius concentric with the
- * open island's (`innerRadius(RADIUS.expanded)`, 12, `rounded-xl`).
+ * open island's (`innerRadius(RADIUS.expanded)`, 12, `rounded-modo-xl`).
  *
  * At the island's tall snap a widget shows more, not the same layout
  * stretched: each block takes `layout="tall"` and builds a `Widget.Sheet`,

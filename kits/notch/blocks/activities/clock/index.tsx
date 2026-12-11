@@ -470,7 +470,7 @@ function ClockPhaseDone({ ended, pomodoro, onStart }: ClockPhaseDoneProps) {
   return (
     <IslandFlash
       icon={
-        <span className={cn('flex size-9 items-center justify-center rounded-lg', TILE[next.phase])}>
+        <span className={cn('flex size-9 items-center justify-center rounded-modo-lg', TILE[next.phase])}>
           <Glyph size={16} strokeWidth={1.5} />
         </span>
       }

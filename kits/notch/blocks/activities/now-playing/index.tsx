@@ -238,7 +238,7 @@ function TintedBars({ track, playing = true, className }: PartProps & { classNam
 
 /** The compact island's left wing: the artwork, small. */
 function NowPlayingLeading({ track }: Pick<PartProps, 'track'>) {
-  return <NowPlayingArtwork track={track} glyph={12} className="size-5.5 rounded-md" />
+  return <NowPlayingArtwork track={track} glyph={12} className="size-5.5 rounded-modo-md" />
 }
 
 /** The compact island's right wing: the level bars in the artwork's tint, low while paused. */
@@ -255,7 +255,7 @@ function NowPlayingMinimal({ track }: Pick<PartProps, 'track'>) {
 function NowPlayingFlash({ track, playing = true }: { track: NowPlayingTrack; playing?: boolean }) {
   return (
     <IslandFlash
-      icon={<NowPlayingArtwork track={track} className="size-9 rounded-lg" />}
+      icon={<NowPlayingArtwork track={track} className="size-9 rounded-modo-lg" />}
       title={track.title || 'Unknown title'}
       caption={[track.artist, track.album].filter(Boolean).join(' — ') || track.source}
       trailing={<TintedBars track={track} playing={playing} />}
@@ -264,8 +264,8 @@ function NowPlayingFlash({ track, playing = true }: { track: NowPlayingTrack; pl
 }
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
-const ART = { default: 'size-36 rounded-xl', compact: 'size-28 rounded-xl' }
-const SHEET_ART = { default: 'size-52 rounded-2xl', compact: 'size-44 rounded-2xl' }
+const ART = { default: 'size-36 rounded-modo-xl', compact: 'size-28 rounded-modo-xl' }
+const SHEET_ART = { default: 'size-52 rounded-modo-2xl', compact: 'size-44 rounded-modo-2xl' }
 const SHEET_TITLE = { default: 'text-modo-display', compact: 'text-modo-display-compact' }
 
 function Glow({ tint, children }: { tint?: string; children: ReactNode }) {
