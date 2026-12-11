@@ -317,9 +317,12 @@ function messagesOf(err: unknown): Message[] {
   ]
 }
 
-// Combined build → on failure, probe each entry alone (write:false) to find
-// the culprits, drop them and retry. If no single entry reproduces the error,
-// fall back to isolated per-entry bundles (no shared chunks) and say so.
+// Combined build → on failure, bisect the entries to find the ones that fail
+// alone, drop them and retry. If none does, fall back to isolated per-entry
+// bundles (no shared chunks) and say so. One esbuild build at a time: every
+// build parses its whole graph again, and entries often share a large one, so
+// building them side by side holds that graph once per build (a design system
+// with hundreds of items took the esbuild service to tens of GB).
 async function buildWithIsolation(
   all: Entry[],
   userRoot: string,
@@ -331,30 +334,34 @@ async function buildWithIsolation(
   if (all.length === 0) return built
   mkdirSync(outdir, { recursive: true })
   const base = baseOptions(userRoot, outdir)
+  const entryPoints = (entries: Entry[]) => Object.fromEntries(entries.map(e => [e.key, e.file]))
   let entries = all
+
+  // The entries of a failed group that fail alone. A group splits in two
+  // until one entry is left; one whose halves both build fails only in
+  // combination, and has no culprit.
+  async function culpritsOf(group: Entry[], err: unknown): Promise<EntryFailure[]> {
+    if (group.length === 1) return [{ key: group[0]!.key, messages: messagesOf(err) }]
+    const mid = group.length >> 1
+    return [...(await probe(group.slice(0, mid))), ...(await probe(group.slice(mid)))]
+  }
+
+  async function probe(group: Entry[]): Promise<EntryFailure[]> {
+    try {
+      await esbuild.build({ ...base, entryPoints: entryPoints(group), splitting: true, write: false })
+      return []
+    } catch (err) {
+      return culpritsOf(group, err)
+    }
+  }
 
   while (entries.length > 0) {
     try {
-      const r = await esbuild.build({
-        ...base,
-        entryPoints: Object.fromEntries(entries.map(e => [e.key, e.file])),
-        splitting: true,
-        metafile: true,
-      })
+      const r = await esbuild.build({ ...base, entryPoints: entryPoints(entries), splitting: true, metafile: true })
       collect(built, r.metafile!, userRoot)
       return built
     } catch (combinedErr) {
-      const probes = await Promise.all(
-        entries.map(async (e): Promise<EntryFailure | null> => {
-          try {
-            await esbuild.build({ ...base, entryPoints: { [e.key]: e.file }, write: false })
-            return null
-          } catch (err) {
-            return { key: e.key, messages: messagesOf(err) }
-          }
-        }),
-      )
-      const culprits = probes.filter((p): p is EntryFailure => p !== null)
+      const culprits = await culpritsOf(entries, combinedErr)
       if (culprits.length > 0) {
         failures.push(...culprits)
         const bad = new Set(culprits.map(c => c.key))
@@ -367,20 +374,14 @@ async function buildWithIsolation(
           'is bundled on its own. Modules shared between items (React contexts, providers) are duplicated per item in this mode.',
       )
       failures.push({ key: '(combined build)', messages: messagesOf(combinedErr) })
-      await Promise.all(
-        entries.map(async e => {
-          try {
-            const r = await esbuild.build({
-              ...base,
-              entryPoints: { [e.key]: e.file },
-              metafile: true,
-            })
-            collect(built, r.metafile!, userRoot)
-          } catch (err) {
-            failures.push({ key: e.key, messages: messagesOf(err) })
-          }
-        }),
-      )
+      for (const e of entries) {
+        try {
+          const r = await esbuild.build({ ...base, entryPoints: entryPoints([e]), metafile: true })
+          collect(built, r.metafile!, userRoot)
+        } catch (err) {
+          failures.push({ key: e.key, messages: messagesOf(err) })
+        }
+      }
       return built
     }
   }
