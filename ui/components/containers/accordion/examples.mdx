@@ -117,6 +117,42 @@ per open item reads as a second layer.
   </Accordion.Item>
 </Accordion.Group>
 
+# No highlight
+
+`highlight="none"` draws no hover fill and no open tint, for a plain disclosure
+whose trigger brings its own look through `asChild` or `render`: a footer
+column that folds on a phone, a "show all" list. The panel still morphs open
+and closed. Standalone only: `Accordion.Group` keeps its magnetic hover.
+
+<Accordion className="w-72 max-w-full" type="multiple" highlight="none">
+  <Accordion.Item value="company">
+    <Accordion.Trigger asChild>
+      <button
+        type="button"
+        className="flex w-full cursor-pointer items-center py-2 text-left text-modo-body text-modo-muted-foreground outline-none transition-[color] duration-modo-fast hover:text-modo-foreground focus-visible:ring-1 focus-visible:ring-modo-focus-ring data-[panel-open]:text-modo-foreground"
+      >
+        Company
+      </button>
+    </Accordion.Trigger>
+    <Accordion.Content contentClassName="px-0">
+      About us, careers and press.
+    </Accordion.Content>
+  </Accordion.Item>
+  <Accordion.Item value="support">
+    <Accordion.Trigger asChild>
+      <button
+        type="button"
+        className="flex w-full cursor-pointer items-center py-2 text-left text-modo-body text-modo-muted-foreground outline-none transition-[color] duration-modo-fast hover:text-modo-foreground focus-visible:ring-1 focus-visible:ring-modo-focus-ring data-[panel-open]:text-modo-foreground"
+      >
+        Support
+      </button>
+    </Accordion.Trigger>
+    <Accordion.Content contentClassName="px-0">
+      Help centre, contact and returns.
+    </Accordion.Content>
+  </Accordion.Item>
+</Accordion>
+
 # Morph
 
 Each panel drips out of the row where it was pressed (its middle, from the keyboard) and widens into the item, its content revealed by the same shape; closing folds it back into the row. The rows below ride its bottom edge.
