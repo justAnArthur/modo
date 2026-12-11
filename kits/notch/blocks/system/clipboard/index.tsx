@@ -760,8 +760,11 @@ const ClipboardHistory = Object.assign(
               <span className="-mr-1 flex shrink-0 items-center gap-1.5">{status}</span>
             </div>
             <div className="flex min-h-0 min-w-0 flex-1 items-stretch gap-5">
-              <div className="w-[46%] min-w-0 shrink-0 overflow-y-auto modo-scrollbar-hide">
-                <SheetList {...listProps} />
+              {/* Out of flow, so a long list scrolls in its column instead of making the view taller than the snap. */}
+              <div className="relative w-[46%] min-w-0 shrink-0">
+                <div className="absolute inset-0 overflow-y-auto modo-scrollbar-hide">
+                  <SheetList {...listProps} />
+                </div>
               </div>
               <div className="min-w-0 flex-1 border-l border-modo-border pl-5">
                 <Detail

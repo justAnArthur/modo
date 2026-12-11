@@ -404,8 +404,8 @@ interface WidgetSheetProps {
 }
 
 /**
- * The frame of a widget at the open island's tall snap (a sheet about
- * 692 × 476): bands stacked top to bottom, the hero first, set larger, then
+ * The frame of a widget at the open island's tall snap (the island's
+ * content area there, about 608 × 500): bands stacked top to bottom, the hero first, set larger, then
  * the lists and details the short island has no room for. Bands sit apart
  * on space alone; a band of columns splits them with hairlines. The sheet
  * fills the snap, so a band that should take the room left (a day view, a
@@ -458,9 +458,11 @@ interface WidgetProps {
  * open island's (`innerRadius(RADIUS.expanded)`, 12, `rounded-modo-xl`).
  *
  * At the island's tall snap a widget shows more, not the same layout
- * stretched: each block takes `layout="tall"` and builds a `Widget.Sheet`,
- * bands of fuller lists, larger pictures and the details the short island
- * leaves out.
+ * stretched: each block takes `layout="tall"` and fills the snap, most as
+ * a `Widget.Sheet` of bands (fuller lists, larger pictures, the details the
+ * short island leaves out), a stage like Now Playing's on its own. Nothing
+ * that scrolls may size the view: a long list scrolls in a column of its
+ * own, so the snap never scrolls as a whole.
  *
  * The frame fills the island's content area. The aside folds away under
  * 30rem of width, so a narrower panel keeps the hero.

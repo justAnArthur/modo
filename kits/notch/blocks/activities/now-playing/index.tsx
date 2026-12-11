@@ -107,7 +107,7 @@ interface NowPlayingProps {
   emptyDescription?: ReactNode
   /** The empty state's way forward, such as a Button that opens a player. */
   emptyActions?: ReactNode
-  /** `tall` is the open island's tall snap, a stage it fills: the artwork as large as the room allows, the title on the display role, then the scrubber and the output chip, transport and toggles along the bottom edge. Defaults to `'fit'`. */
+  /** `tall` is the open island's tall snap, a stage it fills: the artwork as large as the room allows, the source app over the title on the display role, then the scrubber and the output chip, transport and toggles along the bottom edge. Defaults to `'fit'`. */
   layout?: WidgetLayout
   /** Classes for the root, which fills its container. */
   className?: string
@@ -306,8 +306,8 @@ function Glow({ tint, children }: { tint?: string; children: ReactNode }) {
  *
  * At the open island's tall snap (`layout="tall"`) it becomes a stage that
  * fills the snap: the track's tint washes the island, the artwork stands
- * centred and as large as the room left by the rest, the title on the
- * display role over the artist and album; along the bottom edge the same
+ * centred and as large as the room left by the rest, the source app over
+ * the title on the display role, the artist and album under it; along the bottom edge the same
  * scrubber across the whole width, then one row: the output chip (glyph and
  * short name, `outputShort`) with the tinted equalizer, the transport and
  * the toggles.
@@ -432,6 +432,12 @@ const NowPlaying = Object.assign(
             className="aspect-square min-h-0 flex-1 rounded-modo-3xl shadow-2xl"
           />
           <div className="flex w-full min-w-0 flex-col items-center gap-0.5 text-center">
+            {track.source && (
+              <span className="flex items-center gap-1.5 text-modo-caption text-modo-muted-foreground">
+                <Disc3 size={12} strokeWidth={1.5} aria-hidden />
+                {track.source}
+              </span>
+            )}
             <span className={cn('line-clamp-1 weight-modo-bold text-modo-foreground', SHEET_TITLE[size.variant])}>
               {track.title || 'Unknown title'}
             </span>
