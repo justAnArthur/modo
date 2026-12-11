@@ -89,8 +89,31 @@ describe('Accordion native, server HTML', () => {
     expect(render({ type: 'multiple' })).not.toContain(' name=')
   })
 
-  test('a disabled item serves a summary that takes no press or focus', () => {
-    expect(render({ disabled: true })).toMatch(/<summary[^>]*aria-disabled="true"[^>]*tabindex="-1"[^>]*>Own/)
+  test('a disabled item is no <details>: a row that says so, its closed panel hidden', () => {
+    const html = render({ disabled: true })
+    expect([...html.matchAll(/<details/g)]).toHaveLength(1)
+    expect(html).toMatch(/<div[^>]*role="button"[^>]*aria-disabled="true"[^>]*aria-expanded="false"[^>]*>Own<\/div>/)
+    expect(html).toMatch(/<div hidden="">.*Second panel/)
+  })
+
+  test('an Accordion.Group in a native panel keeps its own rows, not <details>', () => {
+    const html = renderToStaticMarkup(
+      <Accordion native defaultValue="a">
+        <Accordion.Item value="a">
+          <Accordion.Trigger>Outer</Accordion.Trigger>
+          <Accordion.Content>
+            <Accordion.Group>
+              <Accordion.Item value="inner">
+                <Accordion.Trigger>Inner</Accordion.Trigger>
+                <Accordion.Content>Inner panel</Accordion.Content>
+              </Accordion.Item>
+            </Accordion.Group>
+          </Accordion.Content>
+        </Accordion.Item>
+      </Accordion>,
+    )
+    expect([...html.matchAll(/<details/g)]).toHaveLength(1)
+    expect(html).toMatch(/<button[^>]*>.*Inner/)
   })
 
   test('a component as the render / asChild trigger is refused, not served as a broken summary', () => {

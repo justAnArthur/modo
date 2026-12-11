@@ -26,7 +26,7 @@ import {
   useState,
 } from 'react'
 import { type IconComponent, useIcon } from '../../../lib/icon-context'
-import { mergeRefs } from '../../../lib/merge-refs'
+import { mergeRefs, useMergeRefs } from '../../../lib/merge-refs'
 import { motion } from '../../../lib/motion'
 import { useRowPosition } from '../../../lib/row-index'
 import { useShape } from '../../../lib/shape-context'
@@ -45,10 +45,13 @@ import {
   AccordionItemContext,
   type AccordionStandaloneHighlight,
   type AccordionValueProps,
+  FOCUSABLE,
   HiddenUntilFoundContext,
   htmlProps,
   NativeContext,
   type NativeDetails,
+  type NativeFocus,
+  NativeFocusContext,
   StandaloneContext,
   useAccordionItem,
   useAccordionValue,
@@ -75,7 +78,7 @@ type AccordionProps = {
   size?: SizeVariant
   /** Hides closed panels with `hidden="until-found"`, so the browser's find in page (and a link to an anchor inside) can reach their text and opens the item it lands in. React can't server-render `hidden="until-found"` (facebook/react#24740), so server HTML serves a closed panel's text unhidden, the panel collapsed and inert (not seen, focused or read out), and closed panels are searchable once the page has hydrated. Defaults to `false`. */
   hiddenUntilFound?: boolean
-  /** Serves each item as a native `<details>` with its trigger as the `<summary>`, so the server HTML opens and closes without JavaScript (and find in page opens it); once the page has hydrated the items become the animated accordion, open as the visitor left them. Before then an item looks as it does after: the same row, label weight, chevron turn and open tint, with no hover fill and no morph. In single mode the items share a `name`, so one is open at a time. A `render` / `asChild` trigger must be a DOM element (a `<button>`), which serves as the `<summary>` with its props. Standalone `Accordion` only. Defaults to `false`. */
+  /** Serves each item as a native `<details>` with its trigger as the `<summary>`, so the server HTML opens and closes without JavaScript (and find in page opens it); once the page has hydrated the items become the animated accordion, open as the visitor left them. Before then an item looks as it does after: the same row, label weight, chevron turn and open tint, with no hover fill and no morph. In single mode the items share a `name`, so one is open at a time where the browser supports it (elsewhere the first open one is kept at hydration); `collapsible={false}` holds once hydrated, reopening an item the visitor closed. A `render` / `asChild` trigger must be a DOM element (a `<button>`), which serves as the `<summary>` with its props. A disabled item serves a row that can't open. Hydration mounts the items again as the accordion: the focus stays on the trigger or panel element that had it, but a panel's own state (an iframe, a form's typing) starts over. Standalone `Accordion` only. Defaults to `false`. */
   native?: boolean
 } & Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> &
   AccordionValueProps
@@ -132,10 +135,23 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>((props, ref) => {
     [native, hydrated, accordion.multiple, name],
   )
 
-  // Runs once, on the hydrated server HTML: what the visitor opened or closed before then stays so.
+  const focus = useRef<NativeFocus | null>(null)
+
+  // Runs once, on the hydrated server HTML, before the accordion replaces it: what the visitor opened or closed
+  // stays so, and the trigger or panel element they had focused takes the focus back once remounted.
   useIsoLayoutEffect(() => {
     if (!served) return
-    const opened = [...served.items].flatMap(([value, details]) => (details.open ? [value] : []))
+    const active = document.activeElement
+    const opened: string[] = []
+    for (const [value, item] of served.items) {
+      if (item.open()) opened.push(value)
+      if (!active || !item.element.contains(active)) continue
+      const trigger = item.element.firstElementChild
+      focus.current =
+        active === trigger
+          ? { value, part: 'trigger' }
+          : { value, part: [...item.element.querySelectorAll(FOCUSABLE)].filter(el => el !== trigger).indexOf(active) }
+    }
     if (opened.join('\n') !== accordion.key) accordion.onValueChange(opened)
   }, [served])
 
@@ -143,7 +159,9 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>((props, ref) => {
     // Its own root even inside a group's panel, not one more row of that group.
     <AccordionGroupContext.Provider value={null}>
       <StandaloneContext.Provider value={standalone}>
-        <NativeContext.Provider value={served}>{children}</NativeContext.Provider>
+        <NativeFocusContext.Provider value={focus}>
+          <NativeContext.Provider value={served}>{children}</NativeContext.Provider>
+        </NativeFocusContext.Provider>
       </StandaloneContext.Provider>
     </AccordionGroupContext.Provider>
   )
@@ -215,22 +233,29 @@ const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
     const context = { index, value, isOpen, triggerRef, highlight, press, disabled }
 
     if (native) {
-      const register = (details: HTMLDetailsElement | null) => {
-        if (details) native.items.set(value, details)
-        else native.items.delete(value)
+      // A disabled item is a `<div>`: a `<details>` would still open from a screen reader's click or find in page.
+      const register = (element: HTMLElement | null) => {
+        if (!element) return native.items.delete(value)
+        native.items.set(value, {
+          element,
+          open: () => (element instanceof HTMLDetailsElement ? element.open : isOpen),
+        })
       }
+      // The `<details>` stands in for the item's `<div>` until hydration.
+      const itemRef = mergeRefs(register, ref as Ref<HTMLElement>)
+      const itemProps = { className: cn('relative', className), ...(props as HTMLAttributes<HTMLElement>) }
       return (
         <AccordionItemContext.Provider value={context}>
-          <details
-            // The `<details>` stands in for the item's `<div>` until hydration.
-            ref={mergeRefs(register, ref as Ref<HTMLElement>)}
-            name={native.name}
-            open={isOpen}
-            className={cn('relative', className)}
-            {...(props as HTMLAttributes<HTMLElement>)}
-          >
-            {children}
-          </details>
+          {disabled ? (
+            <div ref={itemRef} {...itemProps}>
+              {children}
+            </div>
+          ) : (
+            // `open` is what the server served; the visitor may have toggled it since, which hydration keeps.
+            <details ref={itemRef} name={native.name} open={isOpen} suppressHydrationWarning {...itemProps}>
+              {children}
+            </details>
+          )}
         </AccordionItemContext.Provider>
       )
     }
@@ -295,40 +320,65 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
     const Glyph = icon === false ? null : (icon ?? ChevronRight)
     const group = useContext(AccordionGroupContext)
     const native = useContext(NativeContext)
-    const { index, isOpen, triggerRef, highlight, press, disabled } = useAccordionItem()
+    const nativeFocus = useContext(NativeFocusContext)
+    const { index, value, isOpen, triggerRef, highlight, press, disabled } = useAccordionItem()
     const shape = useShape()
     const sizeClasses = useSize()
     const [isHovered, setIsHovered] = useState(false)
     const isActive = group ? group.activeIndex === index : isHovered
     const lit = isOpen || isActive
+    const own = useRef<HTMLElement>(null)
+    const triggerElementRef = useMergeRefs(own, ref as Ref<HTMLElement>)
+
+    // Remounted by hydration while it held the focus: it takes it back.
+    useIsoLayoutEffect(() => {
+      const held = nativeFocus?.current
+      if (!nativeFocus || native || held?.value !== value || held.part !== 'trigger') return
+      nativeFocus.current = null
+      own.current?.focus()
+    }, [])
 
     if (native) {
-      const { type: _type, disabled: _disabled, ...summary } = props
-      // A disabled item's summary takes no press and no focus: the browser would open it.
-      const off = disabled ? { 'aria-disabled': true, tabIndex: -1 } : undefined
+      // A button's attributes, on the row that stands in for it until hydration.
+      const {
+        type: _type,
+        disabled: _disabled,
+        ...summary
+      } = props as HTMLAttributes<HTMLElement> & {
+        type?: string
+        disabled?: boolean
+      }
+      // A disabled item is no `<details>`: its trigger is a row that says so and can't be pressed or focused.
+      const Row = disabled ? 'div' : 'summary'
+      const off = disabled ? { role: 'button', 'aria-disabled': true, 'aria-expanded': isOpen } : undefined
+      // Only a disabled item's state is fixed: an enabled one's open look follows `details[open]`.
+      const fixedOpen = !!disabled && isOpen
       if (el) {
         if (typeof el.type !== 'string') {
           throw new Error('Accordion native: a render / asChild trigger must be a DOM element, such as a <button>')
         }
+        // The element's own `ref` is attached once hydrated, to the element it then is.
         const {
           type: _elType,
+          ref: _elRef,
+          disabled: _elDisabled,
           className: elClass,
-          ...own
-        } = el.props as HTMLAttributes<HTMLElement> & { type?: string }
+          ...elProps
+        } = el.props as HTMLAttributes<HTMLElement> & { type?: string; ref?: unknown; disabled?: boolean }
         return (
-          <summary
-            ref={ref as Ref<HTMLElement>}
+          <Row
             {...summary}
-            {...own}
+            {...elProps}
             {...off}
+            ref={triggerElementRef}
             id={slotId(el, props.id)}
-            className={cn(className, elClass, NATIVE_SUMMARY, disabled && 'pointer-events-none')}
+            className={cn(className, elClass, NATIVE_SUMMARY)}
           />
         )
       }
       return (
-        <summary
-          ref={ref as Ref<HTMLElement>}
+        <Row
+          ref={triggerElementRef}
           className={cn(
             ROW,
             sizeClasses.gap,
@@ -337,7 +387,6 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
             sizeClasses.variant === 'compact' ? 'py-1' : 'py-2',
             'focus-visible:ring-1 focus-visible:ring-modo-focus-ring focus-visible:ring-offset-0',
             NATIVE_SUMMARY,
-            disabled && 'pointer-events-none',
             className,
           )}
           {...summary}
@@ -345,8 +394,8 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
         >
           {weightShift ? (
             <WeightLabel
-              emphasized={false}
-              lit={false}
+              emphasized={fixedOpen}
+              lit={fixedOpen}
               className={cn('flex-1 text-left', sizeClasses.text, OPEN_LABEL)}
             >
               {children}
@@ -356,7 +405,7 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
               className={cn(
                 'block min-w-0 flex-1 text-left transition-[color] duration-modo-fast',
                 sizeClasses.text,
-                'text-modo-muted-foreground',
+                fixedOpen ? 'text-modo-foreground' : 'text-modo-muted-foreground',
                 OPEN_TEXT,
               )}
             >
@@ -364,18 +413,21 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
             </span>
           )}
           {Glyph && (
-            <span className={cn('shrink-0 inline-flex items-center justify-center', OPEN_GLYPH)}>
+            <span
+              className={cn('shrink-0 inline-flex items-center justify-center', fixedOpen && 'rotate-90', OPEN_GLYPH)}
+            >
               <Glyph
                 size={sizeClasses.icon}
-                strokeWidth={1.5}
+                strokeWidth={fixedOpen ? 2 : 1.5}
                 className={cn(
-                  'transition-[color,stroke-width] duration-modo-fast text-modo-muted-foreground',
+                  'transition-[color,stroke-width] duration-modo-fast',
+                  fixedOpen ? 'text-modo-foreground' : 'text-modo-muted-foreground',
                   OPEN_ICON,
                 )}
               />
             </span>
           )}
-        </summary>
+        </Row>
       )
     }
 
@@ -393,7 +445,7 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
           // A slot element is the whole trigger, its own look included: no row padding, ring, label or glyph.
           // Base UI fills a `render` element that has no children of its own with the part's children.
           <AccordionPrimitive.Trigger
-            ref={ref as Ref<HTMLElement>}
+            ref={triggerElementRef}
             className={className}
             {...props}
             render={el}
@@ -404,7 +456,7 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
           </AccordionPrimitive.Trigger>
         ) : (
           <AccordionPrimitive.Trigger
-            ref={ref as Ref<HTMLElement>}
+            ref={triggerElementRef}
             className={cn(
               ROW,
               sizeClasses.gap,

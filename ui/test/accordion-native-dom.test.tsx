@@ -109,6 +109,40 @@ describe('Accordion native', () => {
   )
 
   test(
+    'a trigger focused before hydration keeps the focus, as the button it becomes',
+    () =>
+      withPage(
+        true,
+        async page => {
+          await page.locator('summary', { hasText: 'Shipping' }).focus()
+          await hydrate(page)
+          // The label is drawn twice (WeightLabel's width holder), so the button is found by its role and name.
+          expect(
+            await page.getByRole('button', { name: 'Shipping' }).evaluate(el => el === document.activeElement),
+          ).toBe(true)
+        },
+        { script: false },
+      ),
+    TEST_TIMEOUT,
+  )
+
+  test(
+    'a link focused in an open panel keeps the focus through hydration',
+    () =>
+      withPage(
+        true,
+        async page => {
+          await page.locator('summary', { hasText: 'Shipping' }).click()
+          await page.getByRole('link', { name: 'Returns policy' }).focus()
+          await hydrate(page)
+          expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('Returns policy')
+        },
+        { script: false },
+      ),
+    TEST_TIMEOUT,
+  )
+
+  test(
     'served and hydrated, the accordions look the same, closed and open',
     () =>
       withPage(

@@ -239,7 +239,9 @@ open as the visitor left them. Until then an item looks the same: the row, the
 open label's weight, the chevron's turn and the open tint, without the hover
 fill and the morph. A `render` / `asChild` trigger must be a DOM element; it
 serves as the `<summary>`, so style its open state on `[details[open]>&]` as
-well as `data-[panel-open]`. Standalone `Accordion` only.
+well as `data-[panel-open]`. Hydration mounts the items again, keeping the
+focus where it was; keep a panel's own state (an iframe, a form) out of a
+`native` accordion. Standalone `Accordion` only.
 
 <Accordion className="w-72 max-w-full" type="single" collapsible defaultValue="delivery" native>
   <Accordion.Item value="delivery">

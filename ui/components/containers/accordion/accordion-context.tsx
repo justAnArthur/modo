@@ -108,10 +108,21 @@ const HiddenUntilFoundContext = createContext(false)
  */
 interface NativeDetails {
   name?: string
-  items: Map<string, HTMLDetailsElement>
+  /** Each item's element (a `<details>`, or a `<div>` for a disabled one) and whether it is open. */
+  items: Map<string, { element: HTMLElement; open: () => boolean }>
 }
 
 const NativeContext = createContext<NativeDetails | null>(null)
+
+/** Where the focus was in a `native` root as it hydrated: an item's trigger, or the nth focusable in its panel. */
+type NativeFocus = { value: string; part: 'trigger' | number }
+
+/** A `native` root's focus at hydration, taken back by the remounted trigger or panel that held it. */
+const NativeFocusContext = createContext<MutableRefObject<NativeFocus | null> | null>(null)
+
+/** What can hold the focus in a panel, in the same order before hydration and after. */
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
 
 /** A standalone root's open values and highlight. */
 const StandaloneContext = createContext<{ open: Set<string>; highlight?: AccordionStandaloneHighlight }>({
@@ -144,13 +155,16 @@ export type {
   AccordionStandaloneHighlight,
   AccordionValueProps,
   NativeDetails,
+  NativeFocus,
 }
 export {
   AccordionGroupContext,
   AccordionItemContext,
+  FOCUSABLE,
   HiddenUntilFoundContext,
   htmlProps,
   NativeContext,
+  NativeFocusContext,
   StandaloneContext,
   useAccordionItem,
   useAccordionValue,
