@@ -223,8 +223,8 @@ function buildSwatch(group: GroupName, { key, value }: ParsedVar): Swatch | unde
 // By name first: `--font-weight-bold: 700` and `--leading-tight: 1.25` are
 // numbers, not font sizes.
 function typographySwatch(name: string, value: string): Swatch | undefined {
-  // variation settings without a wght axis (an optical size alone) are no weight
-  if (value.startsWith('"') && !value.includes('"wght"')) return undefined
+  // variation settings without a wght axis (`"opsz" 14`, an optical size alone) are no weight
+  if (/^"[a-z]{4}"\s/i.test(value) && !value.includes('"wght"')) return undefined
   if (name.includes('weight') || value.includes('"wght"') || /^[1-9]00$/.test(value))
     return { kind: 'font-weight', value }
   if (/^--(leading|tracking)-|line-height|letter-spacing|color/.test(name)) return undefined
