@@ -220,8 +220,8 @@ const dragOf = (file: RecentFile, onDragStart?: RecentFilesProps['onDragStart'])
   onDragStart ? { draggable: true, onDragStart: (event: DragEvent) => onDragStart(file, event) } : {}
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
-const TILE = { default: 'size-24 rounded-xl', compact: 'size-20 rounded-xl' }
-const SHEET_TILE = { default: 'h-32 w-48 rounded-2xl', compact: 'h-28 w-42 rounded-2xl' }
+const TILE = { default: 'size-24 rounded-modo-xl', compact: 'size-20 rounded-modo-xl' }
+const SHEET_TILE = { default: 'h-32 w-48 rounded-modo-2xl', compact: 'h-28 w-42 rounded-modo-2xl' }
 
 function Thumbnail({
   file,
@@ -385,7 +385,7 @@ function Rows({ files, now, onOpen, onDragStart }: ListProps) {
 /** Earlier screenshots as a grid of image tiles. */
 function Tiles({ files, onOpen, onDragStart }: Omit<ListProps, 'now'>) {
   return (
-    <FluidHover columns={3} className="-m-1 grid-cols-3 gap-0" highlightClassName="rounded-lg">
+    <FluidHover columns={3} className="-m-1 grid-cols-3 gap-0" highlightClassName="rounded-modo-lg">
       {files.slice(0, TILES).map((file, index) => (
         <FluidHover.Item
           key={file.id}
@@ -396,7 +396,7 @@ function Tiles({ files, onOpen, onDragStart }: Omit<ListProps, 'now'>) {
           onClick={() => onOpen?.(file)}
           {...dragOf(file, onDragStart)}
         >
-          <Thumbnail file={file} glyph={16} className="aspect-[16/10] w-full rounded-md" />
+          <Thumbnail file={file} glyph={16} className="aspect-[16/10] w-full rounded-modo-md" />
         </FluidHover.Item>
       ))}
     </FluidHover>
@@ -406,7 +406,7 @@ function Tiles({ files, onOpen, onDragStart }: Omit<ListProps, 'now'>) {
 /** Every earlier file as a grid of tiles, five across: its thumbnail or glyph, its name, its size and age. */
 function Grid({ files, now, onOpen, onDragStart }: ListProps) {
   return (
-    <FluidHover columns={5} className="-m-1.5 grid-cols-5 gap-0" highlightClassName="rounded-xl">
+    <FluidHover columns={5} className="-m-1.5 grid-cols-5 gap-0" highlightClassName="rounded-modo-xl">
       {files.map((file, index) => (
         <FluidHover.Item
           key={file.id}
@@ -416,7 +416,7 @@ function Grid({ files, now, onOpen, onDragStart }: ListProps) {
           onClick={() => onOpen?.(file)}
           {...dragOf(file, onDragStart)}
         >
-          <Thumbnail file={file} glyph={24} className="aspect-[4/3] w-full rounded-lg" />
+          <Thumbnail file={file} glyph={24} className="aspect-[4/3] w-full rounded-modo-lg" />
           <span className="flex min-w-0 flex-col px-0.5">
             <span className="truncate text-modo-caption text-modo-foreground">{file.name}</span>
             <span className="truncate text-modo-micro tabular-nums text-modo-muted-foreground">
@@ -508,7 +508,7 @@ interface SavedProps {
 function RecentFilesSaved({ file, onOpen }: SavedProps) {
   return (
     <IslandFlash
-      icon={<Thumbnail file={file} glyph={16} className="size-9 rounded-lg" />}
+      icon={<Thumbnail file={file} glyph={16} className="size-9 rounded-modo-lg" />}
       title={SAVED[file.source]}
       caption={`${file.name} · ${bytes(file.size)}`}
       action={

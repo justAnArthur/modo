@@ -99,7 +99,7 @@ function RemovableRow({ label, detail, onRemove }: { label: string; detail?: Rea
 /** What a setting needs from macOS and isn't granted: a line and the way to System Settings. */
 function Notice({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl bg-modo-status-warning/16 px-4 py-3">
+    <div className="flex items-center justify-between gap-4 rounded-modo-xl bg-modo-status-warning/16 px-4 py-3">
       <div className="flex min-w-0 flex-col">
         <span className="text-modo-body weight-modo-medium text-modo-foreground">{title}</span>
         <span className="text-modo-caption text-modo-muted-foreground">{children}</span>
@@ -452,7 +452,7 @@ export const PERMISSIONS: SettingsPermission[] = [
 /** The app's icon, made of tokens: the island hanging from a dark tile's top edge. */
 function AppIcon() {
   return (
-    <span className="dark flex size-16 justify-center rounded-2xl bg-modo-ink ring-1 ring-modo-border ring-inset">
+    <span className="dark flex size-16 justify-center rounded-modo-2xl bg-modo-ink ring-1 ring-modo-border ring-inset">
       <span className="h-3 w-8 rounded-b-lg bg-modo-foreground" />
     </span>
   )

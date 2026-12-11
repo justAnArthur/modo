@@ -598,7 +598,7 @@ function WeatherAlert({
   return (
     <IslandFlash
       icon={
-        <span className={cn('flex size-9 items-center justify-center rounded-lg', ALERT_TILE[severity])}>
+        <span className={cn('flex size-9 items-center justify-center rounded-modo-lg', ALERT_TILE[severity])}>
           <Glyph condition={condition} size={16} />
         </span>
       }

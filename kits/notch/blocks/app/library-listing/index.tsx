@@ -108,7 +108,10 @@ function EntryIcon({ icon = Puzzle, size }: { icon?: IconComponent | string; siz
       <img
         src={icon}
         alt=""
-        className={cn('shrink-0 object-cover', size === 'row' ? 'size-4 rounded-sm' : cn('size-12', shape.container))}
+        className={cn(
+          'shrink-0 object-cover',
+          size === 'row' ? 'size-4 rounded-modo-sm' : cn('size-12', shape.container),
+        )}
       />
     )
 
