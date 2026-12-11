@@ -20,6 +20,30 @@ export function NativeAccordions() {
           <Accordion.Content>Thirty days, unused.</Accordion.Content>
         </Accordion.Item>
       </Accordion>
+      <Accordion
+        id="multi"
+        native
+        className="w-72"
+        type="multiple"
+        defaultValue={['one', 'two']}
+        onValueChange={() => {
+          const host = globalThis as { valueChanges?: number }
+          host.valueChanges = (host.valueChanges ?? 0) + 1
+        }}
+      >
+        <Accordion.Item value="one">
+          <Accordion.Trigger>One</Accordion.Trigger>
+          <Accordion.Content>First.</Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="locked" disabled>
+          <Accordion.Trigger>Locked</Accordion.Trigger>
+          <Accordion.Content>Locked.</Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="two">
+          <Accordion.Trigger>Two</Accordion.Trigger>
+          <Accordion.Content>Second.</Accordion.Content>
+        </Accordion.Item>
+      </Accordion>
       <Accordion id="languages" native highlight="none" className="w-72" type="multiple">
         <Accordion.Item value="languages">
           <Accordion.Trigger asChild>

@@ -111,6 +111,21 @@ describe('Accordion native', () => {
   )
 
   test(
+    'hydrating untouched items reports no change',
+    () =>
+      withPage(
+        true,
+        async page => {
+          await hydrate(page)
+          expect(await page.evaluate(() => (globalThis as { valueChanges?: number }).valueChanges ?? 0)).toBe(0)
+          expect(await page.getByRole('button', { name: 'Two' }).getAttribute('aria-expanded')).toBe('true')
+        },
+        { script: false },
+      ),
+    TEST_TIMEOUT,
+  )
+
+  test(
     'a trigger focused before hydration keeps the focus, as the button it becomes',
     () =>
       withPage(
@@ -165,7 +180,9 @@ describe('Accordion native', () => {
 
           await page.getByRole('button', { name: 'Shipping' }).click()
           await page.getByRole('button', { name: 'Language: English' }).click()
-          await page.waitForFunction(() => document.querySelectorAll('button[aria-expanded="true"]').length === 2)
+          await page.waitForFunction(
+            () => document.querySelectorAll(':is(#faq, #languages) button[aria-expanded="true"]').length === 2,
+          )
           await frames(page)
           expect(await samePixels(page, await shot(page), servedOpen)).toBe(true)
         },

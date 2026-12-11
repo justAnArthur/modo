@@ -142,17 +142,25 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>((props, ref) => {
   useIsoLayoutEffect(() => {
     if (!served) return
     const active = document.activeElement
-    const opened: string[] = []
+    // In page order; single mode puts the `<details>` before the disabled items, since a disabled item stays open
+    // beside one the visitor opened and single mode keeps the first. Unchanged, nothing is reported.
+    const all: string[] = []
+    const toggled: string[] = []
+    const fixed: string[] = []
     for (const [value, item] of served.items) {
-      // A disabled item (no `<details>`) stays open beside one the visitor opened: in single mode theirs comes first.
-      if (item.open()) opened[item.element instanceof HTMLDetailsElement ? 'unshift' : 'push'](value)
+      if (item.open()) {
+        all.push(value)
+        ;(item.element instanceof HTMLDetailsElement ? toggled : fixed).push(value)
+      }
       if (!active || !item.element.contains(active)) continue
       const isTrigger = (el: Element) => el.parentElement === item.element && el.tagName === 'SUMMARY'
       focus.current = isTrigger(active)
         ? { value, part: 'trigger' }
         : { value, part: [...item.element.querySelectorAll(FOCUSABLE)].filter(el => !isTrigger(el)).indexOf(active) }
     }
-    if (opened.join('\n') !== accordion.key) accordion.onValueChange(opened)
+    const opened = accordion.multiple ? all : [...toggled, ...fixed]
+    const same = opened.length === accordion.open.length && opened.every(value => accordion.open.includes(value))
+    if (!same) accordion.onValueChange(opened)
   }, [served])
 
   const items = (
