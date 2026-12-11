@@ -18,7 +18,7 @@ const statusColor = (status: number) => (status < 300 ? 'green' : status < 400 ?
 
 function Assertion({ target, expected, actual, pass }: AssertionLog) {
   return (
-    <li className={cn('flex gap-2 rounded-modo-lg px-2 py-1.5', !pass && 'bg-modo-destructive-wash')}>
+    <li className={cn('flex gap-2 rounded-modo-item px-2 py-1.5', !pass && 'bg-modo-destructive-wash')}>
       <StateCell.Glyph state={pass ? 'pass' : 'fail'} size="small" className="mt-0.5" />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="break-words font-modo-mono text-modo-caption text-modo-foreground">{target}</span>

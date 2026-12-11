@@ -88,7 +88,7 @@
     "lucide-react": "^1.47.0"
   },
   "peerDependencies": {
-    "@justanarthur/modo-ui": "^4.0.0",
+    "@justanarthur/modo-ui": "^4.3.0",
     "@justanarthur/modo-ui-ai": "^0.9.0",
     "react": ">=18",
     "react-dom": ">=18"
