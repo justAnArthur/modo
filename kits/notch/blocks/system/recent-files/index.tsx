@@ -119,7 +119,7 @@ interface RecentFilesProps {
   onCancelDownload?: (download: RecentDownload) => void
   /** The moment the times are read at, in epoch ms. Defaults to now, re-read on each minute. */
   now?: number
-  /** `tall` is the open island's tall snap: the switch across the top, the newest file large with its actions, and every earlier file of the folder as a grid of named tiles. Defaults to `'fit'`. */
+  /** `tall` is the open island's tall snap: the switch across the top, the newest file with its actions, its picture filling the room left, and every earlier file of the folder as a grid of named tiles, two rows before it scrolls. Defaults to `'fit'`. */
   layout?: WidgetLayout
   /** Step on the size ladder. Omitted, it follows the surrounding SizeProvider. */
   size?: SizeVariant
@@ -221,7 +221,11 @@ const dragOf = (file: RecentFile, onDragStart?: RecentFilesProps['onDragStart'])
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const TILE = { default: 'size-24 rounded-modo-xl', compact: 'size-20 rounded-modo-xl' }
-const SHEET_TILE = { default: 'h-32 w-48 rounded-modo-2xl', compact: 'h-28 w-42 rounded-modo-2xl' }
+/** The tall layout's hero picture: as tall as its band allows, up to a cap, at the grid's 4:3. */
+const SHEET_TILE = {
+  default: 'aspect-[4/3] h-full max-h-72 w-auto shrink-0 rounded-modo-2xl',
+  compact: 'aspect-[4/3] h-full max-h-60 w-auto shrink-0 rounded-modo-2xl',
+}
 
 function Thumbnail({
   file,
@@ -551,12 +555,13 @@ function RecentFilesSaved({ file, onOpen }: SavedProps) {
  *
  * At the open island's tall snap (`layout="tall"`) it becomes a sheet:
  * the switch and Clear across the top; the newest file (or the download
- * under way) large beside its name, its facts and its actions; then every
- * earlier file of the folder, not three, as a grid five across, each tile
- * its thumbnail or its type's glyph over its name, its size and how long
- * ago it landed. Downloads and screenshots read alike there, since a tile
- * has room for both the look and the name; the grid scrolls with the
- * island, and every tile opens on a press and drags out like the rows.
+ * under way) beside its name, its facts and its actions, its picture as
+ * large as the room the grid leaves; then every earlier file of the
+ * folder, not three, as a grid five across, each tile its thumbnail or its
+ * type's glyph over its name, its size and how long ago it landed.
+ * Downloads and screenshots read alike there, since a tile has room for
+ * both the look and the name; past two rows the grid scrolls, and every
+ * tile opens on a press and drags out like the rows.
  *
  * `RecentFiles.Leading` and `RecentFiles.Trailing` show the glyph and the
  * download's progress (or the count of new files) in the compact island's
@@ -672,11 +677,14 @@ const RecentFiles = Object.assign(
             {clear}
           </div>
 
-          <div className="flex min-w-0 items-center gap-6">
+          <div className="flex min-h-36 min-w-0 flex-1 items-center gap-6">
             {active ? (
               <Thumbnail file={active} glyph={40} className={SHEET_TILE[step]} />
             ) : newest ? (
-              <span {...dragOf(newest, onDragStart)} className={cn('shrink-0', onDragStart && 'cursor-grab')}>
+              <span
+                {...dragOf(newest, onDragStart)}
+                className={cn('flex h-full shrink-0 items-center', onDragStart && 'cursor-grab')}
+              >
                 <Thumbnail file={newest} glyph={40} className={SHEET_TILE[step]} />
               </span>
             ) : (
@@ -699,7 +707,8 @@ const RecentFiles = Object.assign(
               label={active ? 'Latest' : 'Earlier'}
               trailing={<span className="tabular-nums">{earlier.length}</span>}
             >
-              <div className="pt-1.5">
+              {/* Two rows at most; more scroll, so the hero keeps its room. */}
+              <div className="max-h-68 overflow-y-auto pt-1.5 modo-scrollbar-hide">
                 <Grid files={earlier} now={now} onOpen={onOpen} onDragStart={onDragStart} />
               </div>
             </Widget.Section>
