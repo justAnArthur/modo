@@ -195,7 +195,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             aria-invalid={box.invalid || undefined}
             {...props}
             className={cn(
-              'w-full min-w-0 rounded-none bg-transparent text-modo-foreground tabular-nums placeholder:text-modo-muted-foreground outline-none font-[inherit] weight-modo-normal',
+              'w-full min-w-0 rounded-none bg-transparent text-modo-foreground tabular-nums placeholder:text-modo-muted-foreground outline-none [font-family:inherit] weight-modo-normal',
               box.size.text,
             )}
           />

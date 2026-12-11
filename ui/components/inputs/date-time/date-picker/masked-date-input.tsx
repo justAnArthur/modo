@@ -192,7 +192,7 @@ const MaskedDateInput = forwardRef<HTMLInputElement, MaskedDateInputProps>(
             onBlur?.(e)
           }}
           className={cn(
-            'relative w-full min-w-0 bg-transparent tabular-nums text-modo-foreground outline-none font-[inherit] weight-modo-normal placeholder:text-modo-muted-foreground',
+            'relative w-full min-w-0 bg-transparent tabular-nums text-modo-foreground outline-none [font-family:inherit] weight-modo-normal placeholder:text-modo-muted-foreground',
             size.text,
           )}
         />

@@ -297,7 +297,7 @@ const DropdownSearch = forwardRef<HTMLInputElement, DropdownSearchProps>(
           placeholder={placeholder}
           // rounded-none: a focus-visible radius would clip the caret at the corners.
           className={cn(
-            'min-w-0 flex-1 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none font-[inherit]',
+            'min-w-0 flex-1 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none [font-family:inherit]',
             sizeClasses.text,
             // Safari runs the caret the line box's height.
             compact ? 'leading-5' : 'leading-6',
