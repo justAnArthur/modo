@@ -194,7 +194,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           aria-invalid={box.invalid || undefined}
           className={cn(
             // min-w-0: the adornments take their width first, the text the rest.
-            'w-full min-w-0 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none font-[inherit]',
+            'w-full min-w-0 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none [font-family:inherit]',
             sizeClasses.text,
             'weight-modo-normal',
           )}

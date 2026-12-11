@@ -149,7 +149,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           required={box.required}
           aria-invalid={box.invalid || undefined}
           className={cn(
-            'block w-full resize-none rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none font-[inherit]',
+            'block w-full resize-none rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none [font-family:inherit]',
             box.size.text,
             'weight-modo-normal',
           )}

@@ -178,7 +178,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
             placeholder={placeholder ?? labels.placeholder ?? 'Search…'}
             aria-invalid={invalid || undefined}
             className={cn(
-              'min-w-0 flex-1 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none font-[inherit]',
+              'min-w-0 flex-1 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none [font-family:inherit]',
               sizeClasses.text,
               // The caret is as tall as the line box (Chrome, Safari).
               compact ? 'leading-5' : 'leading-6',
@@ -353,7 +353,7 @@ export const ComboboxChips = forwardRef<HTMLInputElement, ComboboxChipsProps>(
                       placeholder={selected?.length ? undefined : (placeholder ?? labels.placeholder ?? 'Search…')}
                       aria-invalid={invalid || undefined}
                       className={cn(
-                        'w-full min-w-0 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none font-[inherit]',
+                        'w-full min-w-0 rounded-none bg-transparent text-modo-foreground placeholder:text-modo-muted-foreground outline-none [font-family:inherit]',
                         compact ? 'h-5 leading-5' : 'h-6 leading-6',
                         sizeClasses.text,
                       )}
