@@ -39,6 +39,8 @@ import {
   type AccordionValueProps,
   HiddenUntilFoundContext,
   htmlProps,
+  NativeContext,
+  NativeFocusContext,
   useAccordionValue,
 } from './accordion-context'
 
@@ -208,7 +210,12 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>((props, r
                     transition={reflowing ? false : undefined}
                   />
                   <FocusRing rect={focus.focusRect} instant={reflowing} />
-                  <IndexedRows>{children}</IndexedRows>
+                  {/* Its rows are the group's even inside a `native` root's panel: never served as `<details>`. */}
+                  <NativeContext.Provider value={null}>
+                    <NativeFocusContext.Provider value={null}>
+                      <IndexedRows>{children}</IndexedRows>
+                    </NativeFocusContext.Provider>
+                  </NativeContext.Provider>
                 </div>
               )
             }}

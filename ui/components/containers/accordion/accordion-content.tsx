@@ -25,7 +25,14 @@ import { useHydrated } from '../../../lib/use-hydrated'
 import { useIsoLayoutEffect } from '../../../lib/use-iso-layout-effect'
 import { GOO_BLUR_RATIO } from '../../../lib/use-morph'
 import { cn } from '../../../lib/utils'
-import { AccordionGroupContext, HiddenUntilFoundContext, useAccordionItem } from './accordion-context'
+import {
+  AccordionGroupContext,
+  FOCUSABLE,
+  HiddenUntilFoundContext,
+  NativeContext,
+  NativeFocusContext,
+  useAccordionItem,
+} from './accordion-context'
 
 interface AccordionContentProps extends HTMLAttributes<HTMLDivElement> {
   /** Collapsible content. */
@@ -52,9 +59,11 @@ const grow = (a: Rect, b: Rect, t: number) => clampRect(lerpRect(a, b, Math.min(
 const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
   ({ children, className, effect = 'goo', tier = 'slow', contentClassName, hiddenUntilFound, ...props }, ref) => {
     const group = useContext(AccordionGroupContext)
+    const native = useContext(NativeContext)
+    const nativeFocus = useContext(NativeFocusContext)
     const rootUntilFound = useContext(HiddenUntilFoundContext)
     const untilFound = hiddenUntilFound ?? rootUntilFound
-    const { isOpen, highlight, press } = useAccordionItem()
+    const { value, isOpen, highlight, press, disabled } = useAccordionItem()
     const shape = useShape()
     const sizeClasses = useSize()
     const reduceMotion = useReduceMotion()
@@ -197,6 +206,46 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
       return () => observer.disconnect()
     }, [])
 
+    // Remounted by hydration while an element inside held the focus: that element takes it back.
+    useIsoLayoutEffect(() => {
+      const held = nativeFocus?.current
+      if (!nativeFocus || native || held?.value !== value || typeof held.part !== 'number') return
+      nativeFocus.current = null
+      refs.content.current?.querySelectorAll<HTMLElement>(FOCUSABLE)[held.part]?.focus()
+    }, [])
+
+    const body = (
+      <div
+        ref={refs.content}
+        className={cn(
+          'relative pt-1 text-modo-muted-foreground',
+          sizeClasses.px,
+          sizeClasses.text,
+          sizeClasses.variant === 'compact' ? 'pb-2.5' : 'pb-3',
+          contentClassName,
+        )}
+      >
+        {children}
+      </div>
+    )
+
+    // Served in a `<details>`: the browser shows it while open, so the open tint is the hydrated one at rest.
+    if (native) {
+      return (
+        // A disabled item is no `<details>`, so its closed panel hides itself.
+        <div hidden={!!disabled && !isOpen}>
+          <div ref={panelRef} className={className} {...props}>
+            {highlight === 'item' && (
+              <div aria-hidden className="pointer-events-none absolute inset-0 opacity-20 modo-dark:opacity-12">
+                <div className={cn('absolute inset-0 bg-modo-accent', shape.bg)} />
+              </div>
+            )}
+            {body}
+          </div>
+        </div>
+      )
+    }
+
     // Panel keepMounted keeps the element, and its trigger ↔ panel ARIA, through the close.
     return (
       <AccordionPrimitive.Panel
@@ -244,18 +293,7 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
                     </motion.div>
                   </motion.div>
                 )}
-                <div
-                  ref={refs.content}
-                  className={cn(
-                    'relative pt-1 text-modo-muted-foreground',
-                    sizeClasses.px,
-                    sizeClasses.text,
-                    sizeClasses.variant === 'compact' ? 'pb-2.5' : 'pb-3',
-                    contentClassName,
-                  )}
-                >
-                  {children}
-                </div>
+                {body}
               </div>
             </div>
           )

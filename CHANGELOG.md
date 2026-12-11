@@ -2,6 +2,12 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 5.2.0
+
+### @justanarthur/modo-ui 5.2.0
+
+- `Accordion` takes `native`: the server HTML serves each item as a `<details>` with its trigger as the `<summary>`, so it opens and closes without JavaScript (and find in page opens it); once the page has hydrated the items become the accordion, open as the visitor left them, with no hydration mismatch. Until then an item looks as it does after (the row, the open label's weight, the chevron's turn, the open tint), with no hover fill and no morph; a browser test holds the two to the same pixels, closed and open. Single mode names the items alike, so one is open at a time. A `render` / `asChild` trigger must be a DOM element, which serves as the `<summary>` with its props; a component is refused. A disabled item serves a row that can't open, not a `<details>`. Hydration mounts the items again as the accordion: the focus stays on the trigger or panel element that had it, while a panel's own state starts over. `collapsible={false}` holds once hydrated. An `Accordion.Group` inside a native panel keeps its own rows. Standalone `Accordion` only; off by default, so nothing changes without it.
+
 ## Unreleased — modo-ui 4.3.0
 
 ### @justanarthur/modo-ui 4.3.0

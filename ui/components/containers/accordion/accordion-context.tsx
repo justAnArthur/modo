@@ -102,6 +102,28 @@ const AccordionGroupContext = createContext<AccordionGroupContextValue | null>(n
 /** A root's `hiddenUntilFound`, for its panels. */
 const HiddenUntilFoundContext = createContext(false)
 
+/**
+ * A `native` root's items until the page has hydrated: each is a `<details>`, all named alike in single mode (one
+ * open at a time), registered by value so the accordion takes over in the state the visitor left them in.
+ */
+interface NativeDetails {
+  name?: string
+  /** Each item's element (a `<details>`, or a `<div>` for a disabled one) and whether it is open. */
+  items: Map<string, { element: HTMLElement; open: () => boolean }>
+}
+
+const NativeContext = createContext<NativeDetails | null>(null)
+
+/** Where the focus was in a `native` root as it hydrated: an item's trigger, or the nth focusable in its panel. */
+type NativeFocus = { value: string; part: 'trigger' | number }
+
+/** A `native` root's focus at hydration, taken back by the remounted trigger or panel that held it. */
+const NativeFocusContext = createContext<MutableRefObject<NativeFocus | null> | null>(null)
+
+/** What can hold the focus in a panel, in the same order before hydration and after. */
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+
 /** A standalone root's open values and highlight. */
 const StandaloneContext = createContext<{ open: Set<string>; highlight?: AccordionStandaloneHighlight }>({
   open: new Set(),
@@ -115,6 +137,7 @@ interface AccordionItemContextValue {
   highlight: AccordionStandaloneHighlight
   /** Where the row was last pressed, in px from its left edge; the panel grows from there. */
   press: MutableRefObject<number | null>
+  disabled?: boolean
 }
 
 const AccordionItemContext = createContext<AccordionItemContextValue | null>(null)
@@ -131,12 +154,17 @@ export type {
   AccordionItemContextValue,
   AccordionStandaloneHighlight,
   AccordionValueProps,
+  NativeDetails,
+  NativeFocus,
 }
 export {
   AccordionGroupContext,
   AccordionItemContext,
+  FOCUSABLE,
   HiddenUntilFoundContext,
   htmlProps,
+  NativeContext,
+  NativeFocusContext,
   StandaloneContext,
   useAccordionItem,
   useAccordionValue,
