@@ -37,7 +37,10 @@ const uno = await createGenerator(config)
 const code = glob(`dist/{${COMPONENT_DIRS.join(',')}}/**/*.js`)
   .map(read)
   .join('\n')
-const { css: generated } = await uno.generate(code)
+// Every corner utility ships, used by a component or not: a host on the prebuilt stylesheet writes them in its own
+// markup (`rounded-modo-lg`, `rounded-t-modo-xl`), and a release must not drop one when the components stop drawing it.
+const corners = Object.keys(utilities).filter(name => /^rounded-([trblse]-)?modo-/.test(name))
+const { css: generated } = await uno.generate(`${code}\n${corners.join(' ')}`)
 
 function themeVars(source: { colors: Tree; shadow: Tree; dropShadow: Tree; font?: Tree }) {
   const vars: string[] = []

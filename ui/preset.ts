@@ -27,8 +27,12 @@ import type { Preset, Variant } from 'unocss'
  *   step's own token (`--modo-ui-radius-lg`, unset by default) sets it apart, with
  *   side variants (`rounded-t-modo-lg`). The value is inlined in each utility, so the knob set on
  *   any element reaches the corners below it. `rounded-modo-button` / `rounded-modo-control` are
- *   the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart;
- *   `rounded-modo-box|glyph|focus-ring|shell` derive from the knob the same way (`DERIVED_RADII`).
+ *   the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart,
+ *   and `rounded-modo-item` / `rounded-modo-container` (the rounded shape's rows and the surfaces
+ *   around them) the `lg` / `xl` steps unless `--modo-ui-radius-item` / `--modo-ui-radius-container`
+ *   do (a role token, then the step's token, then the knob); `rounded-modo-box|glyph|focus-ring|shell`
+ *   derive from the knob the same way (`DERIVED_RADII`), the focus ring and the shell from the item and
+ *   container corners.
  *   The host's own `rounded-modo-lg` / `--radius-lg` never meet them.
  * - Every name is modo-ui's own (since 4.0): the theme keys carry `modo-`
  *   (`bg-modo-accent`, `shadow-modo-surface-1`, `font-modo-mono`), the
@@ -47,25 +51,49 @@ const TYPE_ROLES = ['display', 'title', 'subtitle', 'body', 'caption', 'micro'] 
 const WEIGHTS = ['normal', 'medium', 'semibold', 'bold'] as const
 const TIERS = ['fast', 'moderate', 'slow'] as const
 const RADII = ['box', 'glyph', 'pill', 'focus-ring', 'pill-focus-ring', 'shell', 'pill-shell'] as const
+/** The corner scale as multiples of `--modo-ui-radius` (10px): wind4's 2 … 24px steps by default. `--modo-ui-radius-<step>` sets one apart. */
+export const RADIUS_SCALE = { xs: 0.2, sm: 0.4, md: 0.6, lg: 0.8, xl: 1.2, '2xl': 1.6, '3xl': 2.4 } as const
+/** The steps the rounded shape's item and container corners default to (`--modo-ui-radius-item|container`). */
+export const ROLE_RADII = { item: 'lg', container: 'xl' } as const
+type Role = keyof typeof ROLE_RADII
+/**
+ * A step of the scale: its own token (`--modo-ui-radius-lg`), unset by default, else its multiple of the knob
+ * `v('radius')`, inlined, never a token computed on :root, so a section's own --modo-ui-radius reaches its corners.
+ */
+const step = (v: (name: string) => string, key: keyof typeof RADIUS_SCALE) =>
+  `var(${v(`radius-${key}`)}, calc(var(${v('radius')}) * ${RADIUS_SCALE[key]}))`
+/** The item or container corner: its token, else its step of the scale. modo-ui's own names only (3.x had none). */
+const roleRadius = (role: Role, v: (name: string) => string) =>
+  `var(${v(`radius-${role}`)}, ${step(v, ROLE_RADII[role])})`
+/**
+ * The role corners as `calc()` terms: their tokens for modo-ui's names. The 3.x names never had them: there the focus
+ * ring sits around the `lg` step and the shell around the knob, as in 4.2.
+ */
+const roleTerm =
+  (v: (name: string) => string, legacy = false) =>
+  (role: Role) => {
+    if (!legacy) return roleRadius(role, v)
+    return role === 'item' ? step(v, 'lg') : `var(${v('radius')}) * ${RADIUS_SCALE.xl}`
+  }
 /**
  * The corners derived from the knob, as their default over `v('radius')`. tokens/radius.css leaves them unset: each
  * utility falls back to this expression where it is used, so a `--modo-ui-radius` set on a section reaches them, and
- * `--modo-ui-radius-<name>` still sets one apart.
+ * `--modo-ui-radius-<name>` still sets one apart. `role` is the item or container corner the focus ring and the shell
+ * sit around, as a term of a `calc()`; left out (4.1's one-argument call), it is modo-ui's own, over its tokens.
  */
-export const DERIVED_RADII: Partial<Record<(typeof RADII)[number], (v: (name: string) => string) => string>> = {
+export const DERIVED_RADII: Partial<
+  Record<(typeof RADII)[number], (v: (name: string) => string, role?: (role: Role) => string) => string>
+> = {
   box: v => `calc(var(${v('radius')}) * 0.5)`,
   glyph: v => `calc(var(${v('radius')}) * 0.3)`,
-  // 2px outside the `lg` step (the rounded shape's item), so it stays concentric when a host sets that step
-  'focus-ring': v => `calc(var(${v('radius-lg')}, calc(var(${v('radius')}) * 0.8)) + 2px)`,
-  shell: v => `calc(var(${v('radius')}) * 1.2 + var(${v('space-2')}))`,
+  'focus-ring': (v, role = roleTerm(v)) => `calc(${role('item')} + 2px)`,
+  shell: (v, role = roleTerm(v)) => `calc(${role('container')} + var(${v('space-2')}))`,
 }
 /** `border-radius` for a named corner: its token, else the derived default. */
-const namedRadius = (radius: (typeof RADII)[number], v: (name: string) => string) => {
+const namedRadius = (radius: (typeof RADII)[number], v: (name: string) => string, legacy: boolean) => {
   const derived = DERIVED_RADII[radius]
-  return derived ? `var(${v(`radius-${radius}`)}, ${derived(v)})` : `var(${v(`radius-${radius}`)})`
+  return derived ? `var(${v(`radius-${radius}`)}, ${derived(v, roleTerm(v, legacy))})` : `var(${v(`radius-${radius}`)})`
 }
-/** The corner scale as multiples of `--modo-ui-radius` (10px): wind4's 2 … 24px steps by default. `--modo-ui-radius-<step>` sets one apart. */
-export const RADIUS_SCALE = { xs: 0.2, sm: 0.4, md: 0.6, lg: 0.8, xl: 1.2, '2xl': 1.6, '3xl': 2.4 } as const
 const SIDES = {
   t: ['top-left', 'top-right'],
   r: ['top-right', 'bottom-right'],
@@ -76,18 +104,17 @@ const SIDES = {
 } as const
 
 /**
- * The scale, the button and the control corners as `[name, value]`. Each step is its own token
+ * The scale and the button, control, item and container corners as `[name, value]`. Each step is its own token
  * (`--modo-ui-radius-lg`), unset by default, else its multiple of the knob `v('radius')`: a host whose corners are
- * not one ratio apart (8, 12 and 24px) sets the steps it has. The button and control follow the `lg` step.
+ * not one ratio apart (8, 12 and 24px) sets the steps it has. The button and control follow the `lg` step, the item
+ * and container the `lg` and `xl` steps, unless their own tokens set them apart.
  */
 function radiusScale(v: (name: string) => string): [string, string][] {
-  const step = (key: keyof typeof RADIUS_SCALE) =>
-    `var(${v(`radius-${key}`)}, calc(var(${v('radius')}) * ${RADIUS_SCALE[key]}))`
-  // inlined, never a token computed on :root: a section's own --modo-ui-radius reaches its corners
   return [
-    ...(Object.keys(RADIUS_SCALE) as (keyof typeof RADIUS_SCALE)[]).map(key => [key, step(key)] as [string, string]),
-    ['button', `var(${v('radius-button')}, ${step('lg')})`],
-    ['control', `var(${v('radius-control')}, ${step('lg')})`],
+    ...(Object.keys(RADIUS_SCALE) as (keyof typeof RADIUS_SCALE)[]).map(key => [key, step(v, key)] as [string, string]),
+    ['button', `var(${v('radius-button')}, ${step(v, 'lg')})`],
+    ['control', `var(${v('radius-control')}, ${step(v, 'lg')})`],
+    ...(Object.keys(ROLE_RADII) as Role[]).map(role => [role, roleRadius(role, v)] as [string, string]),
   ]
 }
 
@@ -240,7 +267,7 @@ function tokenUtilities(ns: string, v: (name: string) => string): Record<string,
         ]
       }),
     ),
-    ...RADII.map(radius => [`rounded-${ns}${radius}`, { 'border-radius': namedRadius(radius, v) }]),
+    ...RADII.map(radius => [`rounded-${ns}${radius}`, { 'border-radius': namedRadius(radius, v, ns === '') }]),
   ])
 }
 

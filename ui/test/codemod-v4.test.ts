@@ -50,10 +50,12 @@ describe('codemod v4', () => {
   })
 
   test('LEGACY_VARS is every global variable the package declares', () => {
+    // declarations, not the prose around them (tokens/radius.css lists the corners it leaves unset)
+    const css = shipped.replace(/\/\*[\s\S]*?\*\//g, '')
     const declared = new Set([
-      ...[...shipped.matchAll(/(--modo-ui-[\w-]+)\s*:/g)].map(([, name]) => name!.slice('--modo-ui-'.length)),
+      ...[...css.matchAll(/(--modo-ui-[\w-]+)\s*:/g)].map(([, name]) => name!.slice('--modo-ui-'.length)),
       // a scroll timeline's name, and the derived corners, which are read but left unset
-      ...[...shipped.matchAll(/scroll-timeline-name:\s*--modo-ui-([\w-]+)/g)].map(([, name]) => name!),
+      ...[...css.matchAll(/scroll-timeline-name:\s*--modo-ui-([\w-]+)/g)].map(([, name]) => name!),
       ...Object.keys(DERIVED_RADII).map(name => `radius-${name}`),
       'scroll-divider-inset', // a knob the sidebar reads, unset by default
       ...[...sources.matchAll(/[[{,'"\s](--modo-ui-[\w-]+)['"]?\s*:/g)].map(([, name]) =>

@@ -2,6 +2,25 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 4.3.0
+
+### @justanarthur/modo-ui 4.3.0
+
+- Two corner tokens of their own, like `--modo-ui-radius-button` and `--modo-ui-radius-control`: `--modo-ui-radius-item` (the rounded shape's rows, options, highlights and indicators: `shape.item`, `bg`, `mergedBg`) and `--modo-ui-radius-container` (the surfaces around them: popups, popovers, dialogs, sheets, cards, tab and segmented tracks, toasts: `shape.container`). Unset, they are the `lg` and `xl` steps (their `--modo-ui-radius-lg` / `-xl` tokens since 4.2.0, else 8 and 12px of `--modo-ui-radius`), so nothing changes. Set, a theme keeps corners no single knob gives, such as 24px rows in 12px popups. The utilities are `rounded-modo-item` and `rounded-modo-container`, with side variants (`rounded-t-modo-item`); `cn` knows them, and tailwind.css and the UnoCSS preset ship them.
+- The focus ring (`rounded-modo-focus-ring`), which followed the `lg` step in 4.2.0, follows the item corner, and the shell (`rounded-modo-shell`) the container corner, so both stay concentric when a theme moves them (the shell now also follows a `--modo-ui-radius-xl` set in 4.2.0); at the defaults they are 10 and 20px as before. Their own tokens still win.
+- The rounded containers drawn outside `shape.*` read the container token too: Sheet's indented page, the inset Sidebar's page, DesktopShell's main area and peek, Code, Diff and LogView; ScrollColumn's band ends the item token.
+- The 3.x names are unchanged: compat.css and tailwind-compat.css are byte-identical, and their `rounded-focus-ring` / `rounded-shell` never read the new tokens.
+- styles.css ships every corner utility (`rounded-modo-xs` … `3xl`, `button`, `control`, `item`, `container`, the named corners, and their side variants), whether a component draws it or not, so a host on the prebuilt stylesheet keeps `rounded-modo-lg` / `rounded-modo-xl` in its own markup; `check:dist` holds it to that.
+- `DERIVED_RADII` (from `@justanarthur/modo-ui/unocss`) takes an optional second argument, the role corners; called with one, as in 4.2, it gives modo-ui's own defaults.
+
+### @justanarthur/modo-ui-ai 0.10.0
+
+- The queued composer row reads `--modo-ui-radius-item`, and the terminal pane, PermissionRequest's and PlanApproval's scroll boxes `--modo-ui-radius-container` (modo-ui 4.3), unchanged at the defaults. Needs `@justanarthur/modo-ui` ^4.3.0.
+
+### @justanarthur/modo-ui-standards 0.9.0
+
+- The check log's rows, BusinessGrid's cells and CellDetail's value read `--modo-ui-radius-item`, and Onboarding's box `--modo-ui-radius-container` (modo-ui 4.3), unchanged at the defaults. Needs `@justanarthur/modo-ui` ^4.3.0.
+
 ## Unreleased — modo-ui 4.2.0
 
 ### @justanarthur/modo-ui 4.2.0

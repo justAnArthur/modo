@@ -29,7 +29,7 @@ const SidebarInset = forwardRef<HTMLElement, SidebarInsetProps>(({ className, ..
         'transition-[margin] duration-modo-fast',
         shape.bgRadius >= 20
           ? 'peer-data-[variant=inset]:rounded-modo-3xl'
-          : 'peer-data-[variant=inset]:rounded-modo-xl',
+          : 'peer-data-[variant=inset]:rounded-modo-container',
         'peer-data-[variant=inset]:bg-modo-surface-2 peer-data-[variant=inset]:shadow-modo-surface-2',
         className,
       )}

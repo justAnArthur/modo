@@ -142,7 +142,7 @@ export default function Diff({ patch, path, lineNumbers = true, wrap = false, ac
   )
 
   return (
-    <div className={cn('flex min-w-0 flex-col overflow-hidden rounded-modo-xl', SURFACE_BG[level], className)}>
+    <div className={cn('flex min-w-0 flex-col overflow-hidden rounded-modo-container', SURFACE_BG[level], className)}>
       {path && (
         <div className="flex h-9 items-center gap-2 border-b border-modo-border px-3">
           <FileIcon size={14} strokeWidth={1.5} className="shrink-0 text-modo-muted-foreground" />

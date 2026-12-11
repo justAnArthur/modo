@@ -505,10 +505,16 @@ everything renders without a provider:
 
 | Slot | Rounded | Pill |
 |---|---|---|
-| `item`, `bg`, `button`, `input` | 8px `rounded-lg` | 20px `rounded-modo-pill` |
+| `item`, `bg` (rows, options, highlights, indicators) | 8px `rounded-modo-item` | 20px `rounded-modo-pill` |
+| `button`, `input` | 8px `rounded-modo-button`, `rounded-modo-control` | 20px `rounded-modo-pill` |
 | `focusRing` (2px outside the element) | 10px `rounded-modo-focus-ring` | 22px `rounded-modo-pill-focus-ring` |
-| `container` (popups, cards, dialogs, segmented tracks) | 12px `rounded-xl` | 24px |
-| `mergedBg` (merged selection runs) | 8px | 16px |
+| `container` (popups, cards, dialogs, segmented tracks) | 12px `rounded-modo-container` | 24px |
+| `mergedBg` (merged selection runs) | 8px `rounded-modo-item` | 16px |
+
+Every rounded corner is a multiple of `--modo-ui-radius` unless its role's token sets it apart:
+`--modo-ui-radius-item` (the `lg` step), `--modo-ui-radius-container` (the `xl` step),
+`--modo-ui-radius-button` and `--modo-ui-radius-control` (both `lg`). The focus ring follows the item
+corner and the shell the container corner, so they stay concentric when a theme moves them.
 
 A rounded surface nested close inside another uses concentric corners: inner = outer − inset − border.
 The shipped pair (12 → 8) assumes a 4px inset. Small boxes use `rounded-modo-box` (5px: checkbox squares,

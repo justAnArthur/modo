@@ -66,7 +66,7 @@ follow another project.
 | `lib/springs.ts` | `lib/springs.ts` | `goo` tier added (the morph engine's goo: 250ms to land, bounce 0.15, a 200ms spring back, so the neck reforms on the way back); `exitFallbackMs` also reads a spring exit's `visualDuration`; `springEnter(tier)`, a tier without its `exit` |
 | `lib/font-weight.ts` | — | not ported: its `fontWeights` became the `--modo-ui-weight-*` tokens in `tokens/typography.css` (the `weight-modo-*` utilities) |
 | `lib/popup.ts` | `lib/popup.ts` | `popupMotionClass` dropped (the popups morph); `POPUP_SHAPE` (`shapeMap.rounded`), the one shape every popup list reads (Select, Combobox, Dropdown, Command, Search, ColorPicker's format menu) |
-| `lib/shape-context.tsx` | `lib/shape-context.tsx` + `lib/shape-classes.ts` | the pure `shapeMap` and its types moved to `shape-classes.ts` (no `'use client'`, so a Server Component can read them), re-exported here; the off-scale radii (`rounded-[20px]`, `[22px]`, `[10px]`) are tokens (`--modo-ui-radius-pill`, `--modo-ui-radius-pill-focus-ring`, `--modo-ui-radius-focus-ring` in `tokens/radius.css`, `rounded-modo-*` in `preset.ts`), and `test/shape-radii.test.ts` holds `bgRadius` / `mergedRadius` to the classes; `useShapeContext` (read and set the provider's shape) |
+| `lib/shape-context.tsx` | `lib/shape-context.tsx` + `lib/shape-classes.ts` | the pure `shapeMap` and its types moved to `shape-classes.ts` (no `'use client'`, so a Server Component can read them), re-exported here; the off-scale radii (`rounded-[20px]`, `[22px]`, `[10px]`) are tokens (`--modo-ui-radius-pill`, `--modo-ui-radius-pill-focus-ring`, `--modo-ui-radius-focus-ring` in `tokens/radius.css`, `rounded-modo-*` in `preset.ts`), the rounded shape's `item` / `bg` / `mergedBg` and `container` are `rounded-modo-item` / `rounded-modo-container` (`--modo-ui-radius-item|container`, else the `lg` / `xl` steps), and `test/shape-radii.test.ts` holds `bgRadius` / `mergedRadius` to the classes; `useShapeContext` (read and set the provider's shape) |
 | `lib/size-context.tsx` | `lib/size-context.tsx` | `SizeProvider` moved to `primitives/systems/sizes` (the documented item), with `SizeContext` exported for it; `sizeMap` text classes → `text-modo-body` / `text-modo-body-compact`; the pure `sizeMap`, `typeScale` and their types moved to `lib/size-scale.ts` (no `'use client'`), re-exported here |
 | `lib/icon-context.tsx` | `lib/icon-context.tsx` | `size`/`strokeWidth` widened to `number \| string` for lucide v1 + React 18 types; glyphs added: `panel-left-dashed` / `panel-right-dashed` (the sidebar trigger while it opens on hover), `circle-alert` and `info` (Toast), `minus` (Checkbox's indeterminate mark), `arrow-up-down` (Table's sortable heads), `chevron-left`, `chevrons-left` and `chevrons-right` (Pagination), `circle-check`, `file` and `upload` (FileDropzone and its rows), `eye` / `eye-off` (KeyValue's secret reveal), `grip-vertical` (Sortable's handle), `file-diff` (Diff's header), `square` (DesktopShell's maximize stand-in); `defaultIcons` un-exported (`useIcons` returns the map, which `@justanarthur/modo-ui-ai` extends). Glyphs for utegsk: `chevron-up`, `triangle-alert`, `circle-question-mark`, `trash` (`Trash2`), `timer`, `funnel-x`, `flag`. |
 | `lib/surface-context.tsx` | `lib/surface-context.tsx` | `useLift(offset)` added (the substrate plus `offset`, capped at 8) |
@@ -424,10 +424,12 @@ prebuilt `styles.css`, and turns `preset.ts` into `tailwind.css`.
   the `light-dark()` tokens.
 - **Shadows.** `shadow-modo-surface-N` maps to `var(--modo-ui-shadow-N)`, which is
   re-pointed per scheme in `surface.css`.
-- **Radius.** wind4's default scale stays (`rounded-lg` = 8px). shape-context
-  pairs `rounded-lg` with 8px JS radii, so the scale must not follow
-  `--modo-ui-radius`. Its off-scale steps are `rounded-modo-pill|focus-ring|pill-focus-ring`
-  over `tokens/radius.css`.
+- **Radius.** `rounded-modo-xs … 3xl` are wind4's steps (`lg` = 8px) as multiples of
+  `--modo-ui-radius`; shape-context's rounded rows and surfaces read `rounded-modo-item` /
+  `rounded-modo-container` (the `lg` / `xl` steps unless `--modo-ui-radius-item|container` set
+  them), and its JS radii (8px) are only fallbacks: corners drawn in JS measure the class
+  (`lib/corner`). The off-scale steps are `rounded-modo-pill|focus-ring|pill-focus-ring` over
+  `tokens/radius.css`.
 - **Font.** `font.sans` repeats the literal family from
   `tokens/typography.css` rather than `var(--modo-ui-font-sans)`: wind4 emits theme
   keys as same-named variables, and a self-reference would be a cycle.

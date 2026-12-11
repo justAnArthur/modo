@@ -228,7 +228,7 @@ function LogView({
       role="log"
       aria-label={label}
       className={cn(
-        'relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-modo-xl',
+        'relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-modo-container',
         gutterBg,
         className,
       )}
@@ -251,7 +251,7 @@ function LogView({
               ? undefined
               : `calc(${widest + (lineNumbers ? digits : 0)}ch + ${lineNumbers ? 3 : 2} * var(--modo-ui-space-3))`
           }
-          className="min-h-0 flex-1 rounded-modo-xl py-[var(--modo-ui-space-2)] font-modo-mono text-modo-caption"
+          className="min-h-0 flex-1 rounded-modo-container py-[var(--modo-ui-space-2)] font-modo-mono text-modo-caption"
           renderItem={i => (
             <Row
               line={lines[i] ?? ''}

@@ -40,11 +40,12 @@ const shapeMap: Record<ShapeVariant, ShapeClasses> = {
   },
   rounded: {
     variant: 'rounded',
-    item: 'rounded-modo-lg',
-    bg: 'rounded-modo-lg',
+    // --modo-ui-radius-item / --modo-ui-radius-container, else the knob's lg / xl steps (8 / 12px)
+    item: 'rounded-modo-item',
+    bg: 'rounded-modo-item',
     focusRing: 'rounded-modo-focus-ring',
-    mergedBg: 'rounded-modo-lg',
-    container: 'rounded-modo-xl',
+    mergedBg: 'rounded-modo-item',
+    container: 'rounded-modo-container',
     button: 'rounded-modo-button',
     input: 'rounded-modo-control',
     bgRadius: 8,
