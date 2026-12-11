@@ -446,12 +446,19 @@ function Full({ clip }: { clip: ClipboardClip }) {
     )
   if (clip.kind === 'link')
     return (
-      <div className="flex min-w-0 flex-col gap-1">
-        <Widget.Title
-          leading={clip.preview != null && <Picture preview={clip.preview} className="size-5 rounded-modo-md" />}
-        >
+      <div
+        className={cn('flex min-h-0 min-w-0 flex-1 flex-col justify-end gap-1 rounded-modo-2xl p-5', SURFACE_BG[level])}
+      >
+        <span className="mb-auto flex size-12 items-center justify-center rounded-modo-xl bg-modo-background text-modo-muted-foreground">
+          {clip.preview != null ? (
+            <Picture preview={clip.preview} className="size-7 rounded-modo-md" />
+          ) : (
+            <Link2 size={24} strokeWidth={1.5} />
+          )}
+        </span>
+        <span className="truncate text-modo-title weight-modo-semibold text-modo-foreground">
           {clip.detail ?? domain(clip.content)}
-        </Widget.Title>
+        </span>
         <span className="min-w-0 text-modo-body break-all text-modo-muted-foreground">{clip.content}</span>
       </div>
     )
@@ -460,7 +467,7 @@ function Full({ clip }: { clip: ClipboardClip }) {
     clip.kind === 'color' ? (
       <span
         aria-hidden
-        className="block h-36 w-full rounded-modo-2xl ring-1 ring-modo-border ring-inset"
+        className="block min-h-36 w-full flex-1 rounded-modo-2xl ring-1 ring-modo-border ring-inset"
         style={{ backgroundColor: paint(clip) }}
       />
     ) : clip.kind === 'image' && clip.preview != null ? (
@@ -476,7 +483,7 @@ function Full({ clip }: { clip: ClipboardClip }) {
       </span>
     )
   return (
-    <div className="flex min-w-0 flex-col gap-3">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
       {picture}
       <div className="flex min-w-0 flex-col gap-0.5">
         <Widget.Title className={cn(clip.kind === 'color' && 'font-modo-mono')}>{clip.content}</Widget.Title>
@@ -509,13 +516,13 @@ function Facts({ clip }: { clip: ClipboardClip }) {
 function Detail(props: HeroProps & { now: number }) {
   const { clip, now } = props
   return (
-    <div className="sticky top-0 flex min-w-0 flex-col gap-3">
+    <div className="flex h-full min-h-0 min-w-0 flex-col gap-3">
       <Widget.Header icon={KIND_ICON[clip.kind]}>
         {[clip.app ?? KIND_LABEL[clip.kind], ago(now - clip.copiedAt)].join(' · ')}
       </Widget.Header>
       <Full clip={clip} />
       <Facts clip={clip} />
-      <div className="flex justify-end pt-1">
+      <div className="mt-auto flex justify-end pt-1">
         <Actions {...props} />
       </div>
     </div>
@@ -618,12 +625,13 @@ function ClipboardHistoryCopied({ clip, onPin }: CopiedProps) {
  * master and detail split. On the left every clip, not three, as a row of
  * two lines: its swatch, thumbnail or glyph on a tile, its text (a link's
  * page title), and where and when it was copied, pinned ones first. On the
- * right, past a hairline and held in view as the list scrolls, the
- * selected clip in full: the whole text over up to eight lines, a link's
- * title with its whole address, an image or a color large, a file on a
- * tile; under it its kind, its length in words and characters, the time
- * it was copied, and Pin, Delete and Copy. The keys work as in the fit
- * layout.
+ * right, past a hairline, the selected clip in full, down to the bottom
+ * edge: the whole text over up to eight lines, a link as a card with its
+ * site's glyph, its title and whole address, an image or a color as large
+ * as the room allows, a file on a tile; under it its kind, its length in
+ * words and characters, the time it was copied, and Pin, Delete and Copy
+ * along the bottom. Both columns run to the bottom edge; the list scrolls.
+ * The keys work as in the fit layout.
  *
  * `ClipboardHistory.Leading` and `ClipboardHistory.Trailing` show the
  * glyph and the count of new clips in the compact island's wings, and
@@ -745,15 +753,18 @@ const ClipboardHistory = Object.assign(
     if (layout === 'tall')
       return (
         // biome-ignore lint/a11y/noStaticElementInteractions: the keys bubble up from the search and the rows
-        <div className={cn('flex min-w-0 flex-col', className)} onKeyDown={onKeyDown}>
-          <Widget.Sheet size={size} className="gap-4">
+        <div className={cn('flex size-full min-h-0 min-w-0 flex-col', className)} onKeyDown={onKeyDown}>
+          <Widget.Sheet size={size} className="min-h-0 flex-1 gap-4">
             <div className="flex min-w-0 items-center gap-3">
               <div className="min-w-0 flex-1">{search}</div>
               <span className="-mr-1 flex shrink-0 items-center gap-1.5">{status}</span>
             </div>
-            <div className="flex min-w-0 items-stretch gap-5">
-              <div className="w-[46%] min-w-0 shrink-0">
-                <SheetList {...listProps} />
+            <div className="flex min-h-0 min-w-0 flex-1 items-stretch gap-5">
+              {/* Out of flow, so a long list scrolls in its column instead of making the view taller than the snap. */}
+              <div className="relative w-[46%] min-w-0 shrink-0">
+                <div className="absolute inset-0 overflow-y-auto modo-scrollbar-hide">
+                  <SheetList {...listProps} />
+                </div>
               </div>
               <div className="min-w-0 flex-1 border-l border-modo-border pl-5">
                 <Detail

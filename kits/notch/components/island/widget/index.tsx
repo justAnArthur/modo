@@ -223,7 +223,7 @@ interface WidgetMessageProps {
   actionLabel?: string
   /** Further ways forward after the primary button: a secondary Button or two. */
   actions?: ReactNode
-  /** `fit` centers the block in the short island; `tall` sets it at the top of the tall snap. Either way it starts on the content inset. Defaults to `'fit'`. */
+  /** `fit` sets it as a row centred in the short island, starting on the content inset; `tall` stacks it centred in the tall snap, the glyph larger and the action under the words. Defaults to `'fit'`. */
   layout?: WidgetLayout
   /** Classes for the root, which fills the widget. */
   className?: string
@@ -246,14 +246,35 @@ function WidgetMessage({
 }: WidgetMessageProps) {
   const size = useSize()
   const level = useLift(1)
+  if (layout === 'tall')
+    return (
+      <div className={cn('flex size-full flex-col items-center justify-center gap-5 text-center', className)}>
+        <span
+          className={cn(
+            'flex size-20 items-center justify-center rounded-modo-3xl text-modo-muted-foreground',
+            SURFACE_BG[level],
+          )}
+        >
+          <Icon size={36} strokeWidth={1.25} />
+        </span>
+        <div className="flex max-w-96 flex-col gap-1.5">
+          <span className="weight-modo-semibold text-modo-title text-modo-foreground">{title}</span>
+          {description && <span className="text-pretty text-modo-body text-modo-muted-foreground">{description}</span>}
+        </div>
+        {(onAction || actions) && (
+          <div className="flex items-center gap-2 pt-1">
+            {onAction && (
+              <Button variant="primary" onClick={onAction}>
+                {actionLabel}
+              </Button>
+            )}
+            {actions}
+          </div>
+        )}
+      </div>
+    )
   return (
-    <div
-      className={cn(
-        '@container flex size-full justify-start',
-        layout === 'tall' ? 'items-start' : 'items-center',
-        className,
-      )}
-    >
+    <div className={cn('@container flex size-full items-center justify-start', className)}>
       <div className="flex w-full max-w-120 items-center gap-4">
         <span
           className={cn(
@@ -383,15 +404,17 @@ interface WidgetSheetProps {
 }
 
 /**
- * The frame of a widget at the open island's tall snap (a sheet about
- * 692 × 476): bands stacked top to bottom, the hero first, set larger, then
+ * The frame of a widget at the open island's tall snap (the island's
+ * content area there, about 608 × 500): bands stacked top to bottom, the hero first, set larger, then
  * the lists and details the short island has no room for. Bands sit apart
- * on space alone; a band of columns splits them with hairlines.
+ * on space alone; a band of columns splits them with hairlines. The sheet
+ * fills the snap, so a band that should take the room left (a day view, a
+ * list, a picture) is `flex-1 min-h-0` and the snap never ends in black.
  */
 function WidgetSheet({ children, size, className }: WidgetSheetProps) {
   return (
     <SizeScope size={size}>
-      <div className={cn('flex w-full min-w-0 flex-col gap-6', className)}>{children}</div>
+      <div className={cn('flex size-full min-h-0 min-w-0 flex-col gap-6', className)}>{children}</div>
     </SizeScope>
   )
 }
@@ -425,8 +448,8 @@ interface WidgetProps {
  * calendar's color, a status hue), never from decoration; depth from one
  * surface step (`Widget.Chip`, `Widget.Message`'s tile), never from boxes.
  * Empty, connect and permission states are a `Widget.Message`, laid out
- * across the wide, short island from the content inset, its one way forward
- * an Open settings button (`onAction`).
+ * across the wide, short island from the content inset, and centred in the
+ * tall snap; its one way forward an Open settings button (`onAction`).
  *
  * One primary button per view, modo-ui's `primary` Button at the compact
  * step: the hero's action (Join, Copy, Open, Start focus) or a message's
@@ -435,9 +458,11 @@ interface WidgetProps {
  * open island's (`innerRadius(RADIUS.expanded)`, 12, `rounded-modo-xl`).
  *
  * At the island's tall snap a widget shows more, not the same layout
- * stretched: each block takes `layout="tall"` and builds a `Widget.Sheet`,
- * bands of fuller lists, larger pictures and the details the short island
- * leaves out.
+ * stretched: each block takes `layout="tall"` and fills the snap, most as
+ * a `Widget.Sheet` of bands (fuller lists, larger pictures, the details the
+ * short island leaves out), a stage like Now Playing's on its own. Nothing
+ * that scrolls may size the view: a long list scrolls in a column of its
+ * own, so the snap never scrolls as a whole.
  *
  * The frame fills the island's content area. The aside folds away under
  * 30rem of width, so a narrower panel keeps the hero.

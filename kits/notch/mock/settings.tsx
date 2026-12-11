@@ -453,7 +453,7 @@ export const PERMISSIONS: SettingsPermission[] = [
 function AppIcon() {
   return (
     <span className="dark flex size-16 justify-center rounded-modo-2xl bg-modo-ink ring-1 ring-modo-border ring-inset">
-      <span className="h-3 w-8 rounded-b-lg bg-modo-foreground" />
+      <span className="h-3 w-8 rounded-b-modo-lg bg-modo-foreground" />
     </span>
   )
 }

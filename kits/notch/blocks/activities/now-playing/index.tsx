@@ -107,7 +107,7 @@ interface NowPlayingProps {
   emptyDescription?: ReactNode
   /** The empty state's way forward, such as a Button that opens a player. */
   emptyActions?: ReactNode
-  /** `tall` is the open island's tall snap: the artwork large, the title on the display role, a full-width scrubber and the output chip, transport and toggles under it. Defaults to `'fit'`. */
+  /** `tall` is the open island's tall snap, a stage it fills: the artwork as large as the room allows, the source app over the title on the display role, then the scrubber and the output chip, transport and toggles along the bottom edge. Defaults to `'fit'`. */
   layout?: WidgetLayout
   /** Classes for the root, which fills its container. */
   className?: string
@@ -265,7 +265,6 @@ function NowPlayingFlash({ track, playing = true }: { track: NowPlayingTrack; pl
 
 // Literal tables: UnoCSS only generates the classes it can read whole.
 const ART = { default: 'size-36 rounded-modo-xl', compact: 'size-28 rounded-modo-xl' }
-const SHEET_ART = { default: 'size-52 rounded-modo-2xl', compact: 'size-44 rounded-modo-2xl' }
 const SHEET_TITLE = { default: 'text-modo-display', compact: 'text-modo-display-compact' }
 
 function Glow({ tint, children }: { tint?: string; children: ReactNode }) {
@@ -305,11 +304,13 @@ function Glow({ tint, children }: { tint?: string; children: ReactNode }) {
  * `defaultPlaying`; the toggles are the same. Without a track it says
  * nothing is playing and how to change that.
  *
- * At the open island's tall snap (`layout="tall"`) it becomes a sheet: the
- * artwork large beside the source app (the header, said once), the title on
- * the display role, the artist and the album on lines of their own; then the
- * same scrubber across the whole width with one row under it: the output
- * chip (glyph and short name, `outputShort`), the transport and the toggles.
+ * At the open island's tall snap (`layout="tall"`) it becomes a stage that
+ * fills the snap: the track's tint washes the island, the artwork stands
+ * centred and as large as the room left by the rest, the source app over
+ * the title on the display role, the artist and album under it; along the bottom edge the same
+ * scrubber across the whole width, then one row: the output chip (glyph and
+ * short name, `outputShort`) with the tinted equalizer, the transport and
+ * the toggles.
  *
  * The other forms are parts: `NowPlaying.Leading` and `NowPlaying.Trailing`
  * for the compact island's wings (the artwork, and the tinted Equalizer that
@@ -412,29 +413,37 @@ const NowPlaying = Object.assign(
     )
     if (layout === 'tall')
       return (
-        <Widget.Sheet className={cn('relative isolate', className)}>
-          <div className="flex min-w-0 items-center gap-6">
-            <Glow tint={tint}>
-              <NowPlayingArtwork track={track} glyph={40} className={SHEET_ART[size.variant]} />
-            </Glow>
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <Widget.Header icon={Disc3} trailing={<TintedBars track={track} playing={playing} />}>
-                {track.source ?? 'Now playing'}
-              </Widget.Header>
-              <span
-                className={cn(
-                  'line-clamp-2 weight-modo-bold text-modo-foreground text-balance',
-                  SHEET_TITLE[size.variant],
-                )}
-              >
-                {track.title || 'Unknown title'}
+        <div
+          className={cn(
+            'relative isolate flex size-full min-h-0 flex-col items-center justify-between gap-4 pt-2',
+            className,
+          )}
+        >
+          {tint && (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -inset-x-5 -top-10 -bottom-5 -z-1 opacity-45"
+              style={{ backgroundImage: `radial-gradient(90% 70% at 50% 30%, ${tint}, transparent)` }}
+            />
+          )}
+          <NowPlayingArtwork
+            track={track}
+            glyph={56}
+            className="aspect-square min-h-0 flex-1 rounded-modo-3xl shadow-2xl"
+          />
+          <div className="flex w-full min-w-0 flex-col items-center gap-0.5 text-center">
+            {track.source && (
+              <span className="flex items-center gap-1.5 text-modo-caption text-modo-muted-foreground">
+                <Disc3 size={12} strokeWidth={1.5} aria-hidden />
+                {track.source}
               </span>
-              {track.artist && <span className="truncate text-modo-title text-modo-foreground">{track.artist}</span>}
-              {track.album && <Widget.Subtitle>{track.album}</Widget.Subtitle>}
-            </div>
+            )}
+            <span className={cn('line-clamp-1 weight-modo-bold text-modo-foreground', SHEET_TITLE[size.variant])}>
+              {track.title || 'Unknown title'}
+            </span>
+            {byline && <span className="truncate text-modo-title text-modo-muted-foreground">{byline}</span>}
           </div>
-
-          <div className="flex flex-col gap-2">
+          <div className="flex w-full flex-col gap-2">
             {track.duration > 0 && (
               <MediaScrubber
                 quiet
@@ -445,14 +454,15 @@ const NowPlaying = Object.assign(
               />
             )}
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-              <span className="flex min-w-0 items-center">
+              <span className="flex min-w-0 items-center gap-3">
                 <OutputChip track={track} glyphOnly={false} />
+                <TintedBars track={track} playing={playing} />
               </span>
               {transport}
               <div className="flex items-center justify-end">{toggles}</div>
             </div>
           </div>
-        </Widget.Sheet>
+        </div>
       )
 
     return (

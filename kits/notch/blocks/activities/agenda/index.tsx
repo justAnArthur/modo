@@ -53,9 +53,9 @@ interface AgendaProps {
   onRequestAccess?: () => void
   /** Called by Open System Settings while access is denied. */
   onOpenSettings?: () => void
-  /** Called by the next event's Join button, and at the tall snap by every call's. */
+  /** Called by the next event's Join button. */
   onJoin?: (event: AgendaEvent) => void
-  /** `tall` is the open island's tall snap: the next event as the hero, then today and tomorrow listed in full, each event with its times, place or call and Join, then the rest of the week by day. Defaults to `'fit'`. */
+  /** `tall` is the open island's tall snap: the next event as the hero, then the rest of today as a day view filling the room, then the next event it doesn't reach. Defaults to `'fit'`. */
   layout?: WidgetLayout
   /** Classes for the root, which fills its container. */
   className?: string
@@ -63,7 +63,7 @@ interface AgendaProps {
 
 /** Rows the timeline lists per day before it says how many more. */
 const ROWS = 3
-/** Days the tall layout lists, today included. */
+/** Days the tall layout counts on its last line, today included. */
 const WEEK = 7
 
 const addDays = (ms: number, days: number) => {
@@ -194,72 +194,118 @@ function Rows({ events, locale }: { events: AgendaEvent[]; locale?: Intl.Locales
   ))
 }
 
-interface EntryProps {
-  event: AgendaEvent
-  locale?: Intl.LocalesArgument
-  onJoin?: (event: AgendaEvent) => void
+/** Hours the tall layout's day view spans: ten at least, more to reach today's last event, sixteen at most. */
+const SPAN = { min: 10, max: 16 }
+/** The shortest stretch lanes count an event over: about the line its block takes at the least (`min-h-6`), so a short event's block never overlaps the next one's in the same lane. */
+const MIN_BLOCK = 30 * MINUTE
+
+/** Side-by-side lanes for overlapping events: each event's lane and how many lanes its overlapping run has. */
+function lanes(events: AgendaEvent[]) {
+  const out = new Map<string, { lane: number; of: number }>()
+  let run: { id: string; lane: number }[] = []
+  let ends: number[] = []
+  let runEnd = 0
+  const close = () => {
+    for (const { id, lane } of run) out.set(id, { lane, of: ends.length })
+    run = []
+    ends = []
+  }
+  for (const event of [...events].sort((a, b) => a.start - b.start)) {
+    const end = Math.max(event.end, event.start + MIN_BLOCK)
+    if (event.start >= runEnd) close()
+    let lane = ends.findIndex(taken => taken <= event.start)
+    if (lane < 0) lane = ends.push(end) - 1
+    else ends[lane] = end
+    run.push({ id: event.id, lane })
+    runEnd = Math.max(runEnd, end)
+  }
+  close()
+  return out
 }
 
-/** An event in the tall layout's list: its start over its end, its calendar's mark, the title over how long and where, and Join for a call. */
-function Entry({ event, locale, onJoin }: EntryProps) {
-  return (
-    <div className="flex min-w-0 items-center gap-2.5 py-1.5">
-      <span className="flex w-15 shrink-0 flex-col whitespace-nowrap text-modo-caption tabular-nums">
-        <span className="text-modo-foreground">{time(event.start, locale)}</span>
-        <span className="text-modo-muted-foreground">{time(event.end, locale)}</span>
-      </span>
-      <span
-        aria-hidden
-        className="w-0.75 shrink-0 self-stretch rounded-full"
-        style={{ backgroundColor: event.color }}
-      />
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-modo-body text-modo-foreground">{event.title}</span>
-        <Widget.Meta>
-          <Widget.MetaItem icon={Clock}>{length(event.end - event.start)}</Widget.MetaItem>
-          {event.meetingUrl && <Widget.MetaItem icon={Video}>Video call</Widget.MetaItem>}
-          {event.location && <Widget.MetaItem icon={MapPin}>{event.location}</Widget.MetaItem>}
-        </Widget.Meta>
-      </span>
-      {event.meetingUrl && (
-        <Button variant="secondary" size="compact" leadingIcon={Video} onClick={() => onJoin?.(event)}>
-          Join
-        </Button>
-      )}
-    </div>
-  )
+/** The day view's hours: from the start of this one, `span` of them (local hours, so a DST change keeps the labels whole). */
+function dayView(events: AgendaEvent[], now: number, midnight: number) {
+  const from = new Date(now).setMinutes(0, 0, 0)
+  const hour = (i: number) => {
+    const date = new Date(from)
+    date.setHours(date.getHours() + i)
+    return date.getTime()
+  }
+  const last = events.reduce((end, event) => Math.max(end, Math.min(event.end, midnight)), 0)
+  const span = Math.min(SPAN.max, Math.max(SPAN.min, Math.ceil((last - from) / (60 * MINUTE))))
+  return { from, to: hour(span), span, hour }
 }
 
-interface DayProps {
-  label: string
-  /** The day's timed events, in order. */
+interface TimelineProps {
+  /** Today's timed events, the hero included. */
   events: AgendaEvent[]
-  /** The day's all-day events: chips on the label's line. */
-  allDay?: AgendaEvent[]
-  /** What to say when the day has no timed events. */
-  empty?: string
+  now: number
+  /** The end of today: the view reaches today's last event, never past it unless ten hours do. */
+  midnight: number
   locale?: Intl.LocalesArgument
-  onJoin?: (event: AgendaEvent) => void
 }
 
-/** A day of the tall layout's list: its name with its all-day chips, then its events. */
-function Day({ label, events, allDay = [], empty, locale, onJoin }: DayProps) {
+/**
+ * The tall layout's day view: from the start of this hour on, an hour grid filling its room, each event a block
+ * in its calendar's color at its time and length (overlapping ones side by side), a line at now.
+ */
+function Timeline({ events, now, midnight, locale }: TimelineProps) {
+  const { from, to, span, hour } = dayView(events, now, midnight)
+  const at = (ms: number) => ((Math.min(Math.max(ms, from), to) - from) / (to - from)) * 100
+  const shown = events.filter(event => covers(event, from, to))
+  const lane = lanes(shown)
   return (
-    <Widget.Section
-      label={label}
-      trailing={allDay.map(event => (
-        <Widget.Chip key={event.id} color={event.color}>
-          {event.title}
-        </Widget.Chip>
-      ))}
-    >
-      {events.map(event => (
-        <Entry key={event.id} event={event} locale={locale} onJoin={onJoin} />
-      ))}
-      {!events.length && empty && (
-        <span className="flex h-7 items-center text-modo-body text-modo-muted-foreground">{empty}</span>
-      )}
-    </Widget.Section>
+    <div className="relative min-h-0 flex-1 overflow-hidden">
+      {/* Inset by half a label, so the first and last hour's labels aren't cut by the edges. */}
+      <div className="absolute inset-x-0 top-2 bottom-2">
+        {Array.from({ length: span + 1 }, (_, i) => hour(i)).map(time => (
+          <div key={time} className="absolute inset-x-0 flex items-center gap-3" style={{ top: `${at(time)}%` }}>
+            <span className="w-12 shrink-0 -translate-y-1/2 text-right text-modo-micro tabular-nums text-modo-muted-foreground">
+              {new Date(time).toLocaleTimeString(locale, { hour: 'numeric' })}
+            </span>
+            <span className="h-px flex-1 -translate-y-1/2 bg-modo-border" />
+          </div>
+        ))}
+        {shown.map(event => {
+          const { lane: index, of } = lane.get(event.id)!
+          const top = at(event.start)
+          const height = Math.max(at(event.end), at(event.start + MIN_BLOCK)) - top
+          return (
+            <div
+              key={event.id}
+              className="absolute flex min-h-6 items-start gap-2 overflow-hidden rounded-modo-md border-l-3 px-2.5 py-0.5 text-modo-caption"
+              style={{
+                top: `${top}%`,
+                height: `${height}%`,
+                left: `calc(3.75rem + (100% - 3.75rem) * ${index / of})`,
+                width: `calc((100% - 3.75rem) / ${of} - 2px)`,
+                borderColor: event.color,
+                backgroundColor: `color-mix(in oklab, ${event.color} 22%, transparent)`,
+              }}
+            >
+              <span className="truncate weight-modo-medium text-modo-foreground">{event.title}</span>
+              {of === 1 && (
+                <span className="shrink-0 tabular-nums text-modo-muted-foreground">{range(event, locale)}</span>
+              )}
+              {event.meetingUrl && of === 1 && (
+                <Video
+                  size={12}
+                  strokeWidth={1.5}
+                  aria-label="Video call"
+                  className="mt-1 ml-auto shrink-0 text-modo-muted-foreground"
+                />
+              )}
+            </div>
+          )
+        })}
+        <div className="absolute inset-x-0 flex items-center gap-3" style={{ top: `${at(now)}%` }}>
+          <span className="w-12 shrink-0" />
+          <span className="relative h-0.5 flex-1 -translate-y-1/2 rounded-full bg-modo-status-error">
+            <span className="absolute -top-0.75 -left-1 size-2 rounded-full bg-modo-status-error" />
+          </span>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -379,13 +425,15 @@ function AgendaStarting({ event, onJoin }: Omit<ActivityProps, 'locale'>) {
  * (`tomorrowOpen` / `onTomorrowOpenChange`, or kept here). Ended events drop
  * off; `now` follows the clock on each minute unless you pin it.
  *
- * At the open island's tall snap (`layout="tall"`) it becomes a sheet: the
- * date and the hero as above, then the rest of today and all of tomorrow
- * listed in full, each event with its start over its end, its calendar's
- * mark, the title over how long it runs and where (or that it's a call),
- * and Join for every call; then the rest of the week, a section per day
- * with events, named by its weekday and date, its all-day events as chips
- * on the name's line.
+ * At the open island's tall snap (`layout="tall"`) it fills the snap: the
+ * date and the hero as above, then a day view from the start of this hour:
+ * ten hours, or more to reach today's last event (sixteen at most), as an
+ * hour grid down the rest of the room, each timed event a block of its
+ * calendar's color at its time and length (its title, its times, a glyph
+ * for a call; overlapping events side by side, title only) and a line at
+ * now, so free time reads as free. A last line names the first event the
+ * view doesn't reach (later today, tomorrow or a weekday this week) and
+ * counts the rest.
  *
  * Before the calendar may be read it asks to connect
  * (`access="undetermined"`), and when access is off it says where to turn it
@@ -496,48 +544,34 @@ const Agenda = Object.assign(
     const heroBlock = <Hero event={hero} now={now} midnight={midnight} locale={locale} onJoin={onJoin} />
 
     if (layout === 'tall') {
-      const later = Array.from({ length: WEEK - 2 }, (_, i) => {
-        const start = addDays(next, i)
-        const end = addDays(next, i + 1)
-        return {
-          start,
-          events: timed.filter(event => event !== hero && event.start >= start && event.start < end),
-          allDay: live.filter(event => event.allDay && covers(event, start, end)),
-        }
-      }).filter(day => day.events.length || day.allDay.length)
+      const todays = timed.filter(event => event.start < midnight)
+      const { to: end } = dayView(todays, now, midnight)
+      // What the day view doesn't reach, through the week: the first of it named on the last line, the rest counted.
+      const after = timed.filter(event => event !== hero && event.start >= end)
+      const [first, ...rest] = after
+      const day = (ms: number) =>
+        ms < midnight
+          ? 'Later today'
+          : ms < next
+            ? 'Tomorrow'
+            : new Date(ms).toLocaleDateString(locale, { weekday: 'long' })
       return (
-        <Widget.Sheet className={className}>
+        <div className={cn('flex size-full min-h-0 flex-col gap-4', className)}>
           <div className="flex min-w-0 flex-col gap-2">
             {header}
             {heroBlock}
           </div>
-
-          <div className="flex min-w-0 flex-col gap-3">
-            {today.length > 0 && <Day label="Later today" events={today} locale={locale} onJoin={onJoin} />}
-            <Day
-              label="Tomorrow"
-              events={tomorrow}
-              allDay={live.filter(event => event.allDay && covers(event, midnight, next))}
-              empty="Nothing planned"
-              locale={locale}
-              onJoin={onJoin}
-            />
-            {later.map(day => (
-              <Day
-                key={day.start}
-                label={new Date(day.start).toLocaleDateString(locale, {
-                  weekday: 'long',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-                events={day.events}
-                allDay={day.allDay}
-                locale={locale}
-                onJoin={onJoin}
-              />
-            ))}
-          </div>
-        </Widget.Sheet>
+          <Timeline events={todays} now={now} midnight={midnight} locale={locale} />
+          {first && (
+            <div className="flex min-w-0 items-center gap-3 border-t border-modo-border pt-3 text-modo-caption">
+              <span className="text-modo-muted-foreground">{day(first.start)}</span>
+              <Dot color={first.color} />
+              <span className="truncate text-modo-foreground">{first.title}</span>
+              <span className="ml-auto tabular-nums text-modo-muted-foreground">{range(first, locale)}</span>
+              {rest.length > 0 && <span className="text-modo-muted-foreground">+{rest.length} more</span>}
+            </div>
+          )}
+        </div>
       )
     }
 
