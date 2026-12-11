@@ -125,8 +125,9 @@ describe('the corner scale', () => {
     const chain = 'var(--modo-ui-radius-control, var(--modo-ui-radius-lg, calc(var(--modo-ui-radius) * 0.8)))'
     const base = readFileSync(new URL('../base.css', import.meta.url), 'utf8')
     const context = readFileSync(new URL('../lib/shape-context.tsx', import.meta.url), 'utf8')
-    expect(base).toContain(`var(--modo-ui-shape-input-radius, ${chain})`)
-    expect(context).toContain(`'${chain}'`)
+    const bare = (text: string) => text.replace(/\s+/g, '')
+    expect(bare(base)).toContain(bare(`var(--modo-ui-shape-input-radius, ${chain})`))
+    expect(bare(context)).toContain(bare(`'${chain}'`))
   })
 
   describe('does not depend on the root font size', () => {

@@ -156,7 +156,10 @@ html.modo-transitioning *::after {
   :focus-visible {
     outline: 1px solid var(--modo-ui-focus-ring);
     outline-offset: 2px;
-    border-radius: var(--modo-ui-shape-input-radius, var(--modo-ui-radius-control, var(--modo-ui-radius-lg, calc(var(--modo-ui-radius) * 0.8))));
+    border-radius: var(
+      --modo-ui-shape-input-radius,
+      var(--modo-ui-radius-control, var(--modo-ui-radius-lg, calc(var(--modo-ui-radius) * 0.8)))
+    );
   }
 
   /* Prose links are inline text boxes — the shape-system radius reads
