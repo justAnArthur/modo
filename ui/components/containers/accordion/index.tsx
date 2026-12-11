@@ -144,13 +144,13 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>((props, ref) => {
     const active = document.activeElement
     const opened: string[] = []
     for (const [value, item] of served.items) {
-      if (item.open()) opened.push(value)
+      // A disabled item (no `<details>`) stays open beside one the visitor opened: in single mode theirs comes first.
+      if (item.open()) opened[item.element instanceof HTMLDetailsElement ? 'unshift' : 'push'](value)
       if (!active || !item.element.contains(active)) continue
-      const trigger = item.element.firstElementChild
-      focus.current =
-        active === trigger
-          ? { value, part: 'trigger' }
-          : { value, part: [...item.element.querySelectorAll(FOCUSABLE)].filter(el => el !== trigger).indexOf(active) }
+      const isTrigger = (el: Element) => el.parentElement === item.element && el.tagName === 'SUMMARY'
+      focus.current = isTrigger(active)
+        ? { value, part: 'trigger' }
+        : { value, part: [...item.element.querySelectorAll(FOCUSABLE)].filter(el => !isTrigger(el)).indexOf(active) }
     }
     if (opened.join('\n') !== accordion.key) accordion.onValueChange(opened)
   }, [served])

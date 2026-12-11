@@ -14,6 +14,8 @@ const frames = (page: Page) =>
 
 // Two frames on, at rest: in the first one motion's promoted layer can shade a corner pixel one step apart.
 const hydrate = async (page: Page) => {
+  // The pointer off the accordions first: a row remounted under it would draw a hover fill.
+  await page.mouse.move(0, 0)
   await page.addScriptTag({ type: 'module', url: `/${NAME}.js` })
   await page.getByRole('button', { name: 'Shipping' }).waitFor()
   await frames(page)
