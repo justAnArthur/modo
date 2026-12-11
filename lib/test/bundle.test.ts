@@ -73,6 +73,7 @@ describe('createBundler', () => {
     expect(result.items).toHaveLength(30)
     expect(stderr).toContain('items/primitives/p7')
     expect(stderr).toContain('items/primitives/p20')
+    expect(stderr).not.toContain('SHARED BUILD DISABLED')
     expect(builds.peak).toBe(1)
     expect(builds.total).toBeLessThan(32)
   })
