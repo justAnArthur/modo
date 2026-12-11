@@ -104,6 +104,17 @@ describe('the corner scale', () => {
     expect(await px('rounded-modo-control', { ...vars, '--modo-ui-radius-control': '4px' })).toBe(4)
   })
 
+  test('takes a step apart through its own token, and the button and control follow the lg step', async () => {
+    const steps = { ...tokens, '--modo-ui-radius-sm': '8px', '--modo-ui-radius-lg': '24px' }
+    expect(await px('rounded-modo-sm', steps)).toBe(8)
+    expect(await px('rounded-modo-lg', steps)).toBe(24)
+    expect(await px('rounded-t-modo-lg', steps)).toBe(24)
+    expect(await px('rounded-modo-md', steps)).toBe(6)
+    expect(await px('rounded-modo-button', steps)).toBe(24)
+    expect(await px('rounded-modo-control', steps)).toBe(24)
+    expect(await px('rounded-modo-button', { ...steps, '--modo-ui-radius-button': '999px' })).toBe(999)
+  })
+
   describe('does not depend on the root font size', () => {
     const corners = [
       ...Object.keys(RADIUS_SCALE),
