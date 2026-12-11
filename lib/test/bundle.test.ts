@@ -1,8 +1,28 @@
-import { afterAll, describe, expect, spyOn, test } from 'bun:test'
+import { afterAll, describe, expect, mock, spyOn, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import esbuild from 'esbuild'
 import { createBundler } from '../src/plugins/bundle'
+
+// Counts the bundler's esbuild builds, and how many run at once.
+const builds = { total: 0, running: 0, peak: 0 }
+const realBuild = esbuild.build
+mock.module('esbuild', () => ({
+  ...esbuild,
+  default: {
+    ...esbuild,
+    build: (async (options: esbuild.BuildOptions) => {
+      builds.total++
+      builds.peak = Math.max(builds.peak, ++builds.running)
+      try {
+        return await realBuild(options)
+      } finally {
+        builds.running--
+      }
+    }) as typeof esbuild.build,
+  },
+}))
 
 const roots: string[] = []
 afterAll(() => {
@@ -40,6 +60,22 @@ describe('createBundler', () => {
     expect(result.items.map(it => it.id)).toEqual(['good'])
     expect(result.errorCount).toBe(1)
     expect(stderr).toContain('[modo:bundle] 1 error(s) — skipped: items/primitives/bad')
+  })
+
+  test('broken items are found one build at a time, in fewer builds than entries', async () => {
+    const files: Record<string, string> = { 'modo.config.ts': `export default { name: 'T' }` }
+    for (let i = 0; i < 32; i++) files[`primitives/p${i}/index.tsx`] = `export default function P() { return <b /> }`
+    files['primitives/p7/index.tsx'] = `export default function Bad() { return <b }`
+    files['primitives/p20/index.tsx'] = `import './missing'\nexport default function Bad() { return <b /> }`
+    const root = project(files)
+    Object.assign(builds, { total: 0, peak: 0 })
+    const { result, stderr } = await build(root)
+    expect(result.items).toHaveLength(30)
+    expect(stderr).toContain('items/primitives/p7')
+    expect(stderr).toContain('items/primitives/p20')
+    expect(stderr).not.toContain('SHARED BUILD DISABLED')
+    expect(builds.peak).toBe(1)
+    expect(builds.total).toBeLessThan(32)
   })
 
   test('a rebuild sweeps outputs it no longer writes', async () => {
