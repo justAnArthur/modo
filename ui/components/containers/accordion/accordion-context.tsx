@@ -11,7 +11,11 @@ import { createContext, type MutableRefObject, useContext, useMemo } from 'react
 import { useControllableState } from '../../../lib/use-controllable-state'
 import type { ItemRect } from '../../../lib/use-fluid-hover'
 
+/** What an open item tints in an `Accordion.Group`, whose magnetic hover draws in every case. */
 type AccordionHighlight = 'trigger' | 'item'
+
+/** A standalone root's or item's highlight: the group's, or `none`, which draws no hover fill and no open tint. */
+type AccordionStandaloneHighlight = AccordionHighlight | 'none'
 
 interface AccordionSingleProps {
   type?: 'single'
@@ -95,18 +99,20 @@ interface AccordionGroupContextValue {
 
 const AccordionGroupContext = createContext<AccordionGroupContextValue | null>(null)
 
-/** A standalone root's open values and highlight. */
 /** A root's `hiddenUntilFound`, for its panels. */
 const HiddenUntilFoundContext = createContext(false)
 
-const StandaloneContext = createContext<{ open: Set<string>; highlight?: AccordionHighlight }>({ open: new Set() })
+/** A standalone root's open values and highlight. */
+const StandaloneContext = createContext<{ open: Set<string>; highlight?: AccordionStandaloneHighlight }>({
+  open: new Set(),
+})
 
 interface AccordionItemContextValue {
   index?: number
   value: string
   isOpen: boolean
   triggerRef: MutableRefObject<HTMLDivElement | null>
-  highlight: AccordionHighlight
+  highlight: AccordionStandaloneHighlight
   /** Where the row was last pressed, in px from its left edge; the panel grows from there. */
   press: MutableRefObject<number | null>
 }
@@ -119,7 +125,13 @@ function useAccordionItem() {
   return ctx
 }
 
-export type { AccordionGroupContextValue, AccordionHighlight, AccordionItemContextValue, AccordionValueProps }
+export type {
+  AccordionGroupContextValue,
+  AccordionHighlight,
+  AccordionItemContextValue,
+  AccordionStandaloneHighlight,
+  AccordionValueProps,
+}
 export {
   AccordionGroupContext,
   AccordionItemContext,

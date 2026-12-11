@@ -39,8 +39,8 @@ import { SizeScope } from '../../../primitives/systems/sizes'
 import { AccordionContent } from './accordion-content'
 import {
   AccordionGroupContext,
-  type AccordionHighlight,
   AccordionItemContext,
+  type AccordionStandaloneHighlight,
   type AccordionValueProps,
   HiddenUntilFoundContext,
   htmlProps,
@@ -64,8 +64,8 @@ type AccordionProps = {
   value?: string | string[]
   /** Called when the expanded value changes, with a string in single mode and an array in multiple mode. */
   onValueChange?: ((value: string) => void) | ((value: string[]) => void)
-  /** What an open item tints: `item` holds a block across the row and its panel, `trigger` scopes it to the row and shows it on hover. Same prop on `Accordion.Group` and on a standalone `Accordion.Item`. Defaults to `"item"`. */
-  highlight?: AccordionHighlight
+  /** What an open item tints: `item` holds a block across the row and its panel, `trigger` scopes it to the row and shows it on hover, `none` draws nothing (no hover fill, no open tint), for a trigger that brings its own look through `render` / `asChild`. The panel still morphs open and closed. Same prop on a standalone `Accordion.Item`; `Accordion.Group` takes `item` or `trigger` only, since its magnetic hover always draws. Defaults to `"item"`. */
+  highlight?: AccordionStandaloneHighlight
   /** Pins the accordion's rows to one step of the size ladder (default 36px, compact 28px). Omitted, they follow the surrounding SizeProvider. */
   size?: SizeVariant
   /** Hides closed panels with `hidden="until-found"`, so the browser's find in page (and a link to an anchor inside) can reach their text and opens the item it lands in. React can't server-render `hidden="until-found"` (facebook/react#24740), so server HTML serves a closed panel's text unhidden, the panel collapsed and inert (not seen, focused or read out), and closed panels are searchable once the page has hydrated. Defaults to `false`. */
@@ -84,7 +84,8 @@ type AccordionComponent = ForwardRefExoticComponent<AccordionProps & RefAttribut
  * Collapsible sections with animated expand/collapse and fluid hover in
  * grouped mode.
  *
- * Accordion is the standalone form: every row carries its own hover fill.
+ * Accordion is the standalone form: every row carries its own hover fill,
+ * or none under `highlight="none"`.
  * Accordion.Group takes the same props and adds one magnetic highlight that
  * glides between rows; it numbers its items itself. Built on Base UI
  * Accordion (WAI-ARIA wiring, keyboard navigation, focus management).
@@ -96,10 +97,11 @@ type AccordionComponent = ForwardRefExoticComponent<AccordionProps & RefAttribut
  * item, and the content is revealed by a clip from the same shape. Under the
  * default `highlight="item"` that shape is the open tint, melted into the
  * row through a liquid goo neck; closing folds it back into the row. The
- * rows below ride the shape's bottom edge, so nothing jumps.
+ * rows below ride the shape's bottom edge, so nothing jumps. Under
+ * `highlight="none"` the shape only clips the content: no tint, no hover fill.
  *
  * Statics:
- * - `Accordion.Group` — the grouped root: the same `type`, `collapsible`, `value`, `defaultValue`, `onValueChange`, `highlight`, `size` and `hiddenUntilFound`.
+ * - `Accordion.Group` — the grouped root: the same `type`, `collapsible`, `value`, `defaultValue`, `onValueChange`, `highlight` (`item` or `trigger`), `size` and `hiddenUntilFound`.
  * - `Accordion.Item` — `value`, `disabled`, and `index` to override its place in a group.
  * - `Accordion.Trigger` — the row that toggles its item: `icon` swaps or hides the chevron, `weightShift={false}` renders a rich label once, `render` / `asChild` make your own element the whole trigger (`nativeButton={false}` for a non-button).
  * - `Accordion.Content` — the collapsible panel: `effect` (`'goo'` or a plain `'morph'`), the spring `tier` (`'slow'` or `'moderate'`), `contentClassName` for the inner row and `hiddenUntilFound` for this panel alone.
@@ -146,8 +148,8 @@ interface AccordionItemProps extends HTMLAttributes<HTMLDivElement> {
   index?: number
   /** Whether this item is disabled. Defaults to `false`. */
   disabled?: boolean
-  /** Standalone equivalent of the group's prop: what an open item tints. Ignored inside a group, which decides for all its rows. Defaults to the standalone root's `highlight`, else `"item"`. */
-  highlight?: AccordionHighlight
+  /** What this open item tints, as the standalone root's prop (`item`, `trigger` or `none`). Ignored inside a group, which decides for all its rows. Defaults to the standalone root's `highlight`, else `"item"`. */
+  highlight?: AccordionStandaloneHighlight
   /** The item's `Accordion.Trigger` and `Accordion.Content`. */
   children: ReactNode
 }
@@ -332,7 +334,7 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
           )}
         </AnimatePresence>
         <AnimatePresence>
-          {isHovered && (
+          {isHovered && (highlight === 'item' || highlight === 'trigger') && (
             <motion.div
               className={cn('absolute inset-0 z-1 bg-modo-hover pointer-events-none', shape.bg)}
               initial={{ opacity: 0 }}
