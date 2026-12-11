@@ -239,7 +239,7 @@ adds `text-trim` for a fixed-height row, `truncate` ends a long label in an elli
 </span>
 ```
 
-- The transition list must include `font-variation-settings`; `transition-colors` snaps the weight.
+- The transition list must include `font-weight` and `font-variation-settings`; `transition-colors` snaps the weight.
 - The pair is `weight-modo-normal` → `weight-modo-semibold`. Don't invent other pairs.
 - Hover previews through the highlight and the text color, not through weight; weight is for persistent
   state.

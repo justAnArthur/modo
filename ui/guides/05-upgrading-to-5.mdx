@@ -1,0 +1,25 @@
+---
+title: Upgrading to 5.0
+description: modo-ui 5 sets each weight-modo-* step as font-weight, so a later font-* wins and a static font gets its weight. Inter renders as before.
+---
+
+## What changed
+
+In 4.x the `weight-modo-*` utilities set the weight only through `font-variation-settings` (`"wght" 450, "opsz" 15`). That `wght` overrode `font-weight`: a `font-semibold` beside `weight-modo-medium` still drew at 450, the browser's bold for `<th>`, `<b>` and `<strong>` under a weight-modo-* step drew at the step, and a static web font got no weight at all.
+
+In 5.0 each step sets two properties:
+
+| | 4.x | 5.0 |
+| --- | --- | --- |
+| `weight-modo-<step>` | `font-variation-settings: var(--modo-ui-weight-<step>)` | `font-weight: var(--modo-ui-font-weight-<step>)` and `font-variation-settings: var(--modo-ui-weight-<step>)` |
+| `--modo-ui-weight-<step>` | `"wght" var(--modo-ui-font-weight-<step>), "opsz" N` | `"opsz" N`: the optical size Inter pairs with the step |
+| `cn` | `weight-modo-*` in a group of its own | in the `font-weight` group: the later of `weight-modo-*` and `font-*` stays |
+
+On Inter every role at every step has the same width and pixels as in 4.3. The weight tweens (`WeightLabel`, the slider's value, the sidebar's actions) transition `font-weight` as well as `font-variation-settings`. `Table.Head` takes its row's weight, as before.
+
+## What to do
+
+- A stylesheet that reads `var(--modo-ui-weight-*)` into a `font-variation-settings` of its own now gets the optical size alone: add `font-weight: var(--modo-ui-font-weight-*)` beside it.
+- A transition of a weight change lists `font-weight` as well: `transition-[color,font-weight,font-variation-settings]`.
+- A theme on a typeface other than Inter sets `--modo-ui-weight-*` to `normal`, so the font picks its own optical size.
+- `<b>` and `<strong>` inside a `weight-modo-*` element now draw bolder than it, as the browser intends; give them a step (`[&_strong]:weight-modo-semibold`) to keep one weight.
