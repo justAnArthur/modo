@@ -102,6 +102,17 @@ const AccordionGroupContext = createContext<AccordionGroupContextValue | null>(n
 /** A root's `hiddenUntilFound`, for its panels. */
 const HiddenUntilFoundContext = createContext(false)
 
+/**
+ * A `native` root's items until the page has hydrated: each is a `<details>`, all named alike in single mode (one
+ * open at a time), registered by value so the accordion takes over in the state the visitor left them in.
+ */
+interface NativeDetails {
+  name?: string
+  items: Map<string, HTMLDetailsElement>
+}
+
+const NativeContext = createContext<NativeDetails | null>(null)
+
 /** A standalone root's open values and highlight. */
 const StandaloneContext = createContext<{ open: Set<string>; highlight?: AccordionStandaloneHighlight }>({
   open: new Set(),
@@ -115,6 +126,7 @@ interface AccordionItemContextValue {
   highlight: AccordionStandaloneHighlight
   /** Where the row was last pressed, in px from its left edge; the panel grows from there. */
   press: MutableRefObject<number | null>
+  disabled?: boolean
 }
 
 const AccordionItemContext = createContext<AccordionItemContextValue | null>(null)
@@ -131,12 +143,14 @@ export type {
   AccordionItemContextValue,
   AccordionStandaloneHighlight,
   AccordionValueProps,
+  NativeDetails,
 }
 export {
   AccordionGroupContext,
   AccordionItemContext,
   HiddenUntilFoundContext,
   htmlProps,
+  NativeContext,
   StandaloneContext,
   useAccordionItem,
   useAccordionValue,

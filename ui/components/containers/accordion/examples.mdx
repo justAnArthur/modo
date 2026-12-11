@@ -229,3 +229,25 @@ before hydration misses it.
     </Accordion.Content>
   </Accordion.Item>
 </Accordion.Group>
+
+# Without JavaScript
+
+`native` serves each item as a `<details>` with its trigger as the `<summary>`,
+so the server HTML opens and closes before (or without) any script, and find in
+page opens it. Once the page has hydrated the items become the accordion,
+open as the visitor left them. Until then an item looks the same: the row, the
+open label's weight, the chevron's turn and the open tint, without the hover
+fill and the morph. A `render` / `asChild` trigger must be a DOM element; it
+serves as the `<summary>`, so style its open state on `[details[open]>&]` as
+well as `data-[panel-open]`. Standalone `Accordion` only.
+
+<Accordion className="w-72 max-w-full" type="single" collapsible defaultValue="delivery" native>
+  <Accordion.Item value="delivery">
+    <Accordion.Trigger>Delivery</Accordion.Trigger>
+    <Accordion.Content>Two working days, tracked.</Accordion.Content>
+  </Accordion.Item>
+  <Accordion.Item value="returns">
+    <Accordion.Trigger>Returns</Accordion.Trigger>
+    <Accordion.Content>Thirty days, unused, in the original box.</Accordion.Content>
+  </Accordion.Item>
+</Accordion>
