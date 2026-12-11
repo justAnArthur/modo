@@ -229,7 +229,7 @@ adds `text-trim` for a fixed-height row, `truncate` ends a long label in an elli
   </span>
   <span
     className={cn(
-      'col-start-1 row-start-1 transition-[color,font-variation-settings] duration-modo-fast text-trim',
+      'col-start-1 row-start-1 transition-[color,font-weight,font-variation-settings] duration-modo-fast text-trim',
       active ? 'text-modo-foreground' : 'text-modo-muted-foreground',
       selected ? 'weight-modo-semibold' : 'weight-modo-normal',
     )}
@@ -239,7 +239,7 @@ adds `text-trim` for a fixed-height row, `truncate` ends a long label in an elli
 </span>
 ```
 
-- The transition list must include `font-variation-settings`; `transition-colors` snaps the weight.
+- The transition list must include `font-weight` and `font-variation-settings`; `transition-colors` snaps the weight.
 - The pair is `weight-modo-normal` → `weight-modo-semibold`. Don't invent other pairs.
 - Hover previews through the highlight and the text color, not through weight; weight is for persistent
   state.

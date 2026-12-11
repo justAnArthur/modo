@@ -428,7 +428,9 @@ Six roles, each a size and a whole-pixel line height, as utilities `text-modo-<r
 
 Body's 20px leading is what puts a padded row on the ladder: 8 + 20 + 8 = 36px.
 
-Weights come from `font-variation-settings`, through the `weight-modo-*` utilities, never `font-*`:
+Weights come from the `weight-modo-*` utilities, never `font-*`. Each sets the weight as `font-weight` and the
+optical size Inter pairs with it as `font-variation-settings` (a theme on another typeface sets
+`--modo-ui-weight-*` to `normal`):
 
 - `weight-modo-normal` (400, opsz 14) — all running text and idle labels.
 - `weight-modo-medium` (450, opsz 15) — small labels that need to hold on a fill: tooltips, badges, errors.
@@ -437,7 +439,7 @@ Weights come from `font-variation-settings`, through the `weight-modo-*` utiliti
 
 A label that changes weight with state (a tab, a selected card title, an open accordion row) renders
 twice in one grid cell: an invisible `weight-modo-semibold` copy reserves the width, the visible copy tweens
-`transition-[color,font-variation-settings] duration-modo-fast`. Neighbours never move.
+`transition-[color,font-weight,font-variation-settings] duration-modo-fast`. Neighbours never move.
 
 No uppercase, no letter-spacing, no eyebrows above titles in new UI (`Card.Eyebrow` is the one vendored
 exception). Sentence case everywhere; the docs chrome capitalizes in content, not with CSS. Fixed-height

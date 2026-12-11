@@ -67,7 +67,8 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(({ value, cla
     <th
       ref={ref}
       aria-sort={sortable ? ARIA_SORT[state] : undefined}
-      className={cn('text-left text-modo-foreground', padding, className)}
+      // the row's weight-modo-* step, not the browser's bold for <th>
+      className={cn('text-left text-modo-foreground [font-weight:inherit]', padding, className)}
       {...props}
     >
       {sortable ? (

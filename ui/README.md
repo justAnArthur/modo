@@ -119,6 +119,9 @@ Or move the code to the new names with the codemod: `npx modo-ui-codemod-v4 src`
 `node node_modules/@justanarthur/modo-ui/dist/codemod/v4.js src`. The
 [upgrade guide](./guides/04-upgrading-to-4.mdx) has the details.
 
+5.0 sets each `weight-modo-*` step as `font-weight`, with only Inter's optical size left in
+`--modo-ui-weight-*`; see [Upgrading to 5.0](./guides/05-upgrading-to-5.mdx).
+
 ## Theming and dark mode
 
 Every color is a `light-dark()` token, so `color-scheme` picks the side. It

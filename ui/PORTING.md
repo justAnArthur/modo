@@ -466,7 +466,7 @@ Every Tailwind idiom FF uses has a wind4 equivalent, among them:
 - arbitrary properties (`[text-box:…]`, `[--popup-enter-y:-4px]`)
 - typed arbitrary values (`ring-[color:…]`)
 - `duration-80`, `!h-auto`
-- `transition-[color,stroke-width]`, `transition-[font-variation-settings]`
+- `transition-[color,stroke-width]`, `transition-[font-weight,font-variation-settings]`
 - `bg-modo-accent/12` → `color-mix`, `shadow-modo-surface-3`, `dark:bg-modo-surface-2`
 - the type-role rule and wind4's unchanged `--radius-lg: 0.5rem`
 

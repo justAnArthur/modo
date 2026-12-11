@@ -54,7 +54,7 @@ export const WeightLabel = forwardRef<HTMLSpanElement, WeightLabelProps>(
         <span
           className={cn(
             cell,
-            'transition-[color,font-variation-settings] duration-modo-fast',
+            'transition-[color,font-weight,font-variation-settings] duration-modo-fast',
             lit !== undefined && (lit ? 'text-modo-foreground' : 'text-modo-muted-foreground'),
             emphasized ? HEAVY[weight] : 'weight-modo-normal',
           )}

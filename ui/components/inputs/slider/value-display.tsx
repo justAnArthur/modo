@@ -134,7 +134,7 @@ export function ValueDisplay({
   return (
     <span
       className={cn(
-        'inline-grid shrink-0 text-modo-body leading-none text-modo-muted-foreground transition-[font-variation-settings] duration-100',
+        'inline-grid shrink-0 text-modo-body leading-none text-modo-muted-foreground transition-[font-weight,font-variation-settings] duration-100',
         'tabular-nums',
         isInteracting ? 'weight-modo-medium' : 'weight-modo-normal',
       )}
