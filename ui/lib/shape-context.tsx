@@ -68,7 +68,7 @@ function ShapeProvider({ children, defaultShape = 'rounded' }: { children: React
       '--modo-ui-shape-input-radius',
       shape === 'pill'
         ? 'var(--modo-ui-radius-pill)'
-        : 'var(--modo-ui-radius-control, calc(var(--modo-ui-radius) * 0.8))',
+        : 'var(--modo-ui-radius-control, var(--modo-ui-radius-lg, calc(var(--modo-ui-radius) * 0.8)))',
     )
   }, [shape])
 

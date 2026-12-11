@@ -123,7 +123,7 @@ body {
      utilities. */
   code:not(pre code) {
     background: light-dark(var(--modo-ui-muted), var(--modo-ui-surface-4));
-    border-radius: calc(var(--modo-ui-radius) * 0.4);
+    border-radius: var(--modo-ui-radius-sm, calc(var(--modo-ui-radius) * 0.4));
     padding: 1px 4px;
     font-size: var(--modo-ui-text-caption, 12px);
     color: var(--modo-ui-foreground, inherit);
@@ -156,13 +156,13 @@ html.modo-transitioning *::after {
   :focus-visible {
     outline: 1px solid var(--modo-ui-focus-ring);
     outline-offset: 2px;
-    border-radius: var(--modo-ui-shape-input-radius, var(--modo-ui-radius-control, calc(var(--modo-ui-radius) * 0.8)));
+    border-radius: var(--modo-ui-shape-input-radius, var(--modo-ui-radius-control, var(--modo-ui-radius-lg, calc(var(--modo-ui-radius) * 0.8))));
   }
 
   /* Prose links are inline text boxes — the shape-system radius reads
      pill-ish at text height, so their ring takes a tight 2px corner. */
   a:focus-visible {
-    border-radius: calc(var(--modo-ui-radius) * 0.2);
+    border-radius: var(--modo-ui-radius-xs, calc(var(--modo-ui-radius) * 0.2));
   }
 }
 

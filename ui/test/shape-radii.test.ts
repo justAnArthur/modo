@@ -113,6 +113,20 @@ describe('the corner scale', () => {
     expect(await px('rounded-modo-button', steps)).toBe(24)
     expect(await px('rounded-modo-control', steps)).toBe(24)
     expect(await px('rounded-modo-button', { ...steps, '--modo-ui-radius-button': '999px' })).toBe(999)
+    // the focus ring stays 2px outside the lg item, and a section's knob still reaches the steps left unset
+    expect(await px('rounded-modo-focus-ring', steps)).toBe(26)
+    for (const side of ['r', 'b', 'l', 's', 'e']) expect(await px(`rounded-${side}-modo-lg`, steps), side).toBe(24)
+    const section = { ...steps, '--modo-ui-radius': '20px' }
+    expect(await px('rounded-modo-md', section)).toBe(12)
+    expect(await px('rounded-modo-lg', section)).toBe(24)
+  })
+
+  test("the base focus ring and the shape context's input radius follow the control, then the lg step", () => {
+    const chain = 'var(--modo-ui-radius-control, var(--modo-ui-radius-lg, calc(var(--modo-ui-radius) * 0.8)))'
+    const base = readFileSync(new URL('../base.css', import.meta.url), 'utf8')
+    const context = readFileSync(new URL('../lib/shape-context.tsx', import.meta.url), 'utf8')
+    expect(base).toContain(`var(--modo-ui-shape-input-radius, ${chain})`)
+    expect(context).toContain(`'${chain}'`)
   })
 
   describe('does not depend on the root font size', () => {

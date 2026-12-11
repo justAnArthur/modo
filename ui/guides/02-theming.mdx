@@ -30,6 +30,8 @@ Override tokens on the same selectors the tokens use, and give a color both side
 
 The tokens come in five groups (colors, typography, motion, radius, spacing); the surface ladder (`--modo-ui-surface-1…8`, `--modo-ui-shadow-1…8`) re-points per scheme. The [Foundations](/docs/tokens) pages list every one with its value.
 
+The corners follow one knob, `--modo-ui-radius`: the `rounded-modo-xs` … `3xl` steps are multiples of it, and the buttons, fields and focus rings follow the `lg` step. A brand whose corners are not one ratio apart sets the steps it has (`--modo-ui-radius-sm: 8px; --modo-ui-radius-lg: 24px`); a step set on `:root` then no longer follows a section's own knob.
+
 ## Living beside a theme of your own
 
 Every name modo-ui puts on the page is its own: `--modo-ui-*` variables and `modo-` utilities (`bg-modo-accent`, `text-modo-title`, `font-modo-mono`). A host's `accent`, `text-title` or `--font-sans` keep the host's values, and the components keep theirs. To bring the components to your brand, point modo-ui's variables at yours:

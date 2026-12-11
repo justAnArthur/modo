@@ -23,7 +23,8 @@ import type { Preset, Variant } from 'unocss'
  *   var() color with color-mix(), so `bg-modo-accent/12` works on the
  *   light-dark() tokens.
  * - Every corner follows one knob, `--modo-ui-radius` (10px): `rounded-modo-xs|sm|md|lg|xl|2xl|3xl`
- *   are 0.2 … 2.4 times it (2, 4, 6, 8, 12, 16 and 24px by default, wind4's own steps), with
+ *   are 0.2 … 2.4 times it (2, 4, 6, 8, 12, 16 and 24px by default, wind4's own steps) unless a
+ *   step's own token (`--modo-ui-radius-lg`, unset by default) sets it apart, with
  *   side variants (`rounded-t-modo-lg`). The value is inlined in each utility, so the knob set on
  *   any element reaches the corners below it. `rounded-modo-button` / `rounded-modo-control` are
  *   the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart;
@@ -54,7 +55,8 @@ const RADII = ['box', 'glyph', 'pill', 'focus-ring', 'pill-focus-ring', 'shell',
 export const DERIVED_RADII: Partial<Record<(typeof RADII)[number], (v: (name: string) => string) => string>> = {
   box: v => `calc(var(${v('radius')}) * 0.5)`,
   glyph: v => `calc(var(${v('radius')}) * 0.3)`,
-  'focus-ring': v => `calc(var(${v('radius')}) * 0.8 + 2px)`,
+  // 2px outside the `lg` step (the rounded shape's item), so it stays concentric when a host sets that step
+  'focus-ring': v => `calc(var(${v('radius-lg')}, calc(var(${v('radius')}) * 0.8)) + 2px)`,
   shell: v => `calc(var(${v('radius')}) * 1.2 + var(${v('space-2')}))`,
 }
 /** `border-radius` for a named corner: its token, else the derived default. */
