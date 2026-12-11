@@ -60,7 +60,7 @@ function QueuedRow({ item, index, total, reduceMotion, isTouch, onEdit, onRemove
         claimReorderKeys(e, 'y')
       }}
       className={cn(
-        'group/qrow flex items-center gap-2 rounded-modo-lg bg-modo-muted',
+        'group/qrow flex items-center gap-2 rounded-modo-item bg-modo-muted',
         compactStep ? 'h-7 px-2 text-modo-body-compact' : 'h-8 px-2.5 text-modo-body',
         'text-modo-foreground/85 select-none outline-none',
         'cursor-grab active:cursor-grabbing',

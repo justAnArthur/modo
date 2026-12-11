@@ -83,7 +83,7 @@ export default function PlanApproval({
       }
     >
       <ScrollArea
-        className="max-h-72 min-h-0 rounded-modo-xl border border-modo-border"
+        className="max-h-72 min-h-0 rounded-modo-container border border-modo-border"
         viewportClassName="modo-scroll-fade"
       >
         <MarkdownProse className="p-[var(--modo-ui-space-3)]">{children}</MarkdownProse>
