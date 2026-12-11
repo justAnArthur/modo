@@ -158,7 +158,9 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>((props, ref) => {
         ? { value, part: 'trigger' }
         : { value, part: [...item.element.querySelectorAll(FOCUSABLE)].filter(el => !isTrigger(el)).indexOf(active) }
     }
-    const opened = accordion.multiple ? all : [...toggled, ...fixed]
+    // A value whose item isn't rendered yet stays, untouched.
+    const unseen = accordion.open.filter(value => !served.items.has(value))
+    const opened = [...(accordion.multiple ? all : [...toggled, ...fixed]), ...unseen]
     const same = opened.length === accordion.open.length && opened.every(value => accordion.open.includes(value))
     if (!same) accordion.onValueChange(opened)
   }, [served])
