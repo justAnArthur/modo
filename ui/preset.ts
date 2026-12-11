@@ -211,9 +211,11 @@ export const theme = {
     },
   },
   // Arbitrary `transition-[a,b]` only accepts properties wind4 knows; FF
-  // also tweens these (icon stroke on hover, the Inter weight ladder).
+  // also tweens these (icon stroke on hover, the Inter weight ladder: its
+  // font-weight and its optical size).
   property: {
     'stroke-width': 'stroke-width',
+    'font-weight': 'font-weight',
     'font-variation-settings': 'font-variation-settings',
     // Resizable's panels glide to a size set by key or toggle.
     'flex-grow': 'flex-grow',
@@ -255,8 +257,15 @@ function tokenUtilities(ns: string, v: (name: string) => string): Record<string,
         { 'font-size': `var(${v(`text-${role}${step}`)})`, 'line-height': `var(${v(`leading-${role}`)})` },
       ]),
     ),
-    // The Inter weight ladder (font-variation-settings, not font-weight).
-    ...WEIGHTS.map(weight => [`weight-${ns}${weight}`, { 'font-variation-settings': `var(${v(`weight-${weight}`)})` }]),
+    // The Inter weight ladder: the weight as font-weight (a variable font maps it to wght, a static one
+    // picks its face, and a later font-* wins), the step's optical size as font-variation-settings.
+    ...WEIGHTS.map(weight => [
+      `weight-${ns}${weight}`,
+      {
+        'font-weight': `var(${v(`font-weight-${weight}`)})`,
+        'font-variation-settings': `var(${v(`weight-${weight}`)})`,
+      },
+    ]),
     // The motion tiers of tokens/motion.css as CSS durations and delays.
     ...TIERS.flatMap(tier =>
       ['', '-exit'].flatMap(step => {

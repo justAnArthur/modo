@@ -229,7 +229,7 @@ adds `text-trim` for a fixed-height row, `truncate` ends a long label in an elli
   </span>
   <span
     className={cn(
-      'col-start-1 row-start-1 transition-[color,font-variation-settings] duration-modo-fast text-trim',
+      'col-start-1 row-start-1 transition-[color,font-weight,font-variation-settings] duration-modo-fast text-trim',
       active ? 'text-modo-foreground' : 'text-modo-muted-foreground',
       selected ? 'weight-modo-semibold' : 'weight-modo-normal',
     )}

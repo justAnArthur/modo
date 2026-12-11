@@ -161,7 +161,7 @@ const SidebarMenuBadge = forwardRef<HTMLDivElement, SidebarMenuBadgeProps>(({ cl
       className={cn(
         'pointer-events-none absolute right-2 z-10 flex h-5 min-w-5 items-center justify-center px-1 tabular-nums',
         size.variant === 'compact' ? 'top-1 text-modo-micro-compact' : 'top-1.5 text-modo-micro',
-        'transition-[color,font-variation-settings] duration-modo-fast',
+        'transition-[color,font-weight,font-variation-settings] duration-modo-fast',
         lit ? 'text-modo-foreground weight-modo-semibold' : 'text-modo-muted-foreground weight-modo-normal',
         className,
       )}
