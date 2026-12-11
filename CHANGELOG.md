@@ -2,6 +2,12 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 4.2.0
+
+### @justanarthur/modo-ui 4.2.0
+
+- Each step of the corner scale is its own token: `--modo-ui-radius-xs`, `-sm`, `-md`, `-lg`, `-xl`, `-2xl` and `-3xl`. Unset (the default) a step is its multiple of `--modo-ui-radius`, as before, so nothing changes until a host sets one. A host whose corners are not one ratio apart (a site with 8px, 12px and 24px corners, which 3.x items met through the host's own `rounded-sm|md|lg`) sets the steps it has; `rounded-modo-button` and `rounded-modo-control` follow the `lg` step unless `--modo-ui-radius-button` / `--modo-ui-radius-control` set them apart, and so do the focus rings (`rounded-modo-focus-ring`, 2px outside it, and the base `:focus-visible` ring). A step set on `:root` no longer follows a section's own `--modo-ui-radius`.
+
 ## Unreleased — modo-ui 4.1.1
 
 ### @justanarthur/modo-ui 4.1.1
