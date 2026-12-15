@@ -2,6 +2,12 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 5.2.2
+
+### @justanarthur/modo-ui 5.2.2
+
+- Every focused field draws the 1px focus ring (`--modo-ui-focus-ring`), like the other controls. Text fields (`Input`, `Textarea`, `NumberInput`, `Combobox`, the editable pickers and the pickers' header inputs, `EditableText` while editing) answered focus by the card fill alone, which is invisible on a card: a `bordered` one changed nothing but the caret. The ring also outranks the destructive ring, so an invalid field, `Select` and the pickers' buttons included, shows focus too. Rest and hover are unchanged. Browsers match `:focus-visible` on a text field however it got focus, so a press rings it as well.
+
 ## Unreleased — modo-ui 5.2.0
 
 ### @justanarthur/modo-ui 5.2.0

@@ -200,8 +200,8 @@ Shared parts between trigger and panel are `MorphPart`s. Recipe and the copyable
 
 ### Focus and keyboard
 
-Controls: `outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring`. Text fields signal focus
-by the field ladder's fill alone; button fields (a Select trigger, a picker) also take the ring. Lists
+Controls: `outline-none focus-visible:ring-1 focus-visible:ring-modo-focus-ring`. Fields get the
+same ring from the field ladder (`useFieldBox`), text and button alike: never add one. Lists
 and popups: one `<FocusRing rect>` (`lib/focus-ring.tsx`, 2px outside the row) that springs between
 rows on `spring.fast`, shown only for keyboard focus (`useRowFocus` / `useRowGroup` from
 `lib/row-group.tsx`; `useKeyboardNavGate` in popups). A list whose input keeps focus (Combobox) draws
