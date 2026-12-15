@@ -1,5 +1,11 @@
 import { createRoot } from 'react-dom/client'
 import Button from '../../components/actions/button'
+import ColorPicker from '../../components/inputs/color-picker'
+import DatePicker from '../../components/inputs/date-time/date-picker'
+import DateRangePicker from '../../components/inputs/date-time/date-range-picker'
+import DurationPicker from '../../components/inputs/date-time/duration-picker'
+import MonthPicker from '../../components/inputs/date-time/month-picker'
+import TimePicker from '../../components/inputs/date-time/time-picker'
 import EditableText from '../../components/inputs/editable-text'
 import { Input, InputAction } from '../../components/inputs/input'
 import NumberInput from '../../components/inputs/number-input'
@@ -30,6 +36,16 @@ createRoot(document.getElementById('root')!).render(
       <Select>
         <Select.Trigger aria-label="Invalid select" placeholder="Invalid select" error="Pick one" />
       </Select>
+      <ColorPicker.Popover aria-label="Color" />
+      <ColorPicker.Popover aria-label="Invalid color" aria-invalid />
     </section>
-  )),
+  )).concat(
+    <section key="pickers" aria-label="Pickers" className="flex w-80 flex-col gap-4 p-6">
+      <DatePicker aria-label="Date" />
+      <DateRangePicker aria-label="Range" />
+      <TimePicker aria-label="Time" />
+      <DurationPicker aria-label="Duration" />
+      <MonthPicker aria-label="Month" />
+    </section>,
+  ),
 )

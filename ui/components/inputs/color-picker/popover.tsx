@@ -106,8 +106,8 @@ export const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverP
               {...box.props}
               className={cn(
                 box.props.className,
-                // A button field has no caret: keyboard focus rings it.
-                'inline-flex items-center [&:has(:focus-visible)]:!ring-modo-focus-ring',
+                // The field rings an input inside it; the trigger and the remove button ask for it.
+                'inline-flex items-center has-[button:focus-visible]:!ring-modo-focus-ring',
                 locked ? 'cursor-default' : 'cursor-pointer',
                 sizeClasses.control,
                 triggerClassName,

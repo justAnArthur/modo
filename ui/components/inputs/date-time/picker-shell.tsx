@@ -553,7 +553,8 @@ interface PickerInputProps extends Omit<InputProps, 'value' | 'defaultValue' | '
  * A header input: shows the formatted value, selects it all on focus, and
  * commits what is typed as soon as it reads as a value (marking it invalid
  * until then). Leaving it restores the formatted value. Hover fills it
- * without the field's hairline; focus draws the focus ring.
+ * without the field's hairline; focus draws the focus ring,
+ * and an unreadable entry the destructive line inside it.
  */
 const PickerInput = forwardRef<HTMLInputElement, PickerInputProps>(
   ({ formatted, onText, onClear, onEnter, onFocus, onBlur, onKeyDown, className, ...props }, ref) => {
@@ -563,8 +564,14 @@ const PickerInput = forwardRef<HTMLInputElement, PickerInputProps>(
       <Input
         ref={ref}
         {...props}
-        // The panel already frames the header: no hairline, only the focus ring.
-        className={cn('hover:ring-transparent focus-within:ring-transparent data-[active]:ring-transparent', className)}
+        className={cn(
+          // The panel already frames the header: no hairline, only the focus ring.
+          'hover:ring-transparent focus-within:ring-transparent data-[active]:ring-transparent',
+          // Invalid only while it has focus, whose ring covers the destructive one: a line
+          // inside it, at full strength, since half gets lost beside the ring.
+          invalid && 'inset-ring-1 inset-ring-modo-destructive',
+          className,
+        )}
         value={draft ?? formatted}
         invalid={invalid}
         onValueChange={text => {

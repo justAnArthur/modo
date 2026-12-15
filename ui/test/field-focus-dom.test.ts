@@ -13,6 +13,8 @@ const CONTROLS = [
   'Number',
   'Select',
   'Invalid select',
+  'Color',
+  'Invalid color',
 ] as const
 const PLACES = ['bg-modo-background', 'bg-modo-card']
 const SCHEMES = ['light', 'dark']
@@ -103,4 +105,27 @@ describe('a focused field', () => {
       }),
     TEST_TIMEOUT,
   )
+
+  // The entry is put back on blur, so its error shows while it has focus or never.
+  for (const picker of ['Date', 'Range', 'Time', 'Duration', 'Month'])
+    test(
+      `keeps an unreadable entry in ${picker}'s panel marked beside the ring`,
+      () =>
+        withPage(true, async page => {
+          const ring = await buttonRing(page)
+          const [invalid = ''] = await shadows(control(page, 'bg-modo-card', 'Invalid'), 'box')
+          await control(page, 'Pickers', picker).click()
+          const entry = page.getByRole('dialog').getByRole('textbox').first()
+          await entry.click()
+          await page.waitForTimeout(50)
+          expect(await shadows(entry, 'box')).toEqual(ring)
+
+          await entry.fill('zzz')
+          await page.waitForTimeout(50)
+          expect(await entry.getAttribute('aria-invalid')).toBe('true')
+          // the invalid ring's hue at full strength, 1px inside the focus ring
+          expect(await shadows(entry, 'box')).toEqual([`${invalid.replace(' / 0.5)', ')')} inset`, ...ring])
+        }),
+      TEST_TIMEOUT,
+    )
 })
