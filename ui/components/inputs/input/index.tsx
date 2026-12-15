@@ -98,8 +98,8 @@ interface InputProps
  * Text input with a fluid hover ring.
  *
  * At rest the field is bare text on the page. Hover lifts it onto a muted
- * ground with a hairline ring, focus onto the card ground, and its leading
- * icon thickens. `invalid` turns it destructive. It is uncontrolled with
+ * ground with a hairline ring, focus onto the card ground with the focus
+ * ring, and its leading icon thickens. `invalid` turns it destructive, focused or not. It is uncontrolled with
  * `defaultValue`, or controlled with `value` + `onValueChange`, and fills the width
  * of its container. Pair it with a `Label` through `htmlFor` / `id`.
  *

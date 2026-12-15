@@ -51,7 +51,6 @@ const SidebarInput = forwardRef<HTMLInputElement, SidebarInputProps>(({ classNam
       className={cn(
         fieldVariants(),
         'w-full px-3 text-modo-foreground placeholder:text-modo-muted-foreground outline-none',
-        'focus-visible:ring-modo-focus-ring',
         size.variant === 'compact' ? 'h-7' : 'h-8',
         size.text,
         shape.input,

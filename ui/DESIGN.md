@@ -582,10 +582,13 @@ shared systems above (look and motion). Ready-made patterns to reach for before 
   substrate, framed ones sharing one frame; the split button attaches a chevron segment that opens
   a menu.
 - **Inputs** — transparent and ringless at rest, a `bg-modo-muted/50` wash plus a `ring-modo-border` ring on
-  hover, `bg-modo-card` plus the ring on focus; the label sits above in muted body text. Errors: destructive caption at
-  `weight-modo-medium`, a `destructive-light` wash. A text field signals focus by its fill alone; a button
-  field (Select's trigger, the date and time pickers, ColorPicker.Popover's trigger) takes the same
-  fill and also the brand ring on `:focus-visible`, since a keyboard user has no caret to follow.
+  hover, `bg-modo-card` plus the brand ring on focus; the label sits above in muted body text. Errors: destructive caption at
+  `weight-modo-medium`, a `destructive-light` wash. Every field, text or button (Select's
+  trigger, the date and time pickers, ColorPicker.Popover's trigger), takes the fill and the 1px brand
+  ring on `:focus-visible`: on a card the fill is the ground it sits on, and a caret alone is easy to
+  miss. Errors stay red: a focused invalid field never takes the brand ring, its destructive ring goes
+  from half to full strength and 2px, the second line inward so nothing moves. Browsers match `:focus-visible` on a text field however it got
+  focus, so a press rings it as well; a button field rings for the keyboard only.
   A read-only field shows the ring when lit or focused but never lifts its fill. Icon buttons inside a
   field (a clear, a reveal, NumberInput's stepper pair) sit 4px inside the ring as field actions.
 - **Forms** — `Field` stacks label, control, description and error on the field's text inset, and its

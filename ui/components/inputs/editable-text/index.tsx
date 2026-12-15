@@ -43,9 +43,8 @@ interface EditableTextProps {
  * commits, Escape puts the old text back. The text and the input share one
  * box on the field ladder, invisible at rest and lit on hover, so editing
  * never moves anything around it. At rest it reads as plain text; while
- * editing the box takes the focused field's fill, with no ring (a text field
- * signals focus by its fill), and the focus ring shows only when the text or
- * the pencil is reached by keyboard. Works controlled (`value` +
+ * editing the box takes the focused field's fill and ring, which also
+ * shows when the text or the pencil is reached by keyboard. Works controlled (`value` +
  * `onValueChange`) or uncontrolled (`defaultValue`).
  *
  * @example {@include ./examples.mdx}
@@ -106,9 +105,7 @@ function EditableText({
       {...field.props}
       className={cn(
         field.props.className,
-        // The ring marks keyboard focus on the text or the pencil; the input, a text
-        // field, signals focus by its fill alone.
-        'inline-flex max-w-full min-w-0 items-center has-[button:focus-visible]:!ring-modo-focus-ring',
+        'inline-flex max-w-full min-w-0 items-center',
         size.control,
         size.gap,
         className,
@@ -140,6 +137,7 @@ function EditableText({
           <button
             ref={textRef}
             type="button"
+            data-field-control=""
             disabled={field.disabled}
             onDoubleClick={start}
             onKeyDown={onTextKey}
@@ -156,6 +154,7 @@ function EditableText({
       {editButton && (
         <button
           type="button"
+          data-field-control=""
           aria-label={label}
           tabIndex={editing ? -1 : undefined}
           disabled={field.disabled}

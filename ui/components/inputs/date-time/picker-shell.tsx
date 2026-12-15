@@ -275,8 +275,7 @@ const PickerField = forwardRef<HTMLButtonElement, PickerFieldProps>(
         aria-invalid={box.invalid || undefined}
         className={cn(
           box.props.className,
-          // A button field has no caret: keyboard focus rings it.
-          'flex w-full min-w-0 items-center text-left cursor-pointer outline-none focus-visible:ring-modo-focus-ring',
+          'flex w-full min-w-0 items-center text-left cursor-pointer outline-none',
           box.size.gap,
           box.size.control,
           className,
@@ -553,8 +552,8 @@ interface PickerInputProps extends Omit<InputProps, 'value' | 'defaultValue' | '
 /**
  * A header input: shows the formatted value, selects it all on focus, and
  * commits what is typed as soon as it reads as a value (marking it invalid
- * until then). Leaving it restores the formatted value. Hover and focus fill
- * it without the field ring.
+ * until then). Leaving it restores the formatted value. Hover fills it
+ * without the field's hairline; focus draws the field's ring.
  */
 const PickerInput = forwardRef<HTMLInputElement, PickerInputProps>(
   ({ formatted, onText, onClear, onEnter, onFocus, onBlur, onKeyDown, className, ...props }, ref) => {
@@ -564,7 +563,7 @@ const PickerInput = forwardRef<HTMLInputElement, PickerInputProps>(
       <Input
         ref={ref}
         {...props}
-        // The panel already frames the header: hover and focus change the fill only.
+        // The panel already frames the header: no hairline, only the focused field's ring.
         className={cn('hover:ring-transparent focus-within:ring-transparent data-[active]:ring-transparent', className)}
         value={draft ?? formatted}
         invalid={invalid}

@@ -106,14 +106,14 @@ export const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverP
               {...box.props}
               className={cn(
                 box.props.className,
-                // A button field has no caret: keyboard focus rings it.
-                'inline-flex items-center [&:has(:focus-visible)]:!ring-modo-focus-ring',
+                'inline-flex items-center',
                 locked ? 'cursor-default' : 'cursor-pointer',
                 sizeClasses.control,
                 triggerClassName,
               )}
             >
               <Popover.Trigger
+                data-field-control=""
                 id={id}
                 aria-label={ariaLabel}
                 aria-labelledby={ariaLabelledBy}
@@ -137,6 +137,7 @@ export const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverP
               {triggerShowRemove && !locked && (
                 <button
                   type="button"
+                  data-field-control=""
                   aria-label={removeLabel}
                   onClick={onTriggerRemove}
                   className="ml-1 flex items-center bg-transparent text-modo-muted-foreground hover:text-modo-foreground outline-none cursor-pointer"

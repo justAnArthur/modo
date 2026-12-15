@@ -57,7 +57,7 @@ const PADDING_Y: Record<SizeVariant, string> = {
  *
  * It sits on the same ground as Input: bare text at rest (or framed, with
  * `variant="bordered"`), a muted fill with a hairline ring on hover, the
- * card ground on focus, a destructive ring when `invalid`. The box starts at `minRows`, grows line by line as text wraps,
+ * card ground and the focus ring on focus, a destructive ring when `invalid`. The box starts at `minRows`, grows line by line as text wraps,
  * and scrolls once it reaches `maxRows`. One row lines up with an Input of
  * the same size, so the two stack in a form without a seam. It is
  * uncontrolled with `defaultValue`, or controlled with `value` + `onValueChange`,

@@ -225,7 +225,7 @@ const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
           ...field.props,
           className: cn(
             field.props.className,
-            'flex items-center justify-between cursor-pointer outline-none focus-visible:ring-modo-focus-ring',
+            'flex items-center justify-between cursor-pointer outline-none',
             sizeClasses.control,
             sizeClasses.text,
             sizeClasses.gap,
