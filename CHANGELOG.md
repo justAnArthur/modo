@@ -6,8 +6,8 @@ The packages are released from this repo by conventional commits (see [CONTRIBUT
 
 ### @justanarthur/modo-ui 5.2.2
 
-- Every focused field on the field ladder draws the 1px focus ring (`--modo-ui-focus-ring`), like the other controls. Text fields (`Input`, `Textarea`, `NumberInput`, `Combobox`, the editable pickers and the pickers' header inputs, `EditableText` while editing) answered focus by the card fill alone, which is invisible on a card: a `bordered` one changed nothing but the caret. The ring also outranks the destructive ring, so an invalid field, `Select` and the pickers' buttons included, shows focus too. Rest and hover are unchanged. Browsers match `:focus-visible` on a text field however it got focus, so a press, or focus set by code, rings it as well. `Search` has a box of its own and is unchanged.
-- A picker panel's header input keeps an unreadable entry marked: a destructive line inside the focus ring.
+- Every focused field on the field ladder draws the 1px focus ring (`--modo-ui-focus-ring`), like the other controls. Text fields (`Input`, `Textarea`, `NumberInput`, `Combobox`, the editable pickers and the pickers' header inputs, `EditableText` while editing) answered focus by the card fill alone, which is invisible on a card: a `bordered` one changed nothing but the caret. A focused invalid field stays destructive: its ring goes from half to full strength and gains a second 1px line inward, so it shows focus too, `Select`, `ColorPicker.Popover` and the pickers' buttons and header inputs included. Rest and hover are unchanged. Browsers match `:focus-visible` on a text field however it got focus, so a press, or focus set by code, rings it as well. `Search` has a box of its own and is unchanged.
+- A button that is a field's own control, inside a box from `useFieldBox`, takes `data-field-control` to ring the box; any other action inside draws its own ring.
 - A `className` on a field (`focus-within:ring-transparent`, with `!` too) no longer overrides the ring of a focused one. Theme it with `--modo-ui-focus-ring`.
 
 ## Unreleased — modo-ui 5.2.0

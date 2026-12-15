@@ -13,7 +13,7 @@ import type { SizeVariant } from './size-scale'
  * The ringed box of a text field. It steps from rest to a muted fill when lit
  * (hovered, or `data-active` from a group's fluid hover) to the card fill
  * and the focus ring when focused. `data-invalid` keeps a destructive ring
- * until focused and tints the lit fill; `data-disabled` frames and dims it;
+ * in every state, thicker and stronger when focused, and tints the lit fill; `data-disabled` frames and dims it;
  * `data-readonly` shows the ring when lit or focused but never lifts the fill. Put it on the
  * element around the control and stamp the data attributes; Base UI parts
  * stamp `data-invalid` / `data-disabled` themselves.
@@ -26,11 +26,14 @@ export const fieldVariants = cva(
     // states that must win (focus fill, invalid ring) win on importance.
     'focus-within:!bg-modo-card focus-within:ring-modo-border',
     'data-[invalid]:!ring-modo-destructive/50 data-[invalid]:hover:bg-modo-destructive-light/60 data-[invalid]:data-[active]:bg-modo-destructive-light/60',
-    // The keyboard ring, on the text control inside or on the box when it is the
-    // control: the fill is no signal on a card. `:is()` takes its strongest
-    // argument's specificity, so the ring outranks an invalid field's. An action
-    // inside the box has its own ring.
-    '[&:is(:focus-visible,:has(:is(input,textarea):focus-visible))]:!ring-modo-focus-ring',
+    // Focus, on the field's control: the box itself, the input or textarea inside
+    // it, or a button marked `data-field-control` (any other action inside has its
+    // own ring). The fill is no signal on a card, so the box takes the focus ring.
+    // An invalid one stays destructive: full strength, and a second line inward
+    // whose pixels change by 3:1. Each selector outranks the one before it by an
+    // attribute, so neither depends on the order the CSS engine writes them in.
+    '[&:is(:focus-visible,:has(:is(input,textarea,[data-field-control]):focus-visible))]:!ring-modo-focus-ring',
+    '[&[data-invalid]:is(:focus-visible,:has(:is(input,textarea,[data-field-control]):focus-visible))]:!ring-modo-destructive [&[data-invalid]:is(:focus-visible,:has(:is(input,textarea,[data-field-control]):focus-visible))]:inset-ring-1 [&[data-invalid]:is(:focus-visible,:has(:is(input,textarea,[data-field-control]):focus-visible))]:inset-ring-modo-destructive',
     'data-[disabled]:ring-modo-border data-[disabled]:opacity-50 data-[disabled]:pointer-events-none',
     // The attribute selector outranks the focus fill's at equal importance.
     'data-[readonly]:cursor-default data-[readonly]:hover:!bg-transparent data-[readonly]:data-[active]:!bg-transparent data-[readonly]:focus-within:!bg-transparent',

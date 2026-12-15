@@ -74,8 +74,8 @@ is specific to this package.
 - **Sizes on the ladder.** `size` is `SizeVariant` (`default` | `compact`; Button adds `icon` /
   `icon-compact`). `icon-sm` exists only for modo's shell contract.
 - **Popups behave alike** (DESIGN.md › Components): lists open 6px below their trigger
-  (`sideOffset` 6); every field on the ladder, text or button, rings on `:focus-visible`
-  (`fieldVariants` draws it); Select keeps a keyboard
+  (`sideOffset` 6); every field on the ladder, text or button, rings on `:focus-visible`, an
+  invalid one in a stronger destructive ring (`fieldVariants` draws both); Select keeps a keyboard
   focus ring in its list, Combobox none (its input keeps focus); only Dropdown focuses its first row
   on open; only Select holds a pick for its 300ms acknowledgment.
 - **Vendored files** open with a `/*!` provenance header (a legal comment, so the build keeps it in
