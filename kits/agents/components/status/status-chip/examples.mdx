@@ -1,0 +1,32 @@
+import StatusChip from './index'
+
+# States
+
+Each status in its hue.
+
+<div className="flex flex-wrap items-center gap-2">
+  <StatusChip status="working" />
+  <StatusChip status="waiting" />
+  <StatusChip status="done" />
+  <StatusChip status="failed" />
+</div>
+
+# In the product's words
+
+`label` keeps the hue and changes the word.
+
+<div className="flex flex-wrap items-center gap-2">
+  <StatusChip status="working" label="On shift" />
+  <StatusChip status="done" label="Done for today" />
+</div>
+
+# Compact
+
+The compact step for a dense row: still 13px.
+
+<div className="flex flex-wrap items-center gap-2">
+  <StatusChip status="working" size="compact" />
+  <StatusChip status="waiting" size="compact" />
+  <StatusChip status="done" size="compact" />
+  <StatusChip status="failed" size="compact" />
+</div>

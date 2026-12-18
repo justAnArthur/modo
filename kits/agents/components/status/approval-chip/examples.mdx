@@ -1,0 +1,21 @@
+import ApprovalChip from './index'
+import StatusChip from '../status-chip'
+
+# States
+
+<div className="flex flex-wrap items-center gap-2">
+  <ApprovalChip state="needed" />
+  <ApprovalChip state="approved" />
+  <ApprovalChip state="denied" />
+  <ApprovalChip state="auto" />
+</div>
+
+# Beside a status
+
+A call waiting on you, from an agent that is waiting too.
+
+<div className="flex flex-wrap items-center gap-2">
+  <span className="text-modo-body weight-modo-semibold text-modo-foreground">update_deal, 3 deals</span>
+  <ApprovalChip state="needed" />
+  <StatusChip status="waiting" />
+</div>

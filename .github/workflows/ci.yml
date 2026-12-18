@@ -36,6 +36,8 @@ jobs:
         run: .github/scripts/check-kit-pack.sh standards
       - name: music kit tarball contents
         run: .github/scripts/check-kit-pack.sh music
+      - name: agents kit tarball contents
+        run: .github/scripts/check-kit-pack.sh agents
 
   # pages.yml builds it on main; this catches a broken site before the merge.
   site:

@@ -1,0 +1,20 @@
+import OutputPlot from './index'
+import ToneField from '../../fields/tone-field'
+import { Face } from '../../../mock/face'
+
+# A question and its chart
+
+<ToneField tone="amber" className="w-full rounded-modo-3xl p-8">
+  <OutputPlot
+    label="Orders by weekday over the last 28 days; Tuesday is highest with 104"
+    question="Which day carries our week?"
+    answer={<><span className="weight-modo-semibold text-modo-tone-ink">Insights:</span> Tuesday, with 22% of the last 28 days' orders.</>}
+    avatar={<Face tone="amber" size={36} />}
+    bars={[{ label: 'Mon', value: 72 }, { label: 'Tue', value: 104 }, { label: 'Wed', value: 81 }, { label: 'Thu', value: 77 }, { label: 'Fri', value: 63 }, { label: 'Sat', value: 41 }, { label: 'Sun', value: 26 }]}
+    caption="Orders, last 28 days. Read-only SQL, attached to the answer."
+  />
+</ToneField>
+
+# No data
+
+<OutputPlot className="w-full max-w-md" label="No orders yet" bars={[]} />

@@ -210,6 +210,7 @@ Not part of the toolkit template: re-add this section after an `update` rewrites
 | `@justanarthur/modo-ui-notch` | `kits/notch/` | `notch`, `modo-ui-notch`, `justanarthur/modo-ui-notch`, `@justanarthur/modo-ui-notch` |
 | `@justanarthur/modo-ui-standards` | `kits/standards/` | `standards`, `modo-ui-standards`, `justanarthur/modo-ui-standards`, `@justanarthur/modo-ui-standards` |
 | `@justanarthur/modo-ui-music` | `kits/music/` | `music`, `modo-ui-music`, `justanarthur/modo-ui-music`, `@justanarthur/modo-ui-music` |
+| `@justanarthur/modo-ui-agents` | `kits/agents/` | `agents`, `modo-ui-agents`, `justanarthur/modo-ui-agents`, `@justanarthur/modo-ui-agents` |
 
 `demo` and the demo design systems are private: their scopes never bump anything. A kit under `kits/` is a published package of its own (public `publishConfig`, `modo-ui` as a peer); `publish-npm-on-tag` builds it with its `build` script and publishes it like `ui`.
 

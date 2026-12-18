@@ -1,0 +1,114 @@
+---
+title: Using it in an app
+description: Install the kit, load the theme after modo-ui, switch light and dark, stack your own layers, and come up from modo-ui 0.6.
+---
+
+## Install
+
+```sh
+bun add @justanarthur/modo-ui-agents @justanarthur/modo-ui react react-dom
+```
+
+`@justanarthur/modo-ui` (5.3 or later), `react` and `react-dom` are peers: the kit uses your copies, so the size, shape and surface contexts your app provides are the ones its components read. Avatars are yours too: every component takes the face as a slot (`avatar`, `faces`), so pass your just-ai-avatar figures, images or anything square.
+
+```tsx
+import { AgentBadge, CaseCard, ListingCard, StatusChip } from '@justanarthur/modo-ui-agents'
+import AgentBadge from '@justanarthur/modo-ui-agents/components/people/agent-badge'
+```
+
+## Styles: UnoCSS
+
+Add modo-ui's preset and scan modo-ui's and the kit's built components, then import modo-ui's base styles and the theme after the generated CSS:
+
+```ts
+// uno.config.ts
+import presetModoUi, { modoUiContent } from '@justanarthur/modo-ui/unocss'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { defineConfig, presetWind4 } from 'unocss'
+
+const kit = join(import.meta.dirname, 'node_modules/@justanarthur/modo-ui-agents/dist')
+const kitContent = () =>
+  readdirSync(kit, { recursive: true, encoding: 'utf8' })
+    .filter(file => file.endsWith('.js'))
+    .map(file => readFileSync(join(kit, file), 'utf8'))
+    .join('\n')
+
+export default defineConfig({
+  presets: [presetWind4({ dark: 'class' }), presetModoUi()],
+  content: { inline: [modoUiContent, kitContent] },
+})
+```
+
+```ts
+// main.tsx
+import 'virtual:uno.css'
+import '@justanarthur/modo-ui/base.css'
+import '@justanarthur/modo-ui-agents/theme.css'
+```
+
+## Styles: prebuilt
+
+Without UnoCSS or Tailwind, load modo-ui's stylesheet, the kit's utilities, then the theme:
+
+```ts
+import '@justanarthur/modo-ui/styles.css'
+import '@justanarthur/modo-ui-agents/styles.css'
+import '@justanarthur/modo-ui-agents/theme.css'
+```
+
+The theme only re-points modo-ui's `--modo-ui-*` tokens (and loads Instrument Serif for `font-modo-serif`). It is opt-in: without the import, the components draw in modo-ui's own neutral look.
+
+## Light, dark and dark sections
+
+The theme's light side is the stone ground, its dark side the forest. It follows the OS until `<html>` carries `light` or `dark`; set the class when the user pins one:
+
+```ts
+document.documentElement.classList.toggle('dark', dark)
+document.documentElement.classList.toggle('light', !dark)
+```
+
+A forest section in a light page is the same switch on a subtree: `DarkSection`, or any element with the `dark` class. Everything inside reads the dark side without a prop.
+
+## Layers
+
+Every overlay sits on modo-ui's stacking scale. Put your own on it too, and never write a z-index number:
+
+| Utility | Value | For |
+| --- | --- | --- |
+| `z-modo-raised` | 10 | a part lifted inside its own component |
+| `z-modo-sticky` | 20 | sticky headers, floating bars over their region |
+| `z-modo-panel` | 30 | docked panels and non-modal sheets |
+| `z-modo-overlay` | 50 | menus, popovers, selects, dialogs (the one opened last is on top) |
+| `z-modo-toast` | 60 | toasts |
+| `z-modo-tooltip` | 70 | tooltips |
+
+```tsx
+import { OverlayPlacement } from '@justanarthur/modo-ui'
+
+<div className="isolate">
+  <header className="sticky top-0 z-modo-sticky h-14">…</header>
+  <OverlayPlacement collisionPadding={{ top: 64 }}>
+    <main>…</main>
+  </OverlayPlacement>
+  <aside className="z-modo-panel">…</aside>
+</div>
+```
+
+- The app's root takes `isolate`, so nothing inside it (a canvas library's own z-indexes) rises over a menu or a dialog.
+- A floating bar spans its own region, never a docked panel beside it, so the panel's header (an agent's name) is never under it.
+- Menus opened from a corner open inward: `side="bottom"` and `align="end"` in the top right.
+- `OverlayPlacement` with the header's height keeps menus and popovers clear of a sticky header: they flip or shift instead of covering it.
+
+## Coming from modo-ui 0.6
+
+0.6 to 5.3 crosses five majors. In order:
+
+1. **Install** `@justanarthur/modo-ui@^5.3.0` and `motion@^15` (3.0 moved to motion 15; keep one copy).
+2. **1.0's renames.** `onChange` on Input, Textarea and Slider is `onValueChange` and gets the value; Tabs take `value` / `defaultValue` / `onValueChange` (`selectedIndex` and `onSelect` are gone, `TabsSubtle` is `Tabs variant="subtle"`); sizes are `default` / `compact` only (Button keeps `icon` / `icon-compact`); Dialog's `size` is `width`; Tooltip's `forceOpen` is `open`.
+3. **2.0's subpaths.** Items moved into group folders: `components/button` is `components/actions/button`, `primitives/surface` is `primitives/systems/surface` and so on (the barrel is unchanged). `InputMessage` and `ThinkingIndicator` left for `@justanarthur/modo-ui-ai`.
+4. **4.0's names.** Every token and utility is modo-ui's own: `bg-muted` → `bg-modo-muted`, `text-caption` → `text-modo-caption`, `var(--badge-blue)` → `var(--modo-ui-badge-blue)`. Run the codemod over your sources and review the diff: `bunx modo-ui-codemod-v4 app`. Or keep the old names for now with `presetModoUi({ compat: true })` and `@justanarthur/modo-ui/compat.css`.
+5. **5.0's weights.** `weight-modo-*` sets `font-weight` too: a stylesheet that read `var(--modo-ui-weight-*)` into its own `font-variation-settings` adds `font-weight: var(--modo-ui-font-weight-*)`, and a weight transition lists `font-weight`.
+6. **Then the theme and the layers**: import `theme.css`, replace hand-set z-indexes with the `z-modo-*` layers, put `isolate` on the root, and drop any text under 13px (the theme's smallest role is 13px).
+
+modo-ui's [Upgrading to 3.0, 4.0 and 5.0](https://justanarthur.github.io/modo/ui/guides/upgrading-to-4) guides hold each step in full.

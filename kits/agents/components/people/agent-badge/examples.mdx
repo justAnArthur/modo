@@ -1,0 +1,28 @@
+import AgentBadge from './index'
+import { Face } from '../../../mock/face'
+
+# A team's badges
+
+One per agent, each in its team's hue.
+
+<div className="flex flex-wrap items-start gap-4">
+  <AgentBadge avatar={<Face tone="emerald" size={72} />} name="Growth lead" job="Runs the growth plan" team="Growth" tone="emerald" status="working" statusLabel="On shift" week="Shipped the pricing page rewrite" number="AC-0140" />
+  <AgentBadge avatar={<Face tone="teal" size={72} />} name="Support agent" job="Answers in the client's chat" team="Support" tone="teal" status="waiting" week="41 of 44 tickets solved" number="AC-0149" />
+  <AgentBadge avatar={<Face tone="amber" size={72} />} name="Insights" job="Reads the numbers" team="Data" tone="amber" status="done" statusLabel="Done for today" week="Tuesday carries the week" number="AC-0158" />
+</div>
+
+# Pressable
+
+With `onSelect` the badge is one button: hover it or Tab to it.
+
+<AgentBadge onSelect={() => {}} avatar={<Face tone="lime" size={72} />} name="Foreman" job="Turns issues into pull requests" team="Engineering ops" tone="lime" status="working" week="#482 waits for your merge" />
+
+# No avatar, failed
+
+Without an avatar the badge shows initials. A failed agent says so in red.
+
+<AgentBadge name="Bookkeeper" job="Reconciles the month" team="Finance" tone="green" status="failed" week="Could not reach the bank feed" />
+
+# Loading
+
+<AgentBadge.Skeleton />

@@ -1,0 +1,39 @@
+import IntegrationSettings from './index'
+import IntegrationField from '../../components/integrations/integration-field'
+import { Face } from '../../mock/face'
+import { CONNECTION, SHELVES } from '../../mock/data'
+import { Ticket } from 'lucide-react'
+
+# Settings
+
+Change a choice: its hint follows, and the whole settings come back through `onValueChange`.
+
+<IntegrationSettings
+  className="w-full max-w-xl"
+  name="Help desk"
+  kind="Help desk, an MCP server"
+  logo={<Ticket size={48} strokeWidth={1.5} />}
+  defaultValue={{ signIn: 'each', approval: 'writes', tools: { mode: 'allow', names: ['search', 'get', 'update'] } }}
+  agents={[
+    { id: 'support', name: 'Support agent', job: 'Answers and tags tickets', avatar: <Face tone="teal" size={36} /> },
+    { id: 'triage', name: 'Triage', job: 'Routes the hard ones to you', avatar: <Face tone="cyan" size={36} /> },
+  ]}
+  file={{ path: 'agent/connections/help-desk.ts', source: CONNECTION }}
+/>
+
+# Beside the field
+
+The panel shows the tool the field has picked.
+
+<div className="grid w-full gap-8 xl:grid-cols-2">
+  <IntegrationSettings name="Help desk" kind="Help desk, an MCP server" logo={<Ticket size={48} strokeWidth={1.5} />} agents={[]} />
+  <IntegrationField shelves={SHELVES} columns={2} defaultValue="desk" />
+</div>
+
+# Read only, loading and error
+
+<div className="grid w-full max-w-xl gap-6">
+  <IntegrationSettings readOnly name="Mail" defaultValue={{ signIn: 'shared', approval: 'always', tools: { mode: 'block', names: ['delete'] } }} />
+  <IntegrationSettings loading name="Calendar" />
+  <IntegrationSettings name="Warehouse" error="The warehouse connection could not start: WAREHOUSE_URL is not set." />
+</div>

@@ -1,0 +1,6 @@
+/* ui's tokens, base styles and item CSS (the package build), the kit's theme over them, modo's contract on them,
+   then its docs chrome. */
+@import "@justanarthur/modo-ui/base.css";
+@import "./tokens/theme.css";
+@import "@justanarthur/modo-ui/docs/contract.css";
+@import "@justanarthur/modo-ui/docs/chrome.css";

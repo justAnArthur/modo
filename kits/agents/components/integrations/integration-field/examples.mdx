@@ -1,0 +1,14 @@
+import IntegrationField from './index'
+import { SHELVES } from '../../../mock/data'
+
+# The field
+
+Press a tool to pick it; one highlight glides along each shelf.
+
+<IntegrationField className="w-full" shelves={SHELVES} defaultValue="desk" />
+
+# Picking on hover
+
+`pickOnHover`: the pointer and the keyboard pick as they move, for a panel that follows.
+
+<IntegrationField className="w-full" columns={4} pickOnHover shelves={SHELVES} />

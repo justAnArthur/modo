@@ -1,0 +1,16 @@
+import OutputSheet from './index'
+import ToneField from '../../fields/tone-field'
+import { Face } from '../../../mock/face'
+
+# On its field
+
+<ToneField tone="amber" className="w-full rounded-modo-3xl p-8">
+  <OutputSheet agent={{ name: 'Market scout', avatar: <Face tone="amber" size={28} /> }} time="Mon 06:00" title="Competitors, week 47" lines={['Rival A: a new free tier, 3 seats', 'Rival B: dropped the annual discount', 'Worth a reply: our comparison page']} />
+</ToneField>
+
+# Writing and empty
+
+<div className="grid w-full gap-4 sm:grid-cols-2">
+  <OutputSheet loading agent={{ name: 'Market scout', avatar: <Face tone="amber" size={28} /> }} time="Mon 06:00" title="Competitors, week 48" lines={[]} />
+  <OutputSheet agent={{ name: 'Market scout', avatar: <Face tone="amber" size={28} /> }} time="Mon 06:00" title="Competitors, week 49" lines={[]} />
+</div>

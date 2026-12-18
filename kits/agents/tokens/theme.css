@@ -1,0 +1,95 @@
+/*
+ * The organic theme of just-agents: modo-ui's tokens re-pointed, nothing of its own.
+ * Light is a warm stone ground with ink text and white paper; dark is a deep forest, which
+ * is also every `.dark` section on a light page. Import it after modo-ui's stylesheet:
+ *
+ *   import '@justanarthur/modo-ui/base.css' (or styles.css)
+ *   import '@justanarthur/modo-ui-agents/theme.css'
+ *
+ * Unlayered, on the selectors modo-ui declares its tokens on, so it wins in any order.
+ * One type scale, nothing below 13px: every role and its compact step sit on
+ * 13 / 15 / 17 / 20 / 24 / 32, and the page roles grow from there.
+ */
+
+@import "@fontsource/instrument-serif/latin-400.css";
+
+:root,
+.light,
+.dark {
+  /* ── Ground, ink and paper ── */
+  --modo-ui-background: light-dark(oklch(0.972 0.007 95), oklch(0.255 0.042 163));
+  --modo-ui-foreground: light-dark(oklch(0.21 0.02 160), oklch(0.965 0.008 95));
+  --modo-ui-card: light-dark(oklch(0.994 0.003 95), oklch(0.29 0.045 163));
+  --modo-ui-card-foreground: var(--modo-ui-foreground);
+  --modo-ui-muted: light-dark(oklch(0.942 0.011 95), oklch(0.3 0.04 163));
+  --modo-ui-muted-foreground: light-dark(oklch(0.47 0.018 150), oklch(0.82 0.03 150));
+  /* The stone tray a card rests in; in dark the forest's floor. */
+  --modo-ui-sunken: light-dark(oklch(0.938 0.012 95), oklch(0.215 0.036 163));
+  --modo-ui-accent: light-dark(oklch(0.905 0.016 130), oklch(0.38 0.05 160));
+  --modo-ui-accent-foreground: var(--modo-ui-foreground);
+  --modo-ui-selected: light-dark(oklch(0.87 0.02 130), oklch(0.4 0.05 160));
+  --modo-ui-ring: light-dark(oklch(0.9 0.012 95), oklch(0.36 0.04 163));
+  --modo-ui-input: var(--modo-ui-ring);
+  --modo-ui-control-border: light-dark(oklch(0.62 0.02 150), oklch(0.6 0.03 150));
+
+  /* ── Forest and moss: the one chromatic accent, the switch's track and the focus ring ── */
+  --modo-ui-brand: light-dark(oklch(0.42 0.085 163), oklch(0.83 0.14 132));
+  --modo-ui-brand-hover: light-dark(oklch(0.38 0.085 163), oklch(0.78 0.14 132));
+  --modo-ui-focus-ring: var(--modo-ui-brand);
+
+  /* ── The surface ladder: the ground, then paper; in dark, forest steps ── */
+  --modo-ui-surface-1: var(--modo-ui-background);
+  --modo-ui-surface-2: light-dark(oklch(0.982 0.005 95), oklch(0.275 0.044 163));
+  --modo-ui-surface-3: var(--modo-ui-card);
+  --modo-ui-surface-4: light-dark(oklch(0.996 0.002 95), oklch(0.31 0.046 163));
+  --modo-ui-surface-5: light-dark(oklch(0.998 0.002 95), oklch(0.33 0.047 163));
+  --modo-ui-surface-6: light-dark(oklch(1 0 0), oklch(0.35 0.048 163));
+  --modo-ui-surface-7: light-dark(oklch(1 0 0), oklch(0.37 0.049 163));
+  --modo-ui-surface-8: light-dark(oklch(1 0 0), oklch(0.39 0.05 163));
+  /* Drops tinted toward the forest instead of grey. */
+  --modo-ui-shadow-color: rgb(24 44 30 / 0.08);
+}
+
+:root {
+  /* ── Type: one scale, nothing under 13px ── */
+  --modo-ui-font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --modo-ui-text-display: 32px;
+  --modo-ui-text-title: 20px;
+  --modo-ui-text-subtitle: 17px;
+  --modo-ui-text-body: 15px;
+  --modo-ui-text-caption: 13px;
+  --modo-ui-text-micro: 13px;
+  --modo-ui-leading-display: 38px;
+  --modo-ui-leading-title: 26px;
+  --modo-ui-leading-subtitle: 24px;
+  --modo-ui-leading-body: 20px;
+  --modo-ui-leading-caption: 18px;
+  --modo-ui-leading-micro: 18px;
+  --modo-ui-text-display-compact: 24px;
+  --modo-ui-text-title-compact: 17px;
+  --modo-ui-text-subtitle-compact: 15px;
+  --modo-ui-text-body-compact: 13px;
+  --modo-ui-text-caption-compact: 13px;
+  --modo-ui-text-micro-compact: 13px;
+  --modo-ui-text-lead: clamp(18px, 1.6vw, 24px);
+  --modo-ui-leading-lead: 1.4;
+  --modo-ui-tracking-lead: -0.01em;
+  --modo-ui-text-headline: clamp(36px, 5vw, 72px);
+  --modo-ui-leading-headline: 0.98;
+  --modo-ui-tracking-headline: -0.04em;
+  --modo-ui-text-hero: clamp(52px, 8vw, 124px);
+  --modo-ui-leading-hero: 0.94;
+  --modo-ui-tracking-hero: -0.045em;
+  --modo-ui-font-weight-semibold: 600;
+
+  /* ── Corners: rounder than modo's, a 12px knob (10px items, 14px popups, up to 29px cards) ── */
+  --modo-ui-radius: 12px;
+
+  /* ── Status: running reads teal, an earth hue, instead of blue ── */
+  --modo-ui-status-info: var(--modo-ui-badge-teal);
+
+  /* ── Tone: a team's field is a full wash of its hue ── */
+  --modo-ui-tone: var(--modo-ui-badge-emerald);
+  --modo-ui-tone-field: 42%;
+  --modo-ui-tone-ink: 56%;
+}
