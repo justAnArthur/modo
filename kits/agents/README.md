@@ -35,6 +35,7 @@ theme. The theme is opt-in: it only re-points modo-ui's `--modo-ui-*` tokens.
 | `StatusChip`, `ApprovalChip` | An agent's status (working, waiting, done, failed); where a call that needs a yes stands. |
 | `ToneField` | A team's colour as a whole field: `field`, `wash` or `soft`. |
 | `CaseCard`, `CaseStack` | A use case on its team's field with the work beside it; a stack of them that slide over each other. |
+| `PartCard` | A part of the catalogue: its mark and name, where it comes from, what it adds and its path; `.Grid`, `.Skeleton`. |
 | `ListingCard` | A catalogue listing, a team or one agent, featured or not; `.Grid`, `.Create`, `.Skeleton`. |
 | `FilterChips` | One choice among filters, toggle buttons with a hue dot and a count. |
 | `IntegrationField` | Every tool by shelf, one ink until picked. |
@@ -43,6 +44,8 @@ theme. The theme is opt-in: it only re-points modo-ui's `--modo-ui-*` tokens.
 | `DarkSection` | A forest section in a light page. |
 | `StackDiagram` | A system as its layers, top to bottom. |
 | `TONE_CLASS` | A team hue's tone-scope class. |
+| `TONE_HUE` | A team hue's OKLCH angle, for a glow avatar. |
+| `AgentFace`, `agentFaceSvg` | An agent's still glow face, from `./components/people/agent-face` (needs `@justanarthur/just-ai-avatar`). |
 
 ## Rules
 

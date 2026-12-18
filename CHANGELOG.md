@@ -9,6 +9,15 @@ The packages are released from this repo by conventional commits (see [CONTRIBUT
 - The modo-ui peer accepts 5.x as well as 4.x: ai and standards `^4.3.0 || ^5.0.0`, notch and music `^4.0.0 || ^5.0.0`. They build against modo-ui 5.3 and use none of the weight utilities 5.0 changed, so an app on modo-ui 5 (for example with modo-ui-agents) installs them without an unmet peer. The rebuilt `styles.css` carries 5.x's weight rule.
 - standards peers modo-ui-ai `^0.10.1` (was `^0.9.0`) and music peers modo-ui-notch `^0.12.1` (was `^0.11.0`), the first releases of each that accept modo-ui 5.
 
+## Unreleased — modo-ui-agents 0.3.0
+
+### @justanarthur/modo-ui-agents 0.3.0
+
+- `PartCard` (`.Grid`, `.Skeleton`): a part of the catalogue an agent is assembled from (a channel, a connection, a tool, a memory, a schedule, an extension), with its mark beside its name, its origin (`built-in`, `registry` or `extension`, a word with a dot in its kind of work's hue; `labels` renames them) and its path in mono. A part has no face, so it is not a `ListingCard`, and it reads as a row of facts, not a tile with an icon on top. With `href` a link, with `onSelect` a button.
+- `TONE_HUE`: each team hue's OKLCH angle, the one its badge colour sits on, which a glow avatar takes as its own.
+- `AgentFace` and `agentFaceSvg` (`./components/people/agent-face`): an agent's still glow face on its team's hue, as an image or as SVG text for a build step. Only this path imports `@justanarthur/just-ai-avatar`, which stays an optional peer; the root entry never does. The docs' faces are now this component.
+- The kit has tests (`bun run test`): the hues match ui's badge tokens, the face's peer stays off the root entry, and `PartCard`'s origins, paths and press modes.
+
 ## Unreleased — modo-ui-agents 0.1.0
 
 ### @justanarthur/modo-ui-agents 0.1.0
