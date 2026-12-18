@@ -260,7 +260,7 @@ const AgentBadge = Object.assign(
         {footer && (
           <span
             data-controls
-            className="relative z-modo-raised flex flex-col gap-2 px-3.5 pt-2 pb-2.5 [&_:is(a,button,input,select,textarea,[role=button])]:pointer-events-auto"
+            className="relative z-modo-raised flex flex-col gap-2 px-3.5 pt-2 pb-2.5 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_input]:pointer-events-auto"
           >
             {footer}
           </span>
