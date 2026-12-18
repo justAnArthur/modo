@@ -258,7 +258,10 @@ const AgentBadge = Object.assign(
           <span className={cn('text-modo-caption text-modo-foreground', compact && 'min-w-0 truncate')}>{week}</span>
         </span>
         {footer && (
-          <span data-controls className="relative z-modo-raised flex flex-col gap-2 px-3.5 pt-2 pb-2.5">
+          <span
+            data-controls
+            className="relative z-modo-raised flex flex-col gap-2 px-3.5 pt-2 pb-2.5 [&_:is(a,button,input,select,textarea,[role=button])]:pointer-events-auto"
+          >
             {footer}
           </span>
         )}
@@ -293,13 +296,14 @@ const AgentBadge = Object.assign(
         </button>
       )
     // the press covers the card under its own controls, so a menu in `actions` or a button in
-    // `footer` is never a button inside a button; the rest lets a pointer through to the press
+    // `footer` is never a button inside a button; all but their own controls let a pointer
+    // through to the press
     return (
       <article
         aria-labelledby={`${id}-name ${id}-job`}
         className={cn(
           frame,
-          '[&>:not(button,[data-controls])]:pointer-events-none transition-[box-shadow] duration-modo-moderate has-[>button:hover]:shadow-modo-surface-7 has-[>button:focus-visible]:ring-1 has-[>button:focus-visible]:ring-modo-focus-ring',
+          '[&>:not(button)]:pointer-events-none transition-[box-shadow] duration-modo-moderate has-[>button:hover]:shadow-modo-surface-7 has-[>button:focus-visible]:ring-1 has-[>button:focus-visible]:ring-modo-focus-ring',
         )}
       >
         <button
