@@ -40,7 +40,7 @@ interface AgentBadgeProps {
   org: string
   /** The staff number printed beside it, such as AC-0140. */
   number?: string
-  /** What the card hangs from: a punched `slot` in its header, the slot with the lanyard's `clip` in it, or `none` for a card that lies flat. Defaults to `"slot"`. */
+  /** What the card hangs from: a punched `slot` in its header, the slot with the lanyard's `clip` in it, or `none` for a card that lies flat. Defaults to `"slot"`, and to `"none"` for a compact card. */
   lanyard?: Lanyard
   /** Called when the badge is pressed: open the agent. Without it the badge is not a button. */
   onSelect?: () => void
@@ -151,7 +151,7 @@ const AgentBadge = Object.assign(
     weekLabel = 'This week',
     org,
     number,
-    lanyard = 'slot',
+    lanyard,
     onSelect,
     actions,
     footer,
@@ -161,6 +161,12 @@ const AgentBadge = Object.assign(
   }: AgentBadgeProps) {
     const id = useId()
     const compact = size === 'compact'
+    // a compact header is too short for the slot over its text: a compact card lies flat unless told
+    const hanger = lanyard ?? (compact ? 'none' : 'slot')
+    // with its own controls on it, the press goes under them; the press then names the card, and
+    // what it names is hidden from a screen reader once, not read again after it
+    const overlay = Boolean(onSelect && (actions || footer))
+    const named = overlay || undefined
     const face = avatar ?? (
       <Avatar shape="square" className={compact ? 'size-10' : 'size-16'}>
         <Avatar.Fallback>{initials(name)}</Avatar.Fallback>
@@ -168,9 +174,10 @@ const AgentBadge = Object.assign(
     )
     const photo = (
       <span
+        aria-hidden={named}
         className={cn(
-          'grid shrink-0 place-items-center overflow-hidden rounded-modo-xl bg-modo-tone-wash',
-          compact ? 'size-12' : 'mx-3.5 mt-3.5 mb-2.5 size-24',
+          'grid place-items-center overflow-hidden rounded-modo-xl bg-modo-tone-wash',
+          compact ? 'size-12 shrink-0' : 'mx-3.5 mt-3.5 mb-2.5 size-24',
         )}
       >
         {face}
@@ -180,12 +187,14 @@ const AgentBadge = Object.assign(
       <>
         <span
           id={`${id}-name`}
+          aria-hidden={named}
           className={cn('text-modo-title weight-modo-bold text-modo-foreground', !compact && 'px-3.5')}
         >
           {name}
         </span>
         <span
           id={`${id}-job`}
+          aria-hidden={named}
           title={compact ? job : undefined}
           className={cn('mt-0.5 text-modo-caption text-modo-muted-foreground', compact ? 'truncate' : 'px-3.5')}
         >
@@ -195,19 +204,26 @@ const AgentBadge = Object.assign(
     )
     const body = (
       <>
-        <Hanger lanyard={lanyard} />
+        <Hanger lanyard={hanger} />
         <span
           className={cn(
             'flex items-end justify-between gap-2 rounded-t-modo-xl bg-modo-tone-field px-3.5 pb-2',
             compact ? 'h-10' : 'h-13',
           )}
         >
-          <span className="min-w-0 truncate text-modo-body weight-modo-semibold text-modo-foreground">
+          <span
+            aria-hidden={named}
+            className={cn('text-modo-body weight-modo-semibold text-modo-foreground', compact && 'min-w-0 truncate')}
+          >
             {subagentOf ? `Sub-agent of ${subagentOf}` : org}
           </span>
           <span className="flex shrink-0 items-center gap-1">
             {number && <span className="text-modo-caption tabular-nums text-modo-muted-foreground">{number}</span>}
-            {actions && <span className="relative z-modo-raised -my-1 -mr-1.5 flex items-center">{actions}</span>}
+            {actions && (
+              <span className="pointer-events-auto relative z-modo-raised -my-1 -mr-1.5 flex items-center">
+                {actions}
+              </span>
+            )}
           </span>
         </span>
         {compact ? (
@@ -223,6 +239,7 @@ const AgentBadge = Object.assign(
         )}
         <span
           id={`${id}-line`}
+          aria-hidden={named}
           className={cn('flex items-center justify-between gap-2 px-3.5', compact ? 'mt-2.5' : 'mt-2')}
         >
           <span className="min-w-0 truncate text-modo-caption weight-modo-semibold text-modo-tone-ink">{team}</span>
@@ -230,6 +247,7 @@ const AgentBadge = Object.assign(
         </span>
         <span
           id={`${id}-week`}
+          aria-hidden={named}
           className={cn(
             'mx-2 flex rounded-modo-md bg-modo-tone-soft px-2',
             compact ? 'mt-2.5 min-w-0 items-baseline gap-1.5 py-1.5' : 'mt-auto flex-col gap-0.5 pt-2.5 pb-2.5',
@@ -239,7 +257,11 @@ const AgentBadge = Object.assign(
           <span className="shrink-0 text-modo-caption text-modo-muted-foreground">{weekLabel}</span>
           <span className={cn('text-modo-caption text-modo-foreground', compact && 'min-w-0 truncate')}>{week}</span>
         </span>
-        {footer && <span className="relative z-modo-raised flex flex-col gap-2 px-3.5 pt-2 pb-2.5">{footer}</span>}
+        {footer && (
+          <span data-controls className="relative z-modo-raised flex flex-col gap-2 px-3.5 pt-2 pb-2.5">
+            {footer}
+          </span>
+        )}
       </>
     )
     const frame = cn(
@@ -255,13 +277,29 @@ const AgentBadge = Object.assign(
           {body}
         </article>
       )
+    if (!overlay)
+      return (
+        <button
+          type="button"
+          aria-labelledby={`${id}-name ${id}-job`}
+          aria-describedby={`${id}-line ${id}-week`}
+          onClick={onSelect}
+          className={cn(
+            frame,
+            'cursor-pointer outline-none transition-[box-shadow] duration-modo-moderate hover:shadow-modo-surface-7 focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
+          )}
+        >
+          {body}
+        </button>
+      )
     // the press covers the card under its own controls, so a menu in `actions` or a button in
-    // `footer` is never a button inside a button
+    // `footer` is never a button inside a button; the rest lets a pointer through to the press
     return (
       <article
+        aria-labelledby={`${id}-name ${id}-job`}
         className={cn(
           frame,
-          'transition-[box-shadow] duration-modo-moderate has-[>button:hover]:shadow-modo-surface-7 has-[>button:focus-visible]:ring-1 has-[>button:focus-visible]:ring-modo-focus-ring',
+          '[&>:not(button,[data-controls])]:pointer-events-none transition-[box-shadow] duration-modo-moderate has-[>button:hover]:shadow-modo-surface-7 has-[>button:focus-visible]:ring-1 has-[>button:focus-visible]:ring-modo-focus-ring',
         )}
       >
         <button

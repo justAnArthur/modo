@@ -28,12 +28,12 @@ With `onSelect` the card is one button: hover it, or Tab to it for the ring.
 
 # On a board
 
-`size="compact"` puts the face beside the name. `actions` holds a menu on the header and `footer` what the agent has; both stay their own controls on a pressable badge. `subagentOf` marks an agent that runs inside another.
+`size="compact"` puts the face beside the name. `actions` holds a menu on the header and `footer` what the agent has; both stay their own controls on a pressable badge. `subagentOf` marks an agent that runs inside another. A compact card lies flat unless `lanyard` says otherwise.
 
 <div className="flex flex-wrap items-start gap-6">
-  <AgentBadge size="compact" lanyard="none" className="w-62" onSelect={() => {}} actions={<button type="button" aria-label="Actions for Growth lead" className="rounded-modo-sm px-1.5 text-modo-muted-foreground hover:text-modo-foreground">···</button>} footer={<span className="text-modo-caption text-modo-muted-foreground">Slack · GitHub · 3 skills</span>} avatar={<Face tone="emerald" seed="growth-lead" size={44} />} name="Growth lead" job="Plans, runs the backlog" team="Growth" tone="emerald" status="live" week="Posted Monday's standup" org="acme" />
-  <AgentBadge size="compact" lanyard="none" className="w-62" subagentOf="Growth lead" avatar={<Face tone="emerald" seed="scout" size={44} />} name="Scout" job="Finds three sources on a question" team="Growth" tone="emerald" status="deploying" week="No runs yet" org="acme" />
-  <AgentBadge size="compact" lanyard="none" className="w-62" avatar={<Face tone="gray" seed="draft" size={44} />} name="Bookkeeper" job="Reconciles the month" team="Not in a team" tone="gray" status="draft" week="Deploy it to start" org="acme" />
+  <AgentBadge size="compact" className="w-62" onSelect={() => {}} actions={<button type="button" aria-label="Actions for Growth lead" className="rounded-modo-sm px-1.5 text-modo-muted-foreground hover:text-modo-foreground">···</button>} footer={<span className="text-modo-caption text-modo-muted-foreground">Slack · GitHub · 3 skills</span>} avatar={<Face tone="emerald" seed="growth-lead" size={44} />} name="Growth lead" job="Plans, runs the backlog" team="Growth" tone="emerald" status="live" week="Posted Monday's standup" org="acme" />
+  <AgentBadge size="compact" className="w-62" subagentOf="Growth lead" avatar={<Face tone="emerald" seed="scout" size={44} />} name="Scout" job="Finds three sources on a question" team="Growth" tone="emerald" status="deploying" week="No runs yet" org="acme" />
+  <AgentBadge size="compact" className="w-62" avatar={<Face tone="gray" seed="draft" size={44} />} name="Bookkeeper" job="Reconciles the month" team="Not in a team" tone="gray" status="draft" week="Deploy it to start" org="acme" />
 </div>
 
 # No avatar, failed
