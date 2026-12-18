@@ -6,7 +6,7 @@ import { Ticket } from 'lucide-react'
 
 # Settings
 
-Change a choice: its hint follows, and the whole settings come back through `onValueChange`.
+Pick another option: its hint follows, and the whole settings come back through `onValueChange`.
 
 <IntegrationSettings
   className="w-full max-w-xl"
@@ -26,11 +26,13 @@ Change a choice: its hint follows, and the whole settings come back through `onV
 The panel shows the tool the field has picked.
 
 <div className="grid w-full gap-8 xl:grid-cols-2">
-  <IntegrationSettings name="Help desk" kind="Help desk, an MCP server" logo={<Ticket size={48} strokeWidth={1.5} />} agents={[]} />
+  <IntegrationSettings name="Help desk" kind="Help desk, an MCP server" logo={<Ticket size={48} strokeWidth={1.5} />} defaultValue={{ signIn: 'shared', approval: 'always', tools: { mode: 'allow', names: [] } }} agents={[]} />
   <IntegrationField shelves={SHELVES} columns={2} defaultValue="desk" />
 </div>
 
 # Read only, loading and error
+
+Without settings the panel never makes some up: it is loading them, or says why it could not read them.
 
 <div className="grid w-full max-w-xl gap-6">
   <IntegrationSettings readOnly name="Mail" defaultValue={{ signIn: 'shared', approval: 'always', tools: { mode: 'block', names: ['delete'] } }} />

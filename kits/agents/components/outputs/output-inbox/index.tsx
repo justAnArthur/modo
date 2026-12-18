@@ -45,8 +45,27 @@ interface OutputInboxProps {
   onSend?: () => void
   /** Called by Edit on the open draft; without it there is no Edit. */
   onEdit?: () => void
+  /** The words it writes. Defaults to English: "5 waiting to send", "Empty", "To:", Send and Edit. */
+  labels?: Partial<OutputInboxLabels>
   /** Classes for the whole. */
   className?: string
+}
+
+/** The words an inbox writes. */
+interface OutputInboxLabels {
+  waiting: (count: number) => string
+  empty: string
+  to: string
+  send: string
+  edit: string
+}
+
+const LABELS: OutputInboxLabels = {
+  waiting: count => `${count} waiting to send`,
+  empty: 'Empty',
+  to: 'To:',
+  send: 'Send',
+  edit: 'Edit',
 }
 
 /**
@@ -69,8 +88,10 @@ export default function OutputInbox({
   status,
   onSend,
   onEdit,
+  labels,
   className,
 }: OutputInboxProps) {
+  const words = { ...LABELS, ...labels }
   return (
     <div className={cn('relative', open && 'md:pb-16', className)}>
       <div
@@ -78,9 +99,7 @@ export default function OutputInbox({
       >
         <p className="m-0 flex gap-2 bg-modo-sunken px-5 py-3 text-modo-body">
           <span className="weight-modo-semibold">{folder}</span>
-          <span className="text-modo-muted-foreground">
-            {items.length ? `${items.length} waiting to send` : 'Empty'}
-          </span>
+          <span className="text-modo-muted-foreground">{items.length ? words.waiting(items.length) : words.empty}</span>
         </p>
         <ul className="m-0 list-none p-0">
           {items.map((item, index) => (
@@ -107,19 +126,21 @@ export default function OutputInbox({
             <span className="weight-modo-semibold text-modo-tone-ink">{agent}</span>
             {status && <span className="ml-auto">{status}</span>}
           </p>
-          <p className="m-0 text-modo-muted-foreground">To: {open.to}</p>
+          <p className="m-0 text-modo-muted-foreground">
+            {words.to} {open.to}
+          </p>
           <p className="m-0 weight-modo-semibold">{open.subject}</p>
           <p className="m-0">{open.body}</p>
           {(onSend || onEdit) && (
             <p className="m-0 flex gap-2">
               {onSend && (
                 <Button size="compact" onClick={onSend}>
-                  Send
+                  {words.send}
                 </Button>
               )}
               {onEdit && (
                 <Button size="compact" variant="secondary" onClick={onEdit}>
-                  Edit
+                  {words.edit}
                 </Button>
               )}
             </p>
@@ -130,5 +151,5 @@ export default function OutputInbox({
   )
 }
 
-export type { InboxDraft, InboxItem, OutputInboxProps }
+export type { InboxDraft, InboxItem, OutputInboxLabels, OutputInboxProps }
 export { OutputInbox }

@@ -87,7 +87,7 @@
     "build:docs": "modo build --out docs-dist",
     "dev": "modo dev",
     "check": "tsc --noEmit",
-    "check:dist": "bun scripts/check-dist.ts"
+    "check:dist": "bun ../../scripts/check-kit-dist.ts"
   },
   "dependencies": {
     "@fontsource/instrument-serif": "^5.3.0",
@@ -96,18 +96,26 @@
   "peerDependencies": {
     "@justanarthur/modo-ui": "^5.3.0",
     "react": ">=18",
-    "react-dom": ">=18"
+    "react-dom": ">=18",
+    "@justanarthur/just-ai-avatar": ">=0.6.0"
   },
   "devDependencies": {
+    "@justanarthur/just-ai-avatar": "0.6.0",
     "@justanarthur/modo": "workspace:*",
     "@justanarthur/modo-ui": "workspace:*",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "bunup": "^0.16.0",
+    "preact": "^11.1.1",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
     "typescript": "^5.4.0",
     "unocss": "66.10.5",
     "vite": "^8.3.8"
+  },
+  "peerDependenciesMeta": {
+    "@justanarthur/just-ai-avatar": {
+      "optional": true
+    }
   }
 }

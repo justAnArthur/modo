@@ -1,10 +1,10 @@
-import FilterTabs from './index'
+import FilterChips from './index'
 
 # Kinds of work
 
 A dot in each kind's hue and how many listings it holds.
 
-<FilterTabs
+<FilterChips
   label="Kind of work"
   options={[
     { value: 'all', label: 'All work', count: 50 },
@@ -20,7 +20,7 @@ A dot in each kind's hue and how many listings it holds.
 
 Without dots or counts: teams against single agents.
 
-<FilterTabs
+<FilterChips
   label="Kind"
   options={[
     { value: 'all', label: 'Teams and agents' },
@@ -31,7 +31,7 @@ Without dots or counts: teams against single agents.
 
 # Compact
 
-<FilterTabs
+<FilterChips
   size="compact"
   label="Status"
   defaultValue="waiting"

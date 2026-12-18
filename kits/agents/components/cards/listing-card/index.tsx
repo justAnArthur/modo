@@ -9,13 +9,9 @@ import type { ReactNode } from 'react'
 import { TONE_CLASS } from '../../../lib/tone'
 import type { Tone } from '../../../lib/types'
 
-interface ListingCardProps {
+interface ListingCardBase {
   /** The listing's name. */
   name: string
-  /** A ready team or one agent. */
-  kind: 'team' | 'agent'
-  /** For a team, its members' names, after "Team of N". */
-  members?: string[]
   /** What it ships, one sentence. */
   result: string
   /** The trade it is made for, such as "Sales, any business". */
@@ -32,8 +28,39 @@ interface ListingCardProps {
   href?: string
   /** Called when the card is pressed, when it is not a link. */
   onSelect?: () => void
+  /** The words for its kind. Defaults to "Team of 3: …" and "Single agent". */
+  labels?: Partial<ListingCardLabels>
   /** Classes for the card. */
   className?: string
+}
+
+/** A team, with its members, or one agent. */
+type ListingKind =
+  | {
+      /** A ready team. */
+      kind: 'team'
+      /** Its members' names, after "Team of N". */
+      members: string[]
+    }
+  | {
+      /** A single agent. */
+      kind: 'agent'
+      members?: never
+    }
+
+type ListingCardProps = ListingCardBase & ListingKind
+
+/** The words a listing writes for its kind. */
+interface ListingCardLabels {
+  /** A team's line, from its members. */
+  team: (members: string[]) => string
+  /** A single agent's line. */
+  agent: string
+}
+
+const LABELS: ListingCardLabels = {
+  team: members => `Team of ${members.length}: ${members.join(', ')}`,
+  agent: 'Single agent',
 }
 
 interface ListingCardCreateProps {
@@ -124,8 +151,6 @@ function ListingCardGrid({ children, className }: ListingCardGridProps) {
 const ListingCard = Object.assign(
   function ListingCard({
     name,
-    kind,
-    members,
     result,
     trade,
     faces,
@@ -134,10 +159,13 @@ const ListingCard = Object.assign(
     featured = false,
     href,
     onSelect,
+    labels,
     className,
+    ...listing
   }: ListingCardProps) {
-    const team = kind === 'team'
-    const label = team ? `Team of ${members?.length ?? 2}${members ? `: ${members.join(', ')}` : ''}` : 'Single agent'
+    const words = { ...LABELS, ...labels }
+    const team = listing.kind === 'team'
+    const label = listing.kind === 'team' ? words.team(listing.members) : words.agent
     const body = (
       <>
         <span className="mb-2 flex items-end">{faces}</span>
@@ -189,5 +217,5 @@ const ListingCard = Object.assign(
 
 export default ListingCard
 
-export type { ListingCardCreateProps, ListingCardGridProps, ListingCardProps }
+export type { ListingCardCreateProps, ListingCardGridProps, ListingCardLabels, ListingCardProps }
 export { ListingCard }

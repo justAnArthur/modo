@@ -13,7 +13,8 @@ Docs and live examples: https://justanarthur.github.io/modo/agents/
 npm install @justanarthur/modo-ui-agents @justanarthur/modo-ui react react-dom
 ```
 
-`@justanarthur/modo-ui` (^5.3), `react` and `react-dom` are peers.
+`@justanarthur/modo-ui` (^5.3), `react` and `react-dom` are peers. `@justanarthur/just-ai-avatar` is an optional
+peer: the avatar slots are drawn for its glow look, and every example uses it.
 
 ## Styles
 
@@ -30,12 +31,12 @@ theme. The theme is opt-in: it only re-points modo-ui's `--modo-ui-*` tokens.
 
 | Export | What it is |
 |---|---|
-| `AgentBadge` | An agent as an ID badge: face, name, job, team, status and this week's result; `AgentBadge.Skeleton`. |
+| `AgentBadge` | An agent's lanyard ID card: company and staff number, face, name, job, team, status and this week's result; with a clip, a slot or flat; `AgentBadge.Skeleton`. |
 | `StatusChip`, `ApprovalChip` | An agent's status (working, waiting, done, failed); where a call that needs a yes stands. |
 | `ToneField` | A team's colour as a whole field: `field`, `wash` or `soft`. |
 | `CaseCard`, `CaseStack` | A use case on its team's field with the work beside it; a stack of them that slide over each other. |
 | `ListingCard` | A catalogue listing, a team or one agent, featured or not; `.Grid`, `.Create`, `.Skeleton`. |
-| `FilterTabs` | One choice among filters, with a hue dot and a count, on modo-ui's subtle Tabs. |
+| `FilterChips` | One choice among filters, toggle buttons with a hue dot and a count. |
 | `IntegrationField` | Every tool by shelf, one ink until picked. |
 | `IntegrationSettings` | An integration's sign-in, approval, tools and audit, the agents using it and its file. |
 | `OutputPaper`, `OutputSheet`, `OutputChat`, `OutputInbox`, `OutputMail`, `OutputLog`, `OutputPlot` | The work agents ship, as the thing it is. |

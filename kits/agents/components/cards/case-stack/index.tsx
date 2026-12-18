@@ -6,11 +6,13 @@
 
 import { useReduceMotion } from '@justanarthur/modo-ui/lib/reduced-motion'
 import { cn } from '@justanarthur/modo-ui/lib/utils'
-import { Children, type ReactNode, useEffect, useRef } from 'react'
+import { Children, type ReactNode, type RefObject, useEffect, useRef } from 'react'
 
 interface CaseStackProps {
   /** The cards, usually `CaseCard`s, in reading order. */
   children: ReactNode
+  /** The element that scrolls the stack, when it is not the window: a panel, a docs frame. */
+  scrollRoot?: RefObject<HTMLElement | null>
   /** Labels the list for assistive tech. Defaults to `"Use cases"`. */
   label?: string
   /** Classes for the list. */
@@ -18,11 +20,16 @@ interface CaseStackProps {
 }
 
 /** Each card's cover, from 0 (open) to 1 (the next one lies over it), as `--case-covered`. */
-function useCovering(list: React.RefObject<HTMLOListElement | null>, active: boolean) {
+function useCovering(
+  list: RefObject<HTMLOListElement | null>,
+  scrollRoot: RefObject<HTMLElement | null> | undefined,
+  active: boolean,
+) {
   useEffect(() => {
     const cards = [...(list.current?.children ?? [])] as HTMLElement[]
     if (!active || cards.length < 2) return
     const wide = matchMedia('(min-width: 1024px)')
+    const scroller: HTMLElement | Window = scrollRoot?.current ?? window
     let frame = 0
     const measure = () => {
       frame = 0
@@ -36,15 +43,19 @@ function useCovering(list: React.RefObject<HTMLOListElement | null>, active: boo
     const schedule = () => {
       frame ||= requestAnimationFrame(measure)
     }
+    // Cards change height as their work loads or their column narrows; the window may not resize at all.
+    const resized = new ResizeObserver(schedule)
+    for (const card of cards) resized.observe(card)
     measure()
-    addEventListener('scroll', schedule, { passive: true })
-    addEventListener('resize', schedule)
+    scroller.addEventListener('scroll', schedule, { passive: true })
+    wide.addEventListener('change', schedule)
     return () => {
       cancelAnimationFrame(frame)
-      removeEventListener('scroll', schedule)
-      removeEventListener('resize', schedule)
+      resized.disconnect()
+      scroller.removeEventListener('scroll', schedule)
+      wide.removeEventListener('change', schedule)
     }
-  }, [list, active])
+  }, [list, scrollRoot, active])
 }
 
 const OFFSET = ['lg:top-6', 'lg:top-9', 'lg:top-12', 'lg:top-15', 'lg:top-18', 'lg:top-21']
@@ -54,16 +65,18 @@ const OFFSET = ['lg:top-6', 'lg:top-9', 'lg:top-12', 'lg:top-15', 'lg:top-18', '
  * the last, so the next one slides up over it and the covered ones settle
  * back, a little smaller.
  *
- * Only the cards' scale moves, read from the scroll on each frame. Under
+ * Only the cards' scale moves, read from the scroll on each frame and again
+ * whenever a card changes size; inside a panel that scrolls on its own, pass
+ * it as `scrollRoot`. Under
  * reduced motion, or below 1024px, the cards are a plain list. The cards stay
  * in document order for a screen reader and keep their own heights.
  *
  * @example {@include ./examples.mdx}
  */
-export default function CaseStack({ children, label = 'Use cases', className }: CaseStackProps) {
+export default function CaseStack({ children, scrollRoot, label = 'Use cases', className }: CaseStackProps) {
   const list = useRef<HTMLOListElement>(null)
   const reduce = useReduceMotion()
-  useCovering(list, !reduce)
+  useCovering(list, scrollRoot, !reduce)
   return (
     <ol aria-label={label} className={cn('m-0 grid list-none gap-6 p-0 lg:gap-[14vh]', className)}>
       {Children.map(children, (child, index) => (

@@ -4,10 +4,12 @@
 
 import { cn } from '@justanarthur/modo-ui/lib/utils'
 import type { ReactNode } from 'react'
+import { TONE_CLASS } from '../../../lib/tone'
+import type { Tone } from '../../../lib/types'
 
 const GROUND = {
   stone: 'bg-modo-sunken text-modo-foreground',
-  field: 'tone-modo-emerald bg-modo-tone-field text-modo-foreground',
+  field: 'bg-modo-tone-field text-modo-foreground',
   ink: 'dark bg-modo-sunken text-modo-foreground',
   forest: 'dark bg-modo-background text-modo-foreground',
 } as const
@@ -23,13 +25,15 @@ interface StackLayer {
   what: string
   /** What it holds, as chips. */
   parts: string[]
-  /** Its ground: `stone`, an emerald `field`, `ink` or `forest` (the last two on the dark side). */
+  /** Its ground: `stone`, a `field` of the diagram's tone, `ink` or `forest` (the last two on the dark side). */
   ground: keyof typeof GROUND
 }
 
 interface StackDiagramProps {
   /** The layers, top to bottom. */
   layers: StackLayer[]
+  /** The hue of the `field` layers. Defaults to `"emerald"`. */
+  tone?: Tone
   /** Labels the list for assistive tech. Defaults to `"The stack, top to bottom"`. */
   label?: string
   /** Step each layer in a little from the last on a wide screen, so the stack reads as resting on what is below. Defaults to `true`. */
@@ -51,12 +55,13 @@ interface StackDiagramProps {
  */
 export default function StackDiagram({
   layers,
+  tone = 'emerald',
   label = 'The stack, top to bottom',
   stepped = true,
   className,
 }: StackDiagramProps) {
   return (
-    <ol aria-label={label} className={cn('m-0 grid list-none gap-2 p-0', className)}>
+    <ol aria-label={label} className={cn('m-0 grid list-none gap-2 p-0', TONE_CLASS[tone], className)}>
       {layers.map((layer, index) => (
         <li
           key={layer.name}

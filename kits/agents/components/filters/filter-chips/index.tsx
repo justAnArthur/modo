@@ -1,11 +1,12 @@
 /*!
- * Local addition: filter choices as tabs with a team dot and a count, on modo-ui's subtle Tabs.
+ * Local addition: filter choices as toggle chips with a team dot and a count, on modo-ui's Button.
  */
 
 'use client'
 
-import Tabs from '@justanarthur/modo-ui/components/navigation/tabs'
+import Button from '@justanarthur/modo-ui/components/actions/button'
 import type { SizeVariant } from '@justanarthur/modo-ui/lib/size-scale'
+import { useControllableState } from '@justanarthur/modo-ui/lib/use-controllable-state'
 import { cn } from '@justanarthur/modo-ui/lib/utils'
 import { TONE_CLASS } from '../../../lib/tone'
 import type { Tone } from '../../../lib/types'
@@ -21,7 +22,7 @@ interface FilterOption {
   tone?: Tone
 }
 
-interface FilterTabsProps {
+interface FilterChipsProps {
   /** The choices, in order. */
   options: FilterOption[]
   /** The chosen value. Controlled: pair it with `onValueChange`. */
@@ -34,24 +35,23 @@ interface FilterTabsProps {
   label: string
   /** A step on the size ladder. Defaults to the surrounding SizeProvider. */
   size?: SizeVariant
-  /** Classes for the strip. */
+  /** Classes for the row. */
   className?: string
 }
 
 /**
  * One choice among a few filters, such as the kind of work or teams against
- * single agents: modo-ui's subtle tabs, each with an optional dot in its hue
- * and a count.
+ * single agents: a row of toggle buttons, the chosen one pressed and filled,
+ * each with an optional dot in its hue and a count.
  *
- * The chosen tab's pill travels to the next one as a liquid indicator, one
- * hover highlight glides along the strip, and the chosen label turns semibold
- * without moving its neighbours. Arrows move focus, Enter or Space chooses. A
- * strip wider than its container scrolls inside itself. A count of zero
+ * A filter is not a view switch, so these are buttons in a labelled fieldset,
+ * each `aria-pressed`, not tabs: Tab moves between them and Enter or Space
+ * picks. They wrap onto a second line when the row is narrow. A count of zero
  * still shows, so an empty filter says so before it is picked.
  *
  * @example {@include ./examples.mdx}
  */
-export default function FilterTabs({
+export default function FilterChips({
   options,
   value,
   defaultValue,
@@ -59,37 +59,34 @@ export default function FilterTabs({
   label,
   size,
   className,
-}: FilterTabsProps) {
+}: FilterChipsProps) {
+  const [chosen, setChosen] = useControllableState(value, defaultValue ?? options[0]?.value ?? '', onValueChange)
   return (
-    <Tabs
-      variant="subtle"
-      value={value}
-      defaultValue={defaultValue ?? options[0]?.value}
-      onValueChange={onValueChange}
-      size={size}
-    >
-      <Tabs.List aria-label={label} className={className}>
-        {options.map(option => (
-          <Tabs.Item
+    <fieldset className={cn('m-0 flex min-w-0 flex-wrap gap-1.5 border-0 p-0', className)}>
+      <legend className="sr-only">{label}</legend>
+      {options.map(option => {
+        const on = option.value === chosen
+        return (
+          <Button
             key={option.value}
-            value={option.value}
-            label={
-              <span className="inline-flex items-center gap-1.5">
-                {option.tone && (
-                  <span aria-hidden className={cn('size-2 rounded-full bg-modo-tone', TONE_CLASS[option.tone])} />
-                )}
-                {option.label}
-                {option.count !== undefined && (
-                  <span className="tabular-nums text-modo-muted-foreground">{option.count}</span>
-                )}
-              </span>
-            }
-          />
-        ))}
-      </Tabs.List>
-    </Tabs>
+            size={size}
+            variant={on ? 'primary' : 'secondary'}
+            aria-pressed={on}
+            onClick={() => setChosen(option.value)}
+          >
+            <span className="inline-flex items-center gap-1.5">
+              {option.tone && (
+                <span aria-hidden className={cn('size-2 rounded-full bg-modo-tone', TONE_CLASS[option.tone])} />
+              )}
+              {option.label}
+              {option.count !== undefined && <span className="tabular-nums">{option.count}</span>}
+            </span>
+          </Button>
+        )
+      })}
+    </fieldset>
   )
 }
 
-export type { FilterOption, FilterTabsProps }
-export { FilterTabs }
+export type { FilterChipsProps, FilterOption }
+export { FilterChips }

@@ -25,6 +25,8 @@ interface OutputPlotProps {
   caption?: ReactNode
   /** Describes the chart for assistive tech; the bars themselves are hidden from it. */
   label: string
+  /** What an empty chart says, and the header of the table a screen reader reads. Defaults to English. */
+  labels?: Partial<{ empty: string; label: string; value: string }>
   /** Classes for the whole. */
   className?: string
 }
@@ -34,12 +36,22 @@ interface OutputPlotProps {
  * straight on the page: the team's hue for each bar, its full strength for the
  * highest.
  *
- * The bars are drawn for the eye; `label` says what they show for a screen
- * reader. Without bars the chart says there is no data yet.
+ * The bars are drawn for the eye; a screen reader gets `label` and a table
+ * of the values. Without bars the chart says there is no data yet.
  *
  * @example {@include ./examples.mdx}
  */
-export default function OutputPlot({ question, answer, avatar, bars, caption, label, className }: OutputPlotProps) {
+export default function OutputPlot({
+  question,
+  answer,
+  avatar,
+  bars,
+  caption,
+  label,
+  labels,
+  className,
+}: OutputPlotProps) {
+  const words = { empty: 'No data yet.', label: 'Label', value: 'Value', ...labels }
   const top = Math.max(0, ...bars.map(bar => bar.value))
   return (
     <div className={cn('grid gap-6 text-modo-foreground', className)}>
@@ -70,8 +82,26 @@ export default function OutputPlot({ question, answer, avatar, bars, caption, la
           </div>
         ) : (
           <p className="m-0 rounded-modo-2xl bg-modo-sunken p-6 text-center text-modo-body text-modo-muted-foreground">
-            No data yet.
+            {words.empty}
           </p>
+        )}
+        {bars.length > 0 && (
+          <table className="sr-only">
+            <thead>
+              <tr>
+                <th scope="col">{words.label}</th>
+                <th scope="col">{words.value}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bars.map(bar => (
+                <tr key={bar.label}>
+                  <th scope="row">{bar.label}</th>
+                  <td>{bar.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )}
         {caption && <figcaption className="mt-4 text-modo-caption text-modo-muted-foreground">{caption}</figcaption>}
       </figure>

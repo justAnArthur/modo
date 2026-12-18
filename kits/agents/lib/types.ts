@@ -1,7 +1,24 @@
 import type { ReactNode } from 'react'
 
-/** A modo badge hue (`--modo-ui-badge-*`): a team's colour, through `tone-modo-<hue>`. */
-export type Tone = 'emerald' | 'lime' | 'green' | 'teal' | 'cyan' | 'amber' | 'yellow' | 'orange' | 'rose'
+/** A modo badge hue (`--modo-ui-badge-*`), any of the 17: a team's colour, through `tone-modo-<hue>`. */
+export type Tone =
+  | 'gray'
+  | 'red'
+  | 'orange'
+  | 'amber'
+  | 'yellow'
+  | 'lime'
+  | 'green'
+  | 'emerald'
+  | 'teal'
+  | 'cyan'
+  | 'blue'
+  | 'indigo'
+  | 'violet'
+  | 'purple'
+  | 'fuchsia'
+  | 'pink'
+  | 'rose'
 
 /** What an agent is doing: running, waiting on a person, finished, or stopped by an error. */
 export type AgentStatus = 'working' | 'waiting' | 'done' | 'failed'

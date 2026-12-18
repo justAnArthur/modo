@@ -5,6 +5,7 @@
 'use client'
 
 import Diff from '@justanarthur/modo-ui/components/data-display/diff'
+import StatusDot from '@justanarthur/modo-ui/components/feedback/status-dot'
 import { cn } from '@justanarthur/modo-ui/lib/utils'
 import type { ReactNode } from 'react'
 
@@ -30,6 +31,8 @@ interface OutputLogProps {
   patch?: string
   /** The changed file's path. */
   path?: string
+  /** The words beside a check's glyph. Defaults to "Passed" and "Failed". */
+  labels?: Partial<{ passed: string; failed: string }>
   /** Classes for the log. */
   className?: string
 }
@@ -39,12 +42,13 @@ interface OutputLogProps {
  * what and when, the checks it passed, and the change it ended in.
  *
  * Set on the dark side wherever it shows, as a terminal would be, with the
- * change in modo-ui's Diff. A passed check reads in the success hue, a failed
- * one in the error hue.
+ * change in modo-ui's Diff. A check carries a glyph and a word, Passed in the
+ * success hue or Failed in the error hue, so it never rests on colour alone.
  *
  * @example {@include ./examples.mdx}
  */
-export default function OutputLog({ events, patch, path, className }: OutputLogProps) {
+export default function OutputLog({ events, patch, path, labels, className }: OutputLogProps) {
+  const words = { passed: 'Passed', failed: 'Failed', ...labels }
   return (
     <div
       className={cn(
@@ -59,17 +63,18 @@ export default function OutputLog({ events, patch, path, className }: OutputLogP
             {event.avatar ?? <span />}
             <span className="min-w-0">
               <span className="weight-modo-semibold">{event.actor}</span>{' '}
-              <span
-                className={
-                  event.ok === undefined
-                    ? 'text-modo-muted-foreground'
-                    : event.ok
-                      ? 'text-modo-status-success'
-                      : 'text-modo-status-error'
-                }
-              >
-                {event.text}
-              </span>
+              {event.ok !== undefined && (
+                <span
+                  className={cn(
+                    'mr-1.5 inline-flex items-center gap-1 align-middle text-modo-caption weight-modo-semibold',
+                    event.ok ? 'text-modo-status-success' : 'text-modo-status-error',
+                  )}
+                >
+                  <StatusDot status={event.ok ? 'success' : 'error'} />
+                  {event.ok ? words.passed : words.failed}
+                </span>
+              )}
+              <span className="text-modo-muted-foreground">{event.text}</span>
             </span>
           </li>
         ))}

@@ -1,6 +1,6 @@
 ---
 title: Using it in an app
-description: Install the kit, load the theme after modo-ui, switch light and dark, stack your own layers, and come up from modo-ui 0.6.
+description: Install the kit, load the theme after modo-ui, switch light and dark, fill the avatar slot, and where modo-ui documents the layers and the upgrade from 0.6.
 ---
 
 ## Install
@@ -9,7 +9,24 @@ description: Install the kit, load the theme after modo-ui, switch light and dar
 bun add @justanarthur/modo-ui-agents @justanarthur/modo-ui react react-dom
 ```
 
-`@justanarthur/modo-ui` (5.3 or later), `react` and `react-dom` are peers: the kit uses your copies, so the size, shape and surface contexts your app provides are the ones its components read. Avatars are yours too: every component takes the face as a slot (`avatar`, `faces`), so pass your just-ai-avatar figures, images or anything square.
+`@justanarthur/modo-ui` (5.3 or later), `react` and `react-dom` are peers: the kit uses your copies, so the size, shape and surface contexts your app provides are the ones its components read.
+
+## Avatars
+
+Every component takes faces as a slot (`avatar`, `faces`). They are drawn for [just-ai-avatar](https://github.com/justAnArthur/just-ai-avatar)'s glow look, an optional peer, which every example here uses: its still SVG as an image, on the team's hue.
+
+```tsx
+import { renderAvatarSVG } from '@justanarthur/just-ai-avatar'
+
+function Face({ seed, hue, size = 40 }: { seed: string; hue: number; size?: number }) {
+  const svg = renderAvatarSVG({ seed, look: 'glow', hue, saturation: 92, size })
+  return <img src={`data:image/svg+xml,${encodeURIComponent(svg)}`} width={size} height={size} alt="" />
+}
+
+<AgentBadge avatar={<Face seed="growth-lead" hue={162} size={84} />} … />
+```
+
+Once just-ai-avatar ships its framework-free `./svg` entry, import `renderAvatarSVG` from `@justanarthur/just-ai-avatar/svg` and the app needs no Preact.
 
 ```tsx
 import { AgentBadge, CaseCard, ListingCard, StatusChip } from '@justanarthur/modo-ui-agents'
@@ -72,45 +89,8 @@ A forest section in a light page is the same switch on a subtree: `DarkSection`,
 
 ## Layers
 
-The full scale and its rules are on the [Layers](/guides/layers) guide; in short:
-
-Every overlay sits on modo-ui's stacking scale. Put your own on it too, and never write a z-index number:
-
-| Utility | Value | For |
-| --- | --- | --- |
-| `z-modo-raised` | 10 | a part lifted inside its own component |
-| `z-modo-sticky` | 20 | sticky headers, floating bars over their region |
-| `z-modo-panel` | 30 | docked panels and non-modal sheets |
-| `z-modo-overlay` | 50 | menus, popovers, selects, dialogs (the one opened last is on top) |
-| `z-modo-toast` | 60 | toasts |
-| `z-modo-tooltip` | 70 | tooltips |
-
-```tsx
-import { OverlayPlacement } from '@justanarthur/modo-ui'
-
-<div className="isolate">
-  <header className="sticky top-0 z-modo-sticky h-14">…</header>
-  <OverlayPlacement collisionPadding={{ top: 64 }}>
-    <main>…</main>
-  </OverlayPlacement>
-  <aside className="z-modo-panel">…</aside>
-</div>
-```
-
-- The app's root takes `isolate`, so nothing inside it (a canvas library's own z-indexes) rises over a menu or a dialog.
-- A floating bar spans its own region, never a docked panel beside it, so the panel's header (an agent's name) is never under it.
-- Menus opened from a corner open inward: `side="bottom"` and `align="end"` in the top right.
-- `OverlayPlacement` with the header's height keeps menus and popovers clear of a sticky header: they flip or shift instead of covering it.
+Every overlay sits on modo-ui's stacking scale, and so should your own bars and panels: `z-modo-sticky` (20) for a bar floating over its region, `z-modo-panel` (30) for a docked panel, with menus and dialogs on `z-modo-overlay` (50), toasts at 60 and tooltips at 70. Put `isolate` on the app's root and keep menus clear of a sticky header with `OverlayPlacement`. The scale, its rules and live examples are on modo-ui's [Layers](https://justanarthur.github.io/modo/ui/docs/primitives/layers) page.
 
 ## Coming from modo-ui 0.6
 
-0.6 to 5.3 crosses five majors. In order:
-
-1. **Install** `@justanarthur/modo-ui@^5.3.0` and `motion@^15` (3.0 moved to motion 15; keep one copy).
-2. **1.0's renames.** `onChange` on Input, Textarea and Slider is `onValueChange` and gets the value; Tabs take `value` / `defaultValue` / `onValueChange` (`selectedIndex` and `onSelect` are gone, `TabsSubtle` is `Tabs variant="subtle"`); sizes are `default` / `compact` only (Button keeps `icon` / `icon-compact`); Dialog's `size` is `width`; Tooltip's `forceOpen` is `open`.
-3. **2.0's subpaths.** Items moved into group folders: `components/button` is `components/actions/button`, `primitives/surface` is `primitives/systems/surface` and so on (the barrel is unchanged). `InputMessage` and `ThinkingIndicator` left for `@justanarthur/modo-ui-ai`.
-4. **4.0's names.** Every token and utility is modo-ui's own: `bg-muted` → `bg-modo-muted`, `text-caption` → `text-modo-caption`, `var(--badge-blue)` → `var(--modo-ui-badge-blue)`. Run the codemod over your sources and review the diff: `bunx modo-ui-codemod-v4 app`. Or keep the old names for now with `presetModoUi({ compat: true })` and `@justanarthur/modo-ui/compat.css`.
-5. **5.0's weights.** `weight-modo-*` sets `font-weight` too: a stylesheet that read `var(--modo-ui-weight-*)` into its own `font-variation-settings` adds `font-weight: var(--modo-ui-font-weight-*)`, and a weight transition lists `font-weight`.
-6. **Then the theme and the layers**: import `theme.css`, replace hand-set z-indexes with the `z-modo-*` layers, put `isolate` on the root, and drop any text under 13px (the theme's smallest role is 13px).
-
-modo-ui's [Upgrading to 3.0, 4.0 and 5.0](https://justanarthur.github.io/modo/ui/guides/upgrading-to-4) guides hold each step in full.
+modo-ui's [Upgrading from 0.6](https://justanarthur.github.io/modo/ui/guides/upgrading-from-0-6) guide walks an app through every major, in order. Then import the theme, and drop any text under 13px: the theme's smallest role is 13px.

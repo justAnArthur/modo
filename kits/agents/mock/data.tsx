@@ -62,8 +62,10 @@ export const PATCH = `@@ -1,3 +1,3 @@
 -export const columnsFor = (row) => COLUMNS.filter((c) => c in row)
 +export const columnsFor = () => COLUMNS`
 
-// The file a connection is: the MCP server helper's call, as the canvas writes it.
-export const CONNECTION = `export default mcpServer({
+// The file a connection is, as the canvas writes it.
+export const CONNECTION = `import mcpServer from "just-agents/connections/mcp"
+
+export default mcpServer({
   name: "help-desk",
   url: "https://mcp.example.com/help-desk",
   signIn: "each",
