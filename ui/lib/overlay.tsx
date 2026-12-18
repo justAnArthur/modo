@@ -6,6 +6,11 @@
  * A popup may be mounted while it is closed: Base UI force-mounts a Select's
  * popup after its first value change (`SelectRoot` `forceMount`). A list
  * popup resets its overlay indices on close and remeasures on open.
+ *
+ * Stacking: every positioner sits on a layer of the scale in
+ * primitives/systems/layers (`z-modo-overlay`, a tooltip `z-modo-tooltip`),
+ * and `OverlayPlacement` hands a region's collision padding and boundary to
+ * every anchored overlay opened inside it.
  */
 
 'use client'
@@ -56,8 +61,37 @@ interface CollisionProps {
   collisionPadding?: Positioner['collisionPadding']
   /** The area the panel stays inside: an element, several, or a rect. Defaults to `'clipping-ancestors'`. */
   collisionBoundary?: Positioner['collisionBoundary']
-  /** Classes for the positioner, the element that carries the panel's place and stacking (a `z-index` over a host's own layers). */
+  /** Classes for the positioner, the element that carries the panel's place and stacking (a `z-modo-*` layer, `z-modo-overlay` by default). */
   positionerClassName?: string
+}
+
+/** Collision padding in px, or per side. */
+type PlacementPadding = number | Partial<Record<Side, number>>
+
+/** What an `OverlayPlacement` hands to the anchored overlays inside it. */
+interface OverlayPlacementValue {
+  /** Space kept between a panel and its collision boundary, in px or per side: a sticky header's height on `top`. */
+  collisionPadding?: PlacementPadding
+  /** The area a panel stays inside: an element, several, or a rect. */
+  collisionBoundary?: Positioner['collisionBoundary']
+}
+
+/** The layers a positioner can sit on: anchored overlays on `overlay`, tooltips above toasts on `tooltip`. */
+type PositionerLayer = 'overlay' | 'tooltip'
+
+const POSITIONER_LAYER: Record<PositionerLayer, string> = {
+  overlay: 'z-modo-overlay',
+  tooltip: 'z-modo-tooltip',
+}
+
+const OverlayPlacementContext = createContext<OverlayPlacementValue>({})
+
+/** No placement: a modal's content starts afresh, since it covers the region and its header. */
+const NO_PLACEMENT: OverlayPlacementValue = {}
+
+/** The nearest `OverlayPlacement`'s collision padding and boundary, `{}` outside one. */
+function useOverlayPlacement() {
+  return useContext(OverlayPlacementContext)
 }
 
 /** What an overlay's parts read from its root. */
@@ -124,9 +158,20 @@ function useOpenedOnce(open: boolean) {
 }
 
 /**
+ * How every anchored overlay is positioned: `fixed`, so an open panel near
+ * the bottom of the page never makes the document taller (an `absolute` one
+ * does, and the page jumps when it closes and the scroll is restored).
+ * Floating UI still tracks the anchor as it scrolls, in the page or a
+ * scroll container.
+ */
+const POSITION_METHOD = 'fixed' satisfies Positioner['positionMethod']
+
+/**
  * Base UI `Positioner` props for an anchored overlay: the content's
  * anchoring props over the overlay's defaults, pulled back over the trigger
- * when the panel opens in place. Spread them on the `Positioner`.
+ * when the panel opens in place, its collision padding and boundary over the
+ * nearest `OverlayPlacement`'s (`useOverlayPlacement()`), on its layer.
+ * Spread them on the `Positioner`.
  */
 function positionerProps(
   {
@@ -140,8 +185,15 @@ function positionerProps(
     collisionBoundary,
     positionerClassName,
   }: AnchorProps & MorphProps & CollisionProps,
-  defaults: { side: Side; align: Align; sideOffset: number },
-): Pick<Positioner, 'sideOffset' | 'alignOffset' | 'collisionPadding' | 'collisionBoundary'> & {
+  defaults: {
+    side: Side
+    align: Align
+    sideOffset: number
+    layer?: PositionerLayer
+    collisionPadding?: Positioner['collisionPadding']
+  },
+  placement: OverlayPlacementValue = {},
+): Pick<Positioner, 'sideOffset' | 'alignOffset' | 'collisionPadding' | 'collisionBoundary' | 'positionMethod'> & {
   side: Side
   align: Align
   className: string
@@ -152,9 +204,10 @@ function positionerProps(
     align: align ?? (inPlace ? 'start' : defaults.align),
     sideOffset: inPlace ? inPlaceOffset : (sideOffset ?? defaults.sideOffset),
     alignOffset,
-    collisionPadding,
-    collisionBoundary,
-    className: cn('z-50 outline-none', positionerClassName),
+    collisionPadding: collisionPadding ?? placement.collisionPadding ?? defaults.collisionPadding,
+    collisionBoundary: collisionBoundary ?? placement.collisionBoundary,
+    positionMethod: POSITION_METHOD,
+    className: cn(POSITIONER_LAYER[defaults.layer ?? 'overlay'], 'outline-none', positionerClassName),
   }
 }
 
@@ -171,13 +224,28 @@ function usePortalContainer(container?: HTMLElement | null) {
   return container ?? scoped ?? undefined
 }
 
-export type { Align, AnchorProps, CollisionProps, OpenChangeDetails, OverlayRootProps, OverlayState, Side }
+export type {
+  Align,
+  AnchorProps,
+  CollisionProps,
+  OpenChangeDetails,
+  OverlayPlacementValue,
+  OverlayRootProps,
+  OverlayState,
+  PlacementPadding,
+  PositionerLayer,
+  Side,
+}
 export {
+  NO_PLACEMENT,
   OverlayContext,
+  OverlayPlacementContext,
+  POSITION_METHOD,
   PortalContainer,
   positionerProps,
   useOpenedOnce,
   useOverlay,
+  useOverlayPlacement,
   useOverlayRoot,
   usePortalContainer,
 }

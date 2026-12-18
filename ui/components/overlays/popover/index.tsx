@@ -21,6 +21,7 @@ import {
   OverlayContext,
   positionerProps,
   useOverlay,
+  useOverlayPlacement,
   useOverlayRoot,
   usePortalContainer,
 } from '../../../lib/overlay'
@@ -134,13 +135,11 @@ const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
       <PopoverPrimitive.Portal container={usePortalContainer(container)}>
         <PopoverPrimitive.Positioner
           {...positionerProps(
-            { side, align, sideOffset, effect, hideSource },
+            { side, align, sideOffset, alignOffset, collisionPadding, collisionBoundary, effect, hideSource },
             { side: 'bottom', align: 'center', sideOffset: 12 },
+            useOverlayPlacement(),
           )}
           anchor={anchor}
-          alignOffset={alignOffset}
-          collisionPadding={collisionPadding}
-          collisionBoundary={collisionBoundary}
           collisionAvoidance={collisionAvoidance}
         >
           <PopoverPrimitive.Popup

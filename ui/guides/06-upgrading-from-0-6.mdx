@@ -1,0 +1,43 @@
+---
+title: Upgrading from 0.6
+description: "From modo-ui 0.6 to 5.x in one pass: what each major renamed or moved, in the order to apply it."
+---
+
+0.6 to 5.x crosses five majors. Apply them in order; each step's own guide holds the detail.
+
+## 1. Install
+
+```sh
+bun add @justanarthur/modo-ui@^5 motion@^15
+```
+
+3.0 moved to motion 15. Keep one copy in the app, so `MotionConfig` and the reduced-motion setting reach modo-ui's components.
+
+## 2. 1.0's renames
+
+- `onChange` on Input, Textarea and Slider is `onValueChange`, and it gets the value, not an event.
+- Tabs take `value` / `defaultValue` / `onValueChange`; `selectedIndex`, `defaultSelectedIndex` and `onSelect` are gone, and `TabsSubtle` is `Tabs variant="subtle"`.
+- Sizes are the ladder only, `default` and `compact`: Button drops `sm`, `md`, `lg` and `icon-lg` (it keeps `icon` and `icon-compact`), Badge drops `sm`, `md` and `lg`.
+- `Dialog.Content`'s `size` is `width`; Tooltip's `forceOpen` is `open`; DatePicker's matchers moved from `disabled` to `disabledDays`.
+
+## 3. 2.0's subpaths
+
+Every item sits in a group folder: `components/button` is `components/actions/button`, `primitives/surface` is `primitives/systems/surface`, `components/badge` is `components/data-display/badge`, and so on. The barrel (`@justanarthur/modo-ui`) is unchanged. `InputMessage` and `ThinkingIndicator` moved to `@justanarthur/modo-ui-ai`.
+
+## 4. 4.0's names
+
+Every token and utility is modo-ui's own: `bg-muted` is `bg-modo-muted`, `text-caption` is `text-modo-caption`, `var(--badge-blue)` is `var(--modo-ui-badge-blue)`. Move your sources with the codemod and review the diff:
+
+```sh
+bunx modo-ui-codemod-v4 src app
+```
+
+Or keep the 3.x names for now with `presetModoUi({ compat: true })` and `@justanarthur/modo-ui/compat.css`. See [Upgrading to 4.0](/guides/upgrading-to-4).
+
+## 5. 5.0's weights
+
+`weight-modo-*` sets `font-weight` as well as the optical size. A stylesheet that read `var(--modo-ui-weight-*)` into a `font-variation-settings` of its own adds `font-weight: var(--modo-ui-font-weight-*)`, and a weight transition lists `font-weight`. See [Upgrading to 5.0](/guides/upgrading-to-5).
+
+## 6. 5.3's layers
+
+Put `isolate` on the app's root, and replace hand-set z-indexes with the layers (`z-modo-sticky` for bars, `z-modo-panel` for docked panels). Wrap the region under a sticky header in `OverlayPlacement`. See [Layers](/docs/primitives/layers).

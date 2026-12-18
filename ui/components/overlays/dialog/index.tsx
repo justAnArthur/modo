@@ -14,8 +14,10 @@ import { useMergeRefs } from '../../../lib/merge-refs'
 import { MorphPartScope } from '../../../lib/morph-part'
 import { motion } from '../../../lib/motion'
 import {
+  NO_PLACEMENT,
   type OpenChangeDetails,
   OverlayContext,
+  OverlayPlacementContext,
   useOverlay,
   useOverlayRoot,
   usePortalContainer,
@@ -103,7 +105,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
       <DialogPrimitive.Portal container={portal}>
         <DialogPrimitive.Backdrop
           render={<motion.div style={{ opacity: morph.progress }} />}
-          className={cn(inset, 'inset-0 z-50 bg-modo-scrim')}
+          className={cn(inset, 'inset-0 z-modo-overlay bg-modo-scrim')}
         />
         <DialogPrimitive.Popup
           ref={popupRef}
@@ -112,14 +114,14 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
           finalFocus={finalFocus}
           className={cn(
             inset,
-            'left-1/2 z-50 w-[calc(100%-2rem)] -translate-x-1/2 focus:outline-none',
+            'left-1/2 z-modo-overlay w-[calc(100%-2rem)] -translate-x-1/2 focus:outline-none',
             position === 'top' ? 'top-[12dvh]' : 'top-1/2 -translate-y-1/2',
             WIDTH[width][variant],
             popupClassName,
           )}
         >
           <PopupSurface morph={morph} lift="panel" className={cn('p-6', className)}>
-            {children}
+            <OverlayPlacementContext.Provider value={NO_PLACEMENT}>{children}</OverlayPlacementContext.Provider>
             {showCloseButton && (
               <DialogPrimitive.Close
                 render={

@@ -165,6 +165,24 @@ The tokens live in five groups: colors (`--modo-ui-background`, `--modo-ui-foreg
 (`--modo-ui-surface-1…8`, `--modo-ui-shadow-1…8`) re-points per scheme. The docs'
 Foundations pages list every one with its value.
 
+A theme can also set the page roles (`--modo-ui-text-lead|headline|hero`, with
+`--modo-ui-leading-*` and `--modo-ui-tracking-*`), the serif (`--modo-ui-font-serif`)
+and the tone shares (`--modo-ui-tone-soft|wash|field|ink`, mixed by
+`bg-modo-tone-*` and `text-modo-tone-ink` under a `tone-modo-<hue>` scope).
+
+## Stacking
+
+One z-index per kind of layer: `z-modo-raised` (10), `z-modo-sticky` (20),
+`z-modo-panel` (30), `z-modo-overlay` (50, every popup and modal; the one
+opened last is on top), `z-modo-toast` (60) and `z-modo-tooltip` (70). Give
+your app's root `isolate` so nothing inside it outranks a portalled overlay,
+and wrap the region under a sticky header in `OverlayPlacement` so menus keep
+clear of it:
+
+```tsx
+<OverlayPlacement collisionPadding={{ top: 56 }}>{board}</OverlayPlacement>
+```
+
 ## Component API
 
 The same conventions run through every component:

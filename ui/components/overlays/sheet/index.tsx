@@ -21,7 +21,7 @@ import {
 } from 'react'
 import { useMergeRefs } from '../../../lib/merge-refs'
 import { motion } from '../../../lib/motion'
-import { type Side, usePortalContainer } from '../../../lib/overlay'
+import { NO_PLACEMENT, OverlayPlacementContext, type Side, usePortalContainer } from '../../../lib/overlay'
 import { PopupSurface } from '../../../lib/popup-surface'
 import { useShape } from '../../../lib/shape-context'
 import { type MorphProps, useMorph } from '../../../lib/use-morph'
@@ -129,10 +129,10 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
       <DrawerPrimitive.Portal container={portal}>
         <DrawerPrimitive.Backdrop
           render={<motion.div style={{ opacity: morph.progress }} />}
-          className={cn(inset, 'inset-0 z-50 bg-modo-scrim')}
+          className={cn(inset, 'inset-0 z-modo-overlay bg-modo-scrim')}
         />
         {/* The viewport carries Base UI's swipe handling. */}
-        <DrawerPrimitive.Viewport className={cn(inset, 'inset-0 z-50')}>
+        <DrawerPrimitive.Viewport className={cn(inset, 'inset-0 z-modo-overlay')}>
           <DrawerPrimitive.Popup
             ref={popupRef}
             {...props}
@@ -155,7 +155,7 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
               className={cn('flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6', edge && 'pt-3', className)}
             >
               {edge && <div aria-hidden className="mx-auto h-1 w-10 shrink-0 rounded-full bg-modo-overlay/16" />}
-              {children}
+              <OverlayPlacementContext.Provider value={NO_PLACEMENT}>{children}</OverlayPlacementContext.Provider>
             </PopupSurface>
           </DrawerPrimitive.Popup>
         </DrawerPrimitive.Viewport>

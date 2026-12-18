@@ -235,6 +235,21 @@
   }
 }
 
+/* ── Tone ──
+   Local addition: a subtree's hue. `tone-modo-<hue>` points --modo-ui-tone at a badge
+   hue; `bg-modo-tone-soft|wash|field` mix it into --modo-ui-background and
+   `text-modo-tone-ink` darkens it (lightens it in dark) for text, each where it is
+   used, so a nested `.dark` mixes into its own background. The shares are tokens. */
+@layer theme {
+  :root {
+    --modo-ui-tone: var(--modo-ui-brand);
+    --modo-ui-tone-soft: 9%;
+    --modo-ui-tone-wash: 16%;
+    --modo-ui-tone-field: 46%;
+    --modo-ui-tone-ink: 58%;
+  }
+}
+
 /* ── Status roles ──
    The toast states, picked from the badge palette (and --modo-ui-destructive /
    --modo-ui-brand) by reference, so a status reads the same wherever it shows. */

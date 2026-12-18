@@ -56,3 +56,11 @@ test('the shadow group lists every shadow the preset defines', async () => {
   }
   expect(config).toContain("'drop-shadow'")
 })
+
+test("modo's layers are z-indexes: a host's own z wins over the overlay's, and a page role is a font size", () => {
+  expect(cn('z-modo-overlay', 'z-[100]')).toBe('z-[100]')
+  expect(cn('z-modo-tooltip outline-none', 'z-[60]')).toBe('outline-none z-[60]')
+  expect(cn('z-50', 'z-modo-overlay')).toBe('z-modo-overlay')
+  expect(cn('text-modo-body', 'text-modo-hero')).toBe('text-modo-hero')
+  expect(cn('font-modo-sans', 'font-modo-serif')).toBe('font-modo-serif')
+})

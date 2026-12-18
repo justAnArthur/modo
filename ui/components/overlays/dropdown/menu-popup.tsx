@@ -26,7 +26,7 @@ import { useCornerPx } from '../../../lib/corner'
 import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { GooIndicator } from '../../../lib/goo-indicator'
 import { useMergeRefs } from '../../../lib/merge-refs'
-import { useOpenedOnce, useOverlay, usePortalContainer } from '../../../lib/overlay'
+import { POSITION_METHOD, useOpenedOnce, useOverlay, usePortalContainer } from '../../../lib/overlay'
 import { isDisabledRow, POPUP_SHAPE, popupScrollAreaClass, popupViewportClass } from '../../../lib/popup'
 import { PopupSurface } from '../../../lib/popup-surface'
 import { rowIndexOf } from '../../../lib/row-group'
@@ -258,7 +258,7 @@ const MenuPopupBody = forwardRef<HTMLDivElement, MenuPopupProps>(
 
     return (
       <Menu.Portal container={usePortalContainer(container)} keepMounted={keepMounted}>
-        <Menu.Positioner className="z-50 outline-none" {...positioner}>
+        <Menu.Positioner className="z-modo-overlay outline-none" positionMethod={POSITION_METHOD} {...positioner}>
           <KeepMountedContext.Provider value={keepMounted}>
             <DropdownContext.Provider value={panel}>
               <DropdownFilterContext.Provider value={rows.filterCtx}>

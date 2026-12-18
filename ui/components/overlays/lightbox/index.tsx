@@ -26,6 +26,7 @@ import {
 import { useIcon } from '../../../lib/icon-context'
 import { MorphSurface } from '../../../lib/morph-layers'
 import { motion } from '../../../lib/motion'
+import { NO_PLACEMENT, OverlayPlacementContext } from '../../../lib/overlay'
 import { useReduceMotion } from '../../../lib/reduced-motion'
 import { useShape } from '../../../lib/shape-context'
 import { spring, springEnter } from '../../../lib/springs'
@@ -206,7 +207,7 @@ function Viewer({ items, current, origin, zoom, onValueChange, onExited }: Viewe
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop
         render={<motion.div style={{ opacity: morph.progress }} />}
-        className="fixed inset-0 z-50 bg-modo-scrim"
+        className="fixed inset-0 z-modo-overlay bg-modo-scrim"
       />
       <DialogPrimitive.Popup
         ref={outer}
@@ -214,85 +215,87 @@ function Viewer({ items, current, origin, zoom, onValueChange, onExited }: Viewe
         finalFocus={() => origin.current.trigger ?? true}
         onKeyDown={onKeyDown}
         onClick={e => e.target === e.currentTarget && onValueChange(null)}
-        className="fixed inset-0 z-50 flex items-center justify-center p-[var(--modo-ui-space-6)] outline-none"
+        className="fixed inset-0 z-modo-overlay flex items-center justify-center p-[var(--modo-ui-space-6)] outline-none"
       >
-        <SurfaceProvider value={level}>
-          <div ref={morph.popupRef} className="relative">
-            <MorphSurface
-              morph={morph}
-              bg={SURFACE_BG[level]}
-              shadow={SURFACE_SHADOW[level]}
-              radius={shape.container}
-              className={cn('overflow-hidden', shape.container)}
-            >
-              <div ref={frame} className="origin-center">
-                {item && (
-                  <motion.img
-                    key={shown}
-                    src={item.src}
-                    alt={item.alt}
-                    draggable={false}
-                    initial={stepped ? { opacity: 0 } : false}
-                    animate={{ opacity: 1, scale: zoomed ? ZOOM : 1 }}
-                    transition={reduced ? STILL : MOVE}
-                    style={{ transformOrigin: zoomed ? `${zoomed.x}% ${zoomed.y}%` : undefined }}
-                    onPointerDown={onPointerDown}
-                    onPointerUp={onPointerUp}
-                    onClick={onImageClick}
-                    onMouseMove={onImageMove}
-                    className={cn(
-                      'block max-h-[calc(100dvh-10rem)] max-w-[calc(100vw-10rem)] touch-pan-y select-none object-contain',
-                      zoom && (zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'),
-                    )}
-                  />
-                )}
-              </div>
-            </MorphSurface>
-          </div>
+        <OverlayPlacementContext.Provider value={NO_PLACEMENT}>
+          <SurfaceProvider value={level}>
+            <div ref={morph.popupRef} className="relative">
+              <MorphSurface
+                morph={morph}
+                bg={SURFACE_BG[level]}
+                shadow={SURFACE_SHADOW[level]}
+                radius={shape.container}
+                className={cn('overflow-hidden', shape.container)}
+              >
+                <div ref={frame} className="origin-center">
+                  {item && (
+                    <motion.img
+                      key={shown}
+                      src={item.src}
+                      alt={item.alt}
+                      draggable={false}
+                      initial={stepped ? { opacity: 0 } : false}
+                      animate={{ opacity: 1, scale: zoomed ? ZOOM : 1 }}
+                      transition={reduced ? STILL : MOVE}
+                      style={{ transformOrigin: zoomed ? `${zoomed.x}% ${zoomed.y}%` : undefined }}
+                      onPointerDown={onPointerDown}
+                      onPointerUp={onPointerUp}
+                      onClick={onImageClick}
+                      onMouseMove={onImageMove}
+                      className={cn(
+                        'block max-h-[calc(100dvh-10rem)] max-w-[calc(100vw-10rem)] touch-pan-y select-none object-contain',
+                        zoom && (zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'),
+                      )}
+                    />
+                  )}
+                </div>
+              </MorphSurface>
+            </div>
 
-          <motion.div {...chrome} className="absolute top-[var(--modo-ui-space-4)] right-[var(--modo-ui-space-4)]">
-            <DialogPrimitive.Close
-              render={
-                <Button variant="secondary" size="icon" aria-label="Close">
-                  <X />
-                </Button>
-              }
-            />
-          </motion.div>
-
-          {many && (
-            <>
-              <motion.div {...chrome} className="absolute top-1/2 left-[var(--modo-ui-space-4)] -translate-y-1/2">
-                <Button variant="secondary" size="icon" aria-label="Previous image" onClick={() => step(-1)}>
-                  <ArrowLeft />
-                </Button>
-              </motion.div>
-              <motion.div {...chrome} className="absolute top-1/2 right-[var(--modo-ui-space-4)] -translate-y-1/2">
-                <Button variant="secondary" size="icon" aria-label="Next image" onClick={() => step(1)}>
-                  <ArrowRight />
-                </Button>
-              </motion.div>
-            </>
-          )}
-
-          {(many || item?.caption) && (
-            <motion.div
-              {...chrome}
-              aria-live="polite"
-              className={cn(
-                'absolute bottom-[var(--modo-ui-space-4)] left-1/2 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 px-3 py-1.5 text-modo-caption',
-                SURFACE_BG[level],
-                SURFACE_SHADOW[3],
-                shape.button,
-              )}
-            >
-              {many && (
-                <span className="shrink-0 tabular-nums text-modo-muted-foreground">{`${shown + 1} / ${items.length}`}</span>
-              )}
-              {item?.caption && <span className="truncate text-modo-foreground">{item.caption}</span>}
+            <motion.div {...chrome} className="absolute top-[var(--modo-ui-space-4)] right-[var(--modo-ui-space-4)]">
+              <DialogPrimitive.Close
+                render={
+                  <Button variant="secondary" size="icon" aria-label="Close">
+                    <X />
+                  </Button>
+                }
+              />
             </motion.div>
-          )}
-        </SurfaceProvider>
+
+            {many && (
+              <>
+                <motion.div {...chrome} className="absolute top-1/2 left-[var(--modo-ui-space-4)] -translate-y-1/2">
+                  <Button variant="secondary" size="icon" aria-label="Previous image" onClick={() => step(-1)}>
+                    <ArrowLeft />
+                  </Button>
+                </motion.div>
+                <motion.div {...chrome} className="absolute top-1/2 right-[var(--modo-ui-space-4)] -translate-y-1/2">
+                  <Button variant="secondary" size="icon" aria-label="Next image" onClick={() => step(1)}>
+                    <ArrowRight />
+                  </Button>
+                </motion.div>
+              </>
+            )}
+
+            {(many || item?.caption) && (
+              <motion.div
+                {...chrome}
+                aria-live="polite"
+                className={cn(
+                  'absolute bottom-[var(--modo-ui-space-4)] left-1/2 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 px-3 py-1.5 text-modo-caption',
+                  SURFACE_BG[level],
+                  SURFACE_SHADOW[3],
+                  shape.button,
+                )}
+              >
+                {many && (
+                  <span className="shrink-0 tabular-nums text-modo-muted-foreground">{`${shown + 1} / ${items.length}`}</span>
+                )}
+                {item?.caption && <span className="truncate text-modo-foreground">{item.caption}</span>}
+              </motion.div>
+            )}
+          </SurfaceProvider>
+        </OverlayPlacementContext.Provider>
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
   )

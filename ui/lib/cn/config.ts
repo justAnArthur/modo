@@ -1,6 +1,10 @@
 import type { ConfigExtension } from 'cn/config'
 
 const TYPE_ROLES = ['display', 'title', 'subtitle', 'body', 'caption', 'micro']
+// A page's roles (preset.ts PAGE_ROLES): modo-ui's names only, with no compact step.
+const PAGE_ROLES = ['lead', 'headline', 'hero'].map(role => `modo-${role}`)
+// The stacking scale (preset.ts LAYERS), so `cn('z-modo-overlay', 'z-modo-tooltip')` keeps the last.
+const LAYERS = ['raised', 'sticky', 'panel', 'overlay', 'toast', 'tooltip'].map(layer => `modo-${layer}`)
 const WEIGHTS = ['normal', 'medium', 'semibold', 'bold']
 const TIERS = ['fast', 'fast-exit', 'moderate', 'moderate-exit', 'slow', 'slow-exit']
 const RADII = ['box', 'glyph', 'pill', 'focus-ring', 'pill-focus-ring', 'shell', 'pill-shell']
@@ -43,7 +47,9 @@ const both = (values: string[]) => values.flatMap(value => [`modo-${value}`, val
 export const cnConfig = {
   extend: {
     classGroups: {
-      'font-size': [{ text: both(TYPE_ROLES.flatMap(role => [role, `${role}-compact`])) }],
+      'font-size': [{ text: [...both(TYPE_ROLES.flatMap(role => [role, `${role}-compact`])), ...PAGE_ROLES] }],
+      z: [{ z: LAYERS }],
+      'font-family': [{ font: ['modo-sans', 'modo-mono', 'modo-serif'] }],
       // weight-modo-* sets font-weight (and Inter's optical size), so it and font-* override each other.
       'font-weight': [{ weight: both(WEIGHTS) }],
       duration: [{ duration: both(TIERS) }],

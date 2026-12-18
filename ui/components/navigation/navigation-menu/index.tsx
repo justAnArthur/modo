@@ -17,7 +17,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { type AnchorProps, positionerProps, usePortalContainer } from '../../../lib/overlay'
+import { type AnchorProps, positionerProps, useOverlayPlacement, usePortalContainer } from '../../../lib/overlay'
 import { POPUP_SHAPE } from '../../../lib/popup'
 import { PopupSurface } from '../../../lib/popup-surface'
 import { useReduceMotion } from '../../../lib/reduced-motion'
@@ -149,13 +149,19 @@ const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(
             <NavigationMenuPrimitive.Portal container={usePortalContainer(container)}>
               <NavigationMenuPrimitive.Positioner
                 {...positionerProps(
-                  { side, align, sideOffset, effect, hideSource },
-                  { side: 'bottom', align: 'start', sideOffset: 6 },
+                  {
+                    side,
+                    align,
+                    sideOffset,
+                    // Sized to the panel, so a flip to the top places the panel against the strip, not a panel-height above it.
+                    positionerClassName: 'h-[var(--positioner-height)] w-[var(--positioner-width)]',
+                    effect,
+                    hideSource,
+                  },
+                  { side: 'bottom', align: 'start', sideOffset: 6, collisionPadding: 8 },
+                  useOverlayPlacement(),
                 )}
                 anchor={list}
-                collisionPadding={8}
-                // Sized to the panel, so a flip to the top places the panel against the strip, not a panel-height above it.
-                className="h-[var(--positioner-height)] w-[var(--positioner-width)]"
               >
                 <NavigationMenuPrimitive.Popup
                   ref={morph.popupRef}

@@ -1,0 +1,74 @@
+import { StickyRegion } from './demo'
+import Dropdown from '../../../components/overlays/dropdown'
+import Button from '../../../components/actions/button'
+import { LogOut, Settings, User } from 'lucide-react'
+
+# The scale
+
+Each layer over the one before it. The overlay layer holds every popup and modal; within it the one opened last is on top.
+
+<div className="flex w-full max-w-md flex-col-reverse gap-1.5">
+  {[
+    ['raised', '10', 'a part lifted inside its component'],
+    ['sticky', '20', 'sticky headers, floating bars'],
+    ['panel', '30', 'docked panels, non-modal sheets'],
+    ['overlay', '50', 'menus, popovers, selects, dialogs'],
+    ['toast', '60', 'toasts'],
+    ['tooltip', '70', 'tooltips'],
+  ].map(([name, value, what], i) => (
+    <div key={name} className="flex items-center gap-3 rounded-modo-item bg-modo-muted px-3 py-2" style={{ marginLeft: i * 12 }}>
+      <code className="font-modo-mono text-modo-caption text-modo-foreground">z-modo-{name}</code>
+      <span className="text-modo-caption text-modo-muted-foreground tabular-nums">{value}</span>
+      <span className="ml-auto text-modo-caption text-modo-muted-foreground">{what}</span>
+    </div>
+  ))}
+</div>
+
+Every anchored overlay is positioned `fixed`, not `absolute`: an open panel near the bottom of the page never makes the document taller, so closing it never moves the page. It still follows its trigger as the page or a scroll container scrolls.
+
+# Keeping clear of a sticky header
+
+The region under a 48px sticky header wraps its content in `OverlayPlacement` with `collisionPadding={{ top: 56 }}` (and, in this demo frame, the frame as `collisionBoundary`; an app's header at the top of the window needs only the padding). Scroll the list so the trigger sits just under the header and open it: the menu asks for the top side, finds the header in its way and opens below instead.
+
+<StickyRegion title="Agents">
+    <div className="flex flex-col gap-2 p-4">
+      <Dropdown.Menu>
+        <Dropdown.Trigger render={<Button variant="secondary">Opens on top, flips below the header</Button>} />
+        <Dropdown.Content side="top">
+          <Dropdown.Item label="Rename" />
+          <Dropdown.Item label="Duplicate" />
+          <Dropdown.Item label="Archive" />
+        </Dropdown.Content>
+      </Dropdown.Menu>
+      {['Growth lead', 'Support agent', 'Foreman', 'Surveyor', 'Insights', 'Bookkeeper'].map(name => (
+        <div key={name} className="rounded-modo-item bg-modo-surface-3 px-3 py-2 text-modo-body text-modo-foreground">{name}</div>
+      ))}
+    </div>
+  </StickyRegion>
+
+# A bar over its region, a panel beside it
+
+The floating bar spans the board only, so the docked panel's header (the agent's name) is never under it. The account menu in the corner opens inward: `side="bottom"`, `align="end"`.
+
+<div className="isolate grid h-80 w-full grid-cols-[minmax(0,1fr)_14rem] overflow-hidden rounded-modo-container bg-modo-sunken">
+  <div className="relative">
+    <div className="absolute inset-x-3 top-3 z-modo-sticky flex items-center gap-2 rounded-modo-container bg-modo-surface-3 px-3 py-1.5 shadow-modo-surface-3">
+      <span className="text-modo-body weight-modo-semibold text-modo-foreground">acme</span>
+      <span className="flex-1" />
+      <Dropdown.Menu>
+        <Dropdown.Trigger render={<Button variant="ghost" size="compact" leadingIcon={User}>Account</Button>} />
+        <Dropdown.Content side="bottom" align="end">
+          <Dropdown.Label>Sam Lee, owner</Dropdown.Label>
+          <Dropdown.Item icon={Settings} label="Settings" />
+          <Dropdown.Item icon={LogOut} label="Sign out" />
+        </Dropdown.Content>
+      </Dropdown.Menu>
+    </div>
+  </div>
+  <aside className="relative z-modo-panel flex flex-col bg-modo-surface-3 shadow-modo-surface-3">
+    <div className="px-4 pt-4 pb-3">
+      <p className="m-0 text-modo-subtitle weight-modo-semibold text-modo-foreground">Growth lead</p>
+      <p className="m-0 text-modo-caption text-modo-muted-foreground">Agent, growth team</p>
+    </div>
+  </aside>
+</div>

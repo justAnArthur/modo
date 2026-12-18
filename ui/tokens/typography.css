@@ -19,6 +19,8 @@
  *   `html[data-size="compact"]` override set by the docs site's
  *   SizeAttribute — are not carried over.
  * - `micro` (keycaps, one notch below caption) is a local role.
+ * - `lead`, `headline` and `hero` (a page's roles, `text-modo-<role>` with their own
+ *   tracking) and `--modo-ui-font-serif` (`font-modo-serif`) are local additions.
  * - Each role's line-height (FF's typography page: 28/34, 16/22, 14/20,
  *   13/20, 12/16) is a `--modo-ui-leading-*` token, emitted by the same
  *   `text-modo-<role>` rule; the compact step keeps its role's leading.
@@ -40,6 +42,8 @@
   :root {
     --modo-ui-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
     --modo-ui-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    /* A second voice for what reads as print (a report's title): `font-modo-serif`. */
+    --modo-ui-font-serif: ui-serif, Georgia, "Times New Roman", serif;
 
     /* Page titles. */
     --modo-ui-text-display: 28px;
@@ -61,6 +65,19 @@
     --modo-ui-leading-body: 20px;
     --modo-ui-leading-caption: 16px;
     --modo-ui-leading-micro: 14px;
+
+    /* A page's roles: the lead paragraph, a section headline, the hero. Fluid, with no
+       compact step (a page, not a control); each carries its tracking, the only place
+       a role tightens its letters. */
+    --modo-ui-text-lead: 18px;
+    --modo-ui-text-headline: clamp(32px, 4.5vw, 56px);
+    --modo-ui-text-hero: clamp(44px, 7vw, 96px);
+    --modo-ui-leading-lead: 28px;
+    --modo-ui-leading-headline: 1.05;
+    --modo-ui-leading-hero: 1;
+    --modo-ui-tracking-lead: normal;
+    --modo-ui-tracking-headline: -0.03em;
+    --modo-ui-tracking-hero: -0.04em;
 
     /* The compact step: each role one notch down. */
     --modo-ui-text-display-compact: 24px;

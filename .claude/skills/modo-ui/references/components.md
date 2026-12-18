@@ -76,6 +76,8 @@ controlled + uncontrolled.
 | A card in a tray, with a meta row | `ShellCard` (`.Inner`, `.Footer`) |
 | A desktop app's window frame | `DesktopShell` |
 | A raised container | `Elevated` (`offset`) |
+| A z-index (sticky bar, docked panel) | `z-modo-sticky` / `z-modo-panel` from the Layers scale; `OverlayPlacement` to keep menus clear of a sticky bar |
+| A subtree in one hue (a team's field) | `tone-modo-<hue>` + `bg-modo-tone-field|wash|soft`, `text-modo-tone-ink` |
 | A dense region | `SizeProvider size="compact"` |
 | A custom hover list | `FluidHover` (+ the re-exported hook for custom lists) |
 | Source code | `Code` |
@@ -85,6 +87,7 @@ controlled + uncontrolled.
 
 | Item | Path | Statics / exports | What it is |
 |---|---|---|---|
+| `OverlayPlacement` | `primitives/systems/layers` | `useOverlayPlacement`; `layers.css` | The stacking scale (`z-modo-raised|sticky|panel|overlay|toast|tooltip`) and its rules; the provider hands a region's collision padding and boundary to the overlays inside it. |
 | `Elevated` | `primitives/systems/surface` | `.Provider` (= `SurfaceProvider`); `useSurface`, `surfaceClasses` | The 8-level surface ladder: `min(substrate + offset, 8)`, re-provided. `surface.css` holds the levels and shadows. |
 | `SizeProvider` | `primitives/systems/sizes` | re-exports `useSize`, `useSizeVariant`, `useTypeScale`, `sizeMap`, `typeScale` | The 36 / 28 ladder for a region. |
 | `FluidHover` | `primitives/systems/fluid-hover` | `.Item`; re-exports `useFluidHover`, `useRegisterFluidHoverItem`, `FluidHoverHighlight` | One highlight per list on the nearest item; `axis`, `columns`, `items`, `disabledIndices`, `gapClick`. |

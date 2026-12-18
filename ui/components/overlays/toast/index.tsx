@@ -440,7 +440,7 @@ const Toast = Object.assign(
           {children}
           <ToastPrimitive.Portal>
             <ToastPrimitive.Viewport
-              className={cn('fixed z-[60] flex flex-col gap-2 outline-none', VIEWPORT[position])}
+              className={cn('fixed z-modo-toast flex flex-col gap-2 outline-none', VIEWPORT[position])}
             >
               <ToastList />
             </ToastPrimitive.Viewport>

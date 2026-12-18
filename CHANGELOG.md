@@ -2,6 +2,27 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 5.3.0
+
+### @justanarthur/modo-ui 5.3.0
+
+- **Layers**: a stacking scale, `--modo-ui-layer-raised|sticky|panel|overlay|toast|tooltip` (10, 20, 30, 50, 60, 70) with `z-modo-<layer>` utilities, and its rules on the new `primitives/systems/layers` page. Every overlay draws its layer instead of a number: popups, menus, dialogs, sheets and the lightbox on `overlay` (50, as before), toasts on `toast` (60, as before). `cn` knows the utilities.
+- `OverlayPlacement` (`primitives/systems/layers`, also from the root): hands a region's `collisionPadding` and `collisionBoundary` to every anchored overlay inside it, so a menu under a sticky header flips or shifts clear of it. A content's own props win. `useOverlayPlacement()` and `positionerProps(props, defaults, placement)` (`lib/overlay`) for overlays of your own.
+- Page type roles `text-modo-lead`, `text-modo-headline` and `text-modo-hero` (fluid sizes, their own leading and tracking tokens) and `font-modo-serif` (`--modo-ui-font-serif`).
+- Tone scopes: `tone-modo-<hue>` (any badge hue) sets `--modo-ui-tone`, and `bg-modo-tone`, `bg-modo-tone-soft|wash|field` and `text-modo-tone-ink` mix it where they are used; the shares are tokens (`--modo-ui-tone-soft|wash|field|ink`).
+- The theming guide describes a theme as a stylesheet, and what it can set. A new guide, Upgrading from 0.6, walks an app from 0.6 through every major to 5.x in order.
+- `OverlayPlacement` takes `header` (an element or a ref): it measures the header's bottom edge and keeps overlays below it as it resizes. A provider inside another adds its sides to the outer one's. Dialog, Sheet and Lightbox start their content afresh, since they cover the region.
+- ColorPicker's popover and format menu, and NavigationMenu, read the region's placement too.
+- `tokens.css` holds the surface ladder and the layers as well as the five token groups, so a host on it with its own UnoCSS or Tailwind has every variable the utilities read. The surface ladder was missing from it before.
+- `styles.css` keeps shipping `z-50` and `z-[60]` for all of 5.x, the numbers the docs used to suggest for lifting an overlay.
+
+Fixes:
+
+- Tooltips draw over toasts (70, was 50 under the toasts' 60), so a hint on a toast's action shows.
+- NavigationMenu's panel sits on the overlay layer; its positioner had no z-index, so positioned page content could cover it.
+- ColorPicker's format menu sits on the overlay layer (was 60, above toasts); it opens after its popover, so it stays on top of it.
+- Anchored overlays no longer make the page taller. Every positioner (Select, Dropdown and its submenus, ContextMenu, Popover, Tooltip, PreviewCard, NavigationMenu, Combobox, Search, the date and time pickers, ColorPicker's popover and format menu) is positioned `fixed` instead of `absolute`. An `absolute` panel near the bottom of the page grew the document while it was open, and when it closed Base UI restored the scroll, so the page jumped a few hundred milliseconds after a pick and a quick next click could land on the wrong row. The panels look and place as before and still follow their trigger through page and container scroll. A browser test opens a Select at the bottom of the page twice and checks that the document's height and scroll never change.
+
 ## Unreleased — modo-ui 5.2.2
 
 ### @justanarthur/modo-ui 5.2.2

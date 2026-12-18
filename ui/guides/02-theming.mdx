@@ -32,6 +32,18 @@ The tokens come in five groups (colors, typography, motion, radius, spacing); th
 
 The corners follow one knob, `--modo-ui-radius`: the `rounded-modo-xs` … `3xl` steps are multiples of it, and the buttons, fields and focus rings follow the `lg` step. A brand whose corners are not one ratio apart sets the steps it has (`--modo-ui-radius-sm: 8px; --modo-ui-radius-lg: 24px`); a step set on `:root` then no longer follows a section's own knob.
 
+## A theme in a stylesheet
+
+A theme is a stylesheet that re-points modo-ui's tokens on `:root, .light, .dark`, each color with its two sides in `light-dark()`, imported after modo-ui's own. Nothing in the components changes: they read the tokens. A kit can ship one (the agents kit's `theme.css`); an app opts in by importing it.
+
+Besides the five groups, a theme can set:
+
+- **The page roles**: `--modo-ui-text-lead|headline|hero` with their `--modo-ui-leading-*` and `--modo-ui-tracking-*` (`text-modo-lead`, `text-modo-headline`, `text-modo-hero`), and `--modo-ui-font-serif` (`font-modo-serif`).
+- **The tone shares**: `--modo-ui-tone-soft`, `-wash`, `-field` (how much of a tone scope's hue `bg-modo-tone-*` mixes into the background) and `-ink` (how much of it `text-modo-tone-ink` keeps).
+- **The badge hues** (`--modo-ui-badge-*`), which tone scopes and Badge both read.
+
+A theme whose smallest text is 13px sets every `--modo-ui-text-*` and `--modo-ui-text-*-compact` at or above it: the components draw no size of their own.
+
 ## Living beside a theme of your own
 
 Every name modo-ui puts on the page is its own: `--modo-ui-*` variables and `modo-` utilities (`bg-modo-accent`, `text-modo-title`, `font-modo-mono`). A host's `accent`, `text-title` or `--font-sans` keep the host's values, and the components keep theirs. To bring the components to your brand, point modo-ui's variables at yours:

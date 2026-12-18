@@ -18,7 +18,7 @@ import { type KeyboardEvent, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { flushSync } from 'react-dom'
 import { useIcon } from '../../../lib/icon-context'
 import { motion } from '../../../lib/motion'
-import { positionerProps, usePortalContainer } from '../../../lib/overlay'
+import { positionerProps, useOverlayPlacement, usePortalContainer } from '../../../lib/overlay'
 import { POPUP_SHAPE } from '../../../lib/popup'
 import { PopupSurface } from '../../../lib/popup-surface'
 import { useReduceMotion } from '../../../lib/reduced-motion'
@@ -316,7 +316,7 @@ function Search({
         <Autocomplete.Portal container={usePortalContainer(container)}>
           <Autocomplete.Positioner
             anchor={field}
-            {...positionerProps({ effect }, { side: 'bottom', align, sideOffset: 6 })}
+            {...positionerProps({ effect }, { side: 'bottom', align, sideOffset: 6 }, useOverlayPlacement())}
           >
             <Autocomplete.Popup ref={morph.popupRef} className="relative outline-none">
               <PopupSurface

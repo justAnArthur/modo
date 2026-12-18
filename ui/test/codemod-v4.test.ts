@@ -62,7 +62,10 @@ describe('codemod v4', () => {
         name!.slice('--modo-ui-'.length),
       ),
     ])
-    expect([...declared].sort()).toEqual([...LEGACY_VARS].sort())
+    // Born under their modo-ui names (5.3), with no 3.x name for the codemod to move: a host's own `--tone` or
+    // `--text-hero` is the host's.
+    const since5 = /^(layer-|tone(-|$)|text-(lead|headline|hero)$|leading-(lead|headline|hero)$|tracking-|font-serif$)/
+    expect([...declared].filter(name => !since5.test(name)).sort()).toEqual([...LEGACY_VARS].sort())
   })
 
   test("every variable the components set or read is --modo-ui-* (or Base UI's, or Tailwind's)", () => {
@@ -132,7 +135,12 @@ describe('codemod v4', () => {
     const legacy = Object.keys(legacyUtilities)
     expect(legacy.map(migrate)).toEqual(legacy.map(name => name.replace(/^(\w+)-/, '$1-modo-')))
     for (const name of legacy.map(migrate)) expect(utilities[name]).toBeDefined()
-    expect(Object.keys(legacyTheme.colors).sort()).toEqual(Object.keys(theme.colors.modo).sort())
+    // every color but tone (5.3), which 3.x never had
+    expect(Object.keys(legacyTheme.colors).sort()).toEqual(
+      Object.keys(theme.colors.modo)
+        .filter(key => key !== 'tone')
+        .sort(),
+    )
   })
 })
 
