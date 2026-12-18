@@ -158,6 +158,15 @@ function useOpenedOnce(open: boolean) {
 }
 
 /**
+ * How every anchored overlay is positioned: `fixed`, so an open panel near
+ * the bottom of the page never makes the document taller (an `absolute` one
+ * does, and the page jumps when it closes and the scroll is restored).
+ * Floating UI still tracks the anchor as it scrolls, in the page or a
+ * scroll container.
+ */
+const POSITION_METHOD = 'fixed' satisfies Positioner['positionMethod']
+
+/**
  * Base UI `Positioner` props for an anchored overlay: the content's
  * anchoring props over the overlay's defaults, pulled back over the trigger
  * when the panel opens in place, its collision padding and boundary over the
@@ -184,7 +193,7 @@ function positionerProps(
     collisionPadding?: Positioner['collisionPadding']
   },
   placement: OverlayPlacementValue = {},
-): Pick<Positioner, 'sideOffset' | 'alignOffset' | 'collisionPadding' | 'collisionBoundary'> & {
+): Pick<Positioner, 'sideOffset' | 'alignOffset' | 'collisionPadding' | 'collisionBoundary' | 'positionMethod'> & {
   side: Side
   align: Align
   className: string
@@ -197,6 +206,7 @@ function positionerProps(
     alignOffset,
     collisionPadding: collisionPadding ?? placement.collisionPadding ?? defaults.collisionPadding,
     collisionBoundary: collisionBoundary ?? placement.collisionBoundary,
+    positionMethod: POSITION_METHOD,
     className: cn(POSITIONER_LAYER[defaults.layer ?? 'overlay'], 'outline-none', positionerClassName),
   }
 }
@@ -230,6 +240,7 @@ export {
   NO_PLACEMENT,
   OverlayContext,
   OverlayPlacementContext,
+  POSITION_METHOD,
   PortalContainer,
   positionerProps,
   useOpenedOnce,

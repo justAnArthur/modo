@@ -24,6 +24,8 @@ Each layer over the one before it. The overlay layer holds every popup and modal
   ))}
 </div>
 
+Every anchored overlay is positioned `fixed`, not `absolute`: an open panel near the bottom of the page never makes the document taller, so closing it never moves the page. It still follows its trigger as the page or a scroll container scrolls.
+
 # Keeping clear of a sticky header
 
 The region under a 48px sticky header wraps its content in `OverlayPlacement` with `collisionPadding={{ top: 56 }}` (and, in this demo frame, the frame as `collisionBoundary`; an app's header at the top of the window needs only the padding). Scroll the list so the trigger sits just under the header and open it: the menu asks for the top side, finds the header in its way and opens below instead.

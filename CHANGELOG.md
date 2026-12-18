@@ -21,6 +21,7 @@ Fixes:
 - Tooltips draw over toasts (70, was 50 under the toasts' 60), so a hint on a toast's action shows.
 - NavigationMenu's panel sits on the overlay layer; its positioner had no z-index, so positioned page content could cover it.
 - ColorPicker's format menu sits on the overlay layer (was 60, above toasts); it opens after its popover, so it stays on top of it.
+- Anchored overlays no longer make the page taller. Every positioner (Select, Dropdown and its submenus, ContextMenu, Popover, Tooltip, PreviewCard, NavigationMenu, Combobox, Search, the date and time pickers, ColorPicker's popover and format menu) is positioned `fixed` instead of `absolute`. An `absolute` panel near the bottom of the page grew the document while it was open, and when it closed Base UI restored the scroll, so the page jumped a few hundred milliseconds after a pick and a quick next click could land on the wrong row. The panels look and place as before and still follow their trigger through page and container scroll. A browser test opens a Select at the bottom of the page twice and checks that the document's height and scroll never change.
 
 ## Unreleased — modo-ui 5.2.2
 
