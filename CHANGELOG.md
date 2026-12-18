@@ -2,6 +2,13 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — kits on modo-ui 5
+
+### @justanarthur/modo-ui-ai 0.10.1, modo-ui-standards 0.9.1, modo-ui-notch 0.12.1, modo-ui-music 0.4.1
+
+- The modo-ui peer accepts 5.x as well as 4.x: ai and standards `^4.3.0 || ^5.0.0`, notch and music `^4.0.0 || ^5.0.0`. They build against modo-ui 5.3 and use none of the weight utilities 5.0 changed, so an app on modo-ui 5 (for example with modo-ui-agents) installs them without an unmet peer. The rebuilt `styles.css` carries 5.x's weight rule.
+- standards peers modo-ui-ai `^0.10.1` (was `^0.9.0`) and music peers modo-ui-notch `^0.12.1` (was `^0.11.0`), the first releases of each that accept modo-ui 5.
+
 ## Unreleased — modo-ui-agents 0.1.0
 
 ### @justanarthur/modo-ui-agents 0.1.0
