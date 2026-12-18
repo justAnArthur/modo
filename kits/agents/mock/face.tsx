@@ -1,7 +1,7 @@
 // Docs-only: an agent's face from just-ai-avatar, the avatar slot's intended filler, in its glow look and on its
-// team's hue. The still SVG as an image, so a React page draws it without mounting Preact.
+// team's hue. The still SVG from the framework-free `./svg` entry, as an image.
 
-import { renderAvatarSVG } from '@justanarthur/just-ai-avatar'
+import { renderAvatarSVG } from '@justanarthur/just-ai-avatar/svg'
 import type { Tone } from '../lib/types'
 
 // The OKLCH hue of each badge colour (ui/tokens/colors.css), which the avatar takes as its own.

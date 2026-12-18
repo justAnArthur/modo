@@ -89,13 +89,12 @@
         "lucide-react": "^1.47.0",
       },
       "devDependencies": {
-        "@justanarthur/just-ai-avatar": "0.6.0",
+        "@justanarthur/just-ai-avatar": "0.7.0",
         "@justanarthur/modo": "workspace:*",
         "@justanarthur/modo-ui": "workspace:*",
         "@types/react": "^18.3.0",
         "@types/react-dom": "^18.3.0",
         "bunup": "^0.16.0",
-        "preact": "^11.1.1",
         "react": "^18.3.0",
         "react-dom": "^18.3.0",
         "typescript": "^5.4.0",
@@ -103,7 +102,7 @@
         "vite": "^8.3.8",
       },
       "peerDependencies": {
-        "@justanarthur/just-ai-avatar": ">=0.6.0",
+        "@justanarthur/just-ai-avatar": ">=0.7.0",
         "@justanarthur/modo-ui": "^5.3.0",
         "react": ">=18",
         "react-dom": ">=18",
@@ -468,7 +467,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@justanarthur/just-ai-avatar": ["@justanarthur/just-ai-avatar@0.6.0", "", { "dependencies": { "preact-render-to-string": "^6.8.0" }, "peerDependencies": { "preact": "^11.0.0" } }, "sha512-usl6A8ddUhT51F6r0J9XeiSEKGvRpXKoB3C4OXaEU1cW2Cmx9NMPLNQcgppmU/OlcTYkrGsZOqYFyPaJaeGBuQ=="],
+    "@justanarthur/just-ai-avatar": ["@justanarthur/just-ai-avatar@0.7.0", "", { "dependencies": { "preact-render-to-string": "^6.8.0" }, "peerDependencies": { "preact": "^11.0.0" }, "optionalPeers": ["preact"] }, "sha512-cShEg1TefUCypyZHzX6VX+w8hZvZcOBSmKAI6I8jfSvrqLUsM5BYEk4QHpP0W9DhzxEolA+CckTfF5V9vq7fZg=="],
 
     "@justanarthur/modo": ["@justanarthur/modo@workspace:lib"],
 
