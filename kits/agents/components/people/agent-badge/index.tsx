@@ -14,6 +14,9 @@ import StatusChip from '../../status/status-chip'
 
 type Lanyard = 'clip' | 'slot' | 'none'
 
+/** The full ID card, or a shorter one with the face beside the name, for a board of many. */
+type BadgeSize = 'default' | 'compact'
+
 interface AgentBadgeProps {
   /** The agent's face: just-ai-avatar's glow avatar, or any square picture. Without one, its initials. */
   avatar?: ReactNode
@@ -37,10 +40,18 @@ interface AgentBadgeProps {
   org: string
   /** The staff number printed beside it, such as AC-0140. */
   number?: string
-  /** What the card hangs from: a punched `slot` in its header, the slot with the lanyard's `clip` in it, or `none` for a card that lies flat. Defaults to `"slot"`. */
+  /** What the card hangs from: a punched `slot` in its header, the slot with the lanyard's `clip` in it, or `none` for a card that lies flat. Defaults to `"slot"`, and to `"none"` for a compact card. */
   lanyard?: Lanyard
   /** Called when the badge is pressed: open the agent. Without it the badge is not a button. */
   onSelect?: () => void
+  /** Controls on the header's right, such as a menu: they stay their own buttons on a pressable badge. */
+  actions?: ReactNode
+  /** What the card ends on below the result, such as the parts it has or a deploy's progress. */
+  footer?: ReactNode
+  /** The agent this one runs inside: the card says so in its header and takes a dashed edge. */
+  subagentOf?: string
+  /** `compact` puts the face beside the name and drops the card's fixed proportions. Defaults to `"default"`. */
+  size?: BadgeSize
   /** Classes for the card, such as its width. Defaults to `'w-58'`. */
   className?: string
 }
@@ -60,7 +71,7 @@ const initials = (name: string) =>
     .slice(0, 2)
 
 const CARD =
-  'relative flex aspect-[1.612/2.25] flex-col rounded-modo-xl bg-linear-to-b from-modo-surface-4 to-modo-surface-2 text-left shadow-modo-surface-5'
+  'relative flex flex-col rounded-modo-xl bg-linear-to-b from-modo-surface-4 to-modo-surface-2 text-left shadow-modo-surface-5'
 
 /** The lanyard's clip above the card and the slot punched through its header. */
 function Hanger({ lanyard }: { lanyard: Lanyard }) {
@@ -85,7 +96,7 @@ function Hanger({ lanyard }: { lanyard: Lanyard }) {
 /** A badge still loading: the same card, its header, photo and lines as placeholders. */
 function AgentBadgeSkeleton({ lanyard = 'slot', className = 'w-58' }: AgentBadgeSkeletonProps) {
   return (
-    <span aria-hidden className={cn(CARD, className)}>
+    <span aria-hidden className={cn(CARD, 'aspect-[1.612/2.25]', className)}>
       <span className="relative h-13 rounded-t-modo-xl bg-modo-muted">
         <Hanger lanyard={lanyard} />
       </span>
@@ -110,9 +121,17 @@ function AgentBadgeSkeleton({ lanyard = 'slot', className = 'w-58' }: AgentBadge
  * that lies flat (`none`). The avatar comes in as a slot; just-ai-avatar's
  * glow avatars are what it is drawn for. Without one the photo shows initials.
  *
- * With `onSelect` the whole card is one button, named by the agent's name and
- * job and described by its team, status and result: it lifts on hover and
- * rings for the keyboard.
+ * With `onSelect` the whole card presses as one button, named by the agent's
+ * name and job and described by its team, status and result: it lifts on hover
+ * and rings for the keyboard. `actions` (a menu on the header) and `footer`
+ * (the parts it has, a deploy's progress) sit over that press as their own
+ * controls, never a button inside a button.
+ *
+ * `subagentOf` marks an agent that runs inside another: its header names that
+ * agent instead of the company, and a dashed edge in the team's ink rings it.
+ * `size="compact"` sets the face beside the name, keeps the job and the result
+ * to a line each and lets the card take its content's height, for a board with
+ * many agents on it.
  *
  * Statics:
  * - `AgentBadge.Skeleton` — a badge still loading.
@@ -132,64 +151,170 @@ const AgentBadge = Object.assign(
     weekLabel = 'This week',
     org,
     number,
-    lanyard = 'slot',
+    lanyard,
     onSelect,
+    actions,
+    footer,
+    subagentOf,
+    size = 'default',
     className = 'w-58',
   }: AgentBadgeProps) {
     const id = useId()
-    const body = (
+    const compact = size === 'compact'
+    // a compact header is too short for the slot over its text: a compact card lies flat unless told
+    const hanger = lanyard ?? (compact ? 'none' : 'slot')
+    // with its own controls on it, the press goes under them; the press then names the card, and
+    // what it names is hidden from a screen reader once, not read again after it
+    const overlay = Boolean(onSelect && (actions || footer))
+    const named = overlay || undefined
+    const face = avatar ?? (
+      <Avatar shape="square" className={compact ? 'size-10' : 'size-16'}>
+        <Avatar.Fallback>{initials(name)}</Avatar.Fallback>
+      </Avatar>
+    )
+    const photo = (
+      <span
+        aria-hidden={named}
+        className={cn(
+          'grid place-items-center overflow-hidden rounded-modo-xl bg-modo-tone-wash',
+          compact ? 'size-12 shrink-0' : 'mx-3.5 mt-3.5 mb-2.5 size-24',
+        )}
+      >
+        {face}
+      </span>
+    )
+    const title = (
       <>
-        <Hanger lanyard={lanyard} />
-        <span className="flex h-13 items-end justify-between gap-2 rounded-t-modo-xl bg-modo-tone-field px-3.5 pb-2">
-          <span className="text-modo-body weight-modo-semibold text-modo-foreground">{org}</span>
-          {number && <span className="text-modo-caption tabular-nums text-modo-muted-foreground">{number}</span>}
-        </span>
-        <span className="mx-3.5 mt-3.5 mb-2.5 grid size-24 place-items-center overflow-hidden rounded-modo-xl bg-modo-tone-wash">
-          {avatar ?? (
-            <Avatar shape="square" className="size-16">
-              <Avatar.Fallback>{initials(name)}</Avatar.Fallback>
-            </Avatar>
-          )}
-        </span>
-        <span id={`${id}-name`} className="px-3.5 text-modo-title weight-modo-bold text-modo-foreground">
+        <span
+          id={`${id}-name`}
+          aria-hidden={named}
+          className={cn('text-modo-title weight-modo-bold text-modo-foreground', !compact && 'px-3.5')}
+        >
           {name}
         </span>
-        <span id={`${id}-job`} className="mt-0.5 px-3.5 text-modo-caption text-modo-muted-foreground">
+        <span
+          id={`${id}-job`}
+          aria-hidden={named}
+          title={compact ? job : undefined}
+          className={cn('mt-0.5 text-modo-caption text-modo-muted-foreground', compact ? 'truncate' : 'px-3.5')}
+        >
           {job}
         </span>
-        <span id={`${id}-line`} className="mt-2 flex items-center justify-between gap-2 px-3.5">
+      </>
+    )
+    const body = (
+      <>
+        <Hanger lanyard={hanger} />
+        <span
+          className={cn(
+            'flex items-end justify-between gap-2 rounded-t-modo-xl bg-modo-tone-field px-3.5 pb-2',
+            compact ? 'h-10' : 'h-13',
+          )}
+        >
+          <span
+            aria-hidden={named}
+            className={cn('text-modo-body weight-modo-semibold text-modo-foreground', compact && 'min-w-0 truncate')}
+          >
+            {subagentOf ? `Sub-agent of ${subagentOf}` : org}
+          </span>
+          <span className="flex shrink-0 items-center gap-1">
+            {number && <span className="text-modo-caption tabular-nums text-modo-muted-foreground">{number}</span>}
+            {actions && (
+              <span className="pointer-events-auto relative z-modo-raised -my-1 -mr-1.5 flex items-center">
+                {actions}
+              </span>
+            )}
+          </span>
+        </span>
+        {compact ? (
+          <span className="mx-3.5 mt-2.5 flex min-w-0 items-center gap-3">
+            {photo}
+            <span className="flex min-w-0 flex-col">{title}</span>
+          </span>
+        ) : (
+          <>
+            {photo}
+            {title}
+          </>
+        )}
+        <span
+          id={`${id}-line`}
+          aria-hidden={named}
+          className={cn('flex items-center justify-between gap-2 px-3.5', compact ? 'mt-2.5' : 'mt-2')}
+        >
           <span className="min-w-0 truncate text-modo-caption weight-modo-semibold text-modo-tone-ink">{team}</span>
           <StatusChip status={status} label={statusLabel} size="compact" />
         </span>
         <span
           id={`${id}-week`}
-          className="mx-2 mt-auto mb-2 flex flex-col gap-0.5 rounded-modo-md bg-modo-tone-soft px-2 pt-2.5 pb-2.5"
+          aria-hidden={named}
+          className={cn(
+            'mx-2 flex rounded-modo-md bg-modo-tone-soft px-2',
+            compact ? 'mt-2.5 min-w-0 items-baseline gap-1.5 py-1.5' : 'mt-auto flex-col gap-0.5 pt-2.5 pb-2.5',
+            !footer && 'mb-2',
+          )}
         >
-          <span className="text-modo-caption text-modo-muted-foreground">{weekLabel}</span>
-          <span className="text-modo-caption text-modo-foreground">{week}</span>
+          <span className="shrink-0 text-modo-caption text-modo-muted-foreground">{weekLabel}</span>
+          <span className={cn('text-modo-caption text-modo-foreground', compact && 'min-w-0 truncate')}>{week}</span>
         </span>
+        {footer && (
+          <span
+            data-controls
+            className="relative z-modo-raised flex flex-col gap-2 px-3.5 pt-2 pb-2.5 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_input]:pointer-events-auto"
+          >
+            {footer}
+          </span>
+        )}
       </>
     )
-    const frame = cn(CARD, TONE_CLASS[tone], className)
+    const frame = cn(
+      CARD,
+      !compact && 'aspect-[1.612/2.25]',
+      subagentOf && 'outline-dashed outline-[1.5px] outline-offset-2 outline-modo-tone-ink',
+      TONE_CLASS[tone],
+      className,
+    )
     if (!onSelect)
       return (
         <article aria-labelledby={`${id}-name ${id}-job`} className={frame}>
           {body}
         </article>
       )
+    if (!overlay)
+      return (
+        <button
+          type="button"
+          aria-labelledby={`${id}-name ${id}-job`}
+          aria-describedby={`${id}-line ${id}-week`}
+          onClick={onSelect}
+          className={cn(
+            frame,
+            'cursor-pointer outline-none transition-[box-shadow] duration-modo-moderate hover:shadow-modo-surface-7 focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
+          )}
+        >
+          {body}
+        </button>
+      )
+    // the press covers the card under its own controls, so a menu in `actions` or a button in
+    // `footer` is never a button inside a button; all but their own controls let a pointer
+    // through to the press
     return (
-      <button
-        type="button"
+      <article
         aria-labelledby={`${id}-name ${id}-job`}
-        aria-describedby={`${id}-line ${id}-week`}
-        onClick={onSelect}
         className={cn(
           frame,
-          'cursor-pointer outline-none transition-[box-shadow] duration-modo-moderate hover:shadow-modo-surface-7 focus-visible:ring-1 focus-visible:ring-modo-focus-ring',
+          '[&>:not(button)]:pointer-events-none transition-[box-shadow] duration-modo-moderate has-[>button:hover]:shadow-modo-surface-7 has-[>button:focus-visible]:ring-1 has-[>button:focus-visible]:ring-modo-focus-ring',
         )}
       >
+        <button
+          type="button"
+          aria-labelledby={`${id}-name ${id}-job`}
+          aria-describedby={`${id}-line ${id}-week`}
+          onClick={onSelect}
+          className="absolute inset-0 cursor-pointer rounded-modo-xl outline-none"
+        />
         {body}
-      </button>
+      </article>
     )
   },
   { Skeleton: AgentBadgeSkeleton },
@@ -197,5 +322,5 @@ const AgentBadge = Object.assign(
 
 export default AgentBadge
 
-export type { AgentBadgeProps, AgentBadgeSkeletonProps, Lanyard }
+export type { AgentBadgeProps, AgentBadgeSkeletonProps, BadgeSize, Lanyard }
 export { AgentBadge }

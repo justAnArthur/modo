@@ -14,12 +14,16 @@ const STATUS: Record<AgentStatus, { color: BadgeColor; label: string }> = {
   waiting: { color: 'amber', label: 'Waiting for you' },
   done: { color: 'green', label: 'Done' },
   failed: { color: 'red', label: 'Failed' },
+  live: { color: 'green', label: 'Live' },
+  draft: { color: 'gray', label: 'Draft' },
+  paused: { color: 'gray', label: 'Paused' },
+  deploying: { color: 'blue', label: 'Deploying' },
 }
 
 interface StatusChipProps {
   /** What the agent is doing. */
   status: AgentStatus
-  /** The words on the chip, such as "On shift". Defaults to the status's own: Working, Waiting for you, Done, Failed. */
+  /** The words on the chip, such as "On shift". Defaults to the status's own: Working, Waiting for you, Done, Failed, Live, Draft, Paused, Deploying. */
   label?: string
   /** A step on the size ladder. Defaults to the surrounding SizeProvider. */
   size?: SizeVariant
@@ -29,9 +33,10 @@ interface StatusChipProps {
 
 /**
  * An agent's status: working, waiting for you, done or failed, as a dot in its
- * status hue and a word.
+ * status hue and a word; for a deployed agent, live, draft, paused or deploying.
  *
- * Working is teal, waiting amber, done green and failed red, the same hues
+ * Working is teal, waiting amber, done and live green, failed red, draft and
+ * paused gray, deploying blue: the same hues
  * wherever a status shows (the badge, a card, a log). A new status springs the
  * chip's width and crossfades the word, as Badge does. The word is the
  * status's own unless `label` says it in the product's voice ("On shift",
