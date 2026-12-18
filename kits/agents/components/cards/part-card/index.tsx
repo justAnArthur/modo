@@ -12,7 +12,7 @@ import type { Tone } from '../../../lib/types'
 /** Where a part comes from: the framework itself, a registry, or an extension package. */
 type PartOrigin = 'built-in' | 'registry' | 'extension'
 
-interface PartCardProps {
+interface PartCardBaseProps {
   /** The part's name, as the catalogue shows it. */
   name: string
   /** What the agent gains from it, one sentence. */
@@ -25,15 +25,19 @@ interface PartCardProps {
   mark?: ReactNode
   /** Its kind of work's hue: the dot before its origin. Defaults to `"gray"`. */
   tone?: Tone
-  /** Where the card goes: the card becomes a link. */
-  href?: string
-  /** Called when the card is pressed, when it is not a link. */
-  onSelect?: () => void
   /** The words for each origin. Defaults to "Built in", "In the registry" and "Extension". */
   labels?: Partial<Record<PartOrigin, string>>
   /** Classes for the card. */
   className?: string
 }
+
+/** How the card is pressed: a link with `href`, a button with `onSelect`, or neither, never both. */
+type PartCardPress =
+  | { /** Where the card goes: the card becomes a link. */ href: string; onSelect?: never }
+  | { href?: never /** Called when the card is pressed: the card becomes a button. */; onSelect: () => void }
+  | { href?: never; onSelect?: never }
+
+type PartCardProps = PartCardBaseProps & PartCardPress
 
 interface PartCardGridProps {
   /** The cards. */
@@ -82,12 +86,12 @@ function PartCardSkeleton({ className }: { className?: string }) {
  *
  * A part is not an agent, so it has no face: its mark sits small beside its name, in the text's ink, and the card
  * reads as a row of facts rather than a tile with an icon on top. Its origin is a word with a dot in its kind of
- * work's hue, its path is set in mono. With `href` the card is a link, with `onSelect` a button; either way it
+ * work's hue, its path is set in mono and wraps rather than being cut. With `href` the card is a link, with `onSelect` a button (never both); either way it
  * lightens on hover and rings for the keyboard. Lay several out with `PartCard.Grid`.
  *
  * Statics:
- * - `PartCard.Grid` — the parts' grid (a `ul`).
- * - `PartCard.Skeleton` — a part still loading.
+ * - `PartCard.Grid`: the parts' grid (a `ul`).
+ * - `PartCard.Skeleton`: a part still loading.
  *
  * @example {@include ./examples.mdx}
  */
@@ -116,7 +120,9 @@ const PartCard = Object.assign(
           </span>
         </span>
         <span className="text-modo-body text-modo-foreground">{what}</span>
-        <span className="truncate font-modo-mono text-modo-caption text-modo-muted-foreground">{path}</span>
+        <span className="font-modo-mono text-modo-caption text-modo-muted-foreground [overflow-wrap:anywhere]">
+          {path}
+        </span>
       </>
     )
     const inner = 'grid h-full gap-1 rounded-modo-2xl px-4 py-3.5 text-left no-underline text-inherit'

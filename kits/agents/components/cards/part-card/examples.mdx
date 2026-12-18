@@ -16,11 +16,19 @@ Parts from the framework, a registry and an extension, each with where it lives.
 
 # Pressable
 
-With `href` the card is a link, with `onSelect` a button. Hover it or Tab to it.
+With `href` the card is a link, with `onSelect` a button, never both. Hover it or Tab to it.
 
 <PartCard.Grid className="w-full max-w-2xl">
   <PartCard href="#" name="Web search" origin="built-in" tone="green" path="tools/web-search" mark={<Search size={20} aria-hidden />} what="Searches the web and returns the top results." />
   <PartCard onSelect={() => {}} name="Help desk" origin="registry" tone="amber" path="connection/help-desk" mark={<Plug size={20} aria-hidden />} what="Tickets, customers and macros, through the desk's MCP server." />
+</PartCard.Grid>
+
+# A long path
+
+A long name or path wraps in full, so nothing is cut off.
+
+<PartCard.Grid className="w-full max-w-md">
+  <PartCard name="Customer relationship records" origin="registry" tone="amber" path="connection/customer-relationship-records-over-rest" mark={<Plug size={20} aria-hidden />} what="Contacts, deals and notes, through the records' REST API." />
 </PartCard.Grid>
 
 # In a dark section

@@ -3,7 +3,7 @@ import { globSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import PartCard from '../components/cards/part-card'
-import AgentFace, { agentFaceSvg } from '../components/people/agent-face'
+import AgentFace, { agentFaceSvg, idPrefixOf } from '../components/people/agent-face'
 import { TONE_HUE } from '../lib/tone'
 import type { Tone } from '../lib/types'
 
@@ -25,6 +25,14 @@ describe('AgentFace', () => {
     const svg = agentFaceSvg({ tone: 'teal', seed: 'support' })
     expect(agentFaceSvg({ tone: 'teal', seed: 'support' })).toBe(svg)
     expect(agentFaceSvg({ tone: 'amber', seed: 'support' })).not.toBe(svg)
+  })
+
+  test('prefixes its ids with the seed made a valid XML name', () => {
+    expect(idPrefixOf('support')).toBe('face-support')
+    expect(idPrefixOf('2 desk/ops:a.b')).toBe('face-2_desk_ops_a_b')
+    const ids = [...agentFaceSvg({ tone: 'teal', seed: '2 desk/ops' }).matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id!)
+    expect(ids.length).toBeGreaterThan(0)
+    for (const id of ids) expect(id).toMatch(/^face-2_desk_ops[A-Za-z0-9_-]*$/)
   })
 
   test('is an image without alt text, at its size', () => {
@@ -61,6 +69,13 @@ describe('PartCard', () => {
     expect(card({ href: '#web-search' })).toContain('href="#web-search"')
     expect(card({ onSelect: () => {} })).toContain('<button type="button"')
     expect(card()).not.toMatch(/<a |<button/)
+  })
+
+  test('wraps a long path instead of cutting it', () => {
+    const html = card({ path: 'registry/connection/some-very-long-item-name-that-would-not-fit' })
+    expect(html).toContain('some-very-long-item-name-that-would-not-fit')
+    expect(html).not.toContain('truncate')
+    expect(html).toContain('[overflow-wrap:anywhere]')
   })
 
   test('takes its words from labels', () => {

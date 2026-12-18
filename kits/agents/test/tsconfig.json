@@ -1,0 +1,9 @@
+{
+  // the tests, type-checked with Bun's types (bun:test, import.meta.dir) beside the kit's own
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "bun"]
+  },
+  "include": ["./**/*.ts", "./**/*.tsx"],
+  "exclude": []
+}

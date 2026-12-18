@@ -3,8 +3,11 @@
  * components take.
  */
 
+'use client'
+
 import { renderAvatarSVG } from '@justanarthur/just-ai-avatar/svg'
 import { cn } from '@justanarthur/modo-ui/lib/utils'
+import { useMemo } from 'react'
 import { TONE_HUE } from '../../../lib/tone'
 import type { Tone } from '../../../lib/types'
 
@@ -24,13 +27,18 @@ interface AgentFaceProps extends AgentFaceOptions {
 
 /**
  * The face as SVG text, the same the component draws: for a build step that writes faces to files, or an
- * `<img>` of your own. Ids are prefixed with the seed, so several inline SVGs never share one.
+ * `<img>` of your own. Ids are prefixed with the seed, made a valid XML name, so several inline SVGs never share one.
  */
 function agentFaceSvg({ tone, seed = tone, size = 40 }: AgentFaceOptions): string {
   return renderAvatarSVG(
     { seed, look: 'glow', hue: TONE_HUE[tone], saturation: tone === 'gray' ? 10 : 92, size, animate: false },
-    { idPrefix: seed },
+    { idPrefix: idPrefixOf(seed) },
   )
+}
+
+/** A seed as an SVG id prefix: a letter first, then only letters, digits, `-` and `_`. */
+function idPrefixOf(seed: string): string {
+  return `face-${seed.replace(/[^A-Za-z0-9_-]/g, '_')}`
 }
 
 /**
@@ -45,16 +53,12 @@ function agentFaceSvg({ tone, seed = tone, size = 40 }: AgentFaceOptions): strin
  * @example {@include ./examples.mdx}
  */
 export default function AgentFace({ tone, seed, size = 40, className }: AgentFaceProps) {
-  return (
-    <img
-      src={`data:image/svg+xml,${encodeURIComponent(agentFaceSvg({ tone, seed, size }))}`}
-      width={size}
-      height={size}
-      alt=""
-      className={cn('block shrink-0', className)}
-    />
+  const src = useMemo(
+    () => `data:image/svg+xml,${encodeURIComponent(agentFaceSvg({ tone, seed, size }))}`,
+    [tone, seed, size],
   )
+  return <img src={src} width={size} height={size} alt="" className={cn('block shrink-0', className)} />
 }
 
 export type { AgentFaceOptions, AgentFaceProps }
-export { AgentFace, agentFaceSvg }
+export { AgentFace, agentFaceSvg, idPrefixOf }
