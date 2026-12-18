@@ -18,5 +18,5 @@ for file in dist/index.js dist/index.d.ts dist/styles.css LICENSE README.md inde
 done
 node --input-type=module -e "await import('./dist/index.js')" || { echo "dist/index.js does not load" >&2; exit 1; }
 echo "ok dist/index.js loads"
-bun scripts/check-dist.ts
+bun run check:dist
 echo "$kit kit tarball ok ($(wc -l <<<"$files" | tr -d ' ') files)"

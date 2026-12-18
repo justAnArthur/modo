@@ -2,7 +2,8 @@ import { spawnSync } from 'node:child_process'
 import { globSync, readFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 
-// After `bun run build`, ui's check (ui/scripts/check-dist.ts) for the kit:
+// After `bun run build`, run from a kit's folder (its `check:dist`): ui's check (ui/scripts/check-dist.ts) for
+// every kit, one script for all of them:
 // - "use client" marks exactly the client chunks.
 // - Each React context is created once in dist/: the barrel, the items and
 //   the `./lib/*` subpaths share it. modo-ui stays an import, so its own
@@ -10,8 +11,8 @@ import { dirname, join, relative } from 'node:path'
 // - Every `exports` entry ships its JS and its .d.ts, and loads in Node.
 // - The item sources a modo host documents from ship with what they reach.
 
-const ROOT = join(import.meta.dirname, '..')
-const PACKAGE = '@justanarthur/modo-ui-music'
+const ROOT = process.cwd()
+const PACKAGE: string = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).name
 const DIRECTIVE = '"use client";\n'
 const read = (file: string) => readFileSync(join(ROOT, file), 'utf8')
 const failures: string[] = []
@@ -104,17 +105,38 @@ if (node.status !== 0) failures.push(`an entry does not load in Node:\n${node.st
 // that source reaches (relative imports, `{@include}`d examples) must ship, and every
 // package it imports must be one the host installs with ui.
 const installed = new Set([...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)])
-const SPECIFIER =
-  /^\s*(?:import|export)\s[^'";]*?from\s*['"]([^'"]+)['"]|^\s*import\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)|\{@include(?:Code)?\s+([^\s}]+)\s*\}/gm
-// code to read in an examples.mdx, not code that runs
+// What a source imports, read by Bun's own parser (a specifier inside a string or a comment is not an import), and
+// the files its TSDoc `{@include}`s. An examples.mdx runs only its ESM lines: the imports at the top level, outside
+// code fences.
+const tsx = new Bun.Transpiler({ loader: 'tsx' })
+const ts = new Bun.Transpiler({ loader: 'ts' })
+const INCLUDE = /\{@include(?:Code)?\s+([^\s}]+)\s*\}/g
 const FENCE = /^```[\s\S]*?^```/gm
+/** An MDX file's ESM: each top-level paragraph that starts with `import` or `export`, as MDX reads it (up to a blank line). */
+const esmOf = (mdx: string) =>
+  mdx
+    .replace(FENCE, '')
+    .split(/\n\s*\n/)
+    .filter(block => /^(?:import|export)\s/.test(block))
+    .join('\n')
+
+function importsOf(file: string): string[] {
+  const code = read(file)
+  if (file.endsWith('.mdx')) {
+    return tsx.scanImports(esmOf(code)).map(({ path }) => path)
+  }
+  if (!/\.[cm]?[jt]sx?$/.test(file)) return []
+  return [
+    ...(file.endsWith('x') ? tsx : ts).scanImports(code).map(({ path }) => path),
+    ...[...code.matchAll(INCLUDE)].map(([, path]) => path!),
+  ]
+}
 const reached = new Set<string>()
 const queue = [...sourceTargets]
 for (let file = queue.pop(); file; file = queue.pop()) {
   if (reached.has(file)) continue
   reached.add(file)
-  for (const [, ...groups] of read(file).replace(FENCE, '').matchAll(SPECIFIER)) {
-    const spec = groups.find(Boolean)!
+  for (const spec of importsOf(file)) {
     if (!spec.startsWith('.')) {
       const name = spec
         .split('/')
