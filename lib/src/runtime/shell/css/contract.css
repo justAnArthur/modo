@@ -69,7 +69,8 @@
 [data-modo="canvas-frame-title"],
 [data-modo="site-menu"],
 [data-modo="token-name"],
-[data-modo="color-tile"] {
+[data-modo="color-tile"],
+[data-modo="prop-table"] small {
   font-size: var(--modo-font-size-sm);
   line-height: var(--modo-line-height-sm);
 }

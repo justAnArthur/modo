@@ -48,6 +48,7 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/) with
 | `notch`, `modo-ui-notch`, `justanarthur/modo-ui-notch`, `@justanarthur/modo-ui-notch` | `@justanarthur/modo-ui-notch` |
 | `standards`, `modo-ui-standards`, `justanarthur/modo-ui-standards`, `@justanarthur/modo-ui-standards` | `@justanarthur/modo-ui-standards` |
 | `music`, `modo-ui-music`, `justanarthur/modo-ui-music`, `@justanarthur/modo-ui-music` | `@justanarthur/modo-ui-music` |
+| `agents`, `modo-ui-agents`, `justanarthur/modo-ui-agents`, `@justanarthur/modo-ui-agents` | `@justanarthur/modo-ui-agents` |
 | `demo`, anything else, or none | nothing |
 
 On a released scope, `feat` and `perf` bump the minor and everything else (`fix`, `refactor`, `docs`, `chore`, …) the patch, as soon as the commit lands on `main`. Put `[skip bump]` in the message when it shouldn't release anything (CI, repo files). A breaking change bumps the major: since 1.0 that is a deliberate decision, so read the release notes in [.github/AGENTS.md](.github/AGENTS.md#11-this-repo-modo) before you mark one.

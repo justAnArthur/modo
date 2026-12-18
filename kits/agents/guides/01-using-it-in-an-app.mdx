@@ -16,15 +16,12 @@ bun add @justanarthur/modo-ui-agents @justanarthur/modo-ui react react-dom
 Every component takes faces as a slot (`avatar`, `faces`). They are drawn for [just-ai-avatar](https://github.com/justAnArthur/just-ai-avatar)'s glow look, an optional peer, which every example here uses: its still SVG as an image, on the team's hue.
 
 ```tsx
-import { renderAvatarSVG } from '@justanarthur/just-ai-avatar/svg'
+import AgentFace from '@justanarthur/modo-ui-agents/components/people/agent-face'
 
-function Face({ seed, hue, size = 40 }: { seed: string; hue: number; size?: number }) {
-  const svg = renderAvatarSVG({ seed, look: 'glow', hue, saturation: 92, size })
-  return <img src={`data:image/svg+xml,${encodeURIComponent(svg)}`} width={size} height={size} alt="" />
-}
-
-<AgentBadge avatar={<Face seed="growth-lead" hue={162} size={84} />} … />
+<AgentBadge avatar={<AgentFace tone="emerald" seed="growth-lead" size={84} />} … />
 ```
+
+`AgentFace` draws just-ai-avatar's still glow face on the tone's hue (`TONE_HUE`); `agentFaceSvg`, from `.../agent-face/svg`, gives the same face as SVG text, for a build step that writes each face to a file once or a server component: that module has no `'use client'`. Only these two paths import the avatar library, so the kit's root entry works without it.
 
 The `./svg` entry (just-ai-avatar 0.7.0 and later) imports no framework, so a React app needs no Preact.
 
