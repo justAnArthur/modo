@@ -83,7 +83,7 @@
     },
     "kits/agents": {
       "name": "@justanarthur/modo-ui-agents",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@fontsource/instrument-serif": "^5.3.0",
         "lucide-react": "^1.47.0",
@@ -132,7 +132,7 @@
         "vite": "^8.3.8",
       },
       "peerDependencies": {
-        "@justanarthur/modo-ui": "^4.3.0",
+        "@justanarthur/modo-ui": "^4.3.0 || ^5.0.0",
         "pdfjs-dist": "^5.7.284",
         "react": ">=18",
         "react-dom": ">=18",
@@ -161,8 +161,8 @@
         "vite": "^8.3.8",
       },
       "peerDependencies": {
-        "@justanarthur/modo-ui": "^4.0.0",
-        "@justanarthur/modo-ui-notch": "^0.11.0",
+        "@justanarthur/modo-ui": "^4.0.0 || ^5.0.0",
+        "@justanarthur/modo-ui-notch": "^0.12.1",
         "react": ">=18",
         "react-dom": ">=18",
       },
@@ -187,7 +187,7 @@
         "vite": "^8.3.8",
       },
       "peerDependencies": {
-        "@justanarthur/modo-ui": "^4.0.0",
+        "@justanarthur/modo-ui": "^4.0.0 || ^5.0.0",
         "react": ">=18",
         "react-dom": ">=18",
       },
@@ -212,8 +212,8 @@
         "vite": "^8.3.8",
       },
       "peerDependencies": {
-        "@justanarthur/modo-ui": "^4.3.0",
-        "@justanarthur/modo-ui-ai": "^0.9.0",
+        "@justanarthur/modo-ui": "^4.3.0 || ^5.0.0",
+        "@justanarthur/modo-ui-ai": "^0.10.1",
         "react": ">=18",
         "react-dom": ">=18",
       },
@@ -257,7 +257,7 @@
     },
     "ui": {
       "name": "@justanarthur/modo-ui",
-      "version": "5.2.2",
+      "version": "5.3.0",
       "bin": {
         "modo-ui-codemod-v4": "./dist/codemod/v4.js",
       },
