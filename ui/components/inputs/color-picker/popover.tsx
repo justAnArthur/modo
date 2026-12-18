@@ -11,7 +11,14 @@ import { forwardRef, useCallback, useMemo, useRef } from 'react'
 import { useFieldBox } from '../../../lib/field-box'
 import { useIcon } from '../../../lib/icon-context'
 import { mergeRefs } from '../../../lib/merge-refs'
-import { OverlayContext, PortalContainer, positionerProps, useOverlay, useOverlayRoot } from '../../../lib/overlay'
+import {
+  OverlayContext,
+  PortalContainer,
+  positionerProps,
+  useOverlay,
+  useOverlayPlacement,
+  useOverlayRoot,
+} from '../../../lib/overlay'
 import { PopupSurface } from '../../../lib/popup-surface'
 import { useControllableState } from '../../../lib/use-controllable-state'
 import { useMorph } from '../../../lib/use-morph'
@@ -178,7 +185,7 @@ function ColorPickerPanel({
     <Popover.Portal>
       <Popover.Positioner
         anchor={anchor}
-        {...positionerProps(morphProps, { side: 'bottom', align: 'start', sideOffset: 6 })}
+        {...positionerProps(morphProps, { side: 'bottom', align: 'start', sideOffset: 6 }, useOverlayPlacement())}
       >
         <Popover.Popup ref={morph.popupRef} className="relative outline-none">
           {/* The format menu portals inside the panel, so it stays in the popover's focus scope. */}

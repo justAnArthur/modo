@@ -362,7 +362,11 @@ export const legacyTheme = {
     sans: "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
     mono: "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace",
   },
-  colors: mapStrings(theme.colors.modo) as Record<string, Tree>,
+  // Tone came after 3.x: it has no 3.x name, so compat never declares `--color-tone*` over an undeclared `--tone`.
+  colors: mapStrings(Object.fromEntries(Object.entries(theme.colors.modo).filter(([key]) => key !== 'tone'))) as Record<
+    string,
+    Tree
+  >,
   shadow: unprefixed(mapStrings(theme.shadow) as Record<string, string>),
   dropShadow: unprefixed(mapStrings(theme.dropShadow) as Record<string, string>),
 }

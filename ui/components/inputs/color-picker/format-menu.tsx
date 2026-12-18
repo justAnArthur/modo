@@ -13,7 +13,14 @@ import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { FocusRing } from '../../../lib/focus-ring'
 import { useIcon } from '../../../lib/icon-context'
 import { motion } from '../../../lib/motion'
-import { OverlayContext, useOverlay, useOverlayRoot, usePortalContainer } from '../../../lib/overlay'
+import {
+  OverlayContext,
+  positionerProps,
+  useOverlay,
+  useOverlayPlacement,
+  useOverlayRoot,
+  usePortalContainer,
+} from '../../../lib/overlay'
 import { POPUP_SHAPE } from '../../../lib/popup'
 import { PopupSurface } from '../../../lib/popup-surface'
 import { useRowFocus } from '../../../lib/row-group'
@@ -152,7 +159,9 @@ function FormatPopup({ value, onValueChange }: Pick<FormatMenuProps, 'value' | '
 
   return (
     <Menu.Portal container={usePortalContainer()}>
-      <Menu.Positioner side="bottom" align="start" sideOffset={6} className="z-modo-overlay outline-none">
+      <Menu.Positioner
+        {...positionerProps({}, { side: 'bottom', align: 'start', sideOffset: 6 }, useOverlayPlacement())}
+      >
         <FormatMenuContext.Provider value={menuCtx}>
           <Menu.Popup
             ref={morph.popupRef}

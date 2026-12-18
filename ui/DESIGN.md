@@ -447,7 +447,7 @@ A label that changes weight with state (a tab, a selected card title, an open ac
 twice in one grid cell: an invisible `weight-modo-semibold` copy reserves the width, the visible copy tweens
 `transition-[color,font-weight,font-variation-settings] duration-modo-fast`. Neighbours never move.
 
-No uppercase, no letter-spacing, no eyebrows above titles in new UI (`Card.Eyebrow` is the one vendored
+No uppercase, no letter-spacing outside the page roles' own tracking tokens, no eyebrows above titles in new UI (`Card.Eyebrow` is the one vendored
 exception). Sentence case everywhere; the docs chrome capitalizes in content, not with CSS. Fixed-height
 labels trim their box (`[text-box:trim-both_cap_alphabetic]`) so the cap height sits optically centered.
 `h1–h3` balance, `p` wraps pretty. Code is `font-modo-mono` at caption size.
@@ -707,7 +707,7 @@ shared systems above (look and motion). Ready-made patterns to reach for before 
 - Do test light, dark, compact, keyboard and reduced motion.
 - Don't write an arbitrary value for color, type, radius, shadow or motion (`text-[13px]`, `bg-[#…]`,
   `rounded-[10px]`, `duration-[200ms]`); add the token instead. Layout geometry may be arbitrary.
-- Don't use a third text color, an opacity step of a text color, uppercase, letter-spacing, or `font-*`
+- Don't use a third text color, an opacity step of a text color, uppercase, letter-spacing (beyond the page roles' tracking tokens), or `font-*`
   weights.
 - Don't add a per-row `:hover` background next to a fluid hover list.
 - Don't hand-write a `duration`, an easing curve or a fourth spring; don't animate `top`/`left`/`width`/

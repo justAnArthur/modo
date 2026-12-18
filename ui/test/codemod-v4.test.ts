@@ -135,7 +135,12 @@ describe('codemod v4', () => {
     const legacy = Object.keys(legacyUtilities)
     expect(legacy.map(migrate)).toEqual(legacy.map(name => name.replace(/^(\w+)-/, '$1-modo-')))
     for (const name of legacy.map(migrate)) expect(utilities[name]).toBeDefined()
-    expect(Object.keys(legacyTheme.colors).sort()).toEqual(Object.keys(theme.colors.modo).sort())
+    // every color but tone (5.3), which 3.x never had
+    expect(Object.keys(legacyTheme.colors).sort()).toEqual(
+      Object.keys(theme.colors.modo)
+        .filter(key => key !== 'tone')
+        .sort(),
+    )
   })
 })
 

@@ -29,8 +29,11 @@ const hoist = (css: string) => {
   return css.replace(IMPORT, '')
 }
 
-const tokens = glob('tokens/*.css').map(read).join('\n')
-const itemCss = glob('{primitives,components,blocks}/**/*.css')
+// The variables a host on tokens.css (with its own Uno or Tailwind) needs: the five groups, plus the systems that
+// keep theirs beside their primitive (the surface ladder, the stacking layers), so no utility reads an undefined one.
+const SYSTEM_TOKENS = ['primitives/systems/surface/surface.css', 'primitives/systems/layers/layers.css']
+const tokens = [...glob('tokens/*.css'), ...SYSTEM_TOKENS].map(read).join('\n')
+const itemCss = glob('{primitives,components,blocks}/**/*.css').filter(file => !SYSTEM_TOKENS.includes(file))
 const base = [tokens, ...['base.css', ...itemCss].map(read)].map(hoist).join('\n')
 const head = [...imports].join('')
 
@@ -48,6 +51,10 @@ const pageKit = [
   ...['', '-soft', '-wash', '-field'].map(mix => `bg-modo-tone${mix}`),
   'text-modo-tone-ink',
   'font-modo-serif',
+  // The numbers the overlays drew before the layers (5.2 and earlier), which hosts were told to override with: kept
+  // for all of 5.x.
+  'z-50',
+  'z-[60]',
 ]
 const { css: generated } = await uno.generate(`${code}\n${[...corners, ...pageKit].join(' ')}`)
 

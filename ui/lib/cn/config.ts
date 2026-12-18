@@ -48,7 +48,7 @@ export const cnConfig = {
   extend: {
     classGroups: {
       'font-size': [{ text: [...both(TYPE_ROLES.flatMap(role => [role, `${role}-compact`])), ...PAGE_ROLES] }],
-      'z-index': [{ z: LAYERS }],
+      z: [{ z: LAYERS }],
       'font-family': [{ font: ['modo-sans', 'modo-mono', 'modo-serif'] }],
       // weight-modo-* sets font-weight (and Inter's optical size), so it and font-* override each other.
       'font-weight': [{ weight: both(WEIGHTS) }],

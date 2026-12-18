@@ -10,7 +10,11 @@ The packages are released from this repo by conventional commits (see [CONTRIBUT
 - `OverlayPlacement` (`primitives/systems/layers`, also from the root): hands a region's `collisionPadding` and `collisionBoundary` to every anchored overlay inside it, so a menu under a sticky header flips or shifts clear of it. A content's own props win. `useOverlayPlacement()` and `positionerProps(props, defaults, placement)` (`lib/overlay`) for overlays of your own.
 - Page type roles `text-modo-lead`, `text-modo-headline` and `text-modo-hero` (fluid sizes, their own leading and tracking tokens) and `font-modo-serif` (`--modo-ui-font-serif`).
 - Tone scopes: `tone-modo-<hue>` (any badge hue) sets `--modo-ui-tone`, and `bg-modo-tone`, `bg-modo-tone-soft|wash|field` and `text-modo-tone-ink` mix it where they are used; the shares are tokens (`--modo-ui-tone-soft|wash|field|ink`).
-- The theming guide describes a theme as a stylesheet, and what it can set.
+- The theming guide describes a theme as a stylesheet, and what it can set. A new guide, Upgrading from 0.6, walks an app from 0.6 through every major to 5.x in order.
+- `OverlayPlacement` takes `header` (an element or a ref): it measures the header's bottom edge and keeps overlays below it as it resizes. A provider inside another adds its sides to the outer one's. Dialog, Sheet and Lightbox start their content afresh, since they cover the region.
+- ColorPicker's popover and format menu, and NavigationMenu, read the region's placement too.
+- `tokens.css` holds the surface ladder and the layers as well as the five token groups, so a host on it with its own UnoCSS or Tailwind has every variable the utilities read. The surface ladder was missing from it before.
+- `styles.css` keeps shipping `z-50` and `z-[60]` for all of 5.x, the numbers the docs used to suggest for lifting an overlay.
 
 Fixes:
 

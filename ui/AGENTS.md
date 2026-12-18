@@ -56,7 +56,8 @@ is specific to this package.
 - **Behavior from Base UI, look from the systems.** Never hand-roll focus, dismissal or positioning.
 - **Tokens only.** `text-modo-<role>`, `weight-modo-*`, `bg-modo-surface-N` via `SURFACE_BG[level]`, `bg-modo-hover` /
   `bg-modo-active`, `useShape()`, `useSize()`, `spring.*` / `duration-modo-<tier>`. Two text colors. No `font-*`
-  weights, no uppercase, no letter-spacing, no arbitrary visual values.
+  weights, no uppercase, no letter-spacing of your own (the page roles `text-modo-lead|headline|hero` carry
+  their tracking tokens; nothing else tracks), no arbitrary visual values.
 - **Motion has a source.** One fluid hover highlight per list; a `GooIndicator` for anything that
   travels; `useMorph` + `MorphSurface` for any new overlay; `useReduceMotion()` wherever you drive motion.
 - **motion stays out of the first load.** `motion` comes from `lib/motion` (motion's `m` under a

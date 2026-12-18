@@ -153,13 +153,12 @@ const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(
                     side,
                     align,
                     sideOffset,
-                    collisionPadding: 8,
                     // Sized to the panel, so a flip to the top places the panel against the strip, not a panel-height above it.
                     positionerClassName: 'h-[var(--positioner-height)] w-[var(--positioner-width)]',
                     effect,
                     hideSource,
                   },
-                  { side: 'bottom', align: 'start', sideOffset: 6 },
+                  { side: 'bottom', align: 'start', sideOffset: 6, collisionPadding: 8 },
                   useOverlayPlacement(),
                 )}
                 anchor={list}

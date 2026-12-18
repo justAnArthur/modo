@@ -5,12 +5,45 @@
 
 'use client'
 
-import { type ReactNode, useMemo } from 'react'
-import { OverlayPlacementContext, type OverlayPlacementValue, useOverlayPlacement } from '../../../lib/overlay'
+import { type ReactNode, type RefObject, useEffect, useMemo, useState } from 'react'
+import {
+  OverlayPlacementContext,
+  type OverlayPlacementValue,
+  type PlacementPadding,
+  useOverlayPlacement,
+} from '../../../lib/overlay'
 
 interface OverlayPlacementProps extends OverlayPlacementValue {
+  /** A sticky header at the top of the window (or a ref to it) the overlays keep clear of: its bottom edge in the viewport, plus `headerGap`, becomes the top padding (at least `collisionPadding`'s top), re-measured as it or the window resizes. For a header inside a scroll box, pass the box as `collisionBoundary` and its height as `collisionPadding` instead. */
+  header?: HTMLElement | RefObject<HTMLElement | null> | null
+  /** Space kept below `header`, in px. Defaults to `8`. */
+  headerGap?: number
   /** The region: every menu, popover, select, picker and tooltip opened inside it keeps clear of what it names. */
   children: ReactNode
+}
+
+type Sides = { top: number; right: number; bottom: number; left: number }
+
+const sides = (padding: PlacementPadding | undefined): Partial<Sides> =>
+  typeof padding === 'number' ? { top: padding, right: padding, bottom: padding, left: padding } : (padding ?? {})
+
+/** The header's bottom edge in the viewport, kept current as it or the window resizes. */
+function useHeaderBottom(header: OverlayPlacementProps['header']) {
+  const [bottom, setBottom] = useState<number | null>(null)
+  useEffect(() => {
+    const element = header && 'current' in header ? header.current : header
+    if (!element) return setBottom(null)
+    const measure = () => setBottom(Math.max(0, element.getBoundingClientRect().bottom))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      removeEventListener('resize', measure)
+    }
+  }, [header])
+  return bottom
 }
 
 /**
@@ -52,15 +85,24 @@ interface OverlayPlacementProps extends OverlayPlacementValue {
  *
  * @example {@include ./examples.mdx}
  */
-export default function OverlayPlacement({ collisionPadding, collisionBoundary, children }: OverlayPlacementProps) {
+export default function OverlayPlacement({
+  collisionPadding,
+  collisionBoundary,
+  header,
+  headerGap = 8,
+  children,
+}: OverlayPlacementProps) {
   const outer = useOverlayPlacement()
-  const value = useMemo(
-    () => ({
-      collisionPadding: collisionPadding ?? outer.collisionPadding,
+  const headerBottom = useHeaderBottom(header)
+  const value = useMemo(() => {
+    const own = sides(collisionPadding)
+    const merged: Partial<Sides> = { ...sides(outer.collisionPadding), ...own }
+    if (headerBottom !== null) merged.top = Math.max(own.top ?? 0, headerBottom + headerGap)
+    return {
+      collisionPadding: Object.keys(merged).length ? merged : undefined,
       collisionBoundary: collisionBoundary ?? outer.collisionBoundary,
-    }),
-    [collisionPadding, collisionBoundary, outer],
-  )
+    }
+  }, [collisionPadding, collisionBoundary, outer, headerBottom, headerGap])
   return <OverlayPlacementContext.Provider value={value}>{children}</OverlayPlacementContext.Provider>
 }
 

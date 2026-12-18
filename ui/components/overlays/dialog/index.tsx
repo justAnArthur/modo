@@ -14,8 +14,10 @@ import { useMergeRefs } from '../../../lib/merge-refs'
 import { MorphPartScope } from '../../../lib/morph-part'
 import { motion } from '../../../lib/motion'
 import {
+  NO_PLACEMENT,
   type OpenChangeDetails,
   OverlayContext,
+  OverlayPlacementContext,
   useOverlay,
   useOverlayRoot,
   usePortalContainer,
@@ -119,7 +121,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
           )}
         >
           <PopupSurface morph={morph} lift="panel" className={cn('p-6', className)}>
-            {children}
+            <OverlayPlacementContext.Provider value={NO_PLACEMENT}>{children}</OverlayPlacementContext.Provider>
             {showCloseButton && (
               <DialogPrimitive.Close
                 render={

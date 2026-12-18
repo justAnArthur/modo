@@ -65,10 +65,13 @@ interface CollisionProps {
   positionerClassName?: string
 }
 
+/** Collision padding in px, or per side. */
+type PlacementPadding = number | Partial<Record<Side, number>>
+
 /** What an `OverlayPlacement` hands to the anchored overlays inside it. */
 interface OverlayPlacementValue {
   /** Space kept between a panel and its collision boundary, in px or per side: a sticky header's height on `top`. */
-  collisionPadding?: Positioner['collisionPadding']
+  collisionPadding?: PlacementPadding
   /** The area a panel stays inside: an element, several, or a rect. */
   collisionBoundary?: Positioner['collisionBoundary']
 }
@@ -82,6 +85,9 @@ const POSITIONER_LAYER: Record<PositionerLayer, string> = {
 }
 
 const OverlayPlacementContext = createContext<OverlayPlacementValue>({})
+
+/** No placement: a modal's content starts afresh, since it covers the region and its header. */
+const NO_PLACEMENT: OverlayPlacementValue = {}
 
 /** The nearest `OverlayPlacement`'s collision padding and boundary, `{}` outside one. */
 function useOverlayPlacement() {
@@ -170,7 +176,13 @@ function positionerProps(
     collisionBoundary,
     positionerClassName,
   }: AnchorProps & MorphProps & CollisionProps,
-  defaults: { side: Side; align: Align; sideOffset: number; layer?: PositionerLayer },
+  defaults: {
+    side: Side
+    align: Align
+    sideOffset: number
+    layer?: PositionerLayer
+    collisionPadding?: Positioner['collisionPadding']
+  },
   placement: OverlayPlacementValue = {},
 ): Pick<Positioner, 'sideOffset' | 'alignOffset' | 'collisionPadding' | 'collisionBoundary'> & {
   side: Side
@@ -183,7 +195,7 @@ function positionerProps(
     align: align ?? (inPlace ? 'start' : defaults.align),
     sideOffset: inPlace ? inPlaceOffset : (sideOffset ?? defaults.sideOffset),
     alignOffset,
-    collisionPadding: collisionPadding ?? placement.collisionPadding,
+    collisionPadding: collisionPadding ?? placement.collisionPadding ?? defaults.collisionPadding,
     collisionBoundary: collisionBoundary ?? placement.collisionBoundary,
     className: cn(POSITIONER_LAYER[defaults.layer ?? 'overlay'], 'outline-none', positionerClassName),
   }
@@ -210,10 +222,12 @@ export type {
   OverlayPlacementValue,
   OverlayRootProps,
   OverlayState,
+  PlacementPadding,
   PositionerLayer,
   Side,
 }
 export {
+  NO_PLACEMENT,
   OverlayContext,
   OverlayPlacementContext,
   PortalContainer,
