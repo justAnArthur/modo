@@ -3,7 +3,8 @@ import { globSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import PartCard from '../components/cards/part-card'
-import AgentFace, { agentFaceSvg, idPrefixOf } from '../components/people/agent-face'
+import AgentFace from '../components/people/agent-face'
+import { agentFaceSvg, idPrefixOf } from '../components/people/agent-face/svg'
 import { TONE_HUE } from '../lib/tone'
 import type { Tone } from '../lib/types'
 
@@ -29,10 +30,21 @@ describe('AgentFace', () => {
 
   test('prefixes its ids with the seed made a valid XML name', () => {
     expect(idPrefixOf('support')).toBe('face-support')
-    expect(idPrefixOf('2 desk/ops:a.b')).toBe('face-2_desk_ops_a_b')
+    expect(idPrefixOf('a.b')).toBe('face-a_2e_b')
+    expect(idPrefixOf('a_b')).toBe('face-a_5f_b')
+    const seeds = ['a.b', 'a_b', 'a-b', 'a b', 'a_2e_b', 'ab', 'a/b', 'é']
+    expect(new Set(seeds.map(idPrefixOf)).size).toBe(seeds.length)
+    for (const seed of seeds) expect(idPrefixOf(seed)).toMatch(/^face-[A-Za-z0-9_-]+$/)
     const ids = [...agentFaceSvg({ tone: 'teal', seed: '2 desk/ops' }).matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id!)
     expect(ids.length).toBeGreaterThan(0)
-    for (const id of ids) expect(id).toMatch(/^face-2_desk_ops[A-Za-z0-9_-]*$/)
+    for (const id of ids) expect(id.startsWith(idPrefixOf('2 desk/ops'))).toBe(true)
+  })
+
+  test("its svg module has no 'use client', so a server component can call it", () => {
+    const svg = readFileSync(join(KIT, 'components/people/agent-face/svg.ts'), 'utf8')
+    const directive = /^['"]use client['"];?$/m
+    expect(svg).not.toMatch(directive)
+    expect(readFileSync(join(KIT, 'components/people/agent-face/index.tsx'), 'utf8')).toMatch(directive)
   })
 
   test('is an image without alt text, at its size', () => {
@@ -42,11 +54,15 @@ describe('AgentFace', () => {
     expect(html).toContain('src="data:image/svg+xml,')
   })
 
-  test('only its own path imports just-ai-avatar, so the root entry works without the optional peer', () => {
-    const importers = globSync('{index.ts,lib/**/*.ts,components/**/*.tsx,blocks/**/*.tsx}', { cwd: KIT }).filter(
-      file => readFileSync(join(KIT, file), 'utf8').includes('@justanarthur/just-ai-avatar'),
+  test('only its svg module imports just-ai-avatar, so the root entry works without the optional peer', () => {
+    const importers = globSync('{index.ts,lib/**/*.ts,components/**/*.{ts,tsx},blocks/**/*.{ts,tsx}}', {
+      cwd: KIT,
+    }).filter(file =>
+      new Bun.Transpiler({ loader: 'tsx' })
+        .scanImports(readFileSync(join(KIT, file), 'utf8'))
+        .some(({ path }) => path.startsWith('@justanarthur/just-ai-avatar')),
     )
-    expect(importers).toEqual(['components/people/agent-face/index.tsx'])
+    expect(importers).toEqual(['components/people/agent-face/svg.ts'])
     expect(readFileSync(join(KIT, 'index.ts'), 'utf8')).not.toContain('agent-face')
   })
 })

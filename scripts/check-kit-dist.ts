@@ -152,9 +152,10 @@ for (let file = queue.pop(); file; file = queue.pop()) {
   }
 }
 
-// An optional peer stays behind the one entry that needs it: only an entry's own file imports it statically (never a
-// shared chunk), and no other entry reaches that file, so a host without the peer can import every other entry. A
-// dynamic import() that catches its failure (ai's pdfjs-dist) loads only when used, so it is not counted.
+// An optional peer stays behind the component that needs it, so a host without the peer can import every other
+// entry: every entry that reaches a static import of it, through its own file or a shared chunk, lives in one
+// component's folder (never dist/ itself, the root entry's). A dynamic import() of it must catch its failure right
+// there (`import("peer").catch(`), so it loads only when used and a missing peer is handled.
 const optional = Object.keys(pkg.peerDependenciesMeta ?? {}).filter(name => pkg.peerDependenciesMeta[name].optional)
 const js = new Bun.Transpiler({ loader: 'js' })
 const graph = new Map(
@@ -164,7 +165,8 @@ const graph = new Map(
       .filter(({ path }) => path.startsWith('.'))
       .map(({ path }) => relative(ROOT, join(ROOT, dirname(file), path)))
     const bare = scanned.filter(({ path, kind }) => !path.startsWith('.') && kind !== 'dynamic-import')
-    return [file, { local, bare: bare.map(({ path }) => path) }]
+    const lazy = scanned.filter(({ path, kind }) => !path.startsWith('.') && kind === 'dynamic-import')
+    return [file, { local, bare: bare.map(({ path }) => path), lazy: lazy.map(({ path }) => path) }]
   }),
 )
 const entries = specifiers.map(specifier => {
@@ -188,16 +190,20 @@ const reach = (start: string) => {
   return seen
 }
 const peerOf = (spec: string, name: string) => spec === name || spec.startsWith(`${name}/`)
+const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
 let behind = 0
 for (const peer of optional) {
+  for (const [file, { lazy }] of graph)
+    for (const spec of lazy.filter(spec => peerOf(spec, peer)))
+      if (!new RegExp(`import\\(\\s*["']${literal(spec)}["']\\s*\\)\\s*\\.catch\\(`).test(read(file)))
+        failures.push(`${file} imports the optional peer ${spec} dynamically without catching its failure`)
   const importers = [...graph].filter(([, { bare }]) => bare.some(spec => peerOf(spec, peer))).map(([file]) => file)
-  for (const file of importers) {
-    const own = entries.filter(entry => entry.file === file)
-    if (!own.length) failures.push(`${file} imports the optional peer ${peer} but is not an entry of its own`)
-    const others = entries.filter(entry => entry.file !== file && reach(entry.file).has(file))
-    for (const entry of others) failures.push(`${entry.specifier} reaches the optional peer ${peer} through ${file}`)
-    if (own.length && !others.length) behind++
-  }
+  if (!importers.length) continue
+  const reaching = entries.filter(entry => importers.some(file => reach(entry.file).has(file)))
+  const folders = new Set(reaching.map(entry => dirname(entry.file)))
+  if (folders.size !== 1 || folders.has('dist'))
+    failures.push(`${peer}, an optional peer, is reached from ${reaching.map(entry => entry.specifier).join(', ')}`)
+  else behind++
 }
 
 const client = [...chunks.values()].filter(chunk => chunk.client).length
@@ -205,7 +211,7 @@ console.log(`${chunks.size} chunks, ${client} with "use client"`)
 console.log(`${contexts.length} contexts, one declaration each`)
 console.log(`${specifiers.length} exports entries with JS and .d.ts, all loaded in Node`)
 console.log(`${sourceTargets.length} source targets shipped, reaching ${reached.size} shipped files`)
-console.log(`${optional.length} optional peers, each imported only behind its own entry (${behind} entries)`)
+console.log(`${optional.length} optional peers, ${behind} imported statically, each only behind one component`)
 
 if (failures.length) {
   console.error(failures.join('\n'))

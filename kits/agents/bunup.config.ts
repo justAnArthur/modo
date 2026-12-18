@@ -35,7 +35,8 @@ const useClient: BunupPlugin = {
 // directive then marks exactly the client modules.
 export default defineConfig({
   ...shared,
-  entry: ['index.ts', '{components,blocks}/**/index.tsx', 'lib/*.{ts,tsx}'],
+  // agent-face/svg.ts is an entry of its own, so the face as SVG text stays out of the client chunk
+  entry: ['index.ts', '{components,blocks}/**/index.tsx', 'components/people/agent-face/svg.ts', 'lib/*.{ts,tsx}'],
   target: 'browser',
   plugins: [useClient],
 })

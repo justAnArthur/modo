@@ -45,7 +45,7 @@ theme. The theme is opt-in: it only re-points modo-ui's `--modo-ui-*` tokens.
 | `StackDiagram` | A system as its layers, top to bottom. |
 | `TONE_CLASS` | A team hue's tone-scope class. |
 | `TONE_HUE` | A team hue's OKLCH angle, for a glow avatar. |
-| `AgentFace`, `agentFaceSvg` | An agent's still glow face, from `./components/people/agent-face` (needs `@justanarthur/just-ai-avatar`). |
+| `AgentFace`, `agentFaceSvg` | An agent's still glow face: `AgentFace` from `./components/people/agent-face`, `agentFaceSvg` (SVG text, no `'use client'`) from `./components/people/agent-face/svg`. Both need `@justanarthur/just-ai-avatar`. |
 
 ## Rules
 

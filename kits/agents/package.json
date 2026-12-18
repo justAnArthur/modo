@@ -58,6 +58,11 @@
       "source": "./index.ts",
       "default": "./dist/index.js"
     },
+    "./components/people/agent-face/svg": {
+      "types": "./dist/components/people/agent-face/svg.d.ts",
+      "source": "./components/people/agent-face/svg.ts",
+      "default": "./dist/components/people/agent-face/svg.js"
+    },
     "./components/*": {
       "types": "./dist/components/*/index.d.ts",
       "source": "./components/*/index.tsx",

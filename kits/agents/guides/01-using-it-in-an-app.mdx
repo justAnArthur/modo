@@ -21,7 +21,7 @@ import AgentFace from '@justanarthur/modo-ui-agents/components/people/agent-face
 <AgentBadge avatar={<AgentFace tone="emerald" seed="growth-lead" size={84} />} … />
 ```
 
-`AgentFace` draws just-ai-avatar's still glow face on the tone's hue (`TONE_HUE`); `agentFaceSvg` gives the same face as SVG text, for a build step that writes each face to a file once. Only this path imports the avatar library, so the kit's root entry works without it.
+`AgentFace` draws just-ai-avatar's still glow face on the tone's hue (`TONE_HUE`); `agentFaceSvg`, from `.../agent-face/svg`, gives the same face as SVG text, for a build step that writes each face to a file once or a server component: that module has no `'use client'`. Only these two paths import the avatar library, so the kit's root entry works without it.
 
 The `./svg` entry (just-ai-avatar 0.7.0 and later) imports no framework, so a React app needs no Preact.
 
