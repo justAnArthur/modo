@@ -20,8 +20,12 @@ export type Tone =
   | 'pink'
   | 'rose'
 
-/** What an agent is doing: running, waiting on a person, finished, or stopped by an error. */
-export type AgentStatus = 'working' | 'waiting' | 'done' | 'failed'
+/**
+ * What an agent is doing: running, waiting on a person, finished, or stopped by an error; or,
+ * for an agent that is deployed somewhere, how it stands: live and idle, still a draft, paused,
+ * or being deployed.
+ */
+export type AgentStatus = 'working' | 'waiting' | 'done' | 'failed' | 'live' | 'draft' | 'paused' | 'deploying'
 
 /** Where a call that needs a yes stands. */
 export type ApprovalState = 'needed' | 'approved' | 'denied' | 'auto'
