@@ -1,0 +1,33 @@
+import AgentFace from './index'
+
+# On their team's hue
+
+The same seed always draws the same face; the tone sets its glow.
+
+<div className="flex flex-wrap items-end gap-4">
+  <AgentFace tone="emerald" seed="growth-lead" size={84} />
+  <AgentFace tone="teal" seed="support" size={64} />
+  <AgentFace tone="amber" seed="writer" size={56} />
+  <AgentFace tone="cyan" seed="assistant" size={40} />
+  <AgentFace tone="gray" seed="idle" size={40} />
+</div>
+
+# In a dark section
+
+The glow reads on the forest as on the stone.
+
+<div className="dark flex gap-4 rounded-modo-3xl bg-modo-background p-6">
+  <AgentFace tone="lime" seed="scout" size={56} />
+  <AgentFace tone="green" seed="coder" size={56} />
+  <AgentFace tone="yellow" seed="report" size={56} />
+</div>
+
+# As SVG text
+
+For a build step that writes each face to a file once, so the page ships none of the avatar library.
+
+```ts
+import { agentFaceSvg } from '@justanarthur/modo-ui-agents/components/people/agent-face'
+
+await Bun.write('dist/avatars/support.svg', agentFaceSvg({ tone: 'teal', seed: 'support', size: 84 }))
+```

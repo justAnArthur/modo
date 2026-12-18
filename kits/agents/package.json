@@ -87,7 +87,8 @@
     "build:docs": "modo build --out docs-dist",
     "dev": "modo dev",
     "check": "tsc --noEmit",
-    "check:dist": "bun ../../scripts/check-kit-dist.ts"
+    "check:dist": "bun ../../scripts/check-kit-dist.ts",
+    "test": "bun test test/"
   },
   "dependencies": {
     "@fontsource/instrument-serif": "^5.3.0",
