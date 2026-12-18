@@ -2,6 +2,12 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui-agents 0.1.0
+
+### @justanarthur/modo-ui-agents 0.1.0
+
+- New kit: the organic design system of just-agents on modo-ui (a peer, `^5.3.0`). An opt-in theme, `theme.css`, re-points modo-ui's tokens: a warm stone ground with ink text and white paper, a deep forest dark (also every `.dark` section), earth-hue status and tone shares, one type scale with nothing under 13px (13, 15, 17, 20, 24, 32, then the fluid page roles), a 12px corner knob and Instrument Serif for `font-modo-serif`. Components `AgentBadge` (the lanyard ID card, with a clip, a slot or flat), `StatusChip`, `ApprovalChip`, `ToneField`, `CaseCard`, `CaseStack`, `ListingCard` (`.Grid`, `.Create`, `.Skeleton`), `FilterChips`, `IntegrationField`, `OutputPaper`, `OutputSheet`, `OutputChat`, `OutputInbox`, `OutputMail`, `OutputLog`, `OutputPlot`, `DarkSection` and `StackDiagram`; block `IntegrationSettings`. Faces are slots drawn for just-ai-avatar's glow look (an optional peer, in every example). The guides cover using it in an app (UnoCSS or prebuilt, the theme, the avatars; the layers and the upgrade from 0.6 link to modo-ui's docs) and its rules, each a bad / good pair (no coloured bands or edge stripes, no eyebrow labels, no icon-tile rows, no gradient blobs, nothing under 13px, bars never over panels).
+
 ## Unreleased — modo-ui 5.3.0
 
 ### @justanarthur/modo-ui 5.3.0

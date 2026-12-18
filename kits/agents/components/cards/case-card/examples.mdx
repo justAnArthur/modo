@@ -1,0 +1,37 @@
+import CaseCard from './index'
+import OutputSheet from '../../outputs/output-sheet'
+import { Face } from '../../../mock/face'
+import { TOOL } from '../../../mock/data'
+
+# A use case
+
+The problem, what ships, the facts and the work, on the team's field.
+
+<CaseCard
+  className="w-full"
+  tone="emerald"
+  problem="Monday starts with no idea what moved last week"
+  ships="One page of numbers, with what moved and why."
+  facts={[
+    { label: 'Who', value: <span className="inline-flex items-center gap-2"><Face tone="amber" size={24} />Metrics digest, an agent</span> },
+    { label: 'Runs', value: 'Mondays at 07:00' },
+    { label: 'Uses', value: <span className="inline-flex items-center gap-3"><span className="inline-flex items-center gap-1.5">{TOOL.analytics}Analytics</span><span className="inline-flex items-center gap-1.5">{TOOL.chat}Team chat</span></span> },
+  ]}
+  work={<OutputSheet agent={{ name: 'Metrics digest', avatar: <Face tone="amber" size={28} /> }} time="Mon 07:04" title="Week 47 at acme" lines={['Revenue 48,200, up 6%', 'Signups 412, up 12%: the pricing page', 'Churn 3 accounts, all on the old plan']} />}
+/>
+
+# Another hue
+
+The same card in a support team's teal.
+
+<CaseCard
+  className="w-full"
+  tone="teal"
+  problem="Tickets wait a day for a first answer"
+  ships="Every ticket answered within the hour, the hard ones sent to you with the facts."
+  facts={[
+    { label: 'Who', value: 'Help desk, a team of 3' },
+    { label: 'Runs', value: 'Every new ticket' },
+  ]}
+  work={<OutputSheet agent={{ name: 'Help desk', avatar: <Face tone="teal" size={28} /> }} time="Fri 18:00" title="The queue, this week" lines={['41 of 44 solved without anyone on the team', 'The damaged item went to you with its photos']} />}
+/>

@@ -1,0 +1,40 @@
+import ToneField from './index'
+
+# Hues
+
+The earth hues a team can take, each as a full field.
+
+<div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
+  {['emerald', 'lime', 'green', 'teal', 'cyan', 'amber', 'yellow', 'orange', 'rose'].map(tone => (
+    <ToneField key={tone} tone={tone} className="rounded-modo-2xl p-4">
+      <p className="m-0 text-modo-subtitle weight-modo-semibold">{tone}</p>
+      <p className="m-0 text-modo-caption text-modo-tone-ink">Team colour</p>
+    </ToneField>
+  ))}
+</div>
+
+# Strengths
+
+`field`, `wash` and `soft`, for a use case, a featured card and a row.
+
+<div className="grid w-full gap-3 sm:grid-cols-3">
+  {['field', 'wash', 'soft'].map(strength => (
+    <ToneField key={strength} tone="emerald" strength={strength} className="rounded-modo-2xl p-4">
+      <p className="m-0 text-modo-body weight-modo-semibold">{strength}</p>
+    </ToneField>
+  ))}
+</div>
+
+# Paper on a field
+
+The work sits on the field as white paper; its rows take the team's soft tint.
+
+<ToneField tone="teal" className="w-full rounded-modo-3xl p-8">
+  <div className="max-w-sm rounded-modo-2xl bg-modo-surface-3 p-5 shadow-modo-surface-5">
+    <p className="m-0 font-modo-serif text-modo-display">The queue, this week</p>
+    <ul className="m-0 mt-3 grid list-none gap-1.5 p-0">
+      <li className="rounded-modo-lg bg-modo-tone-soft px-2.5 py-1.5 text-modo-body">41 of 44 solved</li>
+      <li className="rounded-modo-lg bg-modo-tone-soft px-2.5 py-1.5 text-modo-body">3 went to you with photos</li>
+    </ul>
+  </div>
+</ToneField>

@@ -1,0 +1,27 @@
+import OutputInbox from './index'
+import ToneField from '../../fields/tone-field'
+import ApprovalChip from '../../status/approval-chip'
+import { Face } from '../../../mock/face'
+
+# Drafts and one open
+
+<ToneField tone="lime" className="w-full rounded-modo-3xl p-8">
+  <OutputInbox
+    agent="Outreach"
+    avatar={<Face tone="lime" size={32} />}
+    status={<ApprovalChip state="needed" size="compact" />}
+    onSend={() => {}}
+    onEdit={() => {}}
+    items={[
+      { id: '1', to: 'Birch Freight', subject: 'Your night shift picks by order', preview: 'Your careers page lists a night picker role', time: 'Thu 08:10' },
+      { id: '2', to: 'Harbor Supply', subject: 'A shelf-map template', preview: 'No ask, just the template we mentioned', time: 'Thu 08:12' },
+      { id: '3', to: 'Linden Foods', subject: 'Re-picks on the late shift', preview: 'Teams your size usually lose an hour a night', time: 'Thu 08:15' },
+      { id: '4', to: 'Oakridge Parts', subject: 'A before and after', preview: 'One warehouse sorted its list by shelf', time: 'Thu 08:19' },
+    ]}
+    open={{ to: 'head of operations, Birch Freight', subject: 'Your night shift picks by order', body: 'Your careers page lists a night picker role with accuracy targets. Teams your size usually lose an hour a night to re-picks. Worth a short call?' }}
+  />
+</ToneField>
+
+# Empty
+
+<OutputInbox className="w-full max-w-md" agent="Outreach" items={[]} />

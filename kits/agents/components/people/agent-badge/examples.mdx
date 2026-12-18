@@ -1,0 +1,40 @@
+import AgentBadge from './index'
+import { Face } from '../../../mock/face'
+
+# On the lanyard
+
+The clip in the punched slot, as the cards hang on the landing page: one per agent, each in its team's hue.
+
+<div className="flex flex-wrap items-start gap-6 pt-4">
+  <AgentBadge lanyard="clip" avatar={<Face tone="emerald" seed="growth-lead" size={84} />} name="Growth lead" job="Plans, runs the backlog, posts the standup" team="Growth" tone="emerald" status="waiting" week="Pricing page rewrite needs your yes" org="acme" number="AC-0140" />
+  <AgentBadge lanyard="clip" avatar={<Face tone="teal" seed="support" size={84} />} name="Support agent" job="Answers in the client's own chat" team="Support" tone="teal" status="working" statusLabel="On shift" week="41 of 44 tickets solved" org="acme" number="AC-0149" />
+  <AgentBadge lanyard="clip" avatar={<Face tone="yellow" seed="insights" size={84} />} name="Insights" job="Reads the numbers" team="Data" tone="yellow" status="done" statusLabel="Done for today" week="Tuesday carries the week" org="acme" number="AC-0158" />
+</div>
+
+# Slot or flat
+
+`lanyard="slot"` (the default) keeps the punched slot without the clip; `"none"` is a card that lies flat, for a grid or a panel.
+
+<div className="flex flex-wrap items-start gap-6">
+  <AgentBadge avatar={<Face tone="lime" seed="outreach" size={84} />} name="Outreach" job="Drafts the first touch" team="Sales outreach" tone="lime" status="working" week="5 drafts wait to send" org="acme" number="AC-0145" />
+  <AgentBadge lanyard="none" avatar={<Face tone="green" seed="foreman" size={84} />} name="Foreman" job="Turns issues into pull requests" team="Engineering ops" tone="green" status="waiting" week="Pull request 482 waits for your merge" org="acme" number="AC-0151" />
+</div>
+
+# Pressable
+
+With `onSelect` the card is one button: hover it, or Tab to it for the ring.
+
+<AgentBadge onSelect={() => {}} avatar={<Face tone="cyan" seed="desk" size={84} />} name="Desk" job="Books the vans" team="Front desk" tone="cyan" status="done" week="BK-5521 booked after the reply" org="acme" number="AC-0162" />
+
+# No avatar, failed
+
+Without an avatar the photo shows initials. A failed agent says so in red.
+
+<AgentBadge name="Bookkeeper" job="Reconciles the month" team="Finance" tone="green" status="failed" week="Could not reach the bank feed" org="acme" number="AC-0170" />
+
+# Loading
+
+<div className="flex flex-wrap items-start gap-6 pt-4">
+  <AgentBadge.Skeleton lanyard="clip" />
+  <AgentBadge.Skeleton lanyard="none" />
+</div>

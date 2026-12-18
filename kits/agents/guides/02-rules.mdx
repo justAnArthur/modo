@@ -1,0 +1,139 @@
+---
+title: Rules
+description: What the organic look does and what it never does, each shown wrong and right.
+---
+
+import Craft from '@justanarthur/modo-ui/primitives/systems/craft'
+import ListingCard from '../components/cards/listing-card'
+import CaseCard from '../components/cards/case-card'
+import OutputSheet from '../components/outputs/output-sheet'
+import { Face } from '../mock/face'
+
+Team colour is a field, a dot or the avatar's glow. Labels sit beside what they name. The work is shown as the thing it is. Text never drops under 13px. These are the don'ts, each beside the kit's way.
+
+Every left-hand side below is a deliberately wrong example, drawn only on this page to show the mistake: a coloured band, an eyebrow, a gradient blob, text under 13px. None of it exists in the kit's components.
+
+## No coloured band on a card
+
+<Craft
+  bad={
+    <ul className="m-0 w-60 list-none p-0">
+      <li className="tone-modo-teal overflow-hidden rounded-modo-3xl bg-modo-surface-3">
+        <span className="block h-2.5 bg-modo-tone-field" />
+        <span className="flex flex-col gap-1 p-5">
+          <span className="text-modo-title weight-modo-semibold">Help desk</span>
+          <span className="text-modo-caption text-modo-muted-foreground">Team of 3</span>
+          <span className="text-modo-body">Tickets answered and tagged</span>
+        </span>
+      </li>
+    </ul>
+  }
+  badNote="A strip of colour along the top edge: a template's habit, and it says nothing the card doesn't."
+  good={
+    <ListingCard.Grid className="w-60 grid-cols-1 sm:grid-cols-1">
+      <ListingCard name="Help desk" kind="team" members={['Triage', 'Answerer', 'Escalator']} result="Tickets answered and tagged" trade="Support" tone="teal" faces={<Face tone="teal" size={48} />} />
+    </ListingCard.Grid>
+  }
+  goodNote="The team's hue tints the whole card, marks its kind with a dot and grounds its face."
+/>
+
+No component draws a coloured top border, a left accent stripe or an edge bar. Not on cards, rows, callouts or sections.
+
+## No label floating above a headline
+
+<Craft
+  bad={
+    <div className="tone-modo-emerald grid w-72 gap-1 rounded-modo-3xl bg-modo-tone-field p-6">
+      <span className="text-modo-caption text-modo-tone-ink">Problem</span>
+      <span className="text-modo-title weight-modo-semibold">Leads go cold before anyone writes</span>
+      <span className="mt-3 text-modo-caption text-modo-tone-ink">Ships</span>
+      <span className="text-modo-body">A first touch for every lead</span>
+    </div>
+  }
+  badNote="A small tinted word over every line: an eyebrow that makes the reader read twice."
+  good={
+    <div className="tone-modo-emerald grid w-72 gap-2 rounded-modo-3xl bg-modo-tone-field p-6">
+      <span className="text-modo-title weight-modo-semibold">Leads go cold before anyone writes</span>
+      <span className="text-modo-body">A first touch drafted for every lead, sent by you.</span>
+    </div>
+  }
+  goodNote="The problem is the headline; what ships is the sentence under it. Facts sit as label and value on one line."
+/>
+
+## No row of identical icon cards
+
+<Craft
+  bad={
+    <div className="grid w-80 grid-cols-3 gap-2">
+      {['Fast', 'Safe', 'Yours'].map(word => (
+        <span key={word} className="grid place-items-center gap-2 rounded-modo-2xl bg-modo-surface-3 p-4 text-modo-caption">
+          <span className="size-8 rounded-full bg-modo-brand" />
+          {word}
+        </span>
+      ))}
+    </div>
+  }
+  badNote="Three tiles, three dots, three words: nothing a reader can check."
+  good={
+    <div className="w-80">
+      <OutputSheet className="w-full" agent={{ name: 'Metrics digest', avatar: <Face tone="amber" size={24} /> }} time="Mon 07:04" title="Week 47" lines={['Revenue up 6%', 'Signups up 12%']} />
+    </div>
+  }
+  goodNote="Show the work itself: the report, the inbox, the log. The claim is in it."
+/>
+
+## No gradient blob
+
+<Craft
+  bad={
+    <span className="grid size-40 place-items-center rounded-full bg-[radial-gradient(circle,var(--modo-ui-badge-emerald),transparent_70%)]">
+      <span className="text-modo-body weight-modo-semibold">Growth</span>
+    </span>
+  }
+  badNote="A soft colour cloud behind the content: decoration that stands for nothing."
+  good={
+    <span className="tone-modo-emerald grid size-40 place-items-center rounded-modo-3xl bg-modo-tone-wash">
+      <Face tone="emerald" size={96} />
+    </span>
+  }
+  goodNote="Colour comes with someone: the agent's face on its team's wash."
+/>
+
+## Nothing under 13px
+
+<Craft
+  bad={
+    <span className="flex flex-col gap-0.5">
+      <span className="text-[11px] text-modo-muted-foreground">Mon 07:04 · sample</span>
+      <span className="text-[10px] text-modo-muted-foreground">3 waiting</span>
+    </span>
+  }
+  badNote="Meta squeezed to 10 and 11px to fit: unreadable on a phone, and a second scale."
+  good={
+    <span className="flex flex-col gap-0.5">
+      <span className="text-modo-caption text-modo-muted-foreground">Mon 07:04, sample work at acme</span>
+      <span className="text-modo-caption text-modo-muted-foreground">3 waiting to send</span>
+    </span>
+  }
+  goodNote="One scale. Its smallest role, caption, is 13px; shorten the words instead."
+/>
+
+## A bar never covers a panel
+
+<Craft
+  bad={
+    <div className="relative grid h-36 w-80 grid-cols-[1fr_8rem] overflow-hidden rounded-modo-2xl bg-modo-sunken">
+      <span className="absolute inset-x-2 top-2 flex justify-end rounded-modo-xl bg-modo-surface-3 px-3 py-1.5 text-modo-caption shadow-modo-surface-3">Sam Lee, owner</span>
+      <span />
+      <span className="bg-modo-surface-3 p-3 pt-4 text-modo-body weight-modo-semibold">Growth lead</span>
+    </div>
+  }
+  badNote="The app's bar spans the window and sits over the panel: the agent's name is under the account."
+  good={
+    <div className="isolate grid h-36 w-80 grid-cols-[1fr_8rem] overflow-hidden rounded-modo-2xl bg-modo-sunken">
+      <span className="relative"><span className="absolute inset-x-2 top-2 z-modo-sticky flex justify-end rounded-modo-xl bg-modo-surface-3 px-3 py-1.5 text-modo-caption shadow-modo-surface-3">Sam Lee, owner</span></span>
+      <span className="relative z-modo-panel bg-modo-surface-3 p-3 pt-4 text-modo-body weight-modo-semibold">Growth lead</span>
+    </div>
+  }
+  goodNote="The bar floats over its own region; the panel sits on the panel layer beside it."
+/>

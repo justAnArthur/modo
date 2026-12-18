@@ -1,0 +1,21 @@
+import OutputChat from './index'
+import ToneField from '../../fields/tone-field'
+import Avatar from '@justanarthur/modo-ui/components/data-display/avatar'
+import { Face } from '../../../mock/face'
+
+# A support thread
+
+<ToneField tone="teal" className="w-full rounded-modo-3xl p-8">
+  <OutputChat
+    replyHint="Reply in #acme-support"
+    messages={[
+      { id: '1', from: 'person', author: 'Kim, operations at acme', time: 'Thu 14:06', text: 'Exports stopped including the warehouse column since Monday.', avatar: <Avatar><Avatar.Fallback>K</Avatar.Fallback></Avatar> },
+      { id: '2', from: 'agent', author: 'Support agent', time: 'Thu 14:08', text: 'Thanks, I can see it on your last three exports. I filed it for the team and will post their answer here.', avatar: <Face tone="teal" size={40} /> },
+      { id: '3', from: 'person', author: 'Kim, operations at acme', time: 'Fri 10:31', text: 'Perfect, thank you.', avatar: <Avatar><Avatar.Fallback>K</Avatar.Fallback></Avatar> },
+    ]}
+  />
+</ToneField>
+
+# Empty
+
+<OutputChat className="w-full max-w-md" messages={[]} replyHint="Nothing yet. Reply in #acme-support" />

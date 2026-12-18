@@ -1,0 +1,28 @@
+import OutputLog from './index'
+import Avatar from '@justanarthur/modo-ui/components/data-display/avatar'
+import { Face } from '../../../mock/face'
+import { PATCH } from '../../../mock/data'
+
+# A bug's week
+
+<OutputLog
+  className="w-full"
+  path="src/export/columns.ts"
+  patch={PATCH}
+  events={[
+    { id: '1', time: 'Mon 09:14', actor: 'Coordinator', avatar: <Face tone="cyan" size={28} />, text: 'filed WID-311 from SUP-88' },
+    { id: '2', time: 'Wed 15:22', actor: 'Foreman', avatar: <Face tone="lime" size={28} />, text: 'typecheck, tests, preview', ok: true },
+    { id: '3', time: 'Wed 15:40', actor: 'Foreman', avatar: <Face tone="lime" size={28} />, text: 'opened #482, keep the warehouse column' },
+    { id: '4', time: 'Thu 10:02', actor: 'You', avatar: <Avatar size="compact"><Avatar.Fallback>Y</Avatar.Fallback></Avatar>, text: 'approved and merged #482' },
+  ]}
+/>
+
+# A failed check
+
+<OutputLog
+  className="w-full max-w-xl"
+  events={[
+    { id: '1', time: 'Wed 15:22', actor: 'Foreman', avatar: <Face tone="lime" size={28} />, text: 'tests: 2 of 140', ok: false },
+    { id: '2', time: 'Wed 15:30', actor: 'Foreman', avatar: <Face tone="lime" size={28} />, text: 'is fixing the two and will push again' },
+  ]}
+/>

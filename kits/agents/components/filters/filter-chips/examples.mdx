@@ -1,0 +1,43 @@
+import FilterChips from './index'
+
+# Kinds of work
+
+A dot in each kind's hue and how many listings it holds.
+
+<FilterChips
+  label="Kind of work"
+  options={[
+    { value: 'all', label: 'All work', count: 50 },
+    { value: 'sales', label: 'Sales', count: 6, tone: 'lime' },
+    { value: 'marketing', label: 'Marketing', count: 9, tone: 'amber' },
+    { value: 'support', label: 'Support', count: 7, tone: 'teal' },
+    { value: 'engineering', label: 'Engineering', count: 5, tone: 'cyan' },
+    { value: 'finance', label: 'Finance', count: 0, tone: 'emerald' },
+  ]}
+/>
+
+# Plain chips
+
+Without dots or counts: teams against single agents.
+
+<FilterChips
+  label="Kind"
+  options={[
+    { value: 'all', label: 'Teams and agents' },
+    { value: 'team', label: 'Teams' },
+    { value: 'agent', label: 'Single agents' },
+  ]}
+/>
+
+# Compact
+
+<FilterChips
+  size="compact"
+  label="Status"
+  defaultValue="waiting"
+  options={[
+    { value: 'all', label: 'All', count: 12 },
+    { value: 'waiting', label: 'Waiting for you', count: 3, tone: 'amber' },
+    { value: 'working', label: 'Working', count: 6, tone: 'teal' },
+  ]}
+/>

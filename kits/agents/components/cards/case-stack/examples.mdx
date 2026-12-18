@@ -1,0 +1,25 @@
+import CaseStack from './index'
+import CaseCard from '../case-card'
+import OutputSheet from '../../outputs/output-sheet'
+import { Face } from '../../../mock/face'
+
+# The stack
+
+Open it full screen on a wide window and scroll: each card slides over the one before.
+
+<CaseStack className="w-full">
+  {[
+    ['emerald', 'Monday starts with no idea what moved last week', 'One page of numbers, with what moved and why.', 'Week 47 at acme'],
+    ['lime', 'Leads go cold before anyone writes', 'A first touch drafted for every lead, sent by you.', 'Drafts, 5 waiting'],
+    ['teal', 'Tickets wait a day for a first answer', 'Every ticket answered within the hour.', 'The queue, this week'],
+  ].map(([tone, problem, ships, title]) => (
+    <CaseCard
+      key={problem}
+      tone={tone}
+      problem={problem}
+      ships={ships}
+      facts={[{ label: 'Runs', value: 'Weekdays at 06:30' }]}
+      work={<OutputSheet agent={{ name: 'acme agent', avatar: <Face tone={tone} size={28} /> }} time="Mon 07:04" title={title} lines={['First line of the work', 'Second line of the work']} />}
+    />
+  ))}
+</CaseStack>

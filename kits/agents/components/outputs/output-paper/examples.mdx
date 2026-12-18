@@ -1,0 +1,15 @@
+import OutputPaper from './index'
+import ApprovalChip from '../../status/approval-chip'
+import { Face } from '../../../mock/face'
+
+# A paper
+
+<OutputPaper className="max-w-md" agent={{ name: 'Release notes', avatar: <Face tone="cyan" size={28} /> }} time="Thu 17:20" title="What's new in 2.15" footer="A draft in the help centre, waiting for you.">
+  <p className="m-0 text-modo-body">Exports keep the warehouse column, search is faster on long lists, and two fixes you reported.</p>
+</OutputPaper>
+
+# With an aside
+
+`aside` takes the time's place: a chip saying where the work stands.
+
+<OutputPaper className="max-w-md" agent={{ name: 'Invoice chaser', avatar: <Face tone="green" size={28} /> }} aside={<ApprovalChip state="needed" size="compact" />} title="Invoice 2041, 14 days over" />

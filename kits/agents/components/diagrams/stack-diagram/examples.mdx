@@ -1,0 +1,28 @@
+import StackDiagram from './index'
+
+# The stack
+
+From your repo down to the machines it runs on.
+
+<StackDiagram
+  className="w-full"
+  layers={[
+    { name: 'Your repo', what: 'Each agent is a folder of plain files you can read, diff and review.', parts: ['agent.ts', 'instructions.md', 'skills/', 'connections/', 'schedules/'], ground: 'stone' },
+    { name: 'The harness', what: 'A runtime and the modules every agent imports.', parts: ['tools', 'channels', 'connections', 'audit and approvals', 'memory'], ground: 'field' },
+    { name: 'The framework', what: 'Durable sessions, tools and schedules under every agent.', parts: ['durable sessions', 'subagents', 'sandbox'], ground: 'ink' },
+    { name: 'Your machines', what: 'One image per agent, run in a container.', parts: ['containers', 'sandbox'], ground: 'forest' },
+  ]}
+/>
+
+# Flat
+
+`stepped={false}` keeps every slab on one edge, for a narrow column.
+
+<StackDiagram
+  stepped={false}
+  className="w-full max-w-md"
+  layers={[
+    { name: 'Canvas', what: 'Where people see and edit the agents.', parts: ['board', 'chat'], ground: 'stone' },
+    { name: 'Controller', what: 'Builds and runs them.', parts: ['images', 'deploys'], ground: 'forest' },
+  ]}
+/>
