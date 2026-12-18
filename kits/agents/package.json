@@ -1,7 +1,7 @@
 {
   "name": "@justanarthur/modo-ui-agents",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The organic design system of just-agents on modo-ui: a stone and forest theme, and the components its canvas and its landing page share: agent badges, status and approval chips, team fields, use-case and catalogue cards, filter tabs, the integration field and settings, the work agents ship, dark sections and the stack diagram. Documented with modo.",
   "license": "MIT",
   "keywords": [
