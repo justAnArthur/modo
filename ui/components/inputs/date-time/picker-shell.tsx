@@ -41,6 +41,7 @@ import {
   OverlayContext,
   positionerProps,
   useOverlay,
+  useOverlayPlacement,
   useOverlayRoot,
 } from '../../../lib/overlay'
 import { PopupSurface } from '../../../lib/popup-surface'
@@ -470,7 +471,7 @@ function PickerPanel({
     <Popover.Portal>
       <Popover.Positioner
         anchor={anchor}
-        {...positionerProps(morphProps, { side: 'bottom', align: 'start', sideOffset: 6 })}
+        {...positionerProps(morphProps, { side: 'bottom', align: 'start', sideOffset: 6 }, useOverlayPlacement())}
       >
         <Popover.Popup ref={morph.popupRef} initialFocus={initialFocus} className="relative outline-none">
           <PopupSurface

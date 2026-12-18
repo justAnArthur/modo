@@ -16,6 +16,7 @@ import {
   OverlayContext,
   positionerProps,
   useOverlay,
+  useOverlayPlacement,
   useOverlayRoot,
 } from '../../../lib/overlay'
 import { useSize } from '../../../lib/size-context'
@@ -184,6 +185,7 @@ const DropdownSubContent = forwardRef<HTMLDivElement, DropdownSubContentProps>(
           hideSource,
         },
         { side: 'right', align: 'start', sideOffset: 8 },
+        useOverlayPlacement(),
       )}
       focusFirstRow={false}
       effect={effect}

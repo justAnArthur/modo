@@ -27,6 +27,7 @@ import {
   type CollisionProps,
   OverlayContext,
   positionerProps,
+  useOverlayPlacement,
   useOverlayRoot,
 } from '../../../lib/overlay'
 import { isDisabledRow, POPUP_SHAPE } from '../../../lib/popup'
@@ -400,6 +401,7 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
           hideSource,
         },
         { side: 'bottom', align: 'start', sideOffset: 6 },
+        useOverlayPlacement(),
       )}
       focusFirstRow
       effect={effect}

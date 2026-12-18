@@ -428,6 +428,12 @@ Six roles, each a size and a whole-pixel line height, as utilities `text-modo-<r
 
 Body's 20px leading is what puts a padded row on the ladder: 8 + 20 + 8 = 36px.
 
+A page (a landing page, a product tour) has three more roles, fluid and with no compact step:
+`text-modo-lead` (18/28, the paragraph under a headline), `text-modo-headline` (32 to 56px, a section's
+headline) and `text-modo-hero` (44 to 96px, the page's one promise). They carry their own tracking
+(`--modo-ui-tracking-<role>`, tighter as they grow), the one place letters are spaced. A second voice for
+what reads as print, a report's or a document's title, is `font-modo-serif` (`--modo-ui-font-serif`).
+
 Weights come from the `weight-modo-*` utilities, never `font-*`. Each sets the weight as `font-weight` and the
 optical size Inter pairs with it as `font-variation-settings` (a theme on another typeface sets
 `--modo-ui-weight-*` to `normal`):
@@ -499,6 +505,33 @@ Menus keep a fixed `shadow-modo-surface-3` whatever their depth, so a menu still
 down. Hover and pressed states are overlays (`bg-modo-hover`, `bg-modo-active`), not levels, so they work at any
 elevation. Use `useLift(offset)` with `SurfaceProvider`, `Elevated offset={n}` or `PopupSurface` (or
 `surfaceClasses(level)` / `SURFACE_BG[level]`) for anything new that floats; never hard-code a surface.
+
+### Layers
+
+Elevation says how high a surface sits; the stacking scale says what may cover what. One z-index per kind
+of layer (`primitives/systems/layers/layers.css`, utilities `z-modo-<layer>`):
+
+| Layer | Value | What |
+|---|---|---|
+| `raised` | 10 | a part lifted inside its own component |
+| `sticky` | 20 | sticky headers, bars floating over their region |
+| `panel` | 30 | docked panels and non-modal sheets in the app |
+| `overlay` | 50 | every portalled popup and modal; the one opened last is on top |
+| `toast` | 60 | toasts |
+| `tooltip` | 70 | tooltips |
+
+The app's root takes `isolate`, so nothing inside it outranks a portalled layer. A bar floats over its own
+region only, never across a docked panel. The region under a sticky header wraps its content in
+`OverlayPlacement` with the header's height as `top` collision padding, so menus flip or shift clear of it.
+A menu from a corner opens inward (`side="bottom"`, `align="end"` in the top right). Never write a z-index
+number of your own outside a component's own stacking context.
+
+### Tone
+
+A subtree takes one badge hue with `tone-modo-<hue>`; inside it `bg-modo-tone-soft|wash|field` mix that hue
+into the background (9, 16 and 46%) and `text-modo-tone-ink` is the hue dark enough for text (light in dark).
+They mix where they are used, so a `.dark` card inside a toned field mixes into its own background. Tone is a
+field or a dot, never a coloured edge: no top bands, no left stripes.
 
 ## Shapes
 

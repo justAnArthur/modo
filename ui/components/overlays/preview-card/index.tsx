@@ -16,6 +16,7 @@ import {
   OverlayContext,
   positionerProps,
   useOverlay,
+  useOverlayPlacement,
   useOverlayRoot,
   usePortalContainer,
 } from '../../../lib/overlay'
@@ -73,6 +74,7 @@ const PreviewCardContent = forwardRef<HTMLDivElement, PreviewCardContentProps>(
           {...positionerProps(
             { side, align, sideOffset, effect, hideSource },
             { side: 'bottom', align: 'center', sideOffset: 12 },
+            useOverlayPlacement(),
           )}
         >
           <PreviewCardPrimitive.Popup ref={popupRef} className="relative outline-none" {...props}>

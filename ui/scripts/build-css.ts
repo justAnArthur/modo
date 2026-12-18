@@ -1,6 +1,7 @@
 import { globSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createGenerator } from 'unocss'
+import { LEGACY_VARS } from '../codemod/v4'
 import { COMPONENT_DIRS, DERIVED_RADII, legacyTheme, legacyUtilities, theme, utilities } from '../preset'
 import config from '../uno.config'
 
@@ -40,7 +41,15 @@ const code = glob(`dist/{${COMPONENT_DIRS.join(',')}}/**/*.js`)
 // Every corner utility ships, used by a component or not: a host on the prebuilt stylesheet writes them in its own
 // markup (`rounded-modo-lg`, `rounded-t-modo-xl`), and a release must not drop one when the components stop drawing it.
 const corners = Object.keys(utilities).filter(name => /^rounded-([trblse]-)?modo-/.test(name))
-const { css: generated } = await uno.generate(`${code}\n${corners.join(' ')}`)
+// So do the layers, the tone scopes and their mixes, the page roles and the serif: a host writes them on its own
+// sticky bars, panels and pages.
+const pageKit = [
+  ...Object.keys(utilities).filter(name => /^(z-modo-|tone-modo-|text-modo-(lead|headline|hero)$)/.test(name)),
+  ...['', '-soft', '-wash', '-field'].map(mix => `bg-modo-tone${mix}`),
+  'text-modo-tone-ink',
+  'font-modo-serif',
+]
+const { css: generated } = await uno.generate(`${code}\n${[...corners, ...pageKit].join(' ')}`)
 
 function themeVars(source: { colors: Tree; shadow: Tree; dropShadow: Tree; font?: Tree }) {
   const vars: string[] = []
@@ -89,6 +98,8 @@ const ROOTISH =
   /^(:root|\.light|\.dark|:where\(\s*:root\s*,\s*\.light\s*,\s*\.dark\s*\)|:root:not\(\.light\)|\.light\.light|\.dark\.dark)$/
 const legacyName = (value: string) => value.replaceAll('--modo-ui-', '--')
 
+const LEGACY = new Set<string>(LEGACY_VARS)
+
 function legacyBlocks(css: string): string[] {
   const out: string[] = []
   const src = css.replace(/\/\*[\s\S]*?\*\//g, '')
@@ -115,10 +126,13 @@ function legacyBlocks(css: string): string[] {
     }
     const selectors = prelude.split(/,(?![^(]*\))/).map(selector => selector.trim())
     if (!selectors.every(selector => ROOTISH.test(selector))) continue
-    const decls = [...body.matchAll(/(--modo-ui-[\w-]+)\s*:\s*([^;]+);?/g)].flatMap(([, name, value]) => [
-      `  ${legacyName(name!)}: ${legacyName(value!.trim())};`,
-      `  ${name}: var(${legacyName(name!)});`,
-    ])
+    // Only the names 3.x had: a token born under its modo-ui name (`--modo-ui-tone`) gets no generic twin.
+    const decls = [...body.matchAll(/(--modo-ui-[\w-]+)\s*:\s*([^;]+);?/g)]
+      .filter(([, name]) => LEGACY.has(name!.slice('--modo-ui-'.length)))
+      .flatMap(([, name, value]) => [
+        `  ${legacyName(name!)}: ${legacyName(value!.trim())};`,
+        `  ${name}: var(${legacyName(name!)});`,
+      ])
     if (decls.length) out.push(`${selectors.join(',\n')} {\n${decls.join('\n')}\n}`)
   }
   return out

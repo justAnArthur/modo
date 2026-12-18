@@ -6,6 +6,11 @@
  * A popup may be mounted while it is closed: Base UI force-mounts a Select's
  * popup after its first value change (`SelectRoot` `forceMount`). A list
  * popup resets its overlay indices on close and remeasures on open.
+ *
+ * Stacking: every positioner sits on a layer of the scale in
+ * primitives/systems/layers (`z-modo-overlay`, a tooltip `z-modo-tooltip`),
+ * and `OverlayPlacement` hands a region's collision padding and boundary to
+ * every anchored overlay opened inside it.
  */
 
 'use client'
@@ -56,8 +61,31 @@ interface CollisionProps {
   collisionPadding?: Positioner['collisionPadding']
   /** The area the panel stays inside: an element, several, or a rect. Defaults to `'clipping-ancestors'`. */
   collisionBoundary?: Positioner['collisionBoundary']
-  /** Classes for the positioner, the element that carries the panel's place and stacking (a `z-index` over a host's own layers). */
+  /** Classes for the positioner, the element that carries the panel's place and stacking (a `z-modo-*` layer, `z-modo-overlay` by default). */
   positionerClassName?: string
+}
+
+/** What an `OverlayPlacement` hands to the anchored overlays inside it. */
+interface OverlayPlacementValue {
+  /** Space kept between a panel and its collision boundary, in px or per side: a sticky header's height on `top`. */
+  collisionPadding?: Positioner['collisionPadding']
+  /** The area a panel stays inside: an element, several, or a rect. */
+  collisionBoundary?: Positioner['collisionBoundary']
+}
+
+/** The layers a positioner can sit on: anchored overlays on `overlay`, tooltips above toasts on `tooltip`. */
+type PositionerLayer = 'overlay' | 'tooltip'
+
+const POSITIONER_LAYER: Record<PositionerLayer, string> = {
+  overlay: 'z-modo-overlay',
+  tooltip: 'z-modo-tooltip',
+}
+
+const OverlayPlacementContext = createContext<OverlayPlacementValue>({})
+
+/** The nearest `OverlayPlacement`'s collision padding and boundary, `{}` outside one. */
+function useOverlayPlacement() {
+  return useContext(OverlayPlacementContext)
 }
 
 /** What an overlay's parts read from its root. */
@@ -126,7 +154,9 @@ function useOpenedOnce(open: boolean) {
 /**
  * Base UI `Positioner` props for an anchored overlay: the content's
  * anchoring props over the overlay's defaults, pulled back over the trigger
- * when the panel opens in place. Spread them on the `Positioner`.
+ * when the panel opens in place, its collision padding and boundary over the
+ * nearest `OverlayPlacement`'s (`useOverlayPlacement()`), on its layer.
+ * Spread them on the `Positioner`.
  */
 function positionerProps(
   {
@@ -140,7 +170,8 @@ function positionerProps(
     collisionBoundary,
     positionerClassName,
   }: AnchorProps & MorphProps & CollisionProps,
-  defaults: { side: Side; align: Align; sideOffset: number },
+  defaults: { side: Side; align: Align; sideOffset: number; layer?: PositionerLayer },
+  placement: OverlayPlacementValue = {},
 ): Pick<Positioner, 'sideOffset' | 'alignOffset' | 'collisionPadding' | 'collisionBoundary'> & {
   side: Side
   align: Align
@@ -152,9 +183,9 @@ function positionerProps(
     align: align ?? (inPlace ? 'start' : defaults.align),
     sideOffset: inPlace ? inPlaceOffset : (sideOffset ?? defaults.sideOffset),
     alignOffset,
-    collisionPadding,
-    collisionBoundary,
-    className: cn('z-50 outline-none', positionerClassName),
+    collisionPadding: collisionPadding ?? placement.collisionPadding,
+    collisionBoundary: collisionBoundary ?? placement.collisionBoundary,
+    className: cn(POSITIONER_LAYER[defaults.layer ?? 'overlay'], 'outline-none', positionerClassName),
   }
 }
 
@@ -171,13 +202,25 @@ function usePortalContainer(container?: HTMLElement | null) {
   return container ?? scoped ?? undefined
 }
 
-export type { Align, AnchorProps, CollisionProps, OpenChangeDetails, OverlayRootProps, OverlayState, Side }
+export type {
+  Align,
+  AnchorProps,
+  CollisionProps,
+  OpenChangeDetails,
+  OverlayPlacementValue,
+  OverlayRootProps,
+  OverlayState,
+  PositionerLayer,
+  Side,
+}
 export {
   OverlayContext,
+  OverlayPlacementContext,
   PortalContainer,
   positionerProps,
   useOpenedOnce,
   useOverlay,
+  useOverlayPlacement,
   useOverlayRoot,
   usePortalContainer,
 }

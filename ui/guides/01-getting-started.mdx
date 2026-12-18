@@ -26,6 +26,10 @@ The components are styled with utility classes. Pick one path:
 - **Tailwind CSS v4**: `@import "@justanarthur/modo-ui/tailwind.css"` after `@import "tailwindcss"` adds the theme, the token utilities and an `@source` for the components.
 - **UnoCSS**: add `presetModoUi()` beside `presetWind4()` and `modoUiContent` to `content.inline`, then import `virtual:uno.css` and `@justanarthur/modo-ui/base.css`.
 
+## Stacking
+
+Overlays portal to the body on the `z-modo-overlay` layer (toasts and tooltips above it). Give your app's root `isolate` (`isolation: isolate`) so nothing inside it outranks them, and put your own sticky bars and docked panels on `z-modo-sticky` and `z-modo-panel`. See [Layers](/docs/primitives/layers).
+
 ## First component
 
 Values take `value` / `defaultValue` / `onValueChange`, overlays `open` / `defaultOpen` / `onOpenChange`, and `size` is `default` or `compact`:

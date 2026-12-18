@@ -258,7 +258,7 @@ const MenuPopupBody = forwardRef<HTMLDivElement, MenuPopupProps>(
 
     return (
       <Menu.Portal container={usePortalContainer(container)} keepMounted={keepMounted}>
-        <Menu.Positioner className="z-50 outline-none" {...positioner}>
+        <Menu.Positioner className="z-modo-overlay outline-none" {...positioner}>
           <KeepMountedContext.Provider value={keepMounted}>
             <DropdownContext.Provider value={panel}>
               <DropdownFilterContext.Provider value={rows.filterCtx}>

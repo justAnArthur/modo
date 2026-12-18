@@ -48,6 +48,30 @@ import type { Preset, Variant } from 'unocss'
  */
 
 const TYPE_ROLES = ['display', 'title', 'subtitle', 'body', 'caption', 'micro'] as const
+/** A page's roles (a landing page's lead, section headlines and hero): one fluid step each, no compact step. */
+export const PAGE_ROLES = ['lead', 'headline', 'hero'] as const
+/** The stacking scale (primitives/systems/layers/layers.css), lowest first: `z-modo-<layer>`. */
+export const LAYERS = ['raised', 'sticky', 'panel', 'overlay', 'toast', 'tooltip'] as const
+/** The badge hues a tone scope takes (`tone-modo-<hue>`), tokens/colors.css `--modo-ui-badge-*`. */
+export const TONES = [
+  'gray',
+  'red',
+  'orange',
+  'amber',
+  'yellow',
+  'lime',
+  'green',
+  'emerald',
+  'teal',
+  'cyan',
+  'blue',
+  'indigo',
+  'violet',
+  'purple',
+  'fuchsia',
+  'pink',
+  'rose',
+] as const
 const WEIGHTS = ['normal', 'medium', 'semibold', 'bold'] as const
 const TIERS = ['fast', 'moderate', 'slow'] as const
 const RADII = ['box', 'glyph', 'pill', 'focus-ring', 'pill-focus-ring', 'shell', 'pill-shell'] as const
@@ -124,6 +148,7 @@ export const theme = {
   font: {
     'modo-sans': 'var(--modo-ui-font-sans)',
     'modo-mono': 'var(--modo-ui-font-mono)',
+    'modo-serif': 'var(--modo-ui-font-serif)',
   },
   colors: {
     modo: {
@@ -151,6 +176,15 @@ export const theme = {
       selected: 'var(--modo-ui-selected)',
       sunken: 'var(--modo-ui-sunken)',
       ink: 'var(--modo-ui-ink)',
+      // A tone scope's hue (`tone-modo-<hue>`) and its mixes, made where they are used, so a nested
+      // `.dark` re-mixes them into its own background.
+      tone: {
+        DEFAULT: 'var(--modo-ui-tone)',
+        soft: 'color-mix(in oklab, var(--modo-ui-tone) var(--modo-ui-tone-soft), var(--modo-ui-background))',
+        wash: 'color-mix(in oklab, var(--modo-ui-tone) var(--modo-ui-tone-wash), var(--modo-ui-background))',
+        field: 'color-mix(in oklab, var(--modo-ui-tone) var(--modo-ui-tone-field), var(--modo-ui-background))',
+        ink: 'light-dark(color-mix(in oklab, var(--modo-ui-tone) var(--modo-ui-tone-ink), black), color-mix(in oklab, var(--modo-ui-tone) var(--modo-ui-tone-ink), white))',
+      },
       thumb: 'var(--modo-ui-thumb)',
       picker: { edge: 'var(--modo-ui-picker-edge)', ring: 'var(--modo-ui-picker-ring)' },
       control: 'var(--modo-ui-control-border)',
@@ -292,9 +326,24 @@ const radiusUtilities = (v: (name: string) => string): Record<string, Record<str
     ]),
   )
 
+/** The page roles, each with its leading and its tracking; the stacking layers; the tone scopes. modo-ui's names only. */
+const pageUtilities: Record<string, Record<string, string>> = Object.fromEntries([
+  ...PAGE_ROLES.map(role => [
+    `text-modo-${role}`,
+    {
+      'font-size': `var(--modo-ui-text-${role})`,
+      'line-height': `var(--modo-ui-leading-${role})`,
+      'letter-spacing': `var(--modo-ui-tracking-${role})`,
+    },
+  ]),
+  ...LAYERS.map(layer => [`z-modo-${layer}`, { 'z-index': `var(--modo-ui-layer-${layer})` }]),
+  ...TONES.map(hue => [`tone-modo-${hue}`, { '--modo-ui-tone': `var(--modo-ui-badge-${hue})` }]),
+])
+
 export const utilities: Record<string, Record<string, string>> = {
   ...tokenUtilities('modo-', name => `--modo-ui-${name}`),
   ...radiusUtilities(name => `--modo-ui-${name}`),
+  ...pageUtilities,
   // A label's box from cap height to baseline, so it centres in a fixed-height row.
   'text-trim': { 'text-box': 'trim-both cap alphabetic' },
 }

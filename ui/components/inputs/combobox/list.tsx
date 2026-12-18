@@ -24,7 +24,13 @@ import { FluidHoverHighlight } from '../../../lib/fluid-hover-highlight'
 import { GooIndicator } from '../../../lib/goo-indicator'
 import { type IconComponent, useIcon } from '../../../lib/icon-context'
 import { useMergeRefs } from '../../../lib/merge-refs'
-import { type AnchorProps, positionerProps, useOverlay, usePortalContainer } from '../../../lib/overlay'
+import {
+  type AnchorProps,
+  positionerProps,
+  useOverlay,
+  useOverlayPlacement,
+  usePortalContainer,
+} from '../../../lib/overlay'
 import { isDisabledRow, POPUP_SHAPE, popupScrollAreaClass, popupViewportClass } from '../../../lib/popup'
 import { CheckMark, RowIcon, rowClasses, rowLabelBoxClass } from '../../../lib/popup-rows'
 import { PopupSurface } from '../../../lib/popup-surface'
@@ -161,6 +167,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
           {...positionerProps(
             { side, align, sideOffset, effect, hideSource },
             { side: 'bottom', align: 'start', sideOffset: 6 },
+            useOverlayPlacement(),
           )}
         >
           <ComboboxPrimitive.Popup ref={popupRef} className="relative select-none outline-none" {...props}>

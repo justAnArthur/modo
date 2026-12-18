@@ -1,0 +1,28 @@
+/*!
+ * Local addition (not part of Fluid Functionalism): the stacking scale.
+ *
+ * One z-index per kind of layer, lowest first, read by `z-modo-<layer>`:
+ *   raised   a part lifted inside its own component (a dragged row)
+ *   sticky   sticky headers and bars floating over their region
+ *   panel    docked panels and non-modal sheets inside the app
+ *   overlay  every portalled popup and modal: menus, popovers, selects,
+ *            dialogs, sheets. Within the layer the one opened last is on top
+ *            (portals append in open order), so a select inside a dialog
+ *            and a dialog opened from a menu both stack right.
+ *   toast    notices, over any open overlay
+ *   tooltip  hints, over everything, a toast's actions included
+ * The app's own root takes `isolate`, so nothing inside it outranks a layer
+ * portalled to the body. Values match what the overlays drew before
+ * (50, toasts 60); tooltips moved from 50 to 70.
+ */
+
+@layer theme {
+  :root {
+    --modo-ui-layer-raised: 10;
+    --modo-ui-layer-sticky: 20;
+    --modo-ui-layer-panel: 30;
+    --modo-ui-layer-overlay: 50;
+    --modo-ui-layer-toast: 60;
+    --modo-ui-layer-tooltip: 70;
+  }
+}

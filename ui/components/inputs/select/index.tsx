@@ -36,6 +36,7 @@ import {
   OverlayContext,
   positionerProps,
   useOverlay,
+  useOverlayPlacement,
   useOverlayRoot,
   usePortalContainer,
 } from '../../../lib/overlay'
@@ -356,6 +357,7 @@ const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
               hideSource,
             },
             { side: 'bottom', align: 'start', sideOffset: 6 },
+            useOverlayPlacement(),
           )}
           alignItemWithTrigger={false}
         >

@@ -34,6 +34,7 @@ import {
   positionerProps,
   type Side,
   useOpenedOnce,
+  useOverlayPlacement,
   useOverlayRoot,
   usePortalContainer,
 } from '../../../lib/overlay'
@@ -227,7 +228,7 @@ interface TooltipContentProps extends CollisionProps, Omit<HTMLAttributes<HTMLDi
   container?: HTMLElement | null
   /** Classes for the label's surface. */
   className?: string
-  /** Same as `positionerClassName`: extra classes for the portalled positioner element, where a z utility lifts the whole tooltip above other fixed layers (default `z-50`). */
+  /** Same as `positionerClassName`: extra classes for the portalled positioner element, where a `z-modo-*` layer lifts the whole tooltip (default `z-modo-tooltip`, above toasts). */
   contentClassName?: string
   /** Where the label grows from (see Morph): the trigger, the pointer, its own center, a viewport edge, or a ref to any element. Defaults to `'trigger'`. */
   from?: MorphFrom
@@ -273,7 +274,8 @@ const TooltipContentBody = forwardRef<HTMLDivElement, TooltipContentProps>(
     const popupRef = useMergeRefs(ref, morph.popupRef)
     const positioner = positionerProps(
       { side, align, sideOffset, alignOffset, collisionPadding, collisionBoundary, positionerClassName, effect },
-      { side: 'top', align: 'center', sideOffset: 8 },
+      { side: 'top', align: 'center', sideOffset: 8, layer: 'tooltip' },
+      useOverlayPlacement(),
     )
     const label = render
       ? children === undefined
@@ -339,7 +341,7 @@ interface TooltipProps extends CollisionProps {
   closeDelay?: number
   /** Additional classes applied to the tooltip content container. */
   className?: string
-  /** Same as `positionerClassName`: extra classes for the portalled positioner element, where a z utility lifts the whole tooltip above other fixed layers (default `z-50`). */
+  /** Same as `positionerClassName`: extra classes for the portalled positioner element, where a `z-modo-*` layer lifts the whole tooltip (default `z-modo-tooltip`, above toasts). */
   contentClassName?: string
   /** Controlled open state: `true` holds it open, `false` holds it closed, `undefined` leaves it to hover and focus. */
   open?: boolean

@@ -62,7 +62,10 @@ describe('codemod v4', () => {
         name!.slice('--modo-ui-'.length),
       ),
     ])
-    expect([...declared].sort()).toEqual([...LEGACY_VARS].sort())
+    // Born under their modo-ui names (5.3), with no 3.x name for the codemod to move: a host's own `--tone` or
+    // `--text-hero` is the host's.
+    const since5 = /^(layer-|tone(-|$)|text-(lead|headline|hero)$|leading-(lead|headline|hero)$|tracking-|font-serif$)/
+    expect([...declared].filter(name => !since5.test(name)).sort()).toEqual([...LEGACY_VARS].sort())
   })
 
   test("every variable the components set or read is --modo-ui-* (or Base UI's, or Tailwind's)", () => {

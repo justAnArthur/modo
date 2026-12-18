@@ -152,7 +152,7 @@ function FormatPopup({ value, onValueChange }: Pick<FormatMenuProps, 'value' | '
 
   return (
     <Menu.Portal container={usePortalContainer()}>
-      <Menu.Positioner side="bottom" align="start" sideOffset={6} className="z-[60] outline-none">
+      <Menu.Positioner side="bottom" align="start" sideOffset={6} className="z-modo-overlay outline-none">
         <FormatMenuContext.Provider value={menuCtx}>
           <Menu.Popup
             ref={morph.popupRef}

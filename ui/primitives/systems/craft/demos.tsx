@@ -155,7 +155,7 @@ export function PlainPopover({ label, title, description }: { label: string; tit
     <PopoverPrimitive.Root>
       <PopoverPrimitive.Trigger render={<Button variant="secondary">{label}</Button>} />
       <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Positioner sideOffset={12} className="z-50 outline-none">
+        <PopoverPrimitive.Positioner sideOffset={12} className="z-modo-overlay outline-none">
           <PopoverPrimitive.Popup
             className={cn(
               'flex w-60 flex-col gap-1 p-4 outline-none',

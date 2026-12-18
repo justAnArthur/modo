@@ -2,6 +2,22 @@
 
 The packages are released from this repo by conventional commits (see [CONTRIBUTING.md](CONTRIBUTING.md)): `@justanarthur/modo` (`lib/`), `@justanarthur/modo-ui` (`ui/`), `@justanarthur/modo-ui-ai` (`kits/ai/`) and `@justanarthur/modo-ui-notch` (`kits/notch/`). Each release also gets GitHub release notes generated from its commits.
 
+## Unreleased — modo-ui 5.3.0
+
+### @justanarthur/modo-ui 5.3.0
+
+- **Layers**: a stacking scale, `--modo-ui-layer-raised|sticky|panel|overlay|toast|tooltip` (10, 20, 30, 50, 60, 70) with `z-modo-<layer>` utilities, and its rules on the new `primitives/systems/layers` page. Every overlay draws its layer instead of a number: popups, menus, dialogs, sheets and the lightbox on `overlay` (50, as before), toasts on `toast` (60, as before). `cn` knows the utilities.
+- `OverlayPlacement` (`primitives/systems/layers`, also from the root): hands a region's `collisionPadding` and `collisionBoundary` to every anchored overlay inside it, so a menu under a sticky header flips or shifts clear of it. A content's own props win. `useOverlayPlacement()` and `positionerProps(props, defaults, placement)` (`lib/overlay`) for overlays of your own.
+- Page type roles `text-modo-lead`, `text-modo-headline` and `text-modo-hero` (fluid sizes, their own leading and tracking tokens) and `font-modo-serif` (`--modo-ui-font-serif`).
+- Tone scopes: `tone-modo-<hue>` (any badge hue) sets `--modo-ui-tone`, and `bg-modo-tone`, `bg-modo-tone-soft|wash|field` and `text-modo-tone-ink` mix it where they are used; the shares are tokens (`--modo-ui-tone-soft|wash|field|ink`).
+- The theming guide describes a theme as a stylesheet, and what it can set.
+
+Fixes:
+
+- Tooltips draw over toasts (70, was 50 under the toasts' 60), so a hint on a toast's action shows.
+- NavigationMenu's panel sits on the overlay layer; its positioner had no z-index, so positioned page content could cover it.
+- ColorPicker's format menu sits on the overlay layer (was 60, above toasts); it opens after its popover, so it stays on top of it.
+
 ## Unreleased — modo-ui 5.2.2
 
 ### @justanarthur/modo-ui 5.2.2

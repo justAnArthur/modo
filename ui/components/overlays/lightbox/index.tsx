@@ -206,7 +206,7 @@ function Viewer({ items, current, origin, zoom, onValueChange, onExited }: Viewe
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop
         render={<motion.div style={{ opacity: morph.progress }} />}
-        className="fixed inset-0 z-50 bg-modo-scrim"
+        className="fixed inset-0 z-modo-overlay bg-modo-scrim"
       />
       <DialogPrimitive.Popup
         ref={outer}
@@ -214,7 +214,7 @@ function Viewer({ items, current, origin, zoom, onValueChange, onExited }: Viewe
         finalFocus={() => origin.current.trigger ?? true}
         onKeyDown={onKeyDown}
         onClick={e => e.target === e.currentTarget && onValueChange(null)}
-        className="fixed inset-0 z-50 flex items-center justify-center p-[var(--modo-ui-space-6)] outline-none"
+        className="fixed inset-0 z-modo-overlay flex items-center justify-center p-[var(--modo-ui-space-6)] outline-none"
       >
         <SurfaceProvider value={level}>
           <div ref={morph.popupRef} className="relative">

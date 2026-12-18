@@ -129,10 +129,10 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
       <DrawerPrimitive.Portal container={portal}>
         <DrawerPrimitive.Backdrop
           render={<motion.div style={{ opacity: morph.progress }} />}
-          className={cn(inset, 'inset-0 z-50 bg-modo-scrim')}
+          className={cn(inset, 'inset-0 z-modo-overlay bg-modo-scrim')}
         />
         {/* The viewport carries Base UI's swipe handling. */}
-        <DrawerPrimitive.Viewport className={cn(inset, 'inset-0 z-50')}>
+        <DrawerPrimitive.Viewport className={cn(inset, 'inset-0 z-modo-overlay')}>
           <DrawerPrimitive.Popup
             ref={popupRef}
             {...props}
