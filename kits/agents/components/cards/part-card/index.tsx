@@ -107,10 +107,10 @@ const PartCard = Object.assign(
     const words = { ...LABELS, ...labels }
     const body = (
       <>
-        <span className="flex min-w-0 items-center gap-2.5">
-          {mark && <span className="inline-flex shrink-0 text-modo-foreground">{mark}</span>}
-          <span className="min-w-0 truncate text-modo-subtitle weight-modo-semibold text-modo-foreground">{name}</span>
-          <span className="ml-auto flex shrink-0 items-center gap-1.5 text-modo-caption text-modo-tone-ink">
+        <span className="flex min-w-0 items-start gap-2.5">
+          {mark && <span className="inline-flex h-6 shrink-0 items-center text-modo-foreground">{mark}</span>}
+          <span className="min-w-0 text-modo-subtitle weight-modo-semibold text-modo-foreground">{name}</span>
+          <span className="ml-auto flex h-6 shrink-0 items-center gap-1.5 text-modo-caption text-modo-tone-ink">
             <span aria-hidden className="size-2 rounded-full bg-modo-tone" />
             {words[origin]}
           </span>
