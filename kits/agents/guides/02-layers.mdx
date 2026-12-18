@@ -1,0 +1,41 @@
+---
+title: Layers
+description: The z-index scale every overlay and bar sits on, and the placement rules that keep them from covering each other.
+---
+
+The kit's components sit on modo-ui's stacking scale, and so should anything an app floats. Never write a z-index number of your own.
+
+| Utility | Value | For |
+| --- | --- | --- |
+| `z-modo-raised` | 10 | a part lifted inside its own component |
+| `z-modo-sticky` | 20 | sticky headers, bars floating over their region |
+| `z-modo-panel` | 30 | docked panels and non-modal sheets |
+| `z-modo-overlay` | 50 | menus, popovers, selects, pickers, dialogs, sheets; the one opened last is on top |
+| `z-modo-toast` | 60 | toasts |
+| `z-modo-tooltip` | 70 | tooltips |
+
+## The rules
+
+- **The app's root takes `isolate`.** Overlays portal to the body; isolated, nothing inside the app (a canvas library's own z-indexes, a stray `z-50`) rises over them.
+- **Inside the overlay layer, open order wins.** A select in a dialog, a dialog from a menu item: the last one opened is on top, with no number of its own.
+- **A bar floats over its own region only.** A floating toolbar spans the board it belongs to, never a docked panel beside it, so the panel's header (an agent's name) stays readable. The panel sits on `z-modo-panel`, over `z-modo-sticky`.
+- **Overlays keep clear of sticky bars.** Wrap the region under a sticky header in `OverlayPlacement` with the header's height as `top` collision padding: a menu that would open under the header flips below its trigger or shifts down.
+- **Corner menus open inward.** An account menu in the top right opens on `side="bottom"` with `align="end"`.
+
+```tsx
+import { OverlayPlacement } from '@justanarthur/modo-ui'
+
+export function Shell({ board, panel }) {
+  return (
+    <div className="isolate grid h-dvh grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="relative">
+        <header className="absolute inset-x-4 top-3 z-modo-sticky">…</header>
+        <OverlayPlacement collisionPadding={{ top: 64 }}>{board}</OverlayPlacement>
+      </div>
+      <aside className="relative z-modo-panel">{panel}</aside>
+    </div>
+  )
+}
+```
+
+The [Rules](/guides/rules) guide shows the panel case wrong and right; modo-ui's Layers page has live examples.
