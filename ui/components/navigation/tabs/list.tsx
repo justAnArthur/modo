@@ -40,11 +40,12 @@ interface TabsListProps extends ComponentPropsWithoutRef<typeof TabsPrimitive.Li
 
 // Wider than its container, a list scrolls inside itself, its scrollbar
 // hidden: the edge with more to scroll fades, so the tabs past it show they
-// are there. The subtle list's -m-1 p-1 leaves the 2px-outset focus ring
+// are there, and a tab focused by key stops clear of the fade (its scroll
+// padding is the fade's width). The subtle list's -m-1 p-1 leaves the 2px-outset focus ring
 // room; its max-width adds the margins back, since a fit-content parent
 // sizes against the margin box.
 const scrolls =
-  'overflow-x-auto modo-scrollbar-hide modo-scroll-fade-x modo-scroll-fade-aware [--modo-ui-scroll-fade-size:24px]'
+  'overflow-x-auto modo-scrollbar-hide modo-scroll-fade-x modo-scroll-fade-aware [--modo-ui-scroll-fade-size:24px] [scroll-padding-inline:var(--modo-ui-scroll-fade-size)]'
 const segmentedClass = `relative inline-flex max-w-full items-center ${scrolls} select-none bg-modo-muted`
 const subtleClass = `relative flex items-center select-none max-w-[calc(100%_+_8px)] ${scrolls} -mx-1 px-1 -my-1 py-1`
 
