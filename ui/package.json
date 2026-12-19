@@ -378,6 +378,7 @@
     "dev": "modo dev",
     "check": "tsc --noEmit",
     "check:dist": "bun scripts/check-dist.ts",
+    "prepublishOnly": "bun scripts/check-dist.ts",
     "gen:cn": "bun scripts/gen-cn-tables.ts",
     "check:cn": "bun --conditions source scripts/check-cn.ts",
     "test": "bun test --conditions source"
