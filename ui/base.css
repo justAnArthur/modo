@@ -25,6 +25,8 @@
  *
  * Local addition: the `.modo-spinner-glyph` / `.modo-spinner-breathe` classes over the
  * spinner keyframes, on `--modo-ui-duration-loop`, with a reduced-motion breathe.
+ * Local addition: `.modo-scroll-fade-aware`, which drops the static fade
+ * fallback, so only a browser that tells the edges apart fades them.
  *
  * Local value changes: the inline code chip reads color tokens instead of
  * upstream's hex (light `--modo-ui-muted`, dark `--modo-ui-surface-4`).
@@ -401,6 +403,17 @@ html.modo-transitioning *::after {
     animation-timeline: scroll(self inline), scroll(self inline);
     animation-range-start: 0, calc(100% - var(--modo-ui-scroll-fade-size));
     animation-range-end: var(--modo-ui-scroll-fade-size), 100%;
+  }
+}
+
+/* modo-scroll-fade-aware: the scroll-aware fade alone. Where the browser
+   can't tell the edges apart, nothing fades, so a list that fits keeps
+   crisp edges everywhere; a tab list wears it. */
+@supports not (animation-timeline: scroll()) {
+  .modo-scroll-fade-aware.modo-scroll-fade,
+  .modo-scroll-fade-aware.modo-scroll-fade-x {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
