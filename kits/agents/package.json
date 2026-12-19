@@ -93,6 +93,7 @@
     "dev": "modo dev",
     "check": "tsc --noEmit && tsc --noEmit -p test",
     "check:dist": "bun ../../scripts/check-kit-dist.ts",
+    "prepublishOnly": "bun ../../scripts/check-kit-dist.ts",
     "test": "bun test test/"
   },
   "dependencies": {

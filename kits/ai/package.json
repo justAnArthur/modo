@@ -93,7 +93,8 @@
     "build:docs": "modo build --out docs-dist",
     "dev": "modo dev",
     "check": "tsc --noEmit",
-    "check:dist": "bun ../../scripts/check-kit-dist.ts"
+    "check:dist": "bun ../../scripts/check-kit-dist.ts",
+    "prepublishOnly": "bun ../../scripts/check-kit-dist.ts"
   },
   "dependencies": {
     "lucide-react": "^1.47.0",
