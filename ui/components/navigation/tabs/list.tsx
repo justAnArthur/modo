@@ -43,7 +43,8 @@ interface TabsListProps extends ComponentPropsWithoutRef<typeof TabsPrimitive.Li
 // are there. The subtle list's -m-1 p-1 leaves the 2px-outset focus ring
 // room; its max-width adds the margins back, since a fit-content parent
 // sizes against the margin box.
-const scrolls = 'overflow-x-auto modo-scrollbar-hide modo-scroll-fade-x modo-scroll-fade-aware [--modo-ui-scroll-fade-size:24px]'
+const scrolls =
+  'overflow-x-auto modo-scrollbar-hide modo-scroll-fade-x modo-scroll-fade-aware [--modo-ui-scroll-fade-size:24px]'
 const segmentedClass = `relative inline-flex max-w-full items-center ${scrolls} select-none bg-modo-muted`
 const subtleClass = `relative flex items-center select-none max-w-[calc(100%_+_8px)] ${scrolls} -mx-1 px-1 -my-1 py-1`
 
