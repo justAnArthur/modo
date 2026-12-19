@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { type BunupPlugin, defineConfig } from 'bunup'
 
 // package.json's `sideEffects` lists the TS sources as well as the CSS: Bun
@@ -17,22 +18,44 @@ const shared = {
   clean: false,
 } as const
 
-// Bun keeps a module's 'use client' where the module lands in its chunk, below
-// the hoisted imports, where it is no longer a directive. RSC hosts (Next.js)
-// read it only as the file's first statement, so move it to the top of every
-// output that holds one.
+// RSC hosts (Next.js) read 'use client' only as a file's first statement. Bun
+// leaves a module's directive below its chunk's hoisted imports (1.4), or on
+// the entry that re-exports it and not on the chunk holding its code (1.5), so
+// the plugin decides from the sources: an output gets the directive exactly
+// when it holds a client module, by the `// <path>` line Bun writes above each
+// module. A build where no output holds one fails.
 const DIRECTIVE = /^['"]use client['"];?\n/gm
+const MODULE = /^\/\/ (\S+\.[jt]sx?)$/gm
+// a client module's source: its directive is its first statement, after any comments
+const CLIENT_SOURCE = /^(?:\s*(?:\/\/[^\n]*\n|\/\*[\s\S]*?\*\/))*\s*['"]use client['"]/
+
+const clientSources = new Map<string, boolean>()
+function isClientSource(path: string) {
+  let client = clientSources.get(path)
+  if (client === undefined) {
+    client = existsSync(path) && CLIENT_SOURCE.test(readFileSync(path, 'utf8'))
+    clientSources.set(path, client)
+  }
+  return client
+}
 
 const useClient: BunupPlugin = {
   name: 'use-client',
   hooks: {
-    onBuildDone({ files }) {
+    onBuildDone({ files, meta }) {
+      let marked = 0
       for (const { fullPath, dts } of files) {
         if (dts || !fullPath.endsWith('.js')) continue
         const code = readFileSync(fullPath, 'utf8')
         const stripped = code.replace(DIRECTIVE, '')
-        if (stripped !== code) writeFileSync(fullPath, `"use client";\n${stripped}`)
+        const holdsClient = [...code.matchAll(MODULE)].some(
+          ([, path]) => path !== undefined && isClientSource(join(meta.rootDir, path)),
+        )
+        if (holdsClient) marked++
+        const output = holdsClient ? `"use client";\n${stripped}` : stripped
+        if (output !== code) writeFileSync(fullPath, output)
       }
+      if (marked === 0) throw new Error('use-client: no output holds a client module; read how Bun marks its modules')
     },
   },
 }
